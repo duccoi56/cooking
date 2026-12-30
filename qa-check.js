@@ -390,10 +390,13 @@ const qrMat = typeof sandbox.encodeQrMatrix === "function" ? sandbox.encodeQrMat
 if (!qrMat || !qrMat.size || qrMat.size < 21) {
   g12Err.push("Bộ tạo mã QR ngoại tuyến (qr-mini.js) không hoạt động");
 }
-if (!fullScript.includes("cloud-push-btn") || !fullScript.includes("drive.appdata")) {
-  g12Err.push("Thiếu mô-đun đồng bộ Google Drive AppData");
+if (!fullScript.includes("cloud-google-signin-btn") || !fullScript.includes("generateSyncCode") || !fullScript.includes("mergeCloudPayload")) {
+  g12Err.push("Thiếu mô-đun đồng bộ Google Sign-In / Mã đồng bộ gia đình / Smart Merge");
 }
-recordGate(12, "Chia sẻ Link/QR ngoại tuyến & Google Drive Sync", g12Err, `QR ${qrMat ? qrMat.size + "x" + qrMat.size : "ERR"} | Link Share + Drive AppData`);
+if (!fs.existsSync(path.join(targetDir, "data", "cloud-config.js")) || !swSrc.includes("./data/cloud-config.js")) {
+  g12Err.push("Thiếu tệp data/cloud-config.js hoặc chưa pre-cache trong sw.js");
+}
+recordGate(12, "Chia sẻ Link/QR ngoại tuyến & Đồng bộ Google/Mã gia đình", g12Err, `QR ${qrMat ? qrMat.size + "x" + qrMat.size : "ERR"} | Link Share + Firebase Google/Sync Code`);
 
 printReportAndExit();
 

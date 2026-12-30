@@ -1225,29 +1225,84 @@
           <button type="button" id="backup-restore-btn" class="w-full py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold transition">Khôi phục dữ liệu</button>
         </div>
 
-        <!-- V12.0 Optional Google Drive AppData Cloud Sync -->
-        <div id="cloud-sync-card" class="pt-3 border-t border-[#F0E9DE] space-y-2.5">
+        <!-- V12.0 Real-Time Cloud Sync: Google Sign-In OR Household Sync Code -->
+        <div id="cloud-sync-card" class="pt-3 border-t border-[#F0E9DE] space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <i data-lucide="cloud" class="w-4 h-4 text-[#2563EB]"></i>
-              <span class="text-xs font-extrabold text-[#231914]">Đồng bộ Google Drive (Tùy chọn)</span>
+              <span class="text-xs font-extrabold text-[#231914]">Đồng bộ Thời gian thực (Đa thiết bị)</span>
             </div>
-            <span id="cloud-sync-status" class="text-[10px] font-bold text-[#6E6158]">Chưa kết nối</span>
+            <span id="cloud-sync-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F3EDE3] text-[#6E6158]">Chưa kết nối</span>
           </div>
-          <input type="text" id="cloud-client-id-input" placeholder="Dán Google OAuth Client ID (dạng ...apps.googleusercontent.com)" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] text-[11px] font-mono focus:outline-none focus:border-[#2563EB] focus:bg-white" />
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="cloud-push-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition">
-              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-              <span>Đẩy lên Drive</span>
-            </button>
-            <button type="button" id="cloud-pull-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold transition">
-              <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
-              <span>Tải từ Drive</span>
-            </button>
+
+          <!-- Connected State -->
+          <div id="cloud-connected-box" class="hidden rounded-2xl bg-[#F0FDF4] border border-[#BBF7D0] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="cloud-user-avatar" src="" alt="" class="hidden w-8 h-8 rounded-full border border-[#86EFAC] object-cover shrink-0" />
+                <div id="cloud-code-badge-icon" class="w-8 h-8 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <p id="cloud-identity-title" class="text-xs font-extrabold text-[#14532D] truncate">Đang đồng bộ</p>
+                  <p id="cloud-identity-sub" class="text-[11px] font-mono text-[#166534] truncate"></p>
+                </div>
+              </div>
+              <div id="cloud-code-actions" class="hidden flex items-center gap-1 shrink-0">
+                <button type="button" id="cloud-copy-code-btn" title="Sao chép mã đồng bộ" class="px-2 py-1.5 rounded-lg bg-white border border-[#86EFAC] text-[#15803D] text-[11px] font-bold hover:bg-[#DCFCE7] transition">Chép</button>
+                <button type="button" id="cloud-qr-code-btn" title="Hiện mã QR kết nối nhanh" class="px-2 py-1.5 rounded-lg bg-white border border-[#86EFAC] text-[#15803D] text-[11px] font-bold hover:bg-[#DCFCE7] transition">QR</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="cloud-sync-now-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Đồng bộ ngay</span>
+              </button>
+              <button type="button" id="cloud-disconnect-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#FEE2E2] border border-[#BBF7D0] hover:border-[#FCA5A5] text-[#5A4E45] hover:text-[#B91C1C] text-xs font-bold transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Ngắt kết nối</span>
+              </button>
+            </div>
           </div>
-          <details class="text-[11px] text-[#6E6158]">
-            <summary class="cursor-pointer font-bold text-[#2563EB] hover:underline">Hướng dẫn lấy Client ID miễn phí (1 phút)</summary>
-            <p class="mt-1 leading-relaxed">Vào Google Cloud Console → bật <strong>Google Drive API</strong> → tạo <strong>OAuth Client ID (Web application)</strong> → thêm địa chỉ trang PWA vào Authorized JavaScript origins. Dữ liệu lưu riêng tư trong thư mục ẩn <code>appDataFolder</code> của chính bạn.</p>
+
+          <!-- Disconnected State: 2 Easy Choices -->
+          <div id="cloud-disconnected-box" class="space-y-2.5">
+            <button type="button" id="cloud-google-signin-btn" class="w-full inline-flex items-center justify-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#D8C9B5] text-[#231914] text-xs font-extrabold shadow-sm transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.98h3.85c2.25-2.07 3.57-5.12 3.57-8.59z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.08C3.25 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.25 14.29A7.22 7.22 0 0 1 4.87 12c0-.79.14-1.56.38-2.29V6.63H1.28A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.97-3.08z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.63l3.97 3.08c.95-2.85 3.61-4.96 6.75-4.96z"/></svg>
+              <span>Đăng nhập bằng Google (1 chạm)</span>
+            </button>
+
+            <div class="flex items-center gap-2 text-[10px] font-bold text-[#9A8E85]">
+              <div class="flex-1 h-px bg-[#EFE8DC]"></div>
+              <span>hoặc dùng Mã đồng bộ gia đình (không cần Google)</span>
+              <div class="flex-1 h-px bg-[#EFE8DC]"></div>
+            </div>
+
+            <button type="button" id="cloud-create-code-btn" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-extrabold transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Tạo mã đồng bộ mới (BEP-XXXX-XXXX-XXXX)</span>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="cloud-join-code-input" placeholder="Nhập mã từ máy khác: BEP-XXXX-XXXX-XXXX" maxlength="22" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] text-xs font-mono uppercase tracking-wider focus:outline-none focus:border-[#2563EB] focus:bg-white" />
+              <button type="button" id="cloud-join-code-btn" class="px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold transition shrink-0">Kết nối</button>
+            </div>
+          </div>
+
+          <p id="cloud-config-hint" class="hidden text-[11px] text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] rounded-xl px-3 py-2 leading-relaxed">
+            Chủ app chưa điền cấu hình Firebase trong <code>data/cloud-config.js</code>. Bạn vẫn tạo được Mã đồng bộ &amp; quét QR ngay, hoặc dán cấu hình Firebase ở mục dưới để bật đồng bộ trực tuyến thời gian thực.
+          </p>
+
+          <details id="cloud-firebase-setup" class="text-[11px] text-[#6E6158]">
+            <summary class="cursor-pointer font-bold text-[#2563EB] hover:underline">Cấu hình máy chủ Firebase (dành cho chủ app / tự host)</summary>
+            <div class="mt-2 space-y-2">
+              <textarea id="cloud-firebase-config-input" rows="3" placeholder='Dán JSON cấu hình Firebase Web App: {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] text-[11px] font-mono focus:outline-none focus:border-[#2563EB] focus:bg-white"></textarea>
+              <div class="flex items-center gap-2">
+                <button type="button" id="cloud-save-config-btn" class="px-3 py-1.5 rounded-lg bg-[#231914] hover:bg-[#3A2D24] text-white text-[11px] font-bold transition">Lưu cấu hình</button>
+                <button type="button" id="cloud-clear-config-btn" class="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFD1] text-[#6E6158] hover:text-[#C83E2B] text-[11px] font-bold transition">Xóa cấu hình</button>
+              </div>
+              <p class="leading-relaxed">Bật <strong>Authentication (Google + Anonymous)</strong> và <strong>Firestore Database</strong> trên Firebase Spark (miễn phí). Chi tiết Firestore Rules nằm trong tệp <code>HUONG-DAN-DONG-GOI-VA-CAP-NHAT.md</code>.</p>
+            </div>
           </details>
         </div>
       </div>
@@ -1838,6 +1893,7 @@
 
   <script src="./data/recipes-data.js"></script>
   <script src="./data/qr-mini.js"></script>
+  <script src="./data/cloud-config.js"></script>
   <script>
     (function () {
       // --- PANTRY CATALOG (for smart matching) ---
@@ -1890,8 +1946,13 @@
         extraShoppingItems: [], // [{ id, text, bought }]
         shoppingHideBought: false,
         kitchenSetupDone: false,
-        cloudClientId: '',
+        cloudMode: '', // '' | 'google' | 'code'
+        cloudSyncCode: '',
+        cloudUserEmail: '',
+        cloudUserName: '',
+        cloudUserPhoto: '',
         cloudLastSyncAt: '',
+        firebaseConfig: null,
         customRecipes: [] // user-added recipes
       };
 
@@ -1959,13 +2020,17 @@
       } catch (e) {}
       window.__bepState = state;
 
-      function saveState() {
-        state._updatedAt = Date.now();
+      let cloudSyncDebounceTimer = null;
+      function saveState(skipCloud) {
+        if (!skipCloud) state._updatedAt = Date.now();
         window.__bepState = state;
         try {
           localStorage.setItem('bep_1_noi_v1_state', JSON.stringify(state));
         } catch (e) {}
         Bep1NoiDB.set('app_state', state).catch(() => {});
+        if (!skipCloud && typeof scheduleCloudSync === 'function') {
+          scheduleCloudSync();
+        }
       }
 
       const PRESET_IMAGES = {
@@ -4004,9 +4069,9 @@
           const timersHtml = s.timers.length ? `
             <div class="flex flex-wrap items-center gap-2 pt-1">
               ${s.timers.map((t, tIdx) => `
-                <button type="button" data-start-timer="${t.id || (recipe.id + '_s' + s.id + '_' + tIdx)}" data-timer-label="${recipe.shortTitle}: ${t.label}" data-timer-sec="${t.seconds}" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#231914] hover:bg-[#3A2D24] active:scale-[0.98] text-white text-xs font-bold transition shadow-sm">
+                <button type="button" data-start-timer="${escapeHtml(t.id || (recipe.id + '_s' + s.id + '_' + tIdx))}" data-timer-label="${escapeHtml(recipe.shortTitle + ': ' + t.label)}" data-timer-sec="${t.seconds}" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#231914] hover:bg-[#3A2D24] active:scale-[0.98] text-white text-xs font-bold transition shadow-sm">
                   <i data-lucide="timer" class="w-4 h-4 text-[#E8961E]"></i>
-                  <span>Hẹn giờ: ${t.label}</span>
+                  <span>Hẹn giờ: ${escapeHtml(t.label)}</span>
                 </button>
               `).join('')}
             </div>
@@ -5451,7 +5516,7 @@
               ${step.timers.map((tm, idx) => `
                 <button type="button" data-cm-start-timer="${idx}" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#E8961E] hover:bg-[#D48310] text-white text-sm sm:text-base font-extrabold shadow-md transition">
                   <i data-lucide="timer" class="w-5 h-5"></i>
-                  <span>${tm.label}</span>
+                  <span>${escapeHtml(tm.label)}</span>
                 </button>
               `).join('')}
             </div>`
@@ -7125,7 +7190,7 @@
             return `
               <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1]">
                 <div class="min-w-0">
-                  <p class="text-sm font-extrabold text-[#231914] truncate">${item.title}</p>
+                  <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(item.title)}</p>
                   <p class="text-[11px] text-[#6E6158]">${dateStr} • ${item.servings} phần • ~${formatVnd(item.costVnd)}</p>
                 </div>
                 <button type="button" data-del-log="${item.id}" class="w-8 h-8 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center shrink-0" aria-label="Xóa mục lịch sử">
@@ -7644,6 +7709,26 @@
 
       function handleIncomingShareHash() {
         const hash = window.location.hash || '';
+        if (hash.startsWith('#sync=')) {
+          const rawCode = decodeURIComponent(hash.slice('#sync='.length));
+          const norm = normalizeSyncCode(rawCode);
+          if (norm) {
+            state.cloudMode = 'code';
+            state.cloudSyncCode = norm;
+            saveState(true);
+            syncCloudUI();
+            if (getEffectiveFirebaseConfig()) {
+              connectSyncCodeRoom(norm, false);
+            } else {
+              document.getElementById('modal-backup')?.classList.remove('hidden');
+              if (window.lucide) window.lucide.createIcons();
+              showToast('Đã nhận Mã đồng bộ ' + norm + '!');
+            }
+            try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+            return true;
+          }
+          return false;
+        }
         if (!hash.startsWith('#share=')) return false;
         const data = decodeSharePayload(hash.slice('#share='.length));
         if (!data || !Array.isArray(data.i) || data.i.length === 0) return false;
@@ -7722,115 +7807,516 @@
         }
       });
 
-      // Optional Client-Side Google Drive AppData Sync (zero backend, lazy-loads GSI only when clicked)
-      let gsiAccessToken = null;
-      function loadGsiScript() {
-        if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
+      // --- V12.0 REAL-TIME CLOUD SYNC: FIREBASE GOOGLE SIGN-IN + HOUSEHOLD SYNC CODE + SMART MERGE ---
+      const SYNC_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let firebaseLoaded = false;
+      let fbAuth = null;
+      let fbDb = null;
+      let cloudUnsubscribe = null;
+      let activeCloudDocRef = null;
+      let lastCloudPushedAt = 0;
+
+      function generateSyncCode() {
+        const arr = new Uint8Array(12);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < 12; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        let raw = '';
+        for (let i = 0; i < 12; i++) raw += SYNC_ALPHABET[arr[i] % SYNC_ALPHABET.length];
+        return 'BEP-' + raw.slice(0, 4) + '-' + raw.slice(4, 8) + '-' + raw.slice(8, 12);
+      }
+
+      function normalizeSyncCode(input) {
+        const cleaned = String(input || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const body = cleaned.startsWith('BEP') ? cleaned.slice(3) : cleaned;
+        if (body.length !== 12) return null;
+        for (let i = 0; i < 12; i++) {
+          if (!SYNC_ALPHABET.includes(body[i])) return null;
+        }
+        return 'BEP-' + body.slice(0, 4) + '-' + body.slice(4, 8) + '-' + body.slice(8, 12);
+      }
+
+      async function hashSyncCode(code) {
+        const norm = normalizeSyncCode(code) || String(code || '');
+        const bytes = new TextEncoder().encode('bep1noi-room-v1:' + norm);
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic 64-hex hash for non-HTTPS file:// preview
+        let h1 = 0x811c9dc5, h2 = 0x01000193, h3 = 0x9e3779b9, h4 = 0x85ebca6b;
+        for (let i = 0; i < bytes.length; i++) {
+          const b = bytes[i];
+          h1 = Math.imul(h1 ^ b, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (b + i), 0x85ebca6b) >>> 0;
+          h3 = Math.imul(h3 ^ (b * 3), 0xc2b2ae35) >>> 0;
+          h4 = Math.imul(h4 ^ (b + 17), 0x27d4eb2f) >>> 0;
+        }
+        return [h1, h2, h3, h4, h1 ^ h3, h2 ^ h4, (h1 + h2) >>> 0, (h3 + h4) >>> 0]
+          .map(v => v.toString(16).padStart(8, '0')).join('');
+      }
+
+      function getEffectiveFirebaseConfig() {
+        const candidates = [state.firebaseConfig, window.BEP_CLOUD_CONFIG];
+        for (const cfg of candidates) {
+          if (cfg && typeof cfg === 'object' && cfg.apiKey && cfg.authDomain && cfg.projectId) {
+            return {
+              apiKey: String(cfg.apiKey).trim(),
+              authDomain: String(cfg.authDomain).trim(),
+              projectId: String(cfg.projectId).trim(),
+              appId: String(cfg.appId || '').trim()
+            };
+          }
+        }
+        return null;
+      }
+
+      function mergeById(localArr, remoteArr) {
+        const map = new Map();
+        (Array.isArray(localArr) ? localArr : []).forEach(item => {
+          if (item && item.id) map.set(String(item.id), item);
+        });
+        (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
+          if (item && item.id) map.set(String(item.id), item);
+        });
+        return Array.from(map.values());
+      }
+
+      function mergeCloudPayload(remoteData, remoteUpdatedAt) {
+        if (!remoteData || typeof remoteData !== 'object') return false;
+        const localTs = Number(state._updatedAt) || 0;
+        const remoteTs = Number(remoteUpdatedAt) || 0;
+        const remoteIsNewer = remoteTs >= localTs;
+
+        // Union-merge additive collections so neither device loses data
+        state.favorites = { ...(state.favorites || {}), ...(remoteData.favorites || {}) };
+        state.recipeNotes = { ...(state.recipeNotes || {}), ...(remoteData.recipeNotes || remoteData.notesByRecipe || {}) };
+        state.shoppingBought = remoteIsNewer
+          ? { ...(remoteData.shoppingBought || {}) }
+          : { ...(remoteData.shoppingBought || {}), ...(state.shoppingBought || {}) };
+        state.customRecipes = mergeById(state.customRecipes, remoteData.customRecipes);
+        state.cookHistory = mergeById(state.cookHistory, remoteData.cookHistory)
+          .sort((a, b) => new Date(b.cookedAt || 0) - new Date(a.cookedAt || 0))
+          .slice(0, 200);
+        state.extraShoppingItems = mergeById(state.extraShoppingItems, remoteData.extraShoppingItems);
+
+        // Adopt newer snapshot for replaceable plan/cart/settings fields
+        if (remoteIsNewer) {
+          if (remoteData.unit) state.unit = remoteData.unit;
+          if (remoteData.measureUnit) state.measureUnit = remoteData.measureUnit;
+          if (remoteData.potType) state.potType = remoteData.potType;
+          if (remoteData.cooktopMaxW) state.cooktopMaxW = Number(remoteData.cooktopMaxW) || 2000;
+          if (remoteData.cooktopProfile) state.cooktopProfile = remoteData.cooktopProfile;
+          if (remoteData.servings) state.servings = Number(remoteData.servings) || 1;
+          if (remoteData.spice) state.spice = remoteData.spice;
+          if (Array.isArray(remoteData.pantry)) state.pantry = remoteData.pantry;
+          if (Array.isArray(remoteData.expiringPantry)) state.expiringPantry = remoteData.expiringPantry;
+          if (remoteData.shoppingCart && typeof remoteData.shoppingCart === 'object') state.shoppingCart = remoteData.shoppingCart;
+          if (typeof remoteData.shoppingHidePantry === 'boolean') state.shoppingHidePantry = remoteData.shoppingHidePantry;
+          if (typeof remoteData.shoppingHideBought === 'boolean') state.shoppingHideBought = remoteData.shoppingHideBought;
+          if (remoteData.plannerDays) state.plannerDays = remoteData.plannerDays;
+          if (remoteData.weeklyBudgetVnd) state.weeklyBudgetVnd = Number(remoteData.weeklyBudgetVnd) || 250000;
+          if (remoteData.mealPlan && typeof remoteData.mealPlan === 'object') state.mealPlan = remoteData.mealPlan;
+          if (typeof remoteData.darkMode === 'boolean') state.darkMode = remoteData.darkMode;
+          if (typeof remoteData.kitchenSetupDone === 'boolean') state.kitchenSetupDone = remoteData.kitchenSetupDone;
+          state._updatedAt = Math.max(localTs, remoteTs);
+        }
+        return true;
+      }
+
+      function loadScriptOnce(url) {
         return new Promise((resolve, reject) => {
+          if (document.querySelector('script[src="' + url + '"]')) { resolve(); return; }
           const s = document.createElement('script');
-          s.src = 'https://accounts.google.com/gsi/client';
+          s.src = url;
           s.async = true;
           s.onload = () => resolve();
-          s.onerror = () => reject(new Error('Không thể tải Google Identity Services'));
+          s.onerror = () => reject(new Error('Không thể tải Firebase SDK (kiểm tra kết nối mạng)'));
           document.head.appendChild(s);
         });
       }
 
-      async function requestDriveToken(clientId) {
-        await loadGsiScript();
-        return new Promise((resolve, reject) => {
-          const tc = window.google.accounts.oauth2.initTokenClient({
-            client_id: clientId,
-            scope: 'https://www.googleapis.com/auth/drive.appdata',
-            callback: (resp) => {
-              if (resp && resp.access_token) {
-                gsiAccessToken = resp.access_token;
-                resolve(resp.access_token);
-              } else reject(new Error('Đăng nhập Google bị hủy'));
-            },
-            error_callback: () => reject(new Error('Cửa sổ đăng nhập Google bị đóng hoặc bị chặn'))
-          });
-          tc.requestAccessToken({ prompt: gsiAccessToken ? '' : 'consent' });
+      async function ensureFirebaseReady() {
+        const cfg = getEffectiveFirebaseConfig();
+        if (!cfg) {
+          throw new Error('Chưa cấu hình Firebase trong data/cloud-config.js');
+        }
+        if (!firebaseLoaded) {
+          const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+          await loadScriptOnce(base + 'firebase-app-compat.js');
+          await loadScriptOnce(base + 'firebase-auth-compat.js');
+          await loadScriptOnce(base + 'firebase-firestore-compat.js');
+          firebaseLoaded = true;
+        }
+        if (!window.firebase) throw new Error('Firebase SDK chưa sẵn sàng');
+        if (!window.firebase.apps || window.firebase.apps.length === 0) {
+          window.firebase.initializeApp(cfg);
+        }
+        fbAuth = window.firebase.auth();
+        fbDb = window.firebase.firestore();
+        try { fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
+        return { auth: fbAuth, db: fbDb };
+      }
+
+      function stopRealtimeSyncListener() {
+        if (typeof cloudUnsubscribe === 'function') {
+          try { cloudUnsubscribe(); } catch (e) {}
+        }
+        cloudUnsubscribe = null;
+        activeCloudDocRef = null;
+      }
+
+      async function pushStateToCloudNow(isManual) {
+        if (!activeCloudDocRef) {
+          if (isManual) showToast('Chưa kết nối máy chủ đồng bộ Firebase');
+          return false;
+        }
+        try {
+          const nowTs = Math.max(Date.now(), (Number(state._updatedAt) || 0));
+          state._updatedAt = nowTs;
+          lastCloudPushedAt = nowTs;
+          const exported = JSON.parse(getExportPayload());
+          let cloudData = exported.data;
+          let strippedPhotos = false;
+          if (new TextEncoder().encode(JSON.stringify(cloudData)).length > 900000 && Array.isArray(cloudData.customRecipes)) {
+            cloudData = {
+              ...cloudData,
+              customRecipes: cloudData.customRecipes.map(r => (r && typeof r.customImage === 'string' && r.customImage.length > 80000)
+                ? { ...r, customImage: '' }
+                : r)
+            };
+            strippedPhotos = true;
+          }
+          await activeCloudDocRef.set({
+            app: 'Bep1Noi',
+            version: 5,
+            mode: state.cloudMode || 'code',
+            updatedAt: nowTs,
+            data: cloudData
+          }, { merge: true });
+          state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          saveState(true);
+          syncCloudUI();
+          if (isManual) showToast(strippedPhotos ? 'Đã đồng bộ lên đám mây (ảnh dung lượng lớn được giữ riêng trên máy)' : 'Đã đồng bộ dữ liệu lên đám mây!');
+          return true;
+        } catch (err) {
+          if (isManual) showToast('Lỗi đồng bộ đám mây: ' + (err.message || 'Kiểm tra kết nối mạng'));
+          return false;
+        }
+      }
+
+      function scheduleCloudSync() {
+        if (!activeCloudDocRef) return;
+        if (cloudSyncDebounceTimer) clearTimeout(cloudSyncDebounceTimer);
+        cloudSyncDebounceTimer = setTimeout(() => {
+          pushStateToCloudNow(false);
+        }, 2500);
+      }
+
+      function startRealtimeSyncListener(docRef) {
+        stopRealtimeSyncListener();
+        activeCloudDocRef = docRef;
+        let initialHandled = false;
+        cloudUnsubscribe = docRef.onSnapshot((snap) => {
+          if (!snap.exists) {
+            if (!initialHandled) {
+              initialHandled = true;
+              pushStateToCloudNow(false);
+            }
+            return;
+          }
+          const doc = snap.data() || {};
+          const remoteTs = Number(doc.updatedAt) || 0;
+          if (remoteTs && remoteTs === lastCloudPushedAt) {
+            initialHandled = true;
+            return;
+          }
+          const localTs = Number(state._updatedAt) || 0;
+          if (doc.data && typeof doc.data === 'object') {
+            mergeCloudPayload(doc.data, remoteTs);
+            state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            saveState(true);
+            renderApp();
+            syncCloudUI();
+            if (!initialHandled && localTs > remoteTs) {
+              pushStateToCloudNow(false);
+            }
+            initialHandled = true;
+          }
+        }, (err) => {
+          console.warn('Firestore sync listener error:', err);
         });
       }
 
-      async function findDriveSyncFileId(token) {
-        const r = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D'bep-1-noi-sync.json'&fields=files(id,modifiedTime)", {
-          headers: { Authorization: 'Bearer ' + token }
-        });
-        if (!r.ok) throw new Error('Drive API lỗi HTTP ' + r.status);
-        const j = await r.json();
-        return (j.files && j.files[0]) ? j.files[0].id : null;
+      async function connectGoogleCloudSync(interactive) {
+        try {
+          const { auth, db } = await ensureFirebaseReady();
+          let user = auth.currentUser;
+          if (!user || user.isAnonymous) {
+            if (!interactive) return;
+            const provider = new window.firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            try {
+              const cred = await auth.signInWithPopup(provider);
+              user = cred.user;
+            } catch (popErr) {
+              if (popErr && popErr.code === 'auth/popup-blocked') {
+                state.cloudMode = 'google';
+                saveState(true);
+                await auth.signInWithRedirect(provider);
+                return;
+              }
+              throw popErr;
+            }
+          }
+          if (!user) return;
+          state.cloudMode = 'google';
+          state.cloudUserEmail = user.email || '';
+          state.cloudUserName = user.displayName || 'Tài khoản Google';
+          state.cloudUserPhoto = user.photoURL || '';
+          saveState(true);
+          syncCloudUI();
+          const docRef = db.collection('users').doc(user.uid).collection('sync').doc('state');
+          startRealtimeSyncListener(docRef);
+          if (interactive) showToast('Đã bật đồng bộ thời gian thực với Google!');
+        } catch (err) {
+          if (interactive) {
+            showToast('Không thể đăng nhập Google: ' + (err.message || 'Kiểm tra cấu hình Firebase'));
+          }
+        }
+      }
+
+      async function connectSyncCodeRoom(code, isNew) {
+        const norm = normalizeSyncCode(code);
+        if (!norm) {
+          showToast('Mã đồng bộ không hợp lệ (định dạng BEP-XXXX-XXXX-XXXX)');
+          return;
+        }
+        state.cloudMode = 'code';
+        state.cloudSyncCode = norm;
+        state.cloudUserEmail = '';
+        state.cloudUserName = '';
+        state.cloudUserPhoto = '';
+        saveState(true);
+        syncCloudUI();
+
+        const cfg = getEffectiveFirebaseConfig();
+        if (!cfg) {
+          showToast(isNew
+            ? ('Đã tạo mã ' + norm + ' — dán cấu hình Firebase để đồng bộ trực tuyến!')
+            : ('Đã lưu mã ' + norm + ' — dán cấu hình Firebase để kết nối trực tuyến!'));
+          return;
+        }
+        try {
+          const { auth, db } = await ensureFirebaseReady();
+          if (!auth.currentUser) {
+            await auth.signInAnonymously();
+          }
+          const roomHash = await hashSyncCode(norm);
+          const docRef = db.collection('syncRooms').doc(roomHash);
+          startRealtimeSyncListener(docRef);
+          showToast(isNew
+            ? ('Đã tạo & bật đồng bộ mã gia đình: ' + norm)
+            : ('Đã kết nối đồng bộ thời gian thực với mã: ' + norm));
+        } catch (err) {
+          showToast('Lỗi kết nối mã đồng bộ: ' + (err.message || 'Kiểm tra Anonymous Auth & mạng'));
+        }
+      }
+
+      function buildSyncCodeShareUrl(code) {
+        const base = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : window.location.href.split('#')[0];
+        return base + '#sync=' + encodeURIComponent(code);
       }
 
       function syncCloudUI() {
-        const inp = document.getElementById('cloud-client-id-input');
         const stEl = document.getElementById('cloud-sync-status');
-        if (inp && !inp.value && state.cloudClientId) inp.value = state.cloudClientId;
-        if (stEl) stEl.textContent = state.cloudLastSyncAt ? ('Đồng bộ: ' + state.cloudLastSyncAt) : 'Chưa kết nối';
+        const connBox = document.getElementById('cloud-connected-box');
+        const discBox = document.getElementById('cloud-disconnected-box');
+        const hintEl = document.getElementById('cloud-config-hint');
+        const cfgInput = document.getElementById('cloud-firebase-config-input');
+        const hasCfg = !!getEffectiveFirebaseConfig();
+
+        if (hintEl) hintEl.classList.toggle('hidden', hasCfg);
+        if (cfgInput && !cfgInput.value && state.firebaseConfig) {
+          cfgInput.value = JSON.stringify(state.firebaseConfig);
+        }
+
+        const isConnected = state.cloudMode === 'google' || (state.cloudMode === 'code' && !!state.cloudSyncCode);
+        if (connBox) connBox.classList.toggle('hidden', !isConnected);
+        if (discBox) discBox.classList.toggle('hidden', isConnected);
+
+        if (isConnected) {
+          const av = document.getElementById('cloud-user-avatar');
+          const icon = document.getElementById('cloud-code-badge-icon');
+          const titleEl = document.getElementById('cloud-identity-title');
+          const subEl = document.getElementById('cloud-identity-sub');
+          const codeActs = document.getElementById('cloud-code-actions');
+
+          if (state.cloudMode === 'google') {
+            if (av && state.cloudUserPhoto) {
+              av.src = state.cloudUserPhoto;
+              av.classList.remove('hidden');
+              if (icon) icon.classList.add('hidden');
+            } else {
+              if (av) av.classList.add('hidden');
+              if (icon) icon.classList.remove('hidden');
+            }
+            if (titleEl) titleEl.textContent = state.cloudUserName || 'Tài khoản Google';
+            if (subEl) subEl.textContent = state.cloudUserEmail || 'Đồng bộ riêng tư';
+            if (codeActs) codeActs.classList.add('hidden');
+          } else {
+            if (av) av.classList.add('hidden');
+            if (icon) icon.classList.remove('hidden');
+            if (titleEl) titleEl.textContent = 'Mã đồng bộ gia đình';
+            if (subEl) subEl.textContent = state.cloudSyncCode;
+            if (codeActs) codeActs.classList.remove('hidden');
+          }
+          if (stEl) {
+            stEl.textContent = state.cloudLastSyncAt
+              ? ('Đã đồng bộ • ' + state.cloudLastSyncAt)
+              : (hasCfg ? 'Đang kết nối...' : 'Chờ cấu hình Firebase');
+            stEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (hasCfg ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEF3C7] text-[#B45309]');
+          }
+        } else {
+          if (stEl) {
+            stEl.textContent = hasCfg ? 'Sẵn sàng kết nối' : 'Chưa bật';
+            stEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F3EDE3] text-[#6E6158]';
+          }
+        }
+        if (window.lucide) window.lucide.createIcons();
       }
 
-      const cloudPushBtn = document.getElementById('cloud-push-btn');
-      const cloudPullBtn = document.getElementById('cloud-pull-btn');
-      if (cloudPushBtn) {
-        cloudPushBtn.addEventListener('click', async () => {
-          const cid = (document.getElementById('cloud-client-id-input')?.value || '').trim();
-          if (!cid) { showToast('Vui lòng nhập Google OAuth Client ID trước'); return; }
-          state.cloudClientId = cid; saveState();
-          try {
-            const token = await requestDriveToken(cid);
-            const existingId = await findDriveSyncFileId(token);
-            const payload = getExportPayload();
-            let uploadRes;
-            if (existingId) {
-              uploadRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`, {
-                method: 'PATCH',
-                headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-                body: payload
-              });
-            } else {
-              const meta = { name: 'bep-1-noi-sync.json', parents: ['appDataFolder'] };
-              const form = new FormData();
-              form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
-              form.append('file', new Blob([payload], { type: 'application/json' }));
-              uploadRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
-                method: 'POST',
-                headers: { Authorization: 'Bearer ' + token },
-                body: form
-              });
+      document.getElementById('cloud-google-signin-btn')?.addEventListener('click', () => {
+        if (!getEffectiveFirebaseConfig()) {
+          document.getElementById('cloud-firebase-setup')?.setAttribute('open', '');
+          showToast('Cần điền cấu hình Firebase (trong data/cloud-config.js hoặc mục dưới) trước khi đăng nhập Google');
+          return;
+        }
+        connectGoogleCloudSync(true);
+      });
+
+      document.getElementById('cloud-create-code-btn')?.addEventListener('click', () => {
+        const newCode = generateSyncCode();
+        connectSyncCodeRoom(newCode, true);
+      });
+
+      document.getElementById('cloud-join-code-btn')?.addEventListener('click', () => {
+        const val = document.getElementById('cloud-join-code-input')?.value || '';
+        const norm = normalizeSyncCode(val);
+        if (!norm) {
+          showToast('Vui lòng nhập đúng mã dạng BEP-XXXX-XXXX-XXXX');
+          return;
+        }
+        connectSyncCodeRoom(norm, false);
+        const inp = document.getElementById('cloud-join-code-input');
+        if (inp) inp.value = '';
+      });
+
+      document.getElementById('cloud-copy-code-btn')?.addEventListener('click', () => {
+        const code = state.cloudSyncCode || '';
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast('Đã sao chép mã: ' + code)).catch(() => fallbackCopy(code));
+        } else fallbackCopy(code);
+      });
+
+      document.getElementById('cloud-qr-code-btn')?.addEventListener('click', () => {
+        const code = state.cloudSyncCode || '';
+        if (!code) return;
+        const syncUrl = buildSyncCodeShareUrl(code);
+        document.getElementById('share-qr-title').textContent = 'Quét QR để đồng bộ gia đình';
+        document.getElementById('share-qr-url-input').value = syncUrl;
+        const okQr = renderQrToCanvas(document.getElementById('share-qr-canvas'), syncUrl);
+        document.getElementById('share-qr-note').textContent = okQr
+          ? ('Quét mã hoặc nhập thủ công: ' + code)
+          : ('Sao chép link hoặc nhập mã: ' + code);
+        document.getElementById('modal-share-qr')?.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('cloud-sync-now-btn')?.addEventListener('click', async () => {
+        if (!activeCloudDocRef && getEffectiveFirebaseConfig()) {
+          if (state.cloudMode === 'google') await connectGoogleCloudSync(true);
+          else if (state.cloudMode === 'code' && state.cloudSyncCode) await connectSyncCodeRoom(state.cloudSyncCode, false);
+        }
+        await pushStateToCloudNow(true);
+      });
+
+      document.getElementById('cloud-disconnect-btn')?.addEventListener('click', async () => {
+        stopRealtimeSyncListener();
+        if (fbAuth && fbAuth.currentUser) {
+          try { await fbAuth.signOut(); } catch (e) {}
+        }
+        state.cloudMode = '';
+        state.cloudSyncCode = '';
+        state.cloudUserEmail = '';
+        state.cloudUserName = '';
+        state.cloudUserPhoto = '';
+        state.cloudLastSyncAt = '';
+        saveState(true);
+        syncCloudUI();
+        showToast('Đã ngắt kết nối đồng bộ đám mây (dữ liệu trên máy vẫn được giữ nguyên)');
+      });
+
+      document.getElementById('cloud-save-config-btn')?.addEventListener('click', () => {
+        const raw = (document.getElementById('cloud-firebase-config-input')?.value || '').trim();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.apiKey || !parsed.authDomain || !parsed.projectId) {
+            throw new Error('Thiếu apiKey / authDomain / projectId');
+          }
+          state.firebaseConfig = {
+            apiKey: String(parsed.apiKey).trim(),
+            authDomain: String(parsed.authDomain).trim(),
+            projectId: String(parsed.projectId).trim(),
+            appId: String(parsed.appId || '').trim()
+          };
+          saveState(true);
+          syncCloudUI();
+          showToast('Đã lưu cấu hình Firebase! Bạn có thể bấm Đăng nhập Google hoặc dùng Mã đồng bộ.');
+        } catch (err) {
+          showToast('JSON cấu hình Firebase không hợp lệ: ' + err.message);
+        }
+      });
+
+      document.getElementById('cloud-clear-config-btn')?.addEventListener('click', () => {
+        state.firebaseConfig = null;
+        const inp = document.getElementById('cloud-firebase-config-input');
+        if (inp) inp.value = '';
+        saveState(true);
+        syncCloudUI();
+        showToast('Đã xóa cấu hình Firebase tùy chỉnh');
+      });
+
+      function initCloudAutoReconnect() {
+        if (!getEffectiveFirebaseConfig()) return;
+        if (state.cloudMode === 'google') {
+          ensureFirebaseReady().then(({ auth, db }) => {
+            if (typeof auth.getRedirectResult === 'function') {
+              auth.getRedirectResult().catch(() => {});
             }
-            if (!uploadRes || !uploadRes.ok) throw new Error('Tải lên Drive thất bại (HTTP ' + (uploadRes ? uploadRes.status : '?') + ')');
-            state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-            saveState(); syncCloudUI();
-            showToast('Đã đồng bộ dữ liệu lên Google Drive thành công!');
-          } catch (err) {
-            showToast('Lỗi đồng bộ Drive: ' + (err.message || 'Kiểm tra lại Client ID & mạng'));
-          }
-        });
-      }
-      if (cloudPullBtn) {
-        cloudPullBtn.addEventListener('click', async () => {
-          const cid = (document.getElementById('cloud-client-id-input')?.value || '').trim();
-          if (!cid) { showToast('Vui lòng nhập Google OAuth Client ID trước'); return; }
-          state.cloudClientId = cid; saveState();
-          try {
-            const token = await requestDriveToken(cid);
-            const fileId = await findDriveSyncFileId(token);
-            if (!fileId) { showToast('Chưa có bản sao lưu nào trên Google Drive'); return; }
-            const r = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
-              headers: { Authorization: 'Bearer ' + token }
+            auth.onAuthStateChanged((user) => {
+              if (user && !user.isAnonymous && state.cloudMode === 'google') {
+                state.cloudUserEmail = user.email || state.cloudUserEmail;
+                state.cloudUserName = user.displayName || state.cloudUserName;
+                state.cloudUserPhoto = user.photoURL || state.cloudUserPhoto;
+                syncCloudUI();
+                const docRef = db.collection('users').doc(user.uid).collection('sync').doc('state');
+                startRealtimeSyncListener(docRef);
+              }
             });
-            if (!r.ok) throw new Error('Tải xuống Drive thất bại (HTTP ' + r.status + ')');
-            const text = await r.text();
-            document.getElementById('backup-import-text').value = text;
-            document.getElementById('backup-restore-btn')?.click();
-            state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-            saveState(); syncCloudUI();
-          } catch (err) {
-            showToast('Không thể tải từ Drive: ' + (err.message || 'Kiểm tra lại mạng'));
-          }
-        });
+          }).catch(() => {});
+        } else if (state.cloudMode === 'code' && state.cloudSyncCode) {
+          connectSyncCodeRoom(state.cloudSyncCode, false);
+        }
       }
+
+      // Expose cloud helpers for QA verification
+      window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode };
 
       // --- V8.4: AUTO-UPDATE & PWA ENGINE ---
       const APP_VERSION = '12.0.0';
@@ -7999,6 +8485,7 @@
           }
         }).catch(() => {});
       }
+      initCloudAutoReconnect();
       initPwaAndAutoUpdate();
     })();
   </script>

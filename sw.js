@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './index.html',
   './data/recipes-data.js',
   './data/qr-mini.js',
+  './data/cloud-config.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -26,7 +27,8 @@ const ALLOWED_CDN_HOSTS = new Set([
   'unpkg.com',
   'cdn.jsdelivr.net',
   'fonts.googleapis.com',
-  'fonts.gstatic.com'
+  'fonts.gstatic.com',
+  'www.gstatic.com'
 ]);
 
 self.addEventListener('install', (event) => {
@@ -70,7 +72,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for external CDN assets (Tailwind, Lucide, Confetti, Google Fonts) for true offline support
+  // Cache-first for external CDN assets (Tailwind, Lucide, Confetti, Google Fonts, Firebase SDK)
   if (url.origin !== self.location.origin) {
     if (ALLOWED_CDN_HOSTS.has(url.hostname)) {
       event.respondWith(
