@@ -1,9 +1,9 @@
 {
-  "version": "8.4.0",
+  "version": "10.0.0",
   "releasedAt": "2026-12-30",
   "changelog": [
-    "Đóng gói hoàn chỉnh chuẩn ứng dụng PWA kèm bộ icon Bếp 1 Nồi mới",
-    "Tích hợp cơ chế tự động kiểm tra và cập nhật phiên bản mới qua Service Worker + version.json",
-    "Kiểm định toàn bộ 100 món (0 lỗi bước nấu, 0 lỗi mức nhiệt, 0 lỗi dinh dưỡng Macro)"
+    "Chặng 3 (v10.0): Phủ kín 100/100 món có gợi ý thay thế nguyên liệu riêng (substitutions) sát chợ & siêu thị Việt (bổ sung cho 47 món còn thiếu)",
+    "Chặng 3 (v10.0): Thêm nhãn chuẩn bị trước (prepBadge: Ngâm đậu, Làm lạnh, Hầm nồi thường…) hiển thị trực tiếp trên thẻ món và trang chi tiết",
+    "Hoàn thiện trọn bộ 5 trụ cột trên 100/100 món: bước nấu chuẩn nhiệt bếp từ – timer khớp mốc – độ cay & khẩu phần động – mẹo cứu món đặc thù riêng – thay thế nguyên liệu riêng"
   ]
 }
