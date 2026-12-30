@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-1-noi-v10.0.0';
+const CACHE_NAME = 'bep-1-noi-v10.4.0';
 const CORE_ASSETS = [
   './',
   './index.html',

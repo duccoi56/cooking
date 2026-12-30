@@ -1,9 +1,8 @@
 {
-  "version": "10.0.0",
+  "version": "10.4.0",
   "releasedAt": "2026-12-30",
   "changelog": [
-    "Chặng 3 (v10.0): Phủ kín 100/100 món có gợi ý thay thế nguyên liệu riêng (substitutions) sát chợ & siêu thị Việt (bổ sung cho 47 món còn thiếu)",
-    "Chặng 3 (v10.0): Thêm nhãn chuẩn bị trước (prepBadge: Ngâm đậu, Làm lạnh, Hầm nồi thường…) hiển thị trực tiếp trên thẻ món và trang chi tiết",
-    "Hoàn thiện trọn bộ 5 trụ cột trên 100/100 món: bước nấu chuẩn nhiệt bếp từ – timer khớp mốc – độ cay & khẩu phần động – mẹo cứu món đặc thù riêng – thay thế nguyên liệu riêng"
+    "Bước 4 (v10.4): Tích hợp bộ kiểm định tự động 6 cửa (qa-check.js) không cần cài thư viện ngoài để kiểm tra toàn bộ 100 món chỉ bằng 1 lệnh 'node qa-check.js' trước mỗi lần phát hành",
+    "Cập nhật hướng dẫn đóng gói & phát hành chuẩn v10.4.0"
   ]
 }
