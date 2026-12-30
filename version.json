@@ -1,8 +1,10 @@
 {
-  "version": "10.4.0",
+  "version": "12.0.0",
   "releasedAt": "2026-12-30",
   "changelog": [
-    "Bước 4 (v10.4): Tích hợp bộ kiểm định tự động 6 cửa (qa-check.js) không cần cài thư viện ngoài để kiểm tra toàn bộ 100 món chỉ bằng 1 lệnh 'node qa-check.js' trước mỗi lần phát hành",
-    "Cập nhật hướng dẫn đóng gói & phát hành chuẩn v10.4.0"
+    "Giai đoạn 3 (v12.0): Tách toàn bộ khối dữ liệu 100 công thức sang mô-đun ./data/recipes-data.js (giảm index.html xuống ~200 KB) và tích hợp IndexedDB (Bep1NoiDB) lưu trữ dung lượng lớn",
+    "Chia sẻ Giỏ đi chợ & Thực đơn tuần bằng Link rút gọn và Mã QR ngoại tuyến (không cần server) — người nhà quét mã nhập ngay 1 chạm",
+    "Đồng bộ đám mây tùy chọn qua Google Drive AppData (riêng tư, không cần backend) & bổ sung bộ lọc dinh dưỡng Low-Carb ≤ 35g và Mềm dịu dễ tiêu",
+    "Nâng cấp bộ kiểm định tự động qa-check.js lên 12 cửa (hỗ trợ kiến trúc mô-đun, IndexedDB, QR/Link & Cloud Sync)"
   ]
 }

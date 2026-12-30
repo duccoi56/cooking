@@ -1,25 +1,55 @@
-const CACHE_NAME = 'bep-1-noi-v10.4.0';
+const CACHE_NAME = 'bep-1-noi-v12.0.0';
+const IMG_CACHE_NAME = 'bep-1-noi-images-v1';
+const CDN_CACHE_NAME = 'bep-1-noi-cdn-v1';
+
 const CORE_ASSETS = [
   './',
   './index.html',
+  './data/recipes-data.js',
+  './data/qr-mini.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './icons/brand-logo.webp'
 ];
 
+const CDN_ASSETS = [
+  'https://cdn.tailwindcss.com/3.4.17',
+  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
+  'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js'
+];
+
+const ALLOWED_CDN_HOSTS = new Set([
+  'cdn.tailwindcss.com',
+  'unpkg.com',
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+]);
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
-  );
+  event.waitUntil((async () => {
+    const coreCache = await caches.open(CACHE_NAME);
+    await coreCache.addAll(CORE_ASSETS).catch(() => {});
+    const cdnCache = await caches.open(CDN_CACHE_NAME);
+    await Promise.all(
+      CDN_ASSETS.map((url) =>
+        fetch(url, { mode: 'no-cors' })
+          .then((res) => cdnCache.put(url, res))
+          .catch(() => {})
+      )
+    );
+  })());
 });
 
 self.addEventListener('activate', (event) => {
+  const keep = new Set([CACHE_NAME, IMG_CACHE_NAME, CDN_CACHE_NAME]);
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -40,24 +70,64 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML navigation so fresh deploys load quickly, fallback to cache offline
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  // Cache-first for external CDN assets (Tailwind, Lucide, Confetti, Google Fonts) for true offline support
+  if (url.origin !== self.location.origin) {
+    if (ALLOWED_CDN_HOSTS.has(url.hostname)) {
+      event.respondWith(
+        caches.open(CDN_CACHE_NAME).then((cache) =>
+          cache.match(req, { ignoreSearch: false }).then((cached) => {
+            if (cached) return cached;
+            return fetch(req).then((res) => {
+              if (res && (res.ok || res.type === 'opaque')) {
+                cache.put(req, res.clone()).catch(() => {});
+              }
+              return res;
+            });
+          })
+        )
+      );
+    }
+    return;
+  }
+
+  // Cache-first for recipe images (separate cache so app updates don't re-download 100 photos)
+  if (url.pathname.includes('/images/')) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
+      caches.open(IMG_CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          });
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+      )
     );
     return;
   }
 
-  // Cache-first for icons and static assets
+  // Stale-While-Revalidate for HTML navigation: instant startup + fresh background update + offline fallback
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const networkFetch = fetch(req)
+            .then((res) => {
+              if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+              return res;
+            })
+            .catch(() => cached || cache.match('./index.html'));
+          return cached || networkFetch;
+        })
+      )
+    );
+    return;
+  }
+
+  // Cache-first for icons and remaining same-origin static assets
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      if (url.origin === self.location.origin) {
+      if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
       }
