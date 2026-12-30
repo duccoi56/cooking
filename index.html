@@ -29,6 +29,7 @@
       --muted: #6E6158;
     }
     html { scroll-behavior: smooth; }
+    .hidden { display: none !important; }
     body {
       font-family: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-cream);
@@ -126,24 +127,24 @@
 
     /* V3.3 Clean Print View */
     @media print {
-      header, #mobile-bottom-nav, #active-timer-bar, #toast-container,
+      header, #mobile-bottom-nav, #active-timer-bar, #toast, #toast-container, #app-update-banner,
       #back-to-hub-btn, #recipe-remix-btn, #recipe-export-png-btn, #recipe-print-btn,
       #recipe-edit-custom-btn, #recipe-delete-custom-btn, #recipe-cart-btn, #recipe-fav-btn,
       #open-cook-mode-hero, #modal-custom-recipe, #modal-backup, #modal-cook-mode,
-      #modal-stats, #modal-settings, #modal-card-preview, .no-print {
+      #modal-stats, #modal-settings, #modal-card-preview, #modal-share-qr,
+      #modal-cheat-drawer, #modal-kitchen-wizard, .no-print {
         display: none !important;
       }
       body { background: #FFFFFF !important; color: #111111 !important; padding-bottom: 0 !important; }
       main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       section, article { box-shadow: none !important; border-color: #D6D3D1 !important; break-inside: avoid; }
     }
-      body.dark-mode .sensory-cue-box { background-color: #211D32 !important; border-color: #433878 !important; }
-    body.dark-mode .sensory-cue-box p, body.dark-mode .sensory-cue-box strong { color: #DDD6FE !important; }
-    body.dark-mode .pot-tip-box { background-color: #1B2733 !important; border-color: #334E68 !important; }
-    body.dark-mode .pot-tip-box p, body.dark-mode .pot-tip-box strong { color: #BAE6FD !important; }
-    body.dark-mode #mobile-bottom-nav { background-color: rgba(24, 19, 16, 0.96) !important; border-color: #362C25 !important; }
-    body.dark-mode .quick-entry-card { background-color: #241D18 !important; border-color: #3A3028 !important; }
-    body.dark-mode .quick-entry-card:hover { border-color: #C83E2B !important; }
+    html.dark .sensory-cue-box { background-color: #211D32 !important; border-color: #433878 !important; }
+    html.dark .sensory-cue-box p, html.dark .sensory-cue-box strong { color: #DDD6FE !important; }
+    html.dark .pot-tip-box { background-color: #1B2733 !important; border-color: #334E68 !important; }
+    html.dark .pot-tip-box p, html.dark .pot-tip-box strong { color: #BAE6FD !important; }
+    html.dark .quick-entry-card { background-color: #241D18 !important; border-color: #3A3028 !important; }
+    html.dark .quick-entry-card:hover { border-color: #C83E2B !important; }
     @media (max-width: 767px) {
       body { padding-bottom: 5.25rem; }
     }
@@ -1863,7 +1864,8 @@
         soundEnabled: true,
         hubSearch: '',
         hubCategory: 'all', // 'all' | 'pasta' | 'rice' | 'quick' | 'fav'
-        hubFilters: { express8: false, quick: false, budget: false, lowCal: false, highProtein: false, fullMatch: false },
+        hubFilters: { express8: false, quick: false, budget: false, lowCal: false, highProtein: false, lowCarb: false, softDigest: false, fullMatch: false, vegan: false, dairyFree: false, kidFriendly: false, mealPrep: false },
+        _updatedAt: 0,
         pantry: ['egg', 'pork', 'rice', 'veggies'],
         expiringPantry: [],
         favorites: {},
@@ -1943,7 +1945,12 @@
       try {
         const saved = localStorage.getItem('bep_1_noi_v1_state');
         if (saved) {
-          state = { ...defaultState, ...JSON.parse(saved) };
+          const parsedSaved = JSON.parse(saved);
+          state = {
+            ...defaultState,
+            ...parsedSaved,
+            hubFilters: { ...defaultState.hubFilters, ...(parsedSaved.hubFilters || {}) }
+          };
           if (state.notesByRecipe && typeof state.notesByRecipe === 'object') {
             state.recipeNotes = { ...state.notesByRecipe, ...(state.recipeNotes || {}) };
           }
@@ -1953,6 +1960,7 @@
       window.__bepState = state;
 
       function saveState() {
+        state._updatedAt = Date.now();
         window.__bepState = state;
         try {
           localStorage.setItem('bep_1_noi_v1_state', JSON.stringify(state));
@@ -2085,7 +2093,7 @@
           costVnd: Number(raw.costVnd) || 32000,
           flavor: raw.flavor || 'Công thức tự thêm',
           hasSpiceControl: false,
-          image: raw.customImage || PRESET_IMAGES[raw.imagePreset] || PRESET_IMAGES.pasta,
+          image: (typeof raw.customImage === 'string' && /^(data:image\/(png|jpeg|jpg|webp|gif);base64,|\.\/images\/)/.test(raw.customImage)) ? raw.customImage : (PRESET_IMAGES[raw.imagePreset] || PRESET_IMAGES.pasta),
           requiredPantry: [],
           optionalPantry: [],
           heroDesc: raw.tip || 'Công thức 1 nồi – 1 bếp từ do bạn tự thêm vào sổ tay cá nhân.',
@@ -2096,7 +2104,7 @@
           buildSteps: (n) => stepsRaw.map((st, idx) => {
             const h = levelToInduction(st.level);
             const tMin = Number(st.timerMin) || 0;
-            const timers = tMin > 0 ? [{ id: 'cust_tm_' + raw.id + '_' + (idx + 1), label: escapeHtml(st.title), seconds: Math.round(tMin * 60) }] : [];
+            const timers = tMin > 0 ? [{ id: 'cust_tm_' + raw.id + '_' + (idx + 1), label: String(st.title || 'Hẹn giờ'), seconds: Math.round(tMin * 60) }] : [];
             return {
               id: idx + 1,
               shortName: 'Bước ' + (idx + 1),
@@ -2299,7 +2307,7 @@
             <div class="flex items-center justify-between gap-2 text-xs py-1">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full ${t.paused ? 'bg-white/40' : 'bg-[#4ADE80] animate-pulse'} shrink-0"></span>
-                <span class="truncate text-white/80 font-semibold">${t.label}</span>
+                <span class="truncate text-white/80 font-semibold">${escapeHtml(t.label)}</span>
                 <span class="font-mono font-extrabold text-[#FBBF24] tabular-nums">${formatClock(t.remaining)}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -2833,13 +2841,13 @@
           featuredEl.innerHTML = `
             <article class="recipe-card bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer shadow-[0_2px_12px_rgba(35,25,20,0.04)]" data-open-recipe="${r.id}">
               <div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] overflow-hidden bg-[#231914]">
-                <img src="${r.image}" alt="${r.title}" class="w-full h-full object-cover object-center" />
+                <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover object-center" />
               </div>
               <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-5">
                 <div class="space-y-3">
-                  <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C83E2B]">${kicker}</p>
-                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#231914] leading-[1.18]">${r.title}</h3>
-                  <p class="text-xs sm:text-sm text-[#6E6158] leading-relaxed">${r.heroDesc}</p>
+                  <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C83E2B]">${escapeHtml(kicker)}</p>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#231914] leading-[1.18]">${escapeHtml(r.title)}</h3>
+                  <p class="text-xs sm:text-sm text-[#6E6158] leading-relaxed">${escapeHtml(r.heroDesc)}</p>
                   <div class="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#5A4E45] tabular-nums">
                     <span>${r.timeMin} phút</span>
                     <span class="text-[#D4C8B8]">·</span>
@@ -2901,8 +2909,8 @@
                   <p class="text-xs font-semibold text-[#6E6158] tabular-nums">
                     ${recipe.timeMin} phút · <span class="text-[#15803D] font-bold">${formatK(recipe.costVnd || 32000)}</span>${match.hasFilter && match.pct < 100 ? ` · Đủ ${match.pct}% đồ` : ''}
                   </p>
-                  <h3 class="font-editorial text-lg sm:text-[21px] font-semibold text-[#231914] leading-snug">${recipe.title}</h3>
-                  <p class="text-xs sm:text-[13px] text-[#6E6158] leading-relaxed line-clamp-2">${recipe.heroDesc}</p>
+                  <h3 class="font-editorial text-lg sm:text-[21px] font-semibold text-[#231914] leading-snug">${escapeHtml(recipe.title)}</h3>
+                  <p class="text-xs sm:text-[13px] text-[#6E6158] leading-relaxed line-clamp-2">${escapeHtml(recipe.heroDesc)}</p>
                   ${missingNote}
                 </div>
 
@@ -4115,7 +4123,7 @@
         document.getElementById('induction-cards-mobile').innerHTML = calRows.map(row => `
           <div class="p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-[#231914]">${row.stage}</h4>
+              <h4 class="text-sm font-extrabold text-[#231914]">${escapeHtml(row.stage)}</h4>
               <span class="shrink-0 px-2.5 py-1 rounded-lg bg-[#FFF2EE] text-[#C83E2B] text-xs font-extrabold">${row[state.unit]}</span>
             </div>
             <div class="h-2 bg-[#EFE8DC] rounded-full overflow-hidden">
@@ -4126,7 +4134,7 @@
               <div class="rounded-lg px-2 py-1 ${state.unit === 'watt' ? 'bg-[#FFF2EE] text-[#C83E2B] font-extrabold' : 'bg-[#FAF7F2] text-[#5A4E45]'}">${row.watt}</div>
               <div class="rounded-lg px-2 py-1 ${state.unit === 'temp' ? 'bg-[#FFF2EE] text-[#C83E2B] font-extrabold' : 'bg-[#FAF7F2] text-[#5A4E45]'}">${row.temp}</div>
             </div>
-            <p class="text-xs text-[#6E6158]">${row.tip}</p>
+            <p class="text-xs text-[#6E6158]">${escapeHtml(row.tip)}</p>
           </div>
         `).join('');
 
@@ -4134,7 +4142,7 @@
           const hl = (u) => state.unit === u ? 'bg-[#FFF2EE] font-extrabold text-[#C83E2B]' : 'text-[#231914] font-semibold';
           return `
             <tr class="hover:bg-[#FAF7F2] transition">
-              <td class="py-3.5 px-4 font-bold text-[#231914] whitespace-nowrap">${row.stage}</td>
+              <td class="py-3.5 px-4 font-bold text-[#231914] whitespace-nowrap">${escapeHtml(row.stage)}</td>
               <td class="py-3.5 px-3 w-28">
                 <div class="h-2 bg-[#EFE8DC] rounded-full overflow-hidden">
                   <div class="h-full rounded-full" style="width: ${Math.max(row.intensity, 6)}%; background-color: ${row.color};"></div>
@@ -4143,7 +4151,7 @@
               <td class="py-3.5 px-3 whitespace-nowrap ${hl('level')}">${row.level}</td>
               <td class="py-3.5 px-3 whitespace-nowrap ${hl('watt')}">${row.watt}</td>
               <td class="py-3.5 px-3 whitespace-nowrap ${hl('temp')}">${row.temp}</td>
-              <td class="py-3.5 px-4 text-xs text-[#6E6158]">${row.tip}</td>
+              <td class="py-3.5 px-4 text-xs text-[#6E6158]">${escapeHtml(row.tip)}</td>
             </tr>
           `;
         }).join('');
@@ -4297,9 +4305,11 @@
       }
 
       function renderShopping() {
-        const cartIds = Object.keys(state.shoppingCart || {});
+        const allRecs = getAllRecipes();
+        const validRecMap = new Map(allRecs.map(x => [x.id, x]));
+        const cartIds = Object.keys(state.shoppingCart || {}).filter(rid => validRecMap.has(rid));
         const totalBudget = cartIds.reduce((sum, rid) => {
-          const r = getAllRecipes().find(x => x.id === rid);
+          const r = validRecMap.get(rid);
           return sum + ((r && r.costVnd) ? r.costVnd : 32000) * (state.shoppingCart[rid] || 1);
         }, 0);
         document.getElementById('shopping-summary-pill').textContent = cartIds.length > 0
@@ -4353,10 +4363,10 @@
           return `
             <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1]">
               <div class="flex items-center gap-3 min-w-0">
-                <img src="${r.image}" alt="${r.shortTitle}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.shortTitle)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
                 <div class="min-w-0">
-                  <p class="text-sm font-extrabold text-[#231914] truncate">${r.shortTitle}</p>
-                  <p class="text-[11px] text-[#6E6158]">${r.timeMin} phút • ${r.flavor}</p>
+                  <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(r.shortTitle)}</p>
+                  <p class="text-[11px] text-[#6E6158]">${r.timeMin} phút • ${escapeHtml(r.flavor)}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -5166,8 +5176,17 @@
         const cur = getCurrentRecipe();
         if (!cur || !cur.isCustom) return;
         state.customRecipes = (state.customRecipes || []).filter(r => r.id !== cur.id);
-        delete state.shoppingCart[cur.id];
-        delete state.favorites[cur.id];
+        if (state.shoppingCart) delete state.shoppingCart[cur.id];
+        if (state.favorites) delete state.favorites[cur.id];
+        if (state.recipeNotes) delete state.recipeNotes[cur.id];
+        if (state.checkedByRecipe) delete state.checkedByRecipe[cur.id];
+        if (state.completedByRecipe) delete state.completedByRecipe[cur.id];
+        if (state.activeStepByRecipe) delete state.activeStepByRecipe[cur.id];
+        if (state.mealPlan && typeof state.mealPlan === 'object') {
+          Object.keys(state.mealPlan).forEach(k => {
+            if (state.mealPlan[k] && state.mealPlan[k].recipeId === cur.id) delete state.mealPlan[k];
+          });
+        }
         state.view = 'hub';
         saveState();
         renderApp();
@@ -5335,7 +5354,16 @@
         }
         try {
           const parsed = JSON.parse(rawText);
-          const d = parsed.data || parsed;
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('invalid-format');
+          }
+          const d = (parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) ? parsed.data : parsed;
+          const knownKeys = ['pantry', 'favorites', 'shoppingCart', 'mealPlan', 'customRecipes', 'cookHistory', 'recipeNotes', 'notesByRecipe', 'unit', 'potType', 'cooktopProfile'];
+          const hasKnown = parsed.app === 'Bep1Noi' || knownKeys.some(k => Object.prototype.hasOwnProperty.call(d, k));
+          if (!hasKnown) {
+            showToast('Mã JSON không đúng định dạng sao lưu của Bếp 1 Nồi');
+            return;
+          }
           if (d.unit) state.unit = d.unit;
           if (d.measureUnit) state.measureUnit = d.measureUnit;
           if (d.potType) state.potType = d.potType;
@@ -5763,15 +5791,15 @@
 
           const optionsHtml = [
             `<option value="">— Chưa chọn món cho ${DAY_LABELS[i]} —</option>`,
-            ...recipes.map(r => `<option value="${r.id}" ${recipe && recipe.id === r.id ? 'selected' : ''}>${r.shortTitle} (${r.timeMin}p • ${formatK(r.costVnd || 32000)})</option>`)
+            ...recipes.map(r => `<option value="${escapeHtml(r.id)}" ${recipe && recipe.id === r.id ? 'selected' : ''}>${escapeHtml(r.shortTitle)} (${r.timeMin}p • ${formatK(r.costVnd || 32000)})</option>`)
           ].join('');
 
           const detailHtml = recipe
             ? `<div class="mt-3 pt-3 border-t border-[#F3EDE3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                  <div class="flex items-center gap-3 min-w-0">
-                   <img src="${recipe.image}" alt="${recipe.shortTitle}" class="w-14 h-14 rounded-2xl object-cover shrink-0 bg-[#231914]" />
+                   <img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.shortTitle)}" class="w-14 h-14 rounded-2xl object-cover shrink-0 bg-[#231914]" />
                    <div class="min-w-0">
-                     <p class="text-sm font-extrabold text-[#231914] truncate">${recipe.title}</p>
+                     <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(recipe.title)}</p>
                      <p class="text-[11px] text-[#6E6158] mt-0.5">${recipe.timeMin} phút • ~${recipe.kcal || 520} kcal/phần • <span class="text-[#15803D] font-bold">~${formatVnd((recipe.costVnd || 32000) * srv)}</span></p>
                    </div>
                  </div>
@@ -7424,6 +7452,11 @@
         if (!t || !cookModeOpen) return;
         updateVoiceCmdUI(t);
 
+        if (/(tạm dừng|dừng đồng hồ|dừng hẹn giờ|tiếp tục đồng hồ|tiếp tục hẹn giờ|chạy lại đồng hồ|pause)/.test(t)) {
+          togglePauseTimer();
+          showToast('Đã chuyển trạng thái bộ đếm giờ');
+          return;
+        }
         if (/(bước tiếp|tiếp theo|tiếp tục|xong bước|qua bước|next)/.test(t)) {
           document.getElementById('cm-next-btn')?.click();
           return;
@@ -7441,11 +7474,6 @@
           showToast('Đã tắt giọng đọc');
           return;
         }
-        if (/(tạm dừng|dừng đồng hồ|dừng hẹn giờ|pause)/.test(t)) {
-          togglePauseTimer();
-          showToast('Đã chuyển trạng thái bộ đếm giờ');
-          return;
-        }
         if (/(hẹn giờ|đếm giờ|bật giờ|timer)/.test(t)) {
           const mMin = t.match(/(\d+)\s*phút/);
           const mSec = t.match(/(\d+)\s*giây/);
@@ -7457,7 +7485,8 @@
             }
           }
           const recipe = getCurrentRecipe();
-          const steps = recipe ? recipe.buildSteps(state.servings, state.spice) : [];
+          if (!recipe) return;
+          const steps = recipe.buildSteps(state.servings, state.spice) || [];
           const step = steps[(getActiveStep(recipe.id) || 1) - 1];
           if (step && step.timers && step.timers[0]) {
             const tm = step.timers[0];
@@ -7552,7 +7581,7 @@
           ctx.fillText('Hãy dùng nút Sao chép Link', canvas.width / 2, canvas.height / 2 + 14);
           return false;
         }
-        const quiet = 3;
+        const quiet = 4;
         const totalMods = qr.size + quiet * 2;
         const cell = Math.floor(canvas.width / totalMods);
         const offset = Math.floor((canvas.width - cell * totalMods) / 2);
@@ -7586,7 +7615,9 @@
             }
           }
         }
-        const base = window.location.origin + window.location.pathname;
+        const base = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : window.location.href.split('#')[0];
         return base + '#share=' + encodeSharePayload(payload);
       }
 
@@ -7613,29 +7644,53 @@
 
       function handleIncomingShareHash() {
         const hash = window.location.hash || '';
-        if (!hash.startsWith('#share=')) return;
+        if (!hash.startsWith('#share=')) return false;
         const data = decodeSharePayload(hash.slice('#share='.length));
-        if (!data || !Array.isArray(data.i) || data.i.length === 0) return;
-        const resolveId = (k) => (typeof k === 'number' && RECIPES[k]) ? RECIPES[k].id : String(k);
+        if (!data || !Array.isArray(data.i) || data.i.length === 0) return false;
+        const validIds = new Set(getAllRecipes().map(r => r.id));
+        const resolveId = (k) => {
+          const rid = (typeof k === 'number' && RECIPES[k]) ? RECIPES[k].id : String(k);
+          return validIds.has(rid) ? rid : null;
+        };
+        let imported = false;
         if (data.t === 'cart') {
-          state.shoppingCart = {};
-          data.i.forEach(([k, srv]) => { state.shoppingCart[resolveId(k)] = Math.max(1, Number(srv) || 1); });
-          state.view = 'shopping';
-          saveState();
-          renderApp();
-          showToast(`Đã nhập Giỏ đi chợ chia sẻ (${data.i.length} món)!`);
-        } else if (data.t === 'plan') {
-          state.plannerDays = Number(data.d) || 5;
-          state.mealPlan = {};
-          data.i.forEach(([dayIdx, k, srv]) => {
-            state.mealPlan[dayIdx] = { recipeId: resolveId(k), servings: Math.max(1, Number(srv) || 1) };
+          const nextCart = {};
+          data.i.forEach(([k, srv]) => {
+            const rid = resolveId(k);
+            if (rid) nextCart[rid] = Math.max(1, Number(srv) || 1);
           });
-          state.view = 'planner';
-          saveState();
-          renderApp();
-          showToast(`Đã nhập Thực đơn tuần chia sẻ (${data.i.length} bữa)!`);
+          const cnt = Object.keys(nextCart).length;
+          if (cnt > 0) {
+            state.shoppingCart = nextCart;
+            state.shoppingBought = {};
+            state.view = 'shopping';
+            saveState();
+            renderApp();
+            showToast(`Đã nhập Giỏ đi chợ chia sẻ (${cnt} món)!`);
+            imported = true;
+          }
+        } else if (data.t === 'plan') {
+          const nextPlan = {};
+          data.i.forEach(([dayIdx, k, srv]) => {
+            const rid = resolveId(k);
+            const dIdx = Number(dayIdx);
+            if (rid && Number.isInteger(dIdx) && dIdx >= 0 && dIdx < 7) {
+              nextPlan[dIdx] = { recipeId: rid, servings: Math.max(1, Number(srv) || 1) };
+            }
+          });
+          const cnt = Object.keys(nextPlan).length;
+          if (cnt > 0) {
+            state.plannerDays = [3, 5, 7].includes(Number(data.d)) ? Number(data.d) : 5;
+            state.mealPlan = nextPlan;
+            state.view = 'planner';
+            saveState();
+            renderApp();
+            showToast(`Đã nhập Thực đơn tuần chia sẻ (${cnt} bữa)!`);
+            imported = true;
+          }
         }
         try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+        return imported;
       }
 
       const shopShareBtn = document.getElementById('shopping-share-link-btn');
@@ -7692,7 +7747,8 @@
                 gsiAccessToken = resp.access_token;
                 resolve(resp.access_token);
               } else reject(new Error('Đăng nhập Google bị hủy'));
-            }
+            },
+            error_callback: () => reject(new Error('Cửa sổ đăng nhập Google bị đóng hoặc bị chặn'))
           });
           tc.requestAccessToken({ prompt: gsiAccessToken ? '' : 'consent' });
         });
@@ -7702,6 +7758,7 @@
         const r = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D'bep-1-noi-sync.json'&fields=files(id,modifiedTime)", {
           headers: { Authorization: 'Bearer ' + token }
         });
+        if (!r.ok) throw new Error('Drive API lỗi HTTP ' + r.status);
         const j = await r.json();
         return (j.files && j.files[0]) ? j.files[0].id : null;
       }
@@ -7724,8 +7781,9 @@
             const token = await requestDriveToken(cid);
             const existingId = await findDriveSyncFileId(token);
             const payload = getExportPayload();
+            let uploadRes;
             if (existingId) {
-              await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`, {
+              uploadRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`, {
                 method: 'PATCH',
                 headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
                 body: payload
@@ -7735,12 +7793,13 @@
               const form = new FormData();
               form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
               form.append('file', new Blob([payload], { type: 'application/json' }));
-              await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+              uploadRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
                 method: 'POST',
                 headers: { Authorization: 'Bearer ' + token },
                 body: form
               });
             }
+            if (!uploadRes || !uploadRes.ok) throw new Error('Tải lên Drive thất bại (HTTP ' + (uploadRes ? uploadRes.status : '?') + ')');
             state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
             saveState(); syncCloudUI();
             showToast('Đã đồng bộ dữ liệu lên Google Drive thành công!');
@@ -7761,6 +7820,7 @@
             const r = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
               headers: { Authorization: 'Bearer ' + token }
             });
+            if (!r.ok) throw new Error('Tải xuống Drive thất bại (HTTP ' + r.status + ')');
             const text = await r.text();
             document.getElementById('backup-import-text').value = text;
             document.getElementById('backup-restore-btn')?.click();
@@ -7892,7 +7952,7 @@
             try {
               if ('caches' in window) {
                 const keys = await caches.keys();
-                await Promise.all(keys.map(k => caches.delete(k)));
+                await Promise.all(keys.filter(k => k.startsWith('bep-1-noi-v')).map(k => caches.delete(k)));
               }
             } catch (e) {}
             window.location.reload();
@@ -7920,14 +7980,22 @@
 
       // --- INIT ---
       renderApp();
-      handleIncomingShareHash();
+      const importedShareOnBoot = handleIncomingShareHash();
       window.addEventListener('hashchange', handleIncomingShareHash);
-      if (!loadedFromLocal) {
+      if (!importedShareOnBoot) {
         Bep1NoiDB.get('app_state').then((idbState) => {
           if (idbState && typeof idbState === 'object') {
-            state = { ...defaultState, ...idbState };
-            window.__bepState = state;
-            renderApp();
+            const idbTs = Number(idbState._updatedAt) || 0;
+            const localTs = Number(state._updatedAt) || 0;
+            if (!loadedFromLocal || idbTs > localTs) {
+              state = {
+                ...defaultState,
+                ...idbState,
+                hubFilters: { ...defaultState.hubFilters, ...(idbState.hubFilters || {}) }
+              };
+              window.__bepState = state;
+              renderApp();
+            }
           }
         }).catch(() => {});
       }

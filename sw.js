@@ -66,7 +66,7 @@ self.addEventListener('fetch', (event) => {
 
   // Always bypass cache for version.json so updates are detected immediately
   if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
-    event.respondWith(fetch(req, { cache: 'no-store' }));
+    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json' } })));
     return;
   }
 
@@ -82,7 +82,7 @@ self.addEventListener('fetch', (event) => {
                 cache.put(req, res.clone()).catch(() => {});
               }
               return res;
-            });
+            }).catch(() => cached || new Response('', { status: 504 }));
           })
         )
       );
@@ -99,7 +99,7 @@ self.addEventListener('fetch', (event) => {
           return fetch(req).then((res) => {
             if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
             return res;
-          });
+          }).catch(() => cached || new Response('', { status: 404 }));
         })
       )
     );
@@ -110,7 +110,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(req).then((cached) => {
+        cache.match(req, { ignoreSearch: true }).then((cached) => {
           const networkFetch = fetch(req)
             .then((res) => {
               if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
@@ -132,6 +132,6 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }))
+    }).catch(() => new Response('', { status: 504 })))
   );
 });

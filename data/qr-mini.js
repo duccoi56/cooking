@@ -117,7 +117,7 @@
 
     // Alignment patterns
     for (const r of alignPos) for (const c of alignPos) {
-      if (isFunc[r][c]) continue;
+      if ((r <= 8 && c <= 8) || (r <= 8 && c >= size - 8) || (r >= size - 8 && c <= 8)) continue;
       for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
         const on = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
         setMod(r + dr, c + dc, on, true);
@@ -129,11 +129,13 @@
     for (let i = size - 8; i < size; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
     setMod(size - 8, 8, 1, true);
 
-    // Version info for ver >= 7
+    // Version info for ver >= 7: BCH(18, 6) with generator polynomial 0x1f25
     if (ver >= 7) {
-      let rem = ver;
-      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
-      const vBits = (ver << 12) | rem;
+      let rem = ver << 12;
+      for (let i = 5; i >= 0; i--) {
+        if ((rem >>> (i + 12)) & 1) rem ^= (0x1f25 << i);
+      }
+      const vBits = (ver << 12) | (rem & 0xfff);
       for (let i = 0; i < 18; i++) {
         const bit = (vBits >>> i) & 1;
         const a = size - 11 + (i % 3), b = Math.floor(i / 3);
@@ -172,7 +174,8 @@
     setMod(7, 8, (fmt >>> 6) & 1, true);
     for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >>> (5 - i)) & 1, true);
     for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >>> i) & 1, true);
-    for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >>> (14 - i)) & 1, true);
+    // Bottom-left format info: row (size - 1) gets bit 14 up to row (size - 7) getting bit 8
+    for (let i = 0; i < 7; i++) setMod(size - 1 - i, 8, (fmt >>> (14 - i)) & 1, true);
 
     return { size, matrix: mat };
   }
