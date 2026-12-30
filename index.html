@@ -7862,12 +7862,16 @@
         const candidates = [state.firebaseConfig, window.BEP_CLOUD_CONFIG];
         for (const cfg of candidates) {
           if (cfg && typeof cfg === 'object' && cfg.apiKey && cfg.authDomain && cfg.projectId) {
-            return {
+            const out = {
               apiKey: String(cfg.apiKey).trim(),
               authDomain: String(cfg.authDomain).trim(),
               projectId: String(cfg.projectId).trim(),
               appId: String(cfg.appId || '').trim()
             };
+            if (cfg.storageBucket) out.storageBucket = String(cfg.storageBucket).trim();
+            if (cfg.messagingSenderId) out.messagingSenderId = String(cfg.messagingSenderId).trim();
+            if (cfg.measurementId) out.measurementId = String(cfg.measurementId).trim();
+            return out;
           }
         }
         return null;
