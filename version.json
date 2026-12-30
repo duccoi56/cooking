@@ -1,0 +1,9 @@
+{
+  "version": "8.4.0",
+  "releasedAt": "2026-12-30",
+  "changelog": [
+    "Đóng gói hoàn chỉnh chuẩn ứng dụng PWA kèm bộ icon Bếp 1 Nồi mới",
+    "Tích hợp cơ chế tự động kiểm tra và cập nhật phiên bản mới qua Service Worker + version.json",
+    "Kiểm định toàn bộ 100 món (0 lỗi bước nấu, 0 lỗi mức nhiệt, 0 lỗi dinh dưỡng Macro)"
+  ]
+}
