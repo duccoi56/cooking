@@ -1,13 +1,39 @@
-const CACHE_NAME = 'bep-1-noi-v12.0.0';
+const CACHE_NAME = 'bep-1-noi-v15.1.0';
 const IMG_CACHE_NAME = 'bep-1-noi-images-v1';
+const MAX_IMG_CACHE_ENTRIES = 250;
+
+async function trimImageCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxEntries) {
+      const excess = keys.length - maxEntries;
+      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+    }
+  } catch (_) {}
+}
 const CDN_CACHE_NAME = 'bep-1-noi-cdn-v1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './assets/tailwind-static.css',
+  './assets/app.css',
+  './vendor/lucide.min.js',
+  './vendor/confetti.browser.min.js',
+  './data/recipes-index.js',
   './data/recipes-data.js',
   './data/qr-mini.js',
   './data/cloud-config.js',
+  './js/boot-shell.js',
+  './js/core/storage.js',
+  './js/core/search.js',
+  './js/core/culinary-engine.js',
+  './js/core/share-crypto.js',
+  './js/app.js',
+  './js/features/smart-picker.js',
+  './js/features/shortcuts.js',
+  './js/features/print-export.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -16,11 +42,7 @@ const CORE_ASSETS = [
   './icons/brand-logo.webp'
 ];
 
-const CDN_ASSETS = [
-  'https://cdn.tailwindcss.com/3.4.17',
-  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
-  'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js'
-];
+const CDN_ASSETS = [];
 
 const ALLOWED_CDN_HOSTS = new Set([
   'cdn.tailwindcss.com',
@@ -99,7 +121,11 @@ self.addEventListener('fetch', (event) => {
         cache.match(req).then((cached) => {
           if (cached) return cached;
           return fetch(req).then((res) => {
-            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+            if (res && res.ok) {
+              cache.put(req, res.clone())
+                .then(() => trimImageCache(IMG_CACHE_NAME, MAX_IMG_CACHE_ENTRIES))
+                .catch(() => {});
+            }
             return res;
           }).catch(() => cached || new Response('', { status: 404 }));
         })

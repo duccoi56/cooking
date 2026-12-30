@@ -1,0 +1,215 @@
+/* Bếp 1 Nồi v15.1.0 — Custom Editorial Styles (Zero-Build Static CSS) */
+:root {
+  --bg-cream: #FBF9F5;
+  --surface: #FFFFFF;
+  --border-warm: #EAE2D6;
+  --tomato: #C83E2B;
+  --tomato-dark: #A52F1E;
+  --cheddar: #E8961E;
+  --espresso: #231914;
+  --muted: #6E6158;
+}
+html { scroll-behavior: smooth; }
+.hidden { display: none !important; }
+body {
+  font-family: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--espresso);
+  -webkit-font-smoothing: antialiased;
+}
+.tab-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.tab-btn.active {
+  background-color: var(--tomato);
+  color: #ffffff;
+  border-color: var(--tomato);
+  box-shadow: 0 4px 12px rgba(200, 62, 43, 0.28);
+}
+.unit-btn { transition: all 0.18s ease; }
+.unit-btn.active {
+  background-color: var(--espresso);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(35, 25, 20, 0.22);
+}
+.font-editorial {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.recipe-card {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.recipe-card img {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.recipe-card:hover img {
+  transform: scale(1.03);
+}
+.recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(35, 25, 20, 0.14);
+  border-color: #D8C9B5;
+}
+.step-card { transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease; }
+.step-card.active-step {
+  border-color: var(--tomato);
+  box-shadow: 0 12px 30px -8px rgba(200, 62, 43, 0.16);
+}
+.step-card.completed-step {
+  border-color: #22C55E;
+  background-color: #F7FDF9;
+}
+.check-row { transition: background-color 0.15s ease; }
+.check-row input:checked ~ .ing-content .ing-title {
+  text-decoration: line-through;
+  color: #9A8E85;
+}
+.check-row input:checked ~ .ing-content .ing-qty { opacity: 0.45; }
+.check-row input:checked ~ .ing-content .ing-note { opacity: 0.55; }
+.led-seg { transition: background-color 0.25s ease, opacity 0.25s ease; }
+.fade-in { animation: fadeIn 0.22s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-enter { animation: toastSlide 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes toastSlide {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* CHẶNG 4: WARM ESPRESSO DARK MODE */
+html.dark body { background-color: #16110E; color: #F5EFE8; }
+html.dark header { background-color: rgba(22, 17, 14, 0.94) !important; border-color: #362B24 !important; }
+html.dark .bg-white { background-color: #211A15 !important; }
+html.dark .bg-white\/95 { background-color: rgba(33, 26, 21, 0.95) !important; }
+html.dark .bg-\[\#FAF7F2\] { background-color: #1B1511 !important; }
+html.dark .bg-\[\#EFE8DC\] { background-color: #2D231C !important; }
+html.dark .bg-\[\#FFF8EE\] { background-color: #2D2216 !important; }
+html.dark .bg-\[\#FFF2EE\] { background-color: #331B17 !important; }
+html.dark .bg-\[\#F4F9F5\], html.dark .bg-\[\#F0FDF4\], html.dark .bg-\[\#F7FDF9\] { background-color: #14281D !important; }
+html.dark .border-\[\#E8DFD1\], html.dark .border-\[\#E2D8C8\] { border-color: #382D25 !important; }
+html.dark .border-\[\#F0E9DE\], html.dark .border-\[\#F3EDE3\] { border-color: #2E241E !important; }
+html.dark .border-\[\#C6E6CE\], html.dark .border-\[\#BBF7D0\] { border-color: #22543D !important; }
+html.dark .border-\[\#F5DCB6\] { border-color: #5C401D !important; }
+html.dark .text-\[\#231914\] { color: #F5EFE8 !important; }
+html.dark .text-\[\#5A4E45\] { color: #CFC2B6 !important; }
+html.dark .text-\[\#6E6158\] { color: #A99B8E !important; }
+html.dark .text-\[\#14532D\], html.dark .text-\[\#24422D\], html.dark .text-\[\#166534\] { color: #86EFAC !important; }
+html.dark .step-card.completed-step { background-color: #14281D !important; border-color: #22C55E !important; }
+html.dark .hover\:bg-\[\#FAF7F2\]:hover { background-color: #2A211B !important; }
+html.dark .hover\:bg-\[\#EFE8DC\]:hover { background-color: #362B23 !important; }
+html.dark .divide-\[\#F3EDE3\] > :not([hidden]) ~ :not([hidden]) { border-color: #2E241E !important; }
+html.dark input, html.dark select, html.dark textarea { color: #F5EFE8 !important; }
+html.dark .unit-btn.active { background-color: #C83E2B !important; color: #FFFFFF !important; }
+html.dark .tab-btn.active { background-color: #C83E2B !important; color: #FFFFFF !important; border-color: #C83E2B !important; }
+html.dark #mobile-bottom-nav { background-color: rgba(28, 22, 18, 0.96) !important; border-color: #362B24 !important; }
+
+/* V3.3 Clean Print View */
+@media print {
+  header, #mobile-bottom-nav, #active-timer-bar, #toast, #toast-container, #app-update-banner,
+  #back-to-hub-btn, #recipe-remix-btn, #recipe-export-png-btn, #recipe-print-btn,
+  #recipe-edit-custom-btn, #recipe-delete-custom-btn, #recipe-cart-btn, #recipe-fav-btn,
+  #open-cook-mode-hero, #modal-custom-recipe, #modal-backup, #modal-cook-mode,
+  #modal-stats, #modal-settings, #modal-card-preview, #modal-share-qr,
+  #modal-cheat-drawer, #modal-kitchen-wizard, .no-print {
+    display: none !important;
+  }
+  body { background: #FFFFFF !important; color: #111111 !important; padding-bottom: 0 !important; }
+  main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  section, article { box-shadow: none !important; border-color: #D6D3D1 !important; break-inside: avoid; }
+}
+html.dark .sensory-cue-box { background-color: #211D32 !important; border-color: #433878 !important; }
+html.dark .sensory-cue-box p, html.dark .sensory-cue-box strong { color: #DDD6FE !important; }
+html.dark .pot-tip-box { background-color: #1B2733 !important; border-color: #334E68 !important; }
+html.dark .pot-tip-box p, html.dark .pot-tip-box strong { color: #BAE6FD !important; }
+html.dark .quick-entry-card { background-color: #241D18 !important; border-color: #3A3028 !important; }
+html.dark .quick-entry-card:hover { border-color: #C83E2B !important; }
+@media (max-width: 767px) {
+  body { padding-bottom: 5.25rem; }
+}
+
+/* V15.0.0 Performance: 60 FPS Virtualized Paint for 200-Card Grid */
+.recipe-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px 320px;
+}
+
+/* V15.1.0 Dark Mode Polish (Cards, Sticky Filter Bar, Quick Tools) */
+html.dark .border-\[\#EAE2D6\] { border-color: #362B24 !important; }
+html.dark .border-\[\#F5C6BA\] { border-color: #6B2D22 !important; }
+html.dark .bg-\[\#FAF2EA\] { background-color: #2A2019 !important; }
+html.dark .bg-\[\#F4EEE4\] { background-color: #2B221C !important; }
+html.dark #hub-sticky-filter-bar {
+  background-color: rgba(22, 17, 14, 0.95) !important;
+  border-color: #362B24 !important;
+}
+
+/* V15.1.0 Dark Mode overrides for Smart Picker Modal */
+html.dark #modal-smart-picker > div {
+  background: #221B17 !important;
+  border-color: #3A302A !important;
+  color: #F5EFE6 !important;
+}
+html.dark #modal-smart-picker select,
+html.dark #modal-smart-picker .sp-preview-card {
+  background: #1A1411 !important;
+  border-color: #3A302A !important;
+  color: #F5EFE6 !important;
+}
+html.dark #modal-smart-picker h3,
+html.dark #modal-smart-picker h4 {
+  color: #F5EFE6 !important;
+}
+html.dark #modal-smart-picker p,
+html.dark #modal-smart-picker label {
+  color: #C4B7AA !important;
+}
+html.dark #sp-spin-btn,
+html.dark #sp-cart-btn {
+  background: #2C231E !important;
+  border-color: #463932 !important;
+  color: #F5EFE6 !important;
+}
+
+/* V15.0.1 Print-Friendly Kitchen Sheet (Recipe & Shopping List) */
+@media print {
+  header,
+  nav,
+  #mobile-bottom-nav,
+  #active-timer-bar,
+  #pantry-drawer,
+  #toast,
+  #modal-cook-mode,
+  #modal-smart-picker,
+  #modal-settings,
+  #modal-custom-recipe,
+  #modal-backup,
+  #modal-share-qr,
+  #modal-stats,
+  #modal-cheat-drawer,
+  #modal-card-preview,
+  #modal-kitchen-wizard,
+  button,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html,
+  html.dark,
+  html.dark body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  section, article, details {
+    box-shadow: none !important;
+    border-color: #D1D5DB !important;
+    break-inside: avoid;
+  }
+}

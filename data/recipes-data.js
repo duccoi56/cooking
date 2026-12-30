@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v12.0.0 — Modular Recipe & Nutrition Data Layer
+// Bếp 1 Nồi v13.0.1 — Modular Recipe & Nutrition Data Layer (200 Recipes)
 (function (root) {
   'use strict';
       const PANTRY_GROUPS = [
@@ -83,7 +83,6 @@
         'chicken-soy-rice': { p: 34, c: 68, f: 18 },
         'century-egg-congee': { p: 22, c: 54, f: 12 },
         'black-pepper-beef-rice': { p: 36, c: 68, f: 24 },
-        'glass-noodle-shrimp': { p: 28, c: 62, f: 14 },
         'nui-xao-bo': { p: 32, c: 68, f: 20 },
         'mi-tron-top-mo': { p: 18, c: 64, f: 24 },
         'kimchi-soup': { p: 26, c: 32, f: 24 },
@@ -171,7 +170,117 @@
         'che-dau-den-nuoc-cot-dua-1-noi': { p: 8, c: 52, f: 8 },
         'tao-pho-duong-hoa-nhai-1-noi': { p: 7, c: 32, f: 3 },
         'banh-flan-caramel-hap-1-noi': { p: 9, c: 36, f: 10 },
-        'che-khoai-deo-cot-dua-1-noi': { p: 5, c: 56, f: 10 }
+        'che-khoai-deo-cot-dua-1-noi': { p: 5, c: 56, f: 10 },
+        // --- v12.1.0 Sprint 1 (Đợt 1: 10 món 100..109) ---
+        'chao-yen-mach-sua-chuoi': { p: 13, c: 56, f: 9 },
+        'trung-cuon-pho-mai-rong-bien': { p: 24, c: 5, f: 22 },
+        'banh-mi-chao-ca-ngu-sot-ca': { p: 28, c: 46, f: 14 },
+        'chao-trung-thit-bam-gung': { p: 24, c: 48, f: 13 },
+        'mi-goi-trung-ca-chua-cai-thia': { p: 17, c: 56, f: 15 },
+        'nui-nau-thit-bam-ca-rot': { p: 25, c: 58, f: 11 },
+        'banh-kech-yen-mach-chuoi': { p: 14, c: 54, f: 10 },
+        'xoi-man-lap-xuong-chao': { p: 22, c: 68, f: 18 },
+        'com-chien-toi-bo-trung': { p: 15, c: 60, f: 18 },
+        'trung-chien-tom-bam-hanh': { p: 31, c: 4, f: 20 },
+        // --- v12.1.1 Sprint 2 (Đợt 1: 10 món 110..119) ---
+        'com-tron-trung-xuc-xich-mayo': { p: 20, c: 62, f: 20 },
+        'dau-hu-trung-sot-nam-dong-co': { p: 17, c: 16, f: 16 },
+        'thit-bam-xao-ca-chua-trung-cut': { p: 29, c: 14, f: 22 },
+        'tom-xao-bong-cai-toi-tieu': { p: 28, c: 12, f: 9 },
+        'com-noi-ca-hoi-nam-nhat': { p: 32, c: 62, f: 16 },
+        'com-chien-ca-ngu-cai-thia': { p: 29, c: 60, f: 13 },
+        'com-ga-xao-sa-ot-1-chao': { p: 36, c: 60, f: 15 },
+        'com-suon-bam-trung-op-la': { p: 31, c: 60, f: 21 },
+        'uc-ga-sot-mat-ong-mu-tat': { p: 40, c: 20, f: 9 },
+        'ca-basa-ap-chao-chanh-day': { p: 31, c: 15, f: 12 },
+        // --- v12.2.0 Sprint 1 (Đợt 2: 10 món 120..129 — Thuần chay & Eat Clean) ---
+        'dau-hu-mapo-nam-huong-chay': { p: 18, c: 15, f: 13 },
+        'nam-dui-ga-rim-tuong-toi-chay': { p: 10, c: 20, f: 10 },
+        'ca-tim-kho-tieu-dau-hu-chay': { p: 14, c: 18, f: 12 },
+        'mi-xao-gion-rau-cu-nam-chay': { p: 14, c: 58, f: 12 },
+        'dau-hu-non-sot-bong-cai-chay': { p: 15, c: 16, f: 9 },
+        'bi-do-kho-dau-phong-chay': { p: 12, c: 34, f: 17 },
+        'chao-nam-bao-ngu-dau-xanh-chay': { p: 13, c: 54, f: 6 },
+        'bun-gao-lut-xao-cai-thao-chay': { p: 11, c: 56, f: 8 },
+        'uc-ga-hap-gung-cai-thao': { p: 38, c: 9, f: 4 },
+        'tom-ap-chao-mang-tay-chanh': { p: 28, c: 8, f: 8 },
+        // --- v12.2.1 Sprint 2 (Đợt 2: 10 món 130..139 — Hoàn thiện Eat Clean & Thuần chay) ---
+        'dau-hu-nhoi-ga-bam-sot-ca': { p: 34, c: 12, f: 10 },
+        'ca-thu-hap-xi-dau-gung-hanh': { p: 32, c: 6, f: 11 },
+        'trung-hap-nam-kim-cham-tom': { p: 26, c: 7, f: 11 },
+        'bo-xao-bong-cai-nam-huong': { p: 31, c: 11, f: 9 },
+        'muc-hap-gung-sa-1-noi': { p: 28, c: 6, f: 3 },
+        'ca-hoi-hap-bi-do-rong-bien': { p: 30, c: 14, f: 13 },
+        'salad-am-uc-ga-ca-chua-trung': { p: 38, c: 10, f: 12 },
+        'dau-hu-ap-chao-sot-me-rang': { p: 17, c: 12, f: 14 },
+        'com-gao-lut-ga-nam-tieu-den': { p: 34, c: 42, f: 8 },
+        'com-tron-rau-cu-dau-hu-chay': { p: 16, c: 52, f: 11 },
+        // --- v12.3.0 Sprint 1 (Đợt 3: 10 món 140..149 — Cơm nhà Việt & Kho/Rim 1 nồi) ---
+        'thit-bam-rang-tieu-hanh-la': { p: 25, c: 9, f: 19 },
+        'ga-xao-sa-ot-la-chanh-1-chao': { p: 34, c: 11, f: 18 },
+        'muc-xao-dua-ca-chua-1-chao': { p: 27, c: 16, f: 7 },
+        'ca-nuc-kho-ca-chua-1-noi': { p: 31, c: 14, f: 14 },
+        'thit-kho-tieu-xanh-1-noi': { p: 24, c: 14, f: 30 },
+        'ga-kho-gung-sa-1-noi': { p: 35, c: 14, f: 18 },
+        'ba-chi-xao-kim-chi-1-chao': { p: 22, c: 15, f: 26 },
+        'bo-luc-lac-hanh-tay-1-chao': { p: 32, c: 14, f: 15 },
+        'suon-non-kho-nuoc-dua-1-noi': { p: 28, c: 18, f: 25 },
+        'tom-xao-dau-que-toi-1-chao': { p: 28, c: 11, f: 9 },
+        // --- v12.3.1 Sprint 2 (Đợt 3: 10 món 150..159 — Hoàn thiện Bún/Phở/Mì, Cơm nhà & Cơm 1 nồi) ---
+        'pho-bo-tai-nam-1-noi': { p: 34, c: 62, f: 14 },
+        'bun-thit-nuong-ap-chao-1-chao': { p: 29, c: 60, f: 16 },
+        'bun-moc-suon-non-1-noi': { p: 30, c: 58, f: 14 },
+        'mi-xao-bo-cai-ngot-1-chao': { p: 31, c: 58, f: 16 },
+        'hu-tieu-xao-hai-san-1-chao': { p: 30, c: 56, f: 13 },
+        'mien-ga-nam-huong-1-noi': { p: 31, c: 50, f: 9 },
+        'ca-chua-nhoi-thit-sot-1-chao': { p: 24, c: 14, f: 19 },
+        'dau-hu-sot-thit-bam-hanh-la': { p: 24, c: 12, f: 17 },
+        'com-chien-duong-chau-1-chao': { p: 25, c: 64, f: 19 },
+        'com-noi-suon-non-nam-dong-co': { p: 30, c: 62, f: 18 },
+        // --- v12.4.0 Sprint 1 (Đợt 4: 10 món 160..169 — Pasta 1 nồi & Fusion Á–Âu) ---
+        'mi-y-tom-sot-bo-toi-chanh': { p: 29, c: 58, f: 16 },
+        'mi-y-ca-hoi-sot-kem-cai-bo-xoi': { p: 33, c: 56, f: 20 },
+        'mi-y-nam-sot-kem-tieu-den': { p: 16, c: 60, f: 17 },
+        'nui-pho-mai-mac-and-cheese-1-noi': { p: 23, c: 58, f: 20 },
+        'mi-y-ga-sot-pesto-hung-que': { p: 34, c: 58, f: 15 },
+        'mi-y-ca-ngu-ca-chua-o-liu': { p: 29, c: 58, f: 12 },
+        'ga-sot-bo-toi-mat-ong-han-quoc': { p: 34, c: 18, f: 17 },
+        'bo-xao-tieu-den-kieu-hong-kong': { p: 31, c: 14, f: 14 },
+        'tom-sot-thai-chua-cay-1-chao': { p: 28, c: 12, f: 11 },
+        'thit-heo-xao-gung-shogayaki-nhat': { p: 26, c: 14, f: 18 },
+        // --- v12.4.1 Sprint 2 (Đợt 4: 10 món 170..179 — 3 Pasta, 4 Fusion, 3 Express) ---
+        'nui-xao-bo-ca-chua-1-chao': { p: 32, c: 58, f: 18 },
+        'mi-y-muc-sot-tieu-chanh-bo-toi': { p: 28, c: 58, f: 15 },
+        'nui-sot-kem-bi-do-thit-bam': { p: 24, c: 62, f: 17 },
+        'ga-xao-cay-pho-mai-dakgalbi-1-chao': { p: 36, c: 24, f: 22 },
+        'ca-hoi-sot-teriyaki-bong-cai-nhat': { p: 34, c: 16, f: 21 },
+        'dau-hu-mapo-thit-bam-tu-xuyen': { p: 24, c: 14, f: 20 },
+        'bo-luc-lac-bo-toi-kieu-au': { p: 32, c: 26, f: 20 },
+        'muc-xao-hanh-tay-sa-te-10-phut': { p: 28, c: 10, f: 11 },
+        'trung-hap-thit-bam-nam-1-noi': { p: 24, c: 8, f: 17 },
+        'com-tron-bo-xao-kim-chi-10-phut': { p: 27, c: 56, f: 15 },
+        // --- v13.0.0 Sprint 1 (Đợt 5: 10 món 180..189 — 6 Breakfast, 4 Vegan) ---
+        'banh-mi-chao-bo-trung-pate': { p: 29, c: 44, f: 20 },
+        'chao-yen-mach-tom-bi-do-10-phut': { p: 24, c: 42, f: 7 },
+        'trung-chien-rau-cu-pho-mai-1-chao': { p: 21, c: 12, f: 23 },
+        'hoanh-thanh-nau-thit-bam-cai-ngot': { p: 22, c: 48, f: 12 },
+        'banh-mi-nuong-bo-sua-trung-kieu-phap': { p: 15, c: 48, f: 16 },
+        'mien-nau-ga-xe-nam-huong-sang': { p: 26, c: 46, f: 7 },
+        'mi-y-sot-ca-chua-nam-bam-chay': { p: 15, c: 68, f: 9 },
+        'dau-hu-rim-sa-ot-chay-1-chao': { p: 18, c: 16, f: 15 },
+        'sup-bi-do-sua-hat-nam-chay': { p: 10, c: 38, f: 10 },
+        'com-chien-kim-chi-dau-hu-chay': { p: 16, c: 62, f: 12 },
+        // --- v13.0.1 Sprint 2 (Đợt 5: 10 món 190..199 — Cán đích 200 món) ---
+        'com-chien-ca-man-ga-xe-1-chao': { p: 28, c: 60, f: 16 },
+        'com-noi-tom-bi-do-nam-huong': { p: 26, c: 66, f: 10 },
+        'com-chien-trung-cua-thanh-cua-1-chao': { p: 21, c: 60, f: 14 },
+        'uc-ga-xao-nam-bap-cai-tim-clean': { p: 34, c: 16, f: 10 },
+        'tom-hap-bi-ngoi-toi-chanh-clean': { p: 29, c: 11, f: 7 },
+        'ba-chi-rim-tom-man-ngot-1-chao': { p: 28, c: 14, f: 29 },
+        'ca-nuc-kho-ca-chua-ot-hiem-1-noi': { p: 30, c: 14, f: 15 },
+        'che-bi-do-dau-xanh-cot-dua-1-noi': { p: 7, c: 48, f: 8 },
+        'che-khoai-mon-nep-cam-cot-dua': { p: 5, c: 54, f: 8 },
+        'mi-xao-bo-cai-ngot-10-phut': { p: 26, c: 56, f: 16 },
       };
 
       function getRecipeMacros(recipe) {
@@ -419,7 +528,7 @@
             { stage: '1. Đun sôi nước luộc mì', intensity: 100, color: '#DC2626', level: '9 (Booster)', watt: '1800–2000W', temp: '220–240°C', tip: 'Đậy nắp cho sôi nhanh' },
             { stage: '2. Luộc mì (đã thả mì)', intensity: 72, color: '#EA580C', level: '6–7', watt: '1200–1400W', temp: '160–180°C', tip: 'Sôi đều, tránh trào bọt' },
             { stage: '3. Ốp la trứng (viền giòn)', intensity: 52, color: '#D97706', level: '5', watt: '800–1000W', temp: '140–160°C', tip: 'Lau khô nồi, chiên 40 giây' },
-            { stage: '4. Ốp la trứng (hấp nắp)', intensity: 18, color: '#0284C7', level: '1–2', watt: '200–400W', temp: '60–80°C', tip: 'Nhỏ 1 thìa nước, đậy nắp 50 giây' },
+            { stage: '4. Ốp la trứng (hấp nắp)', intensity: 18, color: '#0284C7', level: '1–2', watt: '200–400W', temp: '60–80°C', tip: 'Nhỏ 1 muỗng nước, đậy nắp 50 giây' },
             { stage: '5. Áp chảo xúc xích', intensity: 52, color: '#D97706', level: '5', watt: '800–1000W', temp: '140–160°C', tip: 'Dùng luôn dầu chiên trứng' },
             { stage: '6. Xào thịt xém thơm', intensity: 82, color: '#DC2626', level: '7–8', watt: '1400–1600W', temp: '180–200°C', tip: 'Dàn mỏng 30 giây rồi đảo tơi' },
             { stage: '7. Phi tỏi + bơ, nấu sốt', intensity: 36, color: '#E8961E', level: '3–4', watt: '500–800W', temp: '100–120°C', tip: 'Nhấc nồi 10 giây hạ nhiệt trước' },
@@ -1039,7 +1148,7 @@
             {
               id: 'dry-ao', label: 'Mì bị khô, sợi dính chùm', icon: 'wind',
               cause: 'Mì hút hết nước luộc trước khi dọn ra đĩa.',
-              fixes: ['Rưới thêm 2 muỗng nước nóng + 1 thìa dầu ô liu, đảo nhanh 15 giây ở mức 2 rồi múc ra đĩa ngay.'],
+              fixes: ['Rưới thêm 2 muỗng nước nóng + 1 muỗng dầu ô liu, đảo nhanh 15 giây ở mức 2 rồi múc ra đĩa ngay.'],
               dont: 'Không bật lửa lớn khi cứu mì khô kẻo sợi mì dính đáy chảo.'
             }
           ]
@@ -1269,7 +1378,7 @@
             },
             {
               id: 'clump', label: 'Bột phô mai nổi vón', icon: 'sparkles',
-              cause: 'Đổ cả thìa bột vào 1 điểm trên mặt nước.',
+              cause: 'Đổ cả muỗng bột vào 1 điểm trên mặt nước.',
               fixes: ['Rắc tản đều bột phô mai ra khắp mặt nồi và dùng muôi đánh tròn nhẹ ở mép nước nóng.'],
               dont: 'Không bật lửa lớn đun lại.'
             }
@@ -1296,7 +1405,7 @@
           goldenTip: 'Xào thịt bò trên lửa cao 1400–1600W và dàn mỏng 30 giây để thịt thơm mùi áp chảo, sau đó mới hạ lửa cho nước tương/tương ớt để thịt lên màu nâu cánh gián bóng đẹp.',
           substitutions: [
             'Không có <strong>thịt bò bằm</strong>: thay bằng thịt heo bằm hoặc xúc xích cắt hạt lựu.',
-            'Muốn có vị béo kiểu Hàn: rắc thêm 1/2 muỗng cà phê <strong>mè rang, dầu mè và 1/2 thìa tương ớt Gochujang</strong> lên phần thịt bò nóng trước khi trộn.'
+            'Muốn có vị béo kiểu Hàn: rắc thêm 1/2 muỗng cà phê <strong>mè rang, dầu mè và 1/2 muỗng tương ớt Gochujang</strong> lên phần thịt bò nóng trước khi trộn.'
           ],
           ingredientGroups: [
             {
@@ -1347,7 +1456,7 @@
               timers: [],
               instructions: [
                 `Múc <strong>${n} tô cơm trắng nóng</strong>, xếp thịt bò xào thơm lên một bên và đặt <strong>trứng ốp la lòng đào</strong> lên bên còn lại.`,
-                `Rưới <strong>${formatQty(n * getSpiceMultiplier(spice))} muỗng canh tương ớt</strong> (${getSpiceLabel(spice).toLowerCase()}), rắc hành lá (và mè rang hoặc chút mè rang, dầu mè và 1/2 thìa tương ớt Gochujang. Chọc vỡ lòng đỏ trộn đều và ăn ngay!`
+                `Rưới <strong>${formatQty(n * getSpiceMultiplier(spice))} muỗng canh tương ớt</strong> (${getSpiceLabel(spice).toLowerCase()}), rắc hành lá (và mè rang hoặc chút mè rang, dầu mè và 1/2 muỗng tương ớt Gochujang. Chọc vỡ lòng đỏ trộn đều và ăn ngay!`
               ],
               warning: 'Nếu dùng cơm nguội, có thể làm nóng cơm trực tiếp trong nồi sau khi múc thịt bò ra khoảng 1 phút ở mức 4.'
             }
@@ -1380,7 +1489,7 @@
             {
               id: 'bland', label: 'Vị hơi nhạt', icon: 'sparkles',
               cause: 'Cơm nhiều hơn lượng thịt.',
-              fixes: ['Rưới thêm 1/2 muỗng nước tương + tương ớt và rắc tiêu đen hoặc chút mè rang, dầu mè và 1/2 thìa tương ớt Gochujang.'],
+              fixes: ['Rưới thêm 1/2 muỗng nước tương + tương ớt và rắc tiêu đen hoặc chút mè rang, dầu mè và 1/2 muỗng tương ớt Gochujang.'],
               dont: 'Không rắc muối hạt trực tiếp lên cơm trộn.'
             }
           ]
@@ -1397,7 +1506,7 @@
           flavor: 'Thơm xì dầu, mềm ngọt',
           hasSpiceControl: false,
           image: './images/chicken-soy-rice.webp',
-          requiredPantry: ['rice', 'chicken'],
+          requiredPantry: ['rice', 'chicken', 'mushroom'],
           optionalPantry: ['veggies'],
           heroDesc: 'Nấu trực tiếp gạo sống cùng má đùi gà ướp xì dầu và nấm đông cô trong đúng 1 nồi — hạt cơm thấm đẫm nước cốt gà, thơm lừng như cơm niêu.',
           onePotLogic: 'Áp chảo xém da gà cho ra mỡ thơm → xào sơ nấm & gạo sống → thêm nước đậy nắp hạ mức 2 nấu chín cơm trong đúng 1 nồi.',
@@ -1422,7 +1531,7 @@
               icon: 'flame',
               items: [
                 { id: 'csr_soy', name: 'Nước tương (xì dầu)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu hổ phách và vị umami.' },
-                { id: 'csr_oyster', name: 'Dầu hào + 1/2 thìa đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt gà bóng đẹp, đậm đà.' },
+                { id: 'csr_oyster', name: 'Dầu hào + 1/2 muỗng đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt gà bóng đẹp, đậm đà.' },
                 { id: 'csr_ginger', name: 'Gừng thái sợi + hành lá', baseQty: 1, unit: 'nhánh nhỏ', badge: 'Nên có', note: 'Khử mùi gà và dậy hương cực thơm.' }
               ]
             }
@@ -1477,7 +1586,7 @@
           ],
           rescueCases: [
             { id: 'undercooked', label: 'Cơm hơi sượng', icon: 'droplets', cause: 'Hết nước sớm hoặc mở nắp sớm.', fixes: ['Rưới đều 2 muỗng canh nước sôi quanh thành nồi, đậy nắp bật mức 1 thêm 4 phút rồi ủ 3 phút.'], dont: 'Không đổ nước lạnh vào cơm đang nóng.' },
-            { id: 'burnt', label: 'Đáy nồi hơi cháy xém', icon: 'flame', cause: 'Nhiệt cao hơn 450W lúc cạn nước.', fixes: ['Tắt bếp ngay, chỉ múc phần cơm thơm phía trên; ngâm nồi nước ấm 10 phút là tự bong sạch.'], dont: 'Không cạo đáy nồi chống dính bằng thìa kim loại.' }
+            { id: 'burnt', label: 'Đáy nồi hơi cháy xém', icon: 'flame', cause: 'Nhiệt cao hơn 450W lúc cạn nước.', fixes: ['Tắt bếp ngay, chỉ múc phần cơm thơm phía trên; ngâm nồi nước ấm 10 phút là tự bong sạch.'], dont: 'Không cạo đáy nồi chống dính bằng muỗng kim loại.' }
           ]
         },
         {
@@ -1507,7 +1616,7 @@
               icon: 'utensils',
               items: [
                 { id: 'cec_rice', name: 'Cơm nguội', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 3/4 chén cơm nguội.' },
-                { id: 'cec_meat', name: 'Thịt heo bằm', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Trộn trước với 1/2 thìa nước mắm và tiêu.' },
+                { id: 'cec_meat', name: 'Thịt heo bằm', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Trộn trước với 1/2 muỗng nước mắm và tiêu.' },
                 { id: 'cec_egg', name: 'Trứng bách thảo (bóc vỏ, bổ múi cau)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Cắt làm 4 hoặc 6 miếng.' },
                 { id: 'cec_water', name: 'Nước lọc', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Tăng thêm 50ml nếu thích ăn cháo loãng.' }
               ]
@@ -1516,7 +1625,7 @@
               group: 'Gia vị ấm bụng',
               icon: 'flame',
               items: [
-                { id: 'cec_season', name: 'Hạt nêm + 1/2 thìa nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm sau khi cháo đã sánh.' },
+                { id: 'cec_season', name: 'Hạt nêm + 1/2 muỗng nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm sau khi cháo đã sánh.' },
                 { id: 'cec_ginger', name: 'Gừng thái sợi + hành lá + tiêu đen', baseQty: 1, unit: 'ít', badge: 'Nên có', note: 'Rắc lên mặt cháo nóng ngay khi ăn.' }
               ]
             }
@@ -1581,14 +1690,14 @@
           goldenTip: 'Xào thịt bò trên bếp từ phải bật mức 8 (1600W) thật nóng và đảo đúng 60–90 giây: bò vừa chín tới mềm ngọt, không bao giờ bị ra nước hay dai.',
           substitutions: [
             'Không có <strong>thịt bò thăn</strong>: thay bằng thịt heo nạc vai thái mỏng hoặc ức gà.',
-            'Không có <strong>bơ lạt</strong>: thay bằng 1 thìa dầu ăn + 1/2 thìa dầu mè.'
+            'Không có <strong>bơ lạt</strong>: thay bằng 1 muỗng dầu ăn + 1/2 muỗng dầu mè.'
           ],
           ingredientGroups: [
             {
               group: 'Bò, Trứng & Cơm',
               icon: 'utensils',
               items: [
-                { id: 'bpb_beef', name: 'Thịt bò thái lát mỏng', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 1/2 thìa dầu ăn + 1/2 thìa nước tương để bò mềm.' },
+                { id: 'bpb_beef', name: 'Thịt bò thái lát mỏng', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 1/2 muỗng dầu ăn + 1/2 muỗng nước tương để bò mềm.' },
                 { id: 'bpb_rice', name: 'Cơm trắng nóng (hoặc cơm nguội)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: '1 chén đầy.' },
                 { id: 'bpb_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Ốp la lòng đào viền giòn.' },
                 { id: 'bpb_onion', name: 'Hành tây thái múi cau mỏng', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Tăng vị ngọt tự nhiên cho sốt tiêu.' }
@@ -1632,7 +1741,7 @@
                 `Hạ mức 4, đổ chén sốt tiêu đen đã pha sẵn và ${formatQty(10*n)}g bơ lạt vào đảo nhanh 45–60 giây cho sốt sánh bóng bao quanh từng lát bò.`,
                 'Tắt bếp, trút toàn bộ bò sốt tiêu lên tô cơm trứng ốp la và rắc hành lá.'
               ],
-              warning: 'Nếu muốn sốt đặc hơn kiểu nhà hàng, hòa thêm 1/2 thìa cà phê bột bắp vào chén sốt trước khi đổ.'
+              warning: 'Nếu muốn sốt đặc hơn kiểu nhà hàng, hòa thêm 1/2 muỗng cà phê bột bắp vào chén sốt trước khi đổ.'
             }
           ],
           inductionRows: [
@@ -1661,7 +1770,7 @@
           optionalPantry: ['veggies'],
           heroDesc: 'Hạt cơm nấu trực tiếp cùng nước luộc gà vàng óng thơm mùi gừng tỏi lá dứa, thịt đùi gà chín mọng da bóng mịn, ăn kèm dưa leo và chén sốt gừng hành tuyệt hảo.',
           onePotLogic: '<strong>Rang thơm gạo với tỏi gừng &amp; chút mỡ/da gà</strong> → <strong>Đặt đùi gà lên mặt gạo nấu chín cùng lúc trong 1 nồi</strong> → <strong>Pha sốt gừng hành ăn nóng</strong>.',
-          goldenTip: 'Xào hạt gạo sống với tỏi gừng băm và 1/4 thìa bột nghệ khoảng 2 phút trước khi đổ nước giúp hạt cơm tơi bóng vàng ươm và thơm lừng như tiệm Singapore.',
+          goldenTip: 'Xào hạt gạo sống với tỏi gừng băm và 1/4 muỗng bột nghệ khoảng 2 phút trước khi đổ nước giúp hạt cơm tơi bóng vàng ươm và thơm lừng như tiệm Singapore.',
           ingredientGroups: [
             {
               group: 'Gạo & Đùi gà', icon: 'drumstick',
@@ -1673,8 +1782,8 @@
             {
               group: 'Sốt gừng hành & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'cghn_ging', name: 'Gừng băm + hành lá băm + 1,5 thìa dầu nóng + 1/3 thìa muối', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều làm sốt gừng hành ăn kèm siêu bắt cơm.' },
-                { id: 'cghn_cuc', name: 'Dưa leo cắt lát + ngò rí + 2 lá dứa + 1/4 thìa bột nghệ', baseQty: 60, unit: 'g', badge: 'Nên có', note: 'Lá dứa thả vào nồi giúp cơm thơm dịu.' }
+                { id: 'cghn_ging', name: 'Gừng băm + hành lá băm + 1,5 muỗng dầu nóng + 1/3 muỗng muối', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều làm sốt gừng hành ăn kèm siêu bắt cơm.' },
+                { id: 'cghn_cuc', name: 'Dưa leo cắt lát + ngò rí + 2 lá dứa + 1/4 muỗng bột nghệ', baseQty: 60, unit: 'g', badge: 'Nên có', note: 'Lá dứa thả vào nồi giúp cơm thơm dịu.' }
               ]
             }
           ],
@@ -1684,7 +1793,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Rang thơm hạt gạo' },
               timers: [{ label: 'Đảo gạo 3p', seconds: 180 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ăn ở mức 5, phi thơm tỏi gừng băm, trút ${formatQty(120*n)}g gạo ráo nước và 1/4 thìa bột nghệ vào đảo đều 2,5 phút cho hạt gạo bóng săn.`
+                `Làm nóng 1 muỗng dầu ăn ở mức 5, phi thơm tỏi gừng băm, trút ${formatQty(120*n)}g gạo ráo nước và 1/4 muỗng bột nghệ vào đảo đều 2,5 phút cho hạt gạo bóng săn.`
               ],
               warning: 'Đảo đều tay để gạo không dính đáy nồi.'
             },
@@ -1716,7 +1825,7 @@
           optionalPantry: ['veggies', 'butter'],
           heroDesc: 'Món nui xào bò trứ danh vỉa hè Sài Gòn phiên bản 1 nồi: nui dẻo thấm sốt cà chua tương ớt bóng đỏ, thịt bò mềm ngọt và trứng ốp la béo ngậy.',
           onePotLogic: 'Luộc nui trước rồi vớt trộn dầu → lau khô nồi ốp la trứng → xào nhanh bò lửa lớn mức 8 → đảo nui với sốt cà chua tương ớt và bơ trong cùng 1 nồi.',
-          goldenTip: 'Thêm 1 thìa cà phê tương ớt và 1/2 thìa bơ lạt vào sốt cà chua sẽ tạo ra đúng hương vị "nui xào bò hàng quán" béo thơm khó cưỡng.',
+          goldenTip: 'Thêm 1 muỗng cà phê tương ớt và 1/2 muỗng bơ lạt vào sốt cà chua sẽ tạo ra đúng hương vị "nui xào bò hàng quán" béo thơm khó cưỡng.',
           substitutions: [
             'Không có <strong>thịt bò</strong>: thay bằng xúc xích thái lát hoặc thịt heo bằm.',
             'Không có <strong>nui ống</strong>: dùng nui xoắn, nui sò hoặc mì Ý bẻ đôi đều ngon.'
@@ -1748,8 +1857,8 @@
               heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Luộc sôi đều' },
               timers: [{ label: 'Luộc nui 7p30', seconds: 450 }],
               instructions: [
-                `Đun sôi ${getBoilingWaterLiters(n)} lít nước với 1/2 thìa muối, cho ${formatQty(100*n)}g nui vào luộc 7,5 phút ở mức 7.`,
-                'Múc giữ lại 2 muỗng nước luộc, đổ nui ra rổ trộn ngay 1 thìa dầu ăn, dùng khăn giấy lau khô đáy nồi.'
+                `Đun sôi ${getBoilingWaterLiters(n)} lít nước với 1/2 muỗng muối, cho ${formatQty(100*n)}g nui vào luộc 7,5 phút ở mức 7.`,
+                'Múc giữ lại 2 muỗng nước luộc, đổ nui ra rổ trộn ngay 1 muỗng dầu ăn, dùng khăn giấy lau khô đáy nồi.'
               ],
               warning: 'Không luộc nui quá mềm vì lát nữa còn đảo thêm 2 phút với sốt.'
             },
@@ -1800,7 +1909,7 @@
           goldenTip: 'Trụng mì xong chỉ vớt ráo 90% (giữ lại 1 muỗng nước nóng) rồi trộn ngay vào tô sốt để sợi mì bóng mướt, không bị vón cục hay quá mặn.',
           substitutions: [
             'Không có <strong>tóp mỡ</strong>: thay bằng xúc xích chiên giòn cắt hạt lựu hoặc hành phi giòn.',
-            'Không ăn cay: bỏ sa tế, thêm 1/2 thìa dầu mè thơm.'
+            'Không ăn cay: bỏ sa tế, thêm 1/2 muỗng dầu mè thơm.'
           ],
           ingredientGroups: [
             {
@@ -1818,7 +1927,7 @@
               items: [
                 { id: 'mtm_soy', name: 'Nước tương + dầu hào (mỗi loại 1/2 mc)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nền vị mặn ngọt đậm đà.' },
                 { id: 'mtm_chili', name: 'Tương ớt / Sa tế tỏi ớt', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', isSpice: true, note: 'Tự chỉnh theo độ cay.' },
-                { id: 'mtm_sugar', name: 'Đường + 1/2 thìa nước cốt tắc (quất) + hành lá', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Cân vị béo của tóp mỡ cực bắt miệng.' }
+                { id: 'mtm_sugar', name: 'Đường + 1/2 muỗng nước cốt tắc (quất) + hành lá', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Cân vị béo của tóp mỡ cực bắt miệng.' }
               ]
             }
           ],
@@ -1875,7 +1984,7 @@
           flavor: 'Chua cay ấm nóng, giải ngán',
           hasSpiceControl: true,
           image: './images/kimchi-soup.webp',
-          requiredPantry: ['kimchi', 'meat'],
+          requiredPantry: ['kimchi', 'meat', 'mushroom'],
           optionalPantry: ['veggies'],
           heroDesc: 'Nồi canh kim chi sôi lục bục chua cay đậm đà với ba chỉ mềm béo, đậu hũ non tan trong miệng và nấm kim châm giòn ngọt — ăn cùng cơm trắng hoặc mì gói đều hết sẩy.',
           onePotLogic: 'Áp chảo thịt ba chỉ ra mỡ → xào chín kim chi trong mỡ thịt cho dậy mùi → châm nước ninh 8 phút → thả đậu hũ non và nấm kim châm ở 2 phút cuối.',
@@ -2351,7 +2460,7 @@
           flavor: 'Ấm bụng, ngọt nấm, giàu chất xơ',
           hasSpiceControl: false,
           image: './images/chao-yen-mach-trung-nam.webp',
-          requiredPantry: ['oats', 'egg'],
+          requiredPantry: ['oats', 'egg', 'mushroom'],
           optionalPantry: ['veggies'],
           heroDesc: 'Bữa sáng ấm nóng, no lâu và nhẹ bụng chỉ 20k trong đúng 10 phút: xào thơm nấm đông cô rồi nấu yến mạch cán dẹt cùng trứng ngay trong 1 nồi.',
           onePotLogic: 'Xào thơm nấm & gừng thái sợi ở mức 5 → đổ nước sôi + yến mạch nấu 4 phút → thả trứng chần hoặc khuấy vân trứng rồi rưới dầu mè.',
@@ -2661,7 +2770,7 @@
           flavor: 'Dai giòn, ít dầu mỡ, thơm mùi dầu mè',
           hasSpiceControl: false,
           image: './images/mien-tron-uc-ga-nam.webp',
-          requiredPantry: ['noodle', 'chicken'],
+          requiredPantry: ['noodle', 'chicken', 'mushroom'],
           optionalPantry: ['veggies'],
           heroDesc: 'Phiên bản miến trộn kiểu Hàn (Japchae) siêu gọn 1 nồi dưới 400 kcal: chần nhanh miến rồi xào áp chảo ức gà, nấm đông cô và cà rốt sợi trong sốt nước tương dầu mè.',
           onePotLogic: 'Trụng nhanh miến dong/miến khoai lang trong nồi vớt ra → chắt nước → xào ức gà, nấm & cà rốt với nước tương + dầu mè rồi đảo miến vào thấm sốt.',
@@ -2908,7 +3017,7 @@
           flavor: 'Chua cay thơm sả lá chanh, ăn ngay trên bếp',
           hasSpiceControl: true,
           image: './images/lau-thai-tomyum-mini.webp',
-          requiredPantry: ['shrimp', 'tofu'],
+          requiredPantry: ['shrimp', 'tofu', 'mushroom'],
           optionalPantry: ['noodle', 'milk', 'tomato'],
           heroDesc: 'Trời mưa thèm lẩu vẫn ăn gọn 1 mình ngay trên bếp từ: xào thơm sả ớt sốt Tomyum, đổ nước dùng sôi bùng rồi thả tôm, nấm, đậu hũ và nhúng bún/mì tại nồi.',
           onePotLogic: 'Xào thơm sả đập dập + sốt Tomyum/sa tế + cà chua → đổ nước sôi nấu 5 phút cho ra hương → hạ mức 4 thả tôm, nấm, đậu hũ và ăn nóng trực tiếp.',
@@ -2971,7 +3080,7 @@
           flavor: 'Ngọt thanh từ nấm, bò mềm tan béo nhẹ',
           hasSpiceControl: false,
           image: './images/lau-nam-bo-my-mini.webp',
-          requiredPantry: ['meat', 'cabbage'],
+          requiredPantry: ['meat', 'cabbage', 'mushroom'],
           optionalPantry: ['noodle', 'tofu'],
           heroDesc: 'Nồi lẩu nấm kiểu Nhật–Việt siêu bổ dưỡng chỉ 15 phút: nấu ngọt nước bằng nấm đông cô, nấm kim châm, cải thìa rồi nhúng ba chỉ bò Mỹ ngay trên bếp từ.',
           onePotLogic: 'Xào thơm hành boa-rô/hành tím + nấm đông cô → đổ nước nấu ngọt 6 phút → hạ mức 4 xếp cải thìa, nấm kim châm và nhúng bò Mỹ chín tới.',
@@ -3033,7 +3142,7 @@
           flavor: 'Ngọt thanh dễ ăn, nhẹ bụng giải ngấy',
           hasSpiceControl: false,
           image: './images/canh-cai-thao-thit-bam.webp',
-          requiredPantry: ['cabbage', 'meat'],
+          requiredPantry: ['cabbage', 'meat', 'mushroom'],
           optionalPantry: [],
           heroDesc: 'Tô canh cơm nhà siêu êm bụng chỉ 320 kcal: vo nhanh thịt bằm thành viên nhỏ thả nước sôi cùng nấm đông cô và cải thảo ngọt mềm.',
           onePotLogic: 'Đun sôi nước với vài lát gừng & nấm đông cô → dùng muỗng múc từng viên thịt bằm thả vào nấu 5 phút → thả cải thảo nấu 3 phút tắt bếp.',
@@ -4439,6 +4548,7 @@
           difficulty: 'Rất dễ',
           flavor: 'Cay nồng tỏi ớt, thơm bùng nổ húng quế',
           hasSpiceControl: true,
+          mealPrep: true,
           image: './images/pad-kra-pao-thit-bam.webp',
           requiredPantry: ['meat', 'egg'],
           optionalPantry: ['rice'],
@@ -4500,6 +4610,7 @@
           difficulty: 'Rất dễ',
           flavor: 'Mặn ngọt bóng mượt kiểu Nhật, giữ mềm 3 ngày',
           hasSpiceControl: false,
+          mealPrep: true,
           image: './images/uc-ga-sot-teriyaki-meal-prep.webp',
           requiredPantry: ['chicken'],
           optionalPantry: ['broccoli', 'rice'],
@@ -4561,6 +4672,7 @@
           difficulty: 'Trung bình',
           flavor: 'Đậm sâu, bò mềm rục, sốt cà chua thảo mộc sánh quyện',
           hasSpiceControl: false,
+          mealPrep: true,
           image: './images/bo-ham-rau-cu-kieu-au.webp',
           requiredPantry: ['meat', 'tomato', 'veggies'],
           optionalPantry: ['butter'],
@@ -4631,7 +4743,7 @@
           optionalPantry: ['cheese'],
           heroDesc: 'Cháo sánh mịn vàng ươm từ bí đỏ nghiền, thịt nạc vai bằm mềm ngọt và một viên phô mai tan béo nhẹ — cực hợp cho bé nhỏ hoặc người mới ốm dậy.',
           onePotLogic: '<strong>Xào sơ thịt bằm cho tơi thơm</strong> → <strong>Đổ gạo, bí đỏ và nước nấu nhừ trong cùng 1 nồi</strong> → <strong>Tắt bếp dầm bí đỏ &amp; khuấy tan phô mai</strong>.',
-          goldenTip: 'Xào thịt với 1 thìa nước lọc trước khi bật lửa để thịt tơi hạt không vón cục; tắt bếp rồi mới thả phô mai để giữ trọn độ béo mịn và không bị tách dầu.',
+          goldenTip: 'Xào thịt với 1 muỗng nước lọc trước khi bật lửa để thịt tơi hạt không vón cục; tắt bếp rồi mới thả phô mai để giữ trọn độ béo mịn và không bị tách dầu.',
           ingredientGroups: [
             {
               group: 'Gạo & Bí đỏ', icon: 'utensils',
@@ -4650,7 +4762,7 @@
             {
               group: 'Gia vị dịu nhẹ', icon: 'flame',
               items: [
-                { id: 'ctb_season', name: 'Nước mắm ngon (1/2 thìa cà phê) + hành lá băm + dầu ăn dặm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thật nhạt nếu nấu cho bé dưới 2 tuổi.' }
+                { id: 'ctb_season', name: 'Nước mắm ngon (1/2 muỗng cà phê) + hành lá băm + dầu ăn dặm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thật nhạt nếu nấu cho bé dưới 2 tuổi.' }
               ]
             }
           ],
@@ -4660,7 +4772,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Xào nhẹ tơi thịt' },
               timers: [{ label: 'Đảo thịt 2p', seconds: 120 }],
               instructions: [
-                `Cho 1 thìa cà phê dầu ăn vào nồi cùng ${formatQty(80*n)}g thịt bằm và 2 thìa nước lọc, đảo nhanh tay ở mức 5 khoảng 2 phút cho thịt săn tơi, không vón cục.`
+                `Cho 1 muỗng cà phê dầu ăn vào nồi cùng ${formatQty(80*n)}g thịt bằm và 2 muỗng nước lọc, đảo nhanh tay ở mức 5 khoảng 2 phút cho thịt săn tơi, không vón cục.`
               ],
               warning: 'Không xào thịt quá lửa làm thịt khô cứng, mất độ mềm ngọt.'
             },
@@ -4715,7 +4827,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '160°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo vừa' },
               timers: [{ label: 'Áp chảo cá 3p', seconds: 180 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ăn cùng 2 lát gừng ở mức 5, đặt ${formatQty(90*n)}g cá hồi áp chảo mỗi mặt 1,5 phút cho xém vàng thơm, gắp ra đĩa dùng nĩa tách tơi và kiểm tra lại xương.`
+                `Làm nóng 1 muỗng dầu ăn cùng 2 lát gừng ở mức 5, đặt ${formatQty(90*n)}g cá hồi áp chảo mỗi mặt 1,5 phút cho xém vàng thơm, gắp ra đĩa dùng nĩa tách tơi và kiểm tra lại xương.`
               ],
               warning: 'Không áp chảo quá lâu kẻo cá hồi bị khô xác.'
             },
@@ -4725,7 +4837,7 @@
               timers: [{ label: 'Ninh cháo 14p', seconds: 840 }],
               instructions: [
                 `Đổ ${formatQty(60*n)}g gạo và ${formatQty(550*n)}ml nước vào nồi, đun sôi ở mức 7 rồi hạ mức 3 ninh nhừ 14 phút.`,
-                `Cho ${formatQty(50*n)}g cải bó xôi băm vào đảo 1 phút cho chín xanh, nêm nhẹ nước mắm. Tắt bếp, cho cá hồi lên mặt và rưới ${formatQty(1*n)} thìa cà phê dầu ô liu.`
+                `Cho ${formatQty(50*n)}g cải bó xôi băm vào đảo 1 phút cho chín xanh, nêm nhẹ nước mắm. Tắt bếp, cho cá hồi lên mặt và rưới ${formatQty(1*n)} muỗng cà phê dầu ô liu.`
               ],
               warning: 'Không đun cải bó xôi quá 2 phút sẽ làm rau ngả màu xỉn.'
             }
@@ -4822,7 +4934,7 @@
               group: 'Gạo & Gia vị', icon: 'utensils',
               items: [
                 { id: 'ctr_rice', name: 'Gạo tẻ vo sạch (ngâm 15 phút)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Nấu cùng 550ml nước lọc.' },
-                { id: 'ctr_sea', name: 'Hành tím băm + 1 thìa dầu ăn + nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm vừa nhạt thanh.' }
+                { id: 'ctr_sea', name: 'Hành tím băm + 1 muỗng dầu ăn + nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm vừa nhạt thanh.' }
               ]
             }
           ],
@@ -4832,7 +4944,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Xào thơm nhanh' },
               timers: [{ label: 'Xào tôm 2p', seconds: 120 }],
               instructions: [
-                `Phi thơm hành tím với 1 thìa cà phê dầu ăn ở mức 5, cho ${formatQty(90*n)}g tôm băm vào đảo nhanh 1,5 phút vừa chuyển hồng cam thì múc riêng ra chén.`
+                `Phi thơm hành tím với 1 muỗng cà phê dầu ăn ở mức 5, cho ${formatQty(90*n)}g tôm băm vào đảo nhanh 1,5 phút vừa chuyển hồng cam thì múc riêng ra chén.`
               ],
               warning: 'Không xào tôm quá lâu kẻo thịt tôm bị dai và mất nước ngọt.'
             },
@@ -4877,7 +4989,7 @@
             {
               group: 'Tạo sánh & Gia vị', icon: 'flame',
               items: [
-                { id: 'sgn_starch', name: 'Bột năng (hoặc bột bắp) hòa tan với 3 thìa nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi rót để không vón cục.' },
+                { id: 'sgn_starch', name: 'Bột năng (hoặc bột bắp) hòa tan với 3 muỗng nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi rót để không vón cục.' },
                 { id: 'sgn_sea', name: 'Hạt nêm dịu + chút muối + dầu mè + ngò rí', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 2 giọt dầu mè khi tắt bếp cực thơm.' }
               ]
             }
@@ -4934,7 +5046,7 @@
             {
               group: 'Tạo sánh & Gia vị', icon: 'flame',
               items: [
-                { id: 'scn_st', name: 'Bột năng hòa tan với 3 thìa nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp súp bóng mịn.' },
+                { id: 'scn_st', name: 'Bột năng hòa tan với 3 muỗng nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp súp bóng mịn.' },
                 { id: 'scn_sea', name: 'Hành tím băm + nước mắm + dầu mè + ngò rí', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 1 chút tiêu xay nếu người lớn ăn.' }
               ]
             }
@@ -4945,7 +5057,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Xào thơm & đun sôi' },
               timers: [{ label: 'Nấu nấm tuyết 7p', seconds: 420 }],
               instructions: [
-                `Phi thơm hành tím với 1 thìa dầu ăn ở mức 5, cho ${formatQty(80*n)}g thịt cua vào đảo nhanh 1 phút cho dậy mùi (múc bớt 1/3 để trang trí mặt).`,
+                `Phi thơm hành tím với 1 muỗng dầu ăn ở mức 5, cho ${formatQty(80*n)}g thịt cua vào đảo nhanh 1 phút cho dậy mùi (múc bớt 1/3 để trang trí mặt).`,
                 `Đổ ${formatQty(480*n)}ml nước lọc (hoặc nước dùng gà), thả nấm tuyết xé nhỏ và trứng cút vào nấu 7 phút cho nấm mềm mọng, nêm gia vị vừa thanh.`
               ],
               warning: 'Đảo thịt cua nhẹ tay để giữ thớ cua đẹp, không bị nát vụn.'
@@ -4991,7 +5103,7 @@
               group: 'Bơ sữa & Gia vị', icon: 'milk',
               items: [
                 { id: 'sbk_milk', name: 'Sữa tươi không đường (hoặc kem tươi nấu ăn)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng sữa hạt (hạnh nhân/yến mạch) nếu ăn thuần chay.' },
-                { id: 'sbk_but', name: 'Bơ lạt (hoặc dầu ô liu) + 1/3 thìa cà phê muối', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thêm hạt bí rang nếu thích.' }
+                { id: 'sbk_but', name: 'Bơ lạt (hoặc dầu ô liu) + 1/3 muỗng cà phê muối', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thêm hạt bí rang nếu thích.' }
               ]
             }
           ],
@@ -5039,14 +5151,14 @@
               group: 'Trứng & Nhân thịt', icon: 'egg',
               items: [
                 { id: 'tht_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan nhẹ tay theo 1 chiều để ít bọt khí.' },
-                { id: 'tht_pork', name: 'Thịt nạc vai bằm nhuyễn', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Ướp trước với chút hành tím băm và 1/2 thìa nước mắm.' },
+                { id: 'tht_pork', name: 'Thịt nạc vai bằm nhuyễn', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Ướp trước với chút hành tím băm và 1/2 muỗng nước mắm.' },
                 { id: 'tht_mush', name: 'Nấm mèo (mộc nhĩ) ngâm nở, băm nhỏ', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tạo độ giòn nhẹ vui miệng.' }
               ]
             },
             {
               group: 'Nước ấm & Gia vị', icon: 'flame',
               items: [
-                { id: 'tht_wat', name: 'Nước ấm 40°C + 1 thìa cà phê nước mắm + hành lá', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng chín đều mịn mượt.' }
+                { id: 'tht_wat', name: 'Nước ấm 40°C + 1 muỗng cà phê nước mắm + hành lá', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng chín đều mịn mượt.' }
               ]
             }
           ],
@@ -5056,7 +5168,7 @@
               heat: { level: 'Tắt bếp', watt: '0W', temp: 'Chuẩn bị', ledCount: 0, isOffHighlight: true, color: '#6E6158', tag: 'Trộn nhẹ tay' },
               timers: [],
               instructions: [
-                `Đánh tan ${formatQty(2*n)} quả trứng với ${formatQty(120*n)}ml nước ấm và 1 thìa cà phê nước mắm, vớt hết bọt trên mặt.`,
+                `Đánh tan ${formatQty(2*n)} quả trứng với ${formatQty(120*n)}ml nước ấm và 1 muỗng cà phê nước mắm, vớt hết bọt trên mặt.`,
                 `Cho ${formatQty(60*n)}g thịt bằm và nấm mèo băm vào khuấy đều nhẹ nhàng trong tô chịu nhiệt, đậy 1 chiếc đĩa nhỏ (hoặc bọc kín) lên miệng tô.`
               ],
               warning: 'Đậy miệng tô để hơi nước trên nắp nồi không nhỏ xuống làm rỗ mặt trứng.'
@@ -5067,7 +5179,7 @@
               timers: [{ label: 'Hấp trứng 12p', seconds: 720 }],
               instructions: [
                 `Đổ 2cm nước vào nồi, đặt xửng (hoặc chén kê) rồi đặt tô trứng vào. Bật mức 7 cho nước sôi, lập tức hạ mức 3 đậy nắp hấp liu riu 12 phút.`,
-                `Xiên tăm thấy không còn nước đục chảy ra là chín. Tắt bếp, rắc hành lá và 1 thìa nước tương hoặc vài giọt dầu mè lên mặt.`
+                `Xiên tăm thấy không còn nước đục chảy ra là chín. Tắt bếp, rắc hành lá và 1 muỗng nước tương hoặc vài giọt dầu mè lên mặt.`
               ],
               warning: 'Hấp lửa quá to (trên mức 5) sẽ làm trứng bị rỗ tổ ong và ra nước.'
             }
@@ -5095,13 +5207,13 @@
               group: 'Đậu hũ & Nhân tôm thịt', icon: 'utensils',
               items: [
                 { id: 'dhn_tofu', name: 'Đậu hũ non (1 hộp 250g–300g)', baseQty: 250, unit: 'g', badge: 'Bắt buộc', note: 'Cắt khoanh dày xếp gọn vào đĩa sâu lòng.' },
-                { id: 'dhn_shr', name: 'Tôm tươi bóc vỏ băm nhỏ + Thịt nạc bằm (tỉ lệ 1:1)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều với 1 thìa dầu hào, chút tiêu và hành tím băm.' }
+                { id: 'dhn_shr', name: 'Tôm tươi bóc vỏ băm nhỏ + Thịt nạc bằm (tỉ lệ 1:1)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều với 1 muỗng dầu hào, chút tiêu và hành tím băm.' }
               ]
             },
             {
               group: 'Nước tương gừng hành', icon: 'flame',
               items: [
-                { id: 'dhn_soy', name: 'Nước tương ngon (1,5 thìa canh) + 1/2 thìa đường + gừng sợi + hành lá', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa tan nước tương với 1 thìa nước lọc cho vị thanh dịu.' }
+                { id: 'dhn_soy', name: 'Nước tương ngon (1,5 muỗng canh) + 1/2 muỗng đường + gừng sợi + hành lá', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa tan nước tương với 1 muỗng nước lọc cho vị thanh dịu.' }
               ]
             }
           ],
@@ -5155,7 +5267,7 @@
             {
               group: 'Gia vị khử tanh', icon: 'flame',
               items: [
-                { id: 'clb_ging', name: 'Gừng thái sợi (15g) + đầu hành lá + nước mắm ngon (1 thìa canh)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm 1/2 thìa hạt nêm dịu và chút tiêu.' }
+                { id: 'clb_ging', name: 'Gừng thái sợi (15g) + đầu hành lá + nước mắm ngon (1 muỗng canh)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm 1/2 muỗng hạt nêm dịu và chút tiêu.' }
               ]
             }
           ],
@@ -5201,7 +5313,7 @@
           optionalPantry: ['sausage'],
           heroDesc: 'Phiên bản 1 nồi rút gọn thông minh nhưng vẫn trọn hương vị cố đô: bắp bò hầm mềm, nước dùng đỏ cam thơm sả mắm ruốc, chả lụa và sa tế cay nồng.',
           onePotLogic: '<strong>Phi thơm sả băm + dầu điều + sa tế ngay trong nồi</strong> → <strong>Xào săn bắp bò rồi đổ nước hầm mềm 25 phút</strong> → <strong>Chan nóng lên tô bún to</strong>.',
-          goldenTip: 'Hòa tan 1/2 thìa cà phê mắm ruốc Huế với 3 thìa nước nóng, để lắng cặn rồi chỉ chắt phần nước trong đổ vào nồi giúp nước dùng thơm chuẩn vị Huế mà vẫn trong đẹp.',
+          goldenTip: 'Hòa tan 1/2 muỗng cà phê mắm ruốc Huế với 3 muỗng nước nóng, để lắng cặn rồi chỉ chắt phần nước trong đổ vào nồi giúp nước dùng thơm chuẩn vị Huế mà vẫn trong đẹp.',
           ingredientGroups: [
             {
               group: 'Bún & Thịt bò', icon: 'beef',
@@ -5215,7 +5327,7 @@
               group: 'Hương liệu Huế', icon: 'flame',
               items: [
                 { id: 'bbh_lem', name: 'Sả cây đập dập (2 cây) + sả băm + hành tím + dầu màu điều', baseQty: 2, unit: 'cây', badge: 'Bắt buộc', note: 'Linh hồn của mùi thơm Bún bò Huế.' },
-                { id: 'bbh_sate', name: 'Sa tế tôm cay (hoặc ớt chưng) + 1/2 thìa mắm ruốc lọc trong', baseQty: 1, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Điều chỉnh lượng sa tế theo độ cay cả nhà.' }
+                { id: 'bbh_sate', name: 'Sa tế tôm cay (hoặc ớt chưng) + 1/2 muỗng mắm ruốc lọc trong', baseQty: 1, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Điều chỉnh lượng sa tế theo độ cay cả nhà.' }
               ]
             }
           ],
@@ -5225,7 +5337,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Phi thơm dậy mùi' },
               timers: [{ label: 'Xào bò 4p', seconds: 240 }],
               instructions: [
-                `Làm nóng 1,5 thìa dầu điều ở mức 6, phi thơm hành tím, sả băm và ${formatQty(1*n)} thìa sa tế. Cho ${formatQty(150*n)}g bắp bò vào đảo săn 3 phút cùng chút nước mắm.`
+                `Làm nóng 1,5 muỗng dầu điều ở mức 6, phi thơm hành tím, sả băm và ${formatQty(1*n)} muỗng sa tế. Cho ${formatQty(150*n)}g bắp bò vào đảo săn 3 phút cùng chút nước mắm.`
               ],
               warning: 'Phi sả vừa vàng thơm thì cho bò vào ngay kẻo sả bị đắng.'
             },
@@ -5271,7 +5383,7 @@
               group: 'Cà chua & Vị chua thanh', icon: 'flame',
               items: [
                 { id: 'brc_tom', name: 'Cà chua chín đỏ bổ múi cau', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Xào với hành tím và chút dầu điều cho lên màu.' },
-                { id: 'brc_vin', name: 'Giấm bỗng (hoặc me chua) + 1/2 thìa mắm tôm (tùy chọn) + hành ngò', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ chua thanh dậy hương Bắc.' }
+                { id: 'brc_vin', name: 'Giấm bỗng (hoặc me chua) + 1/2 muỗng mắm tôm (tùy chọn) + hành ngò', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ chua thanh dậy hương Bắc.' }
               ]
             }
           ],
@@ -5281,7 +5393,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Xào tạo màu' },
               timers: [{ label: 'Xào cà chua 3p', seconds: 180 }],
               instructions: [
-                `Phi thơm hành tím với 1 thìa dầu ăn ở mức 5, cho ${formatQty(2*n)} quả cà chua bổ múi vào xào 3 phút cùng chút muối cho ra màu đỏ cam đẹp rồi múc riêng ra chén.`
+                `Phi thơm hành tím với 1 muỗng dầu ăn ở mức 5, cho ${formatQty(2*n)} quả cà chua bổ múi vào xào 3 phút cùng chút muối cho ra màu đỏ cam đẹp rồi múc riêng ra chén.`
               ],
               warning: 'Không xào cà chua quá nát để giữ múi cà chua đẹp mắt trong tô bún.'
             },
@@ -5326,7 +5438,7 @@
             {
               group: 'Gia vị & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'mqg_tur', name: 'Bột nghệ (1/2 thìa cà phê) + dầu phộng + nước mắm + ớt thái', baseQty: 1, unit: 'bộ', isSpice: true, badge: 'Bắt buộc', note: 'Màu vàng nghệ tự nhiên rất đẹp mắt.' },
+                { id: 'mqg_tur', name: 'Bột nghệ (1/2 muỗng cà phê) + dầu phộng + nước mắm + ớt thái', baseQty: 1, unit: 'bộ', isSpice: true, badge: 'Bắt buộc', note: 'Màu vàng nghệ tự nhiên rất đẹp mắt.' },
                 { id: 'mqg_pea', name: 'Đậu phộng rang giã dập + bánh tráng mè nướng + rau sống', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Bẻ nhỏ bánh tráng trộn vào ăn cực cuốn.' }
               ]
             }
@@ -5337,7 +5449,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn thấm vị' },
               timers: [{ label: 'Xào gà 5p', seconds: 300 }],
               instructions: [
-                `Làm nóng 1,5 thìa dầu phộng ở mức 6, phi thơm hành tỏi băm (hoặc củ nén), trút ${formatQty(180*n)}g gà đã ướp bột nghệ vào đảo săn chắc 5 phút cho da gà lên màu vàng óng.`
+                `Làm nóng 1,5 muỗng dầu phộng ở mức 6, phi thơm hành tỏi băm (hoặc củ nén), trút ${formatQty(180*n)}g gà đã ướp bột nghệ vào đảo săn chắc 5 phút cho da gà lên màu vàng óng.`
               ],
               warning: 'Đảo đều để bột nghệ bám mượt quanh miếng gà, không bị cháy đáy.'
             },
@@ -5369,7 +5481,7 @@
           optionalPantry: ['tomato'],
           heroDesc: 'Thịt nạm bò hầm mềm rục, cà rốt ngọt bùi trong nước sốt đỏ nâu sánh thơm mùi sả, hoa hồi và quế — chấm bánh mì nóng giòn là hết sảy.',
           onePotLogic: '<strong>Áp chảo săn thịt bò ướp gia vị bò kho</strong> → <strong>Đổ nước dừa/nước lọc hầm mềm 30 phút</strong> → <strong>Thả cà rốt &amp; tạo sánh nhẹ ngay trong nồi</strong>.',
-          goldenTip: 'Ướp thịt bò với 1 thìa dầu điều và gia vị bò kho trước 20 phút, khi hầm thêm 1 cánh hoa hồi và 1 mẩu quế nhỏ sẽ thơm nức cả gian bếp. (Lưu ý: cắt thịt nạm/dẻ sườn nhỏ 2cm để kịp mềm trong 30–35p; nếu dùng gân bò cần tăng hầm lên 45–50p).',
+          goldenTip: 'Ướp thịt bò với 1 muỗng dầu điều và gia vị bò kho trước 20 phút, khi hầm thêm 1 cánh hoa hồi và 1 mẩu quế nhỏ sẽ thơm nức cả gian bếp. (Lưu ý: cắt thịt nạm/dẻ sườn nhỏ 2cm để kịp mềm trong 30–35p; nếu dùng gân bò cần tăng hầm lên 45–50p).',
           ingredientGroups: [
             {
               group: 'Thịt bò & Cà rốt', icon: 'beef',
@@ -5381,7 +5493,7 @@
             {
               group: 'Gia vị Bò kho & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'bkh_sp', name: 'Gói gia vị bò kho (1 thìa canh) + 1 cây sả đập dập + 1 hoa hồi + hành tỏi', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Thêm 1 thìa tương cà giúp sốt đỏ bóng tự nhiên.' },
+                { id: 'bkh_sp', name: 'Gói gia vị bò kho (1 muỗng canh) + 1 cây sả đập dập + 1 hoa hồi + hành tỏi', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Thêm 1 muỗng tương cà giúp sốt đỏ bóng tự nhiên.' },
                 { id: 'bkh_brd', name: 'Bánh mì nóng giòn (hoặc hủ tiếu) + rau quế, ngò gai, muối tiêu chanh', baseQty: 1, unit: 'ổ', badge: 'Nên có', note: 'Chấm bánh mì cực kỳ bắt vị.' }
               ]
             }
@@ -5392,7 +5504,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn dậy mùi' },
               timers: [{ label: 'Xào bò 5p', seconds: 300 }],
               instructions: [
-                `Phi thơm hành tỏi, sả đập dập và 1 cánh hoa hồi với 1 thìa dầu ăn ở mức 6. Trút ${formatQty(200*n)}g thịt bò đã ướp gia vị bò kho và tương cà vào đảo săn 4 phút.`
+                `Phi thơm hành tỏi, sả đập dập và 1 cánh hoa hồi với 1 muỗng dầu ăn ở mức 6. Trút ${formatQty(200*n)}g thịt bò đã ướp gia vị bò kho và tương cà vào đảo săn 4 phút.`
               ],
               warning: 'Đảo cho thịt bò săn đều các mặt để giữ trọn độ ngọt bên trong.'
             },
@@ -5402,7 +5514,7 @@
               timers: [{ label: 'Hầm bò 25p', seconds: 1500 }, { label: 'Nấu cà rốt 8p', seconds: 480 }],
               instructions: [
                 `Đổ ${formatQty(400*n)}ml nước lọc (hoặc nước dừa tươi) ngập mặt thịt, sôi bùng thì hạ mức 3 đậy nắp hầm liu riu 25 phút.`,
-                `Thả ${formatQty(100*n)}g cà rốt vào hầm thêm 8 phút cho chín mềm. Nếu thích sốt sánh bóng chấm bánh mì, hòa 1 thìa cà phê bột năng với 2 thìa nước rót vào khuấy 1 phút rồi tắt bếp.`
+                `Thả ${formatQty(100*n)}g cà rốt vào hầm thêm 8 phút cho chín mềm. Nếu thích sốt sánh bóng chấm bánh mì, hòa 1 muỗng cà phê bột năng với 2 muỗng nước rót vào khuấy 1 phút rồi tắt bếp.`
               ],
               warning: 'Kiểm tra mực nước giữa chừng nếu hầm lâu hơn, châm thêm nước sôi.'
             }
@@ -5503,7 +5615,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn dậy hương' },
               timers: [{ label: 'Xào gà 4p', seconds: 240 }],
               instructions: [
-                `Phi thơm sả đập dập và hỗn hợp lá é + tỏi + ớt xiêm xanh giã dập với 1 thìa dầu ở mức 6. Cho ${formatQty(200*n)}g gà vào đảo săn 4 phút.`
+                `Phi thơm sả đập dập và hỗn hợp lá é + tỏi + ớt xiêm xanh giã dập với 1 muỗng dầu ở mức 6. Cho ${formatQty(200*n)}g gà vào đảo săn 4 phút.`
               ],
               warning: 'Không xào lá é quá lâu kẻo mất mùi thơm tinh dầu.'
             },
@@ -5558,7 +5670,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn thơm' },
               timers: [{ label: 'Xào vịt 6p', seconds: 360 }],
               instructions: [
-                `Làm nóng nồi ở mức 6 với 1/2 thìa dầu ăn, cho ${formatQty(220*n)}g thịt vịt đã ướp vào đảo săn 6 phút cho da vịt xém nhẹ và tươm bớt mỡ (có thể chắt bớt mỡ thừa nếu vịt béo).`
+                `Làm nóng nồi ở mức 6 với 1/2 muỗng dầu ăn, cho ${formatQty(220*n)}g thịt vịt đã ướp vào đảo săn 6 phút cho da vịt xém nhẹ và tươm bớt mỡ (có thể chắt bớt mỡ thừa nếu vịt béo).`
               ],
               warning: 'Xào vịt đủ săn giúp thịt thơm ngọt và nước om không bị ngấy.'
             },
@@ -5602,7 +5714,7 @@
             {
               group: 'Gia vị kho tộ', icon: 'flame',
               items: [
-                { id: 'ckt_sauce', name: 'Nước mắm ngon (2 thìa canh) + đường (1,5 thìa canh) + nước màu dừa', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng nước dừa tươi kho cá sẽ càng sánh ngọt.' },
+                { id: 'ckt_sauce', name: 'Nước mắm ngon (2 muỗng canh) + đường (1,5 muỗng canh) + nước màu dừa', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng nước dừa tươi kho cá sẽ càng sánh ngọt.' },
                 { id: 'ckt_pep', name: 'Tiêu đen đập dập + 1 trái ớt đỏ + hành lá', baseQty: 1, unit: 'muỗng cà phê', isSpice: true, badge: 'Bắt buộc', note: 'Tiêu đập dập thơm hơn tiêu xay mịn.' }
               ]
             }
@@ -5669,7 +5781,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Phi tỏi vàng giòn' },
               timers: [{ label: 'Phi tỏi xào thịt 4p', seconds: 240 }],
               instructions: [
-                `Phi vàng tỏi băm với 1,5 thìa dầu ở mức 5 rồi vớt tỏi phi ra chén. Dùng ngay dầu thơm đó xào săn ${formatQty(50*n)}g thịt bằm với chút nước tương, tiêu rồi múc riêng.`
+                `Phi vàng tỏi băm với 1,5 muỗng dầu ở mức 5 rồi vớt tỏi phi ra chén. Dùng ngay dầu thơm đó xào săn ${formatQty(50*n)}g thịt bằm với chút nước tương, tiêu rồi múc riêng.`
               ],
               warning: 'Vớt tỏi phi ngay khi vừa ngả vàng nhạt kẻo bị đắng.'
             },
@@ -5714,7 +5826,7 @@
             {
               group: 'Tạo màu & Độ sánh', icon: 'flame',
               items: [
-                { id: 'bcc_st', name: 'Dầu màu điều (1 thìa canh) + Bột năng hòa nước (1,5 thìa canh)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp nước dùng đỏ cam bóng sánh.' },
+                { id: 'bcc_st', name: 'Dầu màu điều (1 muỗng canh) + Bột năng hòa nước (1,5 muỗng canh)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp nước dùng đỏ cam bóng sánh.' },
                 { id: 'bcc_herb', name: 'Hành phi + hành ngò + tiêu xay + chanh ớt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thật nhiều hành ngò và tiêu xay khi ăn nóng.' }
               ]
             }
@@ -5725,7 +5837,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Xào thơm lên màu' },
               timers: [{ label: 'Xào cua tôm 3p', seconds: 180 }],
               instructions: [
-                `Phi thơm hành tím với 1 thìa dầu màu điều ở mức 5, cho ${formatQty(60*n)}g tôm và ${formatQty(60*n)}g thịt cua vào đảo nhanh 2 phút cùng chút nước mắm, tiêu rồi múc riêng ra đĩa.`
+                `Phi thơm hành tím với 1 muỗng dầu màu điều ở mức 5, cho ${formatQty(60*n)}g tôm và ${formatQty(60*n)}g thịt cua vào đảo nhanh 2 phút cùng chút nước mắm, tiêu rồi múc riêng ra đĩa.`
               ],
               warning: 'Đảo nhẹ tay để thịt cua còn nguyên thớ đẹp mắt.'
             },
@@ -5772,7 +5884,7 @@
             {
               group: 'Sốt mắm đường cánh gián', icon: 'flame',
               items: [
-                { id: 'cgcm_sau', name: 'Nước mắm ngon (1,5 thìa) + Đường (1,5 thìa) + Tương ớt (1 thìa)', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Khuấy tan cùng 2 thìa nước lọc trước khi đổ vào nồi.' }
+                { id: 'cgcm_sau', name: 'Nước mắm ngon (1,5 muỗng) + Đường (1,5 muỗng) + Tương ớt (1 muỗng)', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Khuấy tan cùng 2 muỗng nước lọc trước khi đổ vào nồi.' }
               ]
             }
           ],
@@ -5782,7 +5894,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo giòn da' },
               timers: [{ label: 'Áp chảo gà 10p', seconds: 600 }],
               instructions: [
-                `Làm nóng 2 thìa dầu ăn ở mức 6, xếp ${formatQty(260*n)}g cánh gà áp chảo mỗi mặt 5 phút cho da vàng giòn chín đều rồi chắt bớt dầu thừa ra chén.`
+                `Làm nóng 2 muỗng dầu ăn ở mức 6, xếp ${formatQty(260*n)}g cánh gà áp chảo mỗi mặt 5 phút cho da vàng giòn chín đều rồi chắt bớt dầu thừa ra chén.`
               ],
               warning: 'Đậy nắp hé lưới chắn dầu nếu cánh gà còn ẩm.'
             },
@@ -5819,14 +5931,14 @@
             {
               group: 'Thịt bò & Cà rốt', icon: 'beef',
               items: [
-                { id: 'bsv_beef', name: 'Dẻ sườn bò (hoặc gầu bò có mỡ gân) cắt vuông 3cm', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 15 phút với ngũ vị hương (1/3 thìa), tỏi gừng băm, nước mắm.' },
+                { id: 'bsv_beef', name: 'Dẻ sườn bò (hoặc gầu bò có mỡ gân) cắt vuông 3cm', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 15 phút với ngũ vị hương (1/3 muỗng), tỏi gừng băm, nước mắm.' },
                 { id: 'bsv_car', name: 'Cà rốt cắt khối vừa ăn + 2 quả cà chua băm nhỏ', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tạo màu đỏ ruby tự nhiên.' }
               ]
             },
             {
               group: 'Rượu vang & Gia vị', icon: 'flame',
               items: [
-                { id: 'bsv_wine', name: 'Rượu vang đỏ nấu ăn (3 thìa canh) + 1 cánh hoa hồi + 1 mẩu quế', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ sâu hương vị chuẩn vị Hà Nội.' },
+                { id: 'bsv_wine', name: 'Rượu vang đỏ nấu ăn (3 muỗng canh) + 1 cánh hoa hồi + 1 mẩu quế', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ sâu hương vị chuẩn vị Hà Nội.' },
                 { id: 'bsv_brd', name: 'Bánh mì giòn ăn kèm + ngò rí, tiêu xay', baseQty: 1, unit: 'ổ', badge: 'Nên có', note: 'Hoặc ăn cùng cơm trắng nóng.' }
               ]
             }
@@ -5837,7 +5949,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo dậy hương' },
               timers: [{ label: 'Xào bò 6p', seconds: 360 }],
               instructions: [
-                `Làm nóng 1 thìa dầu (hoặc bơ) ở mức 6, cho ${formatQty(220*n)}g bò đã ướp vào đảo săn 4 phút cùng hoa hồi, quế.`,
+                `Làm nóng 1 muỗng dầu (hoặc bơ) ở mức 6, cho ${formatQty(220*n)}g bò đã ướp vào đảo săn 4 phút cùng hoa hồi, quế.`,
                 `Cho cà chua băm và ${formatQty(45*n)}ml rượu vang đỏ vào đun mở nắp 2 phút cho bay mùi cồn và sốt dậy thơm.`
               ],
               warning: 'Không đậy nắp khi vừa đổ rượu vang để hơi cồn thoát hết.'
@@ -5848,7 +5960,7 @@
               timers: [{ label: 'Hầm bò 25p', seconds: 1500 }, { label: 'Nấu cà rốt 8p', seconds: 480 }],
               instructions: [
                 `Đổ ${formatQty(380*n)}ml nước lọc ngập thịt, đun sôi rồi hạ mức 3 đậy nắp hầm 25 phút.`,
-                `Thả cà rốt vào hầm thêm 8 phút, nêm lại muối đường vừa đậm đà (có thể hòa 1 thìa cà phê bột năng tạo độ sánh bóng). Tắt bếp, rắc ngò rí và dọn kèm bánh mì.`
+                `Thả cà rốt vào hầm thêm 8 phút, nêm lại muối đường vừa đậm đà (có thể hòa 1 muỗng cà phê bột năng tạo độ sánh bóng). Tắt bếp, rắc ngò rí và dọn kèm bánh mì.`
               ],
               warning: 'Bò sốt vang để nghỉ 10 phút sau khi tắt bếp sẽ càng đậm vị.'
             }
@@ -5882,7 +5994,7 @@
             {
               group: 'Sốt cam bơ tỏi', icon: 'flame',
               items: [
-                { id: 'chsc_org', name: 'Nước cam tươi vắt (100ml) + 1 thìa mật ong + 1/2 thìa nước tương', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Thêm chút vỏ cam bào mỏng càng thơm.' },
+                { id: 'chsc_org', name: 'Nước cam tươi vắt (100ml) + 1 muỗng mật ong + 1/2 muỗng nước tương', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Thêm chút vỏ cam bào mỏng càng thơm.' },
                 { id: 'chsc_but', name: 'Bơ lạt (15g) + 2 tép tỏi băm + lá xạ hương (tùy chọn)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bơ giúp sốt cam bóng mịn quyến rũ.' }
               ]
             }
@@ -5893,7 +6005,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo giòn da' },
               timers: [{ label: 'Áp da cá 3p', seconds: 180 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ở mức 6, đặt ${formatQty(160*n)}g cá hồi úp mặt da xuống áp 3 phút cho da vàng giòn, lật mặt thịt áp thêm 1,5 phút rồi gắp ra đĩa.`,
+                `Làm nóng 1 muỗng dầu ở mức 6, đặt ${formatQty(160*n)}g cá hồi úp mặt da xuống áp 3 phút cho da vàng giòn, lật mặt thịt áp thêm 1,5 phút rồi gắp ra đĩa.`,
                 `Cho ${formatQty(80*n)}g măng tây vào chảo đảo nhanh 2 phút với chút muối tiêu rồi xếp cạnh cá hồi.`
               ],
               warning: 'Không áp chảo cá hồi quá chín kẻo thịt cá bị khô bở.'
@@ -5926,19 +6038,19 @@
           optionalPantry: ['milk'],
           heroDesc: 'Tôm sú giòn ngọt áo lớp sốt trứng muối bơ tỏi sủi bọt béo bùi, thơm nức mùi tỏi phi và lá cà ri — món "vedette" trên mọi bàn tiệc gia đình.',
           onePotLogic: '<strong>Áp chảo chín giòn tôm sú rồi gắp ra đĩa</strong> → <strong>Đánh sủi bọt lòng đỏ trứng muối với bơ tỏi trong cùng chảo</strong> → <strong>Trút tôm vào đảo áo đều sốt</strong>.',
-          goldenTip: 'Nghiền thật mịn lòng đỏ trứng muối chín với 2 thìa sữa tươi trước khi cho vào chảo bơ ở mức 4 để sốt sủi bọt tơ mịn bóng mượt mà không bị lợn cợn.',
+          goldenTip: 'Nghiền thật mịn lòng đỏ trứng muối chín với 2 muỗng sữa tươi trước khi cho vào chảo bơ ở mức 4 để sốt sủi bọt tơ mịn bóng mượt mà không bị lợn cợn.',
           ingredientGroups: [
             {
               group: 'Tôm sú & Trứng muối', icon: 'fish',
               items: [
-                { id: 'tstm_shr', name: 'Tôm sú tươi (bóc vỏ chừa đuôi, xẻ lưng rút chỉ)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô và áo thật mỏng 1 thìa bột bắp để bám sốt.' },
+                { id: 'tstm_shr', name: 'Tôm sú tươi (bóc vỏ chừa đuôi, xẻ lưng rút chỉ)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô và áo thật mỏng 1 muỗng bột bắp để bám sốt.' },
                 { id: 'tstm_egg', name: 'Lòng đỏ trứng muối chín (nghiền thật mịn)', baseQty: 2, unit: 'lòng đỏ', badge: 'Bắt buộc', note: 'Hấp nhanh 5 phút hoặc mua loại chín sẵn.' }
               ]
             },
             {
               group: 'Bơ tỏi & Gia vị', icon: 'flame',
               items: [
-                { id: 'tstm_but', name: 'Bơ lạt (20g) + 2 thìa sữa tươi không đường + 1 thìa đường + tỏi băm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút đường cân bằng vị mặn của trứng muối.' },
+                { id: 'tstm_but', name: 'Bơ lạt (20g) + 2 muỗng sữa tươi không đường + 1 muỗng đường + tỏi băm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút đường cân bằng vị mặn của trứng muối.' },
                 { id: 'tstm_cur', name: 'Lá cà ri tươi (hoặc hành lá) + ớt sừng thái lát', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Lá cà ri tạo hương thơm chuẩn nhà hàng Hoa.' }
               ]
             }
@@ -5949,7 +6061,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo nhanh' },
               timers: [{ label: 'Áp chảo tôm 3p', seconds: 180 }],
               instructions: [
-                `Làm nóng 1,5 thìa dầu ăn ở mức 6, cho ${formatQty(200*n)}g tôm đã áo bột mỏng vào áp chảo mỗi mặt 1,5 phút cho vỏ đỏ giòn rồi gắp ra đĩa.`
+                `Làm nóng 1,5 muỗng dầu ăn ở mức 6, cho ${formatQty(200*n)}g tôm đã áo bột mỏng vào áp chảo mỗi mặt 1,5 phút cho vỏ đỏ giòn rồi gắp ra đĩa.`
               ],
               warning: 'Không chiên tôm quá lâu làm thịt tôm bị cứng.'
             },
@@ -5994,7 +6106,7 @@
               group: 'Tiêu xanh & Nước dùng', icon: 'flame',
               items: [
                 { id: 'gntx_pep', name: 'Tiêu xanh tươi nguyên nhánh (2–3 nhánh)', baseQty: 15, unit: 'g', isSpice: true, badge: 'Bắt buộc', note: 'Rửa sạch, đập dập 1 phần nhỏ.' },
-                { id: 'gntx_coco', name: 'Nước dừa tươi (hoặc nước lọc) + 1 thìa dầu hào + bánh mì ăn kèm', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dừa giúp nước sốt ngọt thanh tự nhiên.' }
+                { id: 'gntx_coco', name: 'Nước dừa tươi (hoặc nước lọc) + 1 muỗng dầu hào + bánh mì ăn kèm', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dừa giúp nước sốt ngọt thanh tự nhiên.' }
               ]
             }
           ],
@@ -6004,7 +6116,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '165°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo vàng mặt' },
               timers: [{ label: 'Áp chảo gà 5p', seconds: 300 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ở mức 6, áp chảo ${formatQty(220*n)}g gà 4 phút cho vàng đều mặt da, thả hành tím nguyên củ và khoai tây vào đảo săn thêm 2 phút.`
+                `Làm nóng 1 muỗng dầu ở mức 6, áp chảo ${formatQty(220*n)}g gà 4 phút cho vàng đều mặt da, thả hành tím nguyên củ và khoai tây vào đảo săn thêm 2 phút.`
               ],
               warning: 'Đảo khoai tây săn mặt giúp khi hầm khoai không bị vỡ nát.'
             },
@@ -6016,7 +6128,7 @@
                 `Đổ ${formatQty(350*n)}ml nước dừa tươi, thả cà rốt và các nhánh tiêu xanh vào nồi, đun sôi hớt bọt rồi hạ mức 3 đậy nắp hầm 20 phút.`,
                 `Nêm lại dầu hào, hạt nêm, chút muối cho vừa đậm đà. Tắt bếp rắc ngò rí, dọn nóng chấm bánh mì giòn.`
               ],
-              warning: 'Có thể thêm 1 thìa bột năng hòa nước nếu thích nước sốt sánh đặc hơn.'
+              warning: 'Có thể thêm 1 muỗng bột năng hòa nước nếu thích nước sốt sánh đặc hơn.'
             }
           ]
         },
@@ -6048,7 +6160,7 @@
             {
               group: 'Thảo mộc bổ dưỡng', icon: 'flame',
               items: [
-                { id: 'cjh_juj', name: 'Táo đỏ khô (4 quả) + Kỷ tử (1 thìa cà phê) + 3 lát gừng', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Kỷ tử chỉ thả 3 phút cuối để không bị chua nước.' },
+                { id: 'cjh_juj', name: 'Táo đỏ khô (4 quả) + Kỷ tử (1 muỗng cà phê) + 3 lát gừng', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Kỷ tử chỉ thả 3 phút cuối để không bị chua nước.' },
                 { id: 'cjh_sea', name: 'Muối hạt + hạt nêm + hành ngò', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ để giữ vị ngọt tự nhiên.' }
               ]
             }
@@ -6105,7 +6217,7 @@
             {
               group: 'Gia vị chua thanh', icon: 'flame',
               items: [
-                { id: 'lrc_vin', name: 'Giấm bỗng (3 thìa canh) + hành phi thơm + nước mắm, hạt nêm', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giấm bỗng tạo hương vị lẩu riêu chuẩn Hà Nội.' }
+                { id: 'lrc_vin', name: 'Giấm bỗng (3 muỗng canh) + hành phi thơm + nước mắm, hạt nêm', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giấm bỗng tạo hương vị lẩu riêu chuẩn Hà Nội.' }
               ]
             }
           ],
@@ -6147,19 +6259,19 @@
           optionalPantry: ['veggies', 'noodle'],
           heroDesc: 'Nước nhúng chua ngọt thanh dịu từ nước dừa tươi, giấm gạo, sả thơm và dứa (thơm), nhúng lát thịt bò mềm ngọt cuốn bánh tráng rau sống chấm mắm nêm — đãi khách cực nhàn.',
           onePotLogic: '<strong>Phi thơm sả hành tây ngay trong nồi</strong> → <strong>Đổ nước dừa tươi + giấm gạo + dứa đun sôi</strong> → <strong>Đặt giữa bàn nhúng bò ở mức 3</strong>.',
-          goldenTip: 'Thái thịt bò thật mỏng ngang thớ và ướp 1 thìa dầu ăn trước khi bày ra đĩa giúp thịt bò nhúng tái mềm tan, không bị dai hay dính vào nhau.',
+          goldenTip: 'Thái thịt bò thật mỏng ngang thớ và ướp 1 muỗng dầu ăn trước khi bày ra đĩa giúp thịt bò nhúng tái mềm tan, không bị dai hay dính vào nhau.',
           ingredientGroups: [
             {
               group: 'Thịt bò & Cuốn kèm', icon: 'beef',
               items: [
-                { id: 'bng_beef', name: 'Thăn bò (hoặc bắp hoa bò) thái lát thật mỏng', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Trộn 1 thìa dầu ăn và vài lát hành tây.' },
+                { id: 'bng_beef', name: 'Thăn bò (hoặc bắp hoa bò) thái lát thật mỏng', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Trộn 1 muỗng dầu ăn và vài lát hành tây.' },
                 { id: 'bng_wrap', name: 'Bánh tráng mỏng + rau sống, dưa leo, khế chua, bún tươi', baseQty: 1, unit: 'phần', badge: 'Bắt buộc', note: 'Chấm kèm mắm nêm pha dứa băm là đúng điệu.' }
               ]
             },
             {
               group: 'Nước nhúng giấm dừa', icon: 'flame',
               items: [
-                { id: 'bng_coco', name: 'Nước dừa tươi (400ml) + 200ml nước lọc + 3 thìa canh giấm gạo', baseQty: 600, unit: 'ml', badge: 'Bắt buộc', note: 'Điều chỉnh giấm và đường phèn cho chua ngọt dịu.' },
+                { id: 'bng_coco', name: 'Nước dừa tươi (400ml) + 200ml nước lọc + 3 muỗng canh giấm gạo', baseQty: 600, unit: 'ml', badge: 'Bắt buộc', note: 'Điều chỉnh giấm và đường phèn cho chua ngọt dịu.' },
                 { id: 'bng_aro', name: '2 cây sả đập dập + 1/4 trái thơm (dứa) cắt lát + 1/2 củ hành tây', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Dứa giúp nước dùng thơm ngọt tự nhiên.' }
               ]
             }
@@ -6170,8 +6282,8 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '100°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Đun sôi dậy mùi' },
               timers: [{ label: 'Đun nước nhúng 7p', seconds: 420 }],
               instructions: [
-                `Phi sơ sả đập dập với 1/2 thìa dầu ở mức 5, đổ ${formatQty(400*n)}ml nước dừa tươi, ${formatQty(200*n)}ml nước lọc, dứa lát và hành tây vào đun sôi 6 phút.`,
-                `Nêm 3 thìa giấm gạo, 1 thìa đường phèn và 1/2 thìa muối cho vị chua ngọt thanh nhẹ.`
+                `Phi sơ sả đập dập với 1/2 muỗng dầu ở mức 5, đổ ${formatQty(400*n)}ml nước dừa tươi, ${formatQty(200*n)}ml nước lọc, dứa lát và hành tây vào đun sôi 6 phút.`,
+                `Nêm 3 muỗng giấm gạo, 1 muỗng đường phèn và 1/2 muỗng muối cho vị chua ngọt thanh nhẹ.`
               ],
               warning: 'Nếm thử nước nhúng sao cho hơi đậm chua ngọt một chút để nhúng bò vừa vị.'
             },
@@ -6214,7 +6326,7 @@
             {
               group: 'Sốt sa tế cay thơm', icon: 'flame',
               items: [
-                { id: 'btst_sate', name: 'Sa tế tôm sả ớt (1,5 thìa canh) + 1 thìa dầu hào + 1/2 thìa đường', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Trộn sẵn thành chén sốt để xào cực nhanh.' }
+                { id: 'btst_sate', name: 'Sa tế tôm sả ớt (1,5 muỗng canh) + 1 muỗng dầu hào + 1/2 muỗng đường', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Trộn sẵn thành chén sốt để xào cực nhanh.' }
               ]
             }
           ],
@@ -6233,7 +6345,7 @@
               heat: { level: 'Mức 7', watt: '1600W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Xào lửa lớn giòn' },
               timers: [{ label: 'Xào nhanh 2p', seconds: 120 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ở mức 7, phi thơm tỏi băm và chén sốt sa tế, trút bạch tuộc vào đảo nhanh tay 1 phút.`,
+                `Làm nóng 1 muỗng dầu ở mức 7, phi thơm tỏi băm và chén sốt sa tế, trút bạch tuộc vào đảo nhanh tay 1 phút.`,
                 `Cho cần tây, hành tây, ớt chuông vào đảo thêm 1 phút cho rau vừa chín giòn rồi tắt bếp múc ngay ra đĩa.`
               ],
               warning: 'Xào nhanh trên lửa lớn để rau xanh giòn và đĩa xào khô ráo bóng đẹp.'
@@ -6256,7 +6368,7 @@
           optionalPantry: ['veggies'],
           heroDesc: 'Hạt cơm chiên vàng ươm tơi ráo quyện tôm mực giòn ngọt, miếng dứa tươi chua thanh, đậu Hà Lan và hạt điều rang bùi béo — cực hút mắt trên bàn tiệc.',
           onePotLogic: '<strong>Xào săn tôm mực &amp; dứa cắt hạt lựu rồi múc riêng</strong> → <strong>Chiên tơi cơm trộn trứng trong cùng chảo</strong> → <strong>Trút hải sản &amp; hạt điều đảo đều</strong>.',
-          goldenTip: 'Trộn 1 lòng đỏ trứng gà và 1/4 thìa bột cà ri (hoặc bột nghệ) vào cơm nguội trước khi chiên giúp từng hạt cơm rời bóng vàng ươm cực đẹp mà không bị ướt.',
+          goldenTip: 'Trộn 1 lòng đỏ trứng gà và 1/4 muỗng bột cà ri (hoặc bột nghệ) vào cơm nguội trước khi chiên giúp từng hạt cơm rời bóng vàng ươm cực đẹp mà không bị ướt.',
           ingredientGroups: [
             {
               group: 'Cơm & Hải sản', icon: 'utensils',
@@ -6269,7 +6381,7 @@
               group: 'Dứa & Topping', icon: 'flame',
               items: [
                 { id: 'cchs_pin', name: 'Dứa (thơm) tươi cắt miếng vuông nhỏ (60g) + Đậu Hà Lan (30g)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Vị chua ngọt của dứa làm món cơm không hề ngán.' },
-                { id: 'cchs_cas', name: 'Hạt điều rang (20g) + nước mắm ngon + 1/4 thìa bột cà ri + hành ngò', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Cho hạt điều lúc cuối để giữ độ giòn.' }
+                { id: 'cchs_cas', name: 'Hạt điều rang (20g) + nước mắm ngon + 1/4 muỗng bột cà ri + hành ngò', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Cho hạt điều lúc cuối để giữ độ giòn.' }
               ]
             }
           ],
@@ -6279,7 +6391,7 @@
               heat: { level: 'Mức 7', watt: '1500W', temp: '180°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Xào nhanh khô ráo' },
               timers: [{ label: 'Xào hải sản 3p', seconds: 180 }],
               instructions: [
-                `Làm nóng 1 thìa dầu ở mức 7, phi thơm tỏi băm, xào nhanh ${formatQty(130*n)}g tôm mực cùng đậu Hà Lan 2 phút rồi cho dứa vào đảo thêm 30 giây, múc riêng ra đĩa.`
+                `Làm nóng 1 muỗng dầu ở mức 7, phi thơm tỏi băm, xào nhanh ${formatQty(130*n)}g tôm mực cùng đậu Hà Lan 2 phút rồi cho dứa vào đảo thêm 30 giây, múc riêng ra đĩa.`
               ],
               warning: 'Không xào dứa quá lâu sẽ làm dứa mềm nhũn và ra nước.'
             },
@@ -6288,7 +6400,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#E8961E', tag: 'Đảo tơi hạt cơm' },
               timers: [{ label: 'Chiên cơm 5p', seconds: 300 }],
               instructions: [
-                `Cho thêm 1 thìa dầu, trút ${formatQty(220*n)}g cơm đã trộn lòng đỏ trứng và bột cà ri vào đảo đều tay 4 phút ở mức 6 cho hạt cơm săn tơi nhảy lách tách.`,
+                `Cho thêm 1 muỗng dầu, trút ${formatQty(220*n)}g cơm đã trộn lòng đỏ trứng và bột cà ri vào đảo đều tay 4 phút ở mức 6 cho hạt cơm săn tơi nhảy lách tách.`,
                 `Nêm nước mắm quanh thành chảo cho dậy mùi, trút đĩa tôm mực dứa và hạt điều rang vào đảo đều 1 phút rồi tắt bếp, rắc hành ngò.`
               ],
               warning: 'Đảo nhẹ tay để không làm nát hạt cơm.'
@@ -6423,7 +6535,7 @@
           optionalPantry: [],
           heroDesc: 'Chuối sứ chín dẻo ngọt ninh cùng nước cốt dừa béo ngậy, hạt bột báng trong dai, thoảng mùi lá dứa và đậu phộng mè rang bùi thơm — ăn nóng hay lạnh đều ngon.',
           onePotLogic: '<strong>Nấu bột báng trong veo cùng lá dứa trong nồi</strong> → <strong>Thả chuối ướp đường nấu chín dẻo</strong> → <strong>Rót nước cốt dừa sánh béo ở lửa nhỏ</strong>.',
-          goldenTip: 'Ướp chuối cắt khoanh với 1 thìa đường và 1 nhúm muối 10 phút trước khi nấu giúp miếng chuối dẻo bóng, không bị nát và không chát.',
+          goldenTip: 'Ướp chuối cắt khoanh với 1 muỗng đường và 1 nhúm muối 10 phút trước khi nấu giúp miếng chuối dẻo bóng, không bị nát và không chát.',
           ingredientGroups: [
             {
               group: 'Chuối sứ & Bột báng', icon: 'utensils',
@@ -6435,7 +6547,7 @@
             {
               group: 'Cốt dừa & Topping', icon: 'flame',
               items: [
-                { id: 'ccc_coco', name: 'Nước cốt dừa lon (150ml) + 40g đường + 2 lá dứa + 1/4 thìa muối', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Chút muối làm vị béo cốt dừa dậy hẳn lên.' },
+                { id: 'ccc_coco', name: 'Nước cốt dừa lon (150ml) + 40g đường + 2 lá dứa + 1/4 muỗng muối', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Chút muối làm vị béo cốt dừa dậy hẳn lên.' },
                 { id: 'ccc_pea', name: 'Đậu phộng rang giã dập + mè trắng rang thơm', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Rắc đầy mặt chén chè khi thưởng thức.' }
               ]
             }
@@ -6484,7 +6596,7 @@
               group: 'Set nguyên liệu dưỡng nhan', icon: 'utensils',
               items: [
                 { id: 'cdn_gum', name: 'Nhựa đào + Tuyết yến (đã ngâm nở qua đêm, nhặt sạch tạp chất)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ cần 5g khô mỗi loại là nở đầy 1 chén lớn.' },
-                { id: 'cdn_juj', name: 'Táo đỏ cắt lát (4 quả) + Hạt sen tươi (30g) + Kỷ tử (1 thìa) + Hạt chia', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Có thể mua set dưỡng nhan đóng gói sẵn rất tiện.' }
+                { id: 'cdn_juj', name: 'Táo đỏ cắt lát (4 quả) + Hạt sen tươi (30g) + Kỷ tử (1 muỗng) + Hạt chia', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Có thể mua set dưỡng nhan đóng gói sẵn rất tiện.' }
               ]
             },
             {
@@ -6545,7 +6657,7 @@
               group: 'Nước đường gừng & Cốt dừa', icon: 'flame',
               items: [
                 { id: 'ctn_sug', name: 'Đường thốt nốt / đường nâu (60g) + 1 nhánh gừng thái sợi + lá dứa', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường thốt nốt tạo màu hổ phách rất thơm.' },
-                { id: 'ctn_coco', name: 'Nước cốt dừa rưới mặt (2 thìa canh) + mè trắng rang', baseQty: 2, unit: 'muỗng canh', badge: 'Nên có', note: 'Rưới lúc nóng cực kỳ hấp dẫn.' }
+                { id: 'ctn_coco', name: 'Nước cốt dừa rưới mặt (2 muỗng canh) + mè trắng rang', baseQty: 2, unit: 'muỗng canh', badge: 'Nên có', note: 'Rưới lúc nóng cực kỳ hấp dẫn.' }
               ]
             }
           ],
@@ -6593,14 +6705,14 @@
               group: 'Bắp nếp & Tạo sánh', icon: 'utensils',
               items: [
                 { id: 'cb_corn', name: 'Bắp nếp tươi (1,5 trái) bào mỏng hạt, giữ lại cùi bắp', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Bắp nếp non dẻo và thơm hơn bắp Mỹ.' },
-                { id: 'cb_st', name: 'Bột năng (hoặc bột sắn dây) hòa tan với 3 thìa nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ sánh bóng đẹp mắt.' }
+                { id: 'cb_st', name: 'Bột năng (hoặc bột sắn dây) hòa tan với 3 muỗng nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ sánh bóng đẹp mắt.' }
               ]
             },
             {
               group: 'Đường & Cốt dừa', icon: 'flame',
               items: [
                 { id: 'cb_sug', name: 'Đường cát/đường phèn (50g) + 2 lá dứa + 1 nhúm muối', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Vị ngọt dịu quyện bắp.' },
-                { id: 'cb_coco', name: 'Nước cốt dừa béo (3 thìa canh) + mè trắng rang', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới lên mặt chén chè khi ăn.' }
+                { id: 'cb_coco', name: 'Nước cốt dừa béo (3 muỗng canh) + mè trắng rang', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới lên mặt chén chè khi ăn.' }
               ]
             }
           ],
@@ -6643,7 +6755,7 @@
           optionalPantry: [],
           heroDesc: 'Hạt đậu đen xanh lòng ninh nhừ bùi tan nhưng vẫn còn nguyên hạt, thấm đường đậm đà, ăn cùng trân châu bột lọc dai giòn, cốt dừa và dừa nạo sợi.',
           onePotLogic: '<strong>Ninh mềm đậu đen đã ngâm ở mức 3</strong> → <strong>Sên nhanh hạt đậu với đường cho thấm đậm</strong> → <strong>Đổ lại nước đậu nấu sôi cùng bột lọc</strong>.',
-          goldenTip: 'Ngâm đậu đen với nước ấm pha 1/4 thìa baking soda (hoặc ngâm qua đêm) giúp đậu chín nhừ siêu nhanh trên bếp từ mà không tốn điện. (Chuẩn bị trước: ngâm đậu đen 6–8 tiếng hoặc qua đêm để ninh 22p mềm bở không bị sượng).',
+          goldenTip: 'Ngâm đậu đen với nước ấm pha 1/4 muỗng baking soda (hoặc ngâm qua đêm) giúp đậu chín nhừ siêu nhanh trên bếp từ mà không tốn điện. (Chuẩn bị trước: ngâm đậu đen 6–8 tiếng hoặc qua đêm để ninh 22p mềm bở không bị sượng).',
           ingredientGroups: [
             {
               group: 'Đậu đen & Trân châu', icon: 'utensils',
@@ -6655,8 +6767,8 @@
             {
               group: 'Đường & Cốt dừa', icon: 'flame',
               items: [
-                { id: 'cdd_sug', name: 'Đường cát/đường nâu (60g) + 1/4 thìa muối + chút vani (tùy chọn)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường nâu làm chè thơm hơn.' },
-                { id: 'cdd_coco', name: 'Nước cốt dừa (3 thìa canh) + dừa nạo sợi (hoặc đậu phộng)', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm đá bào ăn mùa hè hết ý.' }
+                { id: 'cdd_sug', name: 'Đường cát/đường nâu (60g) + 1/4 muỗng muối + chút vani (tùy chọn)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường nâu làm chè thơm hơn.' },
+                { id: 'cdd_coco', name: 'Nước cốt dừa (3 muỗng canh) + dừa nạo sợi (hoặc đậu phộng)', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm đá bào ăn mùa hè hết ý.' }
               ]
             }
           ],
@@ -6704,7 +6816,7 @@
               group: 'Làm tào phớ siêu tốc', icon: 'milk',
               items: [
                 { id: 'tp_soy', name: 'Sữa đậu nành không đường (loại tươi hoặc hộp)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Sữa đậu nành tươi nguyên chất sẽ thơm béo nhất.' },
-                { id: 'tp_jel', name: 'Bột rau câu dẻo (1/3 thìa cà phê ~1,5g) hoặc 1,5 lá gelatin', baseQty: 1.5, unit: 'g', badge: 'Bắt buộc', note: 'Không cho quá nhiều bột kẻo tào phớ bị cứng như thạch.' }
+                { id: 'tp_jel', name: 'Bột rau câu dẻo (1/3 muỗng cà phê ~1,5g) hoặc 1,5 lá gelatin', baseQty: 1.5, unit: 'g', badge: 'Bắt buộc', note: 'Không cho quá nhiều bột kẻo tào phớ bị cứng như thạch.' }
               ]
             },
             {
@@ -6730,7 +6842,7 @@
               timers: [{ label: 'Nấu nước đường 5p', seconds: 300 }],
               instructions: [
                 `Cho ${formatQty(150*n)}ml nước, ${formatQty(50*n)}g đường vàng và gừng thái lát vào nồi đun sôi 5 phút cho thơm dịu rồi tắt bếp, thả hoa nhài vào ủ hương.`,
-                `Dùng thìa dẹt hớt từng lát tào phớ mỏng vào chén, chan nước đường gừng hoa nhài (ăn nóng hay thêm đá đều cực ngon).`
+                `Dùng muỗng dẹt hớt từng lát tào phớ mỏng vào chén, chan nước đường gừng hoa nhài (ăn nóng hay thêm đá đều cực ngon).`
               ],
               warning: 'Chỉ thả hoa nhài khi nước đường đã tắt bếp để hoa không bị nẫu đắng.'
             }
@@ -6758,13 +6870,13 @@
               group: 'Hỗn hợp trứng sữa', icon: 'egg',
               items: [
                 { id: 'bf_egg', name: 'Trứng gà tươi (2 quả nguyên + 1 lòng đỏ cho béo mịn)', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Không đánh bông trứng, chỉ khuấy tan nhẹ.' },
-                { id: 'bf_milk', name: 'Sữa tươi không đường (220ml) + Sữa đặc (2,5 thìa canh) + chút vani', baseQty: 220, unit: 'ml', badge: 'Bắt buộc', note: 'Đun ấm 50°C giúp hòa quyện với trứng không tanh.' }
+                { id: 'bf_milk', name: 'Sữa tươi không đường (220ml) + Sữa đặc (2,5 muỗng canh) + chút vani', baseQty: 220, unit: 'ml', badge: 'Bắt buộc', note: 'Đun ấm 50°C giúp hòa quyện với trứng không tanh.' }
               ]
             },
             {
               group: 'Lớp Caramel hổ phách', icon: 'flame',
               items: [
-                { id: 'bf_car', name: 'Đường cát (2 thìa canh) + 2 thìa nước lọc + 3 giọt nước cốt chanh', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vài giọt chanh giúp caramel không bị lại đường.' }
+                { id: 'bf_car', name: 'Đường cát (2 muỗng canh) + 2 muỗng nước lọc + 3 giọt nước cốt chanh', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vài giọt chanh giúp caramel không bị lại đường.' }
               ]
             }
           ],
@@ -6813,7 +6925,7 @@
               group: 'Viên khoai dẻo 2 màu', icon: 'utensils',
               items: [
                 { id: 'ckd_pot', name: 'Khoai lang vàng + Khoai lang tím (gọt vỏ cắt khúc)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Hoặc mua viên khoai dẻo đông lạnh để rút gọn còn 10 phút.' },
-                { id: 'ckd_st', name: 'Bột năng (70g) + 2 thìa đường + Trân châu đen luộc sẵn (40g)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Nhồi lúc khoai còn nóng rồi cắt khúc vuông nhỏ.' }
+                { id: 'ckd_st', name: 'Bột năng (70g) + 2 muỗng đường + Trân châu đen luộc sẵn (40g)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Nhồi lúc khoai còn nóng rồi cắt khúc vuông nhỏ.' }
               ]
             },
             {
@@ -6845,6 +6957,8516 @@
               warning: 'Không đun sôi mạnh nước cốt dừa pha sữa tươi để giữ độ sánh mịn.'
             }
           ]
+        },
+        // ====================================================================
+        // V12.1.0 — SPRINT 1 ĐỢT 1 (CHỈ MỤC 100..109, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'chao-yen-mach-sua-chuoi',
+          kcal: 360,
+          costVnd: 22000,
+          title: 'Cháo Yến Mạch Sữa Tươi Chuối Hạt Chia',
+          shortTitle: 'Yến Mạch Sữa Chuối',
+          category: 'breakfast',
+          timeMin: 8,
+          difficulty: 'Rất dễ',
+          flavor: 'Béo dịu sữa tươi, ngọt thanh chuối chín',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/chao-yen-mach-sua-chuoi.webp',
+          requiredPantry: ['oats', 'milk'],
+          optionalPantry: [],
+          heroDesc: 'Bữa sáng mềm dịu ấm bụng chỉ 8 phút và 22k: nấu yến mạch cán dẹt cùng sữa tươi không đường, dầm nửa quả chuối tạo ngọt tự nhiên rồi rắc hạt chia.',
+          onePotLogic: '<strong>Đun sôi nhẹ sữa tươi + nước lọc ở mức 4</strong> → <strong>Thả yến mạch và nửa quả chuối dầm nấu sánh 4 phút</strong> → <strong>Tắt bếp xếp chuối lát, hạt chia và mật ong ngay trong nồi</strong>.',
+          goldenTip: 'Dầm nhuyễn nửa quả chuối chín vào nồi lúc đang nấu giúp cháo có độ ngọt thơm tự nhiên mà hầu như không cần thêm đường.',
+          substitutions: [
+            'Không uống <strong>sữa bò tươi</strong>: thay bằng sữa hạt óc chó, sữa yến mạch hoặc sữa đậu nành không đường.',
+            'Không có <strong>hạt chia</strong>: thay bằng mè rang hoặc hạt điều đập dập để tăng độ bùi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Yến mạch & Sữa',
+              icon: 'utensils',
+              items: [
+                { id: 'cymsc_oats', name: 'Yến mạch cán dẹt (rolled oats)', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Sánh mịn sau 4 phút nấu.' },
+                { id: 'cymsc_milk', name: 'Sữa tươi không đường', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo dịu nhẹ.' },
+                { id: 'cymsc_water', name: 'Nước lọc', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Pha cùng sữa để chống cháy đáy.' }
+              ]
+            },
+            {
+              group: 'Topping tự nhiên',
+              icon: 'flame',
+              items: [
+                { id: 'cymsc_banana', name: 'Chuối chín (1/2 quả dầm nhuyễn, 1/2 quả cắt lát)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chuối già hoặc chuối sứ đều ngon.' },
+                { id: 'cymsc_chia', name: 'Hạt chia đen (1 muỗng cà phê) + 1 muỗng cà phê mật ong', baseQty: 1, unit: 'muỗng canh', badge: 'Nên có', note: 'Giàu chất xơ và omega-3 thực vật.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Làm ấm sữa & nước', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Chỉ đun nóng lăn tăn, không sôi trào' },
+            { stage: '2. Nấu yến mạch sánh mịn', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Khuấy đều đáy nồi mỗi 1 phút' },
+            { stage: '3. Ủ nở hạt chia & bày mặt', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Đậy nắp 1 phút cho hạt chia nở mềm' }
+          ],
+          rescueCases: [
+            { id: 'cymsc-thick', label: 'Cháo yến mạch bị đặc quánh', icon: 'droplets', cause: 'Nấu quá lửa hoặc để nguội lâu khiến yến mạch hút hết nước.', fixes: ['Rót thêm 40–50ml sữa tươi hoặc nước ấm, khuấy đều trên mức 2 trong 30 giây là sánh mượt lại ngay.'], dont: 'Không bật mức cao làm khét đáy nồi sữa.' },
+            { id: 'cymsc-scorch', label: 'Sữa bám màng hoặc khét nhẹ đáy nồi', icon: 'flame', cause: 'Đun mức nhiệt trên 5 và không khuấy đáy.', fixes: ['Tắt bếp ngay, múc phần cháo trên mặt sang bát sạch (không cạo lớp đáy) rồi thêm 1/2 muỗng cà phê mật ong át mùi.'], dont: 'Không khuấy mạnh cạo lớp cháy đáy trộn lẫn vào cháo.' },
+            { id: 'cymsc-bland', label: 'Cháo hơi nhạt do chuối chưa chín kỹ', icon: 'sparkles', cause: 'Chuối còn cứng nên ít đường tự nhiên.', fixes: ['Rưới thêm 1 muỗng cà phê mật ong và rắc nhúm muối tinh (1/8 muỗng cà phê) để vị ngọt bật rõ hơn.'], dont: 'Không cho quá nhiều đường cát trắng làm mất tính nhẹ bụng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Làm ấm sữa', title: 'Đun nóng lăn tăn sữa tươi & nước lọc', durationLabel: '2 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Sôi nhẹ không trào' },
+              timers: [{ label: 'Đun nóng sữa 2p', seconds: 120 }],
+              instructions: [
+                `Cho ${formatQty(200*n)}ml sữa tươi không đường và ${formatQty(100*n)}ml nước lọc vào nồi, bật mức 4 đun 2 phút đến khi mép nồi bốc hơi lăn tăn.`
+              ],
+              warning: 'Không đun sôi bùng ở mức cao kẻo sữa bị trào và tách váng.'
+            },
+            {
+              id: 2, shortName: 'Nấu yến mạch', title: 'Nấu yến mạch cùng chuối dầm sánh mịn', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Khuấy sánh mịn' },
+              timers: [{ label: 'Nấu yến mạch 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 3, cho ${formatQty(50*n)}g yến mạch cán dẹt và nửa lượng chuối đã dầm nhuyễn vào nồi.`,
+                `Khuấy đều tay trong 4 phút đến khi hạt yến mạch nở mềm và cháo sánh mượt.`
+              ],
+              warning: 'Khuấy sát đáy nồi mỗi phút để yến mạch không dính đáy.'
+            },
+            {
+              id: 3, shortName: 'Ủ hạt chia', title: 'Tắt bếp, rắc hạt chia & xếp chuối lát', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Ủ nhiệt dư' },
+              timers: [{ label: 'Ủ hạt chia 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp, xếp phần chuối cắt lát còn lại lên mặt nồi, rắc ${formatQty(1*n)} muỗng cà phê hạt chia và đậy nắp 1 phút cho hạt chia nở.`,
+                `Rưới thêm ${formatQty(1*n)} muỗng cà phê mật ong lên trên và thưởng thức nóng ngay.`
+              ],
+              warning: 'Nếu làm cho bé dưới 1 tuổi, bỏ qua mật ong và chỉ dùng vị ngọt từ chuối.'
+            }
+          ]
+        },
+        {
+          id: 'trung-cuon-pho-mai-rong-bien',
+          kcal: 315,
+          costVnd: 24000,
+          title: 'Trứng Cuộn Phô Mai Rong Biển 1 Chảo',
+          shortTitle: 'Trứng Cuộn Phô Mai',
+          category: 'breakfast',
+          timeMin: 8,
+          difficulty: 'Dễ',
+          flavor: 'Mềm xốp thơm trứng, béo kéo sợi phô mai',
+          hasSpiceControl: false,
+          image: './images/trung-cuon-pho-mai-rong-bien.webp',
+          requiredPantry: ['egg', 'cheese', 'seaweed'],
+          optionalPantry: ['milk'],
+          heroDesc: 'Bữa sáng Low-Carb giàu đạm đúng 8 phút chỉ 1 chảo chống dính: lớp trứng gà mềm ẩm bọc rong biển thơm giòn và phô mai tan chảy bên trong.',
+          onePotLogic: '<strong>Đánh tan trứng + hành lá + nước mắm</strong> → <strong>Đổ từng lớp mỏng trên chảo mức 3, đặt rong biển & phô mai rồi cuộn dần</strong> → <strong>Áp 2 mặt 30 giây cho phô mai tan đều</strong>.',
+          goldenTip: 'Giữ bếp từ ổn định ở mức 3 (600W) và cuộn khi mặt trứng còn hơi ướt bóng giúp các lớp kết dính chặt, cắt khoanh không bị bung.',
+          substitutions: [
+            'Không có <strong>phô mai lát cheddar</strong>: thay bằng phô mai mozzarella sợi hoặc phô mai con bò cười.',
+            'Không có <strong>lá rong biển cuộn cơm</strong>: dùng rong biển ăn liền xé nhỏ rải đều lên mặt trứng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Trứng & Nhân cuộn',
+              icon: 'utensils',
+              items: [
+                { id: 'tcpm_egg', name: 'Trứng gà tươi', baseQty: 3, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan đều tay với 1 muỗng canh nước lọc.' },
+                { id: 'tcpm_cheese', name: 'Phô mai lát Cheddar (hoặc Mozzarella)', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 lát dày hoặc 25g sợi.' },
+                { id: 'tcpm_seaweed', name: 'Rong biển khô lá (loại cuộn kimbap)', baseQty: 1, unit: 'lá', badge: 'Bắt buộc', note: 'Cắt đôi cho vừa chiều rộng chảo.' }
+              ]
+            },
+            {
+              group: 'Gia vị & Dầu chiên',
+              icon: 'flame',
+              items: [
+                { id: 'tcpm_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Quét mỏng đều mặt chảo chống dính.' },
+                { id: 'tcpm_season', name: 'Nước mắm (1/2 muỗng cà phê) + 1/4 muỗng cà phê tiêu xay + 15g hành lá cắt nhỏ + 15ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước lọc giúp trứng cuộn mềm ẩm không bị dai.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Làm nóng chảo quét dầu', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Tráng dầu mỏng bằng giấy ăn' },
+            { stage: '2. Đổ lớp trứng & cuộn nhân', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Giữ lửa nhỏ để trứng vàng đều không cháy' },
+            { stage: '3. Ủ tan phô mai & cắt khoanh', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Nghỉ 1 phút rồi cắt khoanh gọn đẹp' }
+          ],
+          rescueCases: [
+            { id: 'tcpm-tear', label: 'Lớp trứng bị rách khi đang cuộn', icon: 'alert-triangle', cause: 'Chảo quá nóng làm đáy trứng cháy hoặc lật quá sớm khi mặt dưới chưa se.', fixes: ['Đổ thêm 2 muỗng canh trứng sống vào chỗ rách ở lớp cuộn tiếp theo, nhiệt sẽ tự hàn kín vết rách đẹp mắt.'], dont: 'Không dùng sạn sắt cạy mạnh làm trầy chảo và nát cuộn trứng.' },
+            { id: 'tcpm-leak', label: 'Phô mai chảy tràn ra ngoài chảo', icon: 'flame', cause: 'Đặt phô mai quá sát mép trứng.', fixes: ['Gạt nhẹ phần phô mai tràn áp vào mép cuộn trứng thành lớp vỏ giòn thơm, tắt bếp ngay để ngừng chảy.'], dont: 'Không bật lửa lớn làm phô mai cháy đen.' },
+            { id: 'tcpm-salty', label: 'Trứng bị mặn do phô mai và rong biển', icon: 'droplets', cause: 'Phô mai lát và rong biển tẩm gia vị sẵn đã có vị mặn.', fixes: ['Ăn kèm cơm trắng hoặc chấm sốt tương cà/mayonnaise nhẹ để trung hòa vị mặn.'], dont: 'Không chấm thêm nước tương hoặc nước mắm nguyên chất.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Đánh trứng', title: 'Đánh tan trứng, hành lá & tráng dầu chảo', durationLabel: '2 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Làm nóng đều chảo' },
+              timers: [{ label: 'Làm nóng chảo 1p', seconds: 60 }],
+              instructions: [
+                `Đập ${formatQty(3*n)} quả trứng vào tô, đánh tan cùng ${formatQty(15*n)}ml nước lọc, 1/2 muỗng cà phê nước mắm, tiêu xay và hành lá cắt nhỏ.`,
+                `Bật mức 4 làm nóng chảo chống dính với ${formatQty(1*n)} muỗng cà phê dầu ăn, dùng giấy bếp lau đều thành lớp dầu thật mỏng.`
+              ],
+              warning: 'Đánh tan đều lòng trắng và lòng đỏ để mặt trứng cuộn mịn mượt.'
+            },
+            {
+              id: 2, shortName: 'Cuộn trứng & nhân', title: 'Đổ trứng 2 lần, đặt rong biển & phô mai rồi cuộn', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Cuộn mềm không cháy' },
+              timers: [{ label: 'Cuộn trứng 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 3, rót nửa phần trứng vào tráng mỏng mặt chảo. Khi mặt trứng còn hơi ướt bóng, đặt ${formatQty(1*n)} lá rong biển và ${formatQty(25*n)}g phô mai vào giữa rồi cuộn gọn về một mép chảo.`,
+                `Rót tiếp nửa phần trứng còn lại vào khoảng trống chảo, nghiêng chảo cho trứng chảy xuống dưới mép cuộn cũ rồi cuộn tiếp thành cuộn tròn dày dặn.`
+              ],
+              warning: 'Nếu làm cho 2–4 người, nên chia làm 2 mẻ cuộn để cuộn trứng không quá dày khó chín lõi.'
+            },
+            {
+              id: 3, shortName: 'Ủ tan & cắt khoanh', title: 'Tắt bếp ủ tan phô mai & cắt khoanh', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Nghỉ định hình' },
+              timers: [{ label: 'Nghỉ định hình 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp, ép nhẹ 4 mặt cuộn trứng vào thành chảo 30 giây cho vuông vắn và phô mai tan chảy hoàn toàn.`,
+                `Để cuộn trứng nghỉ 1 phút rồi cắt khoanh dày 2cm, rắc thêm hành lá và thưởng thức nóng.`
+              ],
+              warning: 'Cắt bằng dao sắc khi trứng đã nghỉ 1 phút giúp phô mai không bị trào hết ra ngoài.'
+            }
+          ]
+        },
+        {
+          id: 'banh-mi-chao-ca-ngu-sot-ca',
+          kcal: 420,
+          costVnd: 28000,
+          title: 'Bánh Mì Chảo Cá Ngừ Hộp Sốt Cà',
+          shortTitle: 'Bánh Mì Chảo Cá Ngừ',
+          category: 'breakfast',
+          timeMin: 10,
+          difficulty: 'Rất dễ',
+          flavor: 'Chua ngọt đậm đà sốt cà, béo thơm trứng ốp la',
+          hasSpiceControl: false,
+          image: './images/banh-mi-chao-ca-ngu-sot-ca.webp',
+          requiredPantry: ['tuna', 'tomato', 'egg'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Phiên bản bánh mì chảo siêu gọn 10 phút với cá ngừ đóng hộp giàu đạm: xào sốt cà chua sánh đỏ, thả cá ngừ và ốp la trứng lòng đào ngay trong 1 chảo.',
+          onePotLogic: '<strong>Phi thơm tỏi & hành tây cắt múi</strong> → <strong>Nấu mềm cà chua thành sốt sánh cùng cá ngừ hộp</strong> → <strong>Tạo hõm giữa chảo đập trứng ốp la đậy nắp 2 phút</strong>.',
+          goldenTip: 'Chắt bớt dầu ngâm trong hộp cá ngừ để dùng luôn cho bước phi tỏi vừa thơm béo vừa không cần thêm dầu ăn.',
+          substitutions: [
+            'Không có <strong>cá ngừ ngâm dầu</strong>: dùng cá ngừ ngâm nước (thêm 1 muỗng cà phê dầu ăn) hoặc cá mòi sốt cà hộp.',
+            'Không ăn <strong>bánh mì</strong>: chan trực tiếp lên cơm trắng nóng cũng cực kỳ đưa cơm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá ngừ, Trứng & Bánh mì',
+              icon: 'utensils',
+              items: [
+                { id: 'bmcn_tuna', name: 'Cá ngừ ngâm dầu đóng hộp (chắt bớt dầu)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2/3 hộp tiêu chuẩn 140g.' },
+                { id: 'bmcn_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Ốp lòng đào chấm bánh mì.' },
+                { id: 'bmcn_bread', name: 'Bánh mì ổ giòn', baseQty: 1, unit: 'ổ', badge: 'Bắt buộc', note: 'Xé miếng chấm sốt nóng.' }
+              ]
+            },
+            {
+              group: 'Sốt cà chua & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'bmcn_tom', name: 'Cà chua chín thái hạt lựu', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2 quả vừa chín đỏ.' },
+                { id: 'bmcn_onion', name: 'Hành tây thái múi mỏng + 2 tép tỏi băm + 1 muỗng cà phê dầu ăn', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Tạo vị ngọt thanh và khử mùi tanh cá.' },
+                { id: 'bmcn_season', name: 'Tương cà (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 50ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm sốt sánh đậm vừa chấm bánh mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi thơm tỏi & hành tây', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo nhanh 1 phút cho hành trong thơm' },
+            { stage: '2. Nấu sốt cà & thả cá ngừ', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Dầm nhừ cà chua ra màu đỏ sánh' },
+            { stage: '3. Ốp trứng lòng đào đậy nắp', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Đậy nắp 2 phút để lòng trắng chín, lòng đỏ dẻo' }
+          ],
+          rescueCases: [
+            { id: 'bmcn-sour', label: 'Sốt cà chua bị chua gắt', icon: 'flame', cause: 'Cà chua còn xanh hoặc chưa xào đủ chín.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1 muỗng cà phê tương cà, đảo nhỏ lửa thêm 1 phút cho dịu vị chua.'], dont: 'Không thêm nhiều muối vì sẽ làm sốt vừa chua vừa mặn.' },
+            { id: 'bmcn-dry', label: 'Sốt bị cạn khô trước khi trứng chín', icon: 'droplets', cause: 'Bật lửa lớn khi đậy nắp ốp trứng.', fixes: ['Rót 30ml nước lọc vào mép chảo, hạ mức 2 rồi đậy nắp 1 phút để hơi nước làm chín mặt trứng và lỏng sốt lại.'], dont: 'Không đổ nước trực tiếp lên lòng đỏ trứng.' },
+            { id: 'bmcn-fishy', label: 'Cá ngừ hộp còn hơi mùi tanh', icon: 'wind', cause: 'Cho cá vào khi sốt chưa sôi hoặc thiếu tiêu/hành.', fixes: ['Rắc thêm 1/4 muỗng cà phê tiêu xay, ngò rí và vắt 3–4 giọt chanh/tắc ngay trước khi ăn.'], dont: 'Không đảo quá mạnh tay làm cá ngừ vụn nát mất độ ngon.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Phi tỏi hành', title: 'Phi thơm tỏi băm & xào trong hành tây', durationLabel: '2 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm nhanh' },
+              timers: [{ label: 'Xào hành tỏi 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn (hoặc dầu chắt từ hộp cá ngừ) ở mức 5, cho tỏi băm và ${formatQty(40*n)}g hành tây thái mỏng vào đảo thơm 2 phút.`
+              ],
+              warning: 'Không phi tỏi quá vàng kẻo sốt cà bị đắng.'
+            },
+            {
+              id: 2, shortName: 'Nấu sốt cà cá ngừ', title: 'Xào nhừ cà chua & thả cá ngừ thấm sốt', durationLabel: '5 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Sốt sánh đỏ' },
+              timers: [{ label: 'Nấu sốt cà 4p', seconds: 240 }],
+              instructions: [
+                `Cho ${formatQty(150*n)}g cà chua hạt lựu, ${formatQty(50*n)}ml nước lọc, ${formatQty(1*n)} muỗng canh tương cà, 1/2 muỗng canh nước mắm và 1 muỗng cà phê đường vào chảo.`,
+                `Hạ mức 4 đun 3 phút và dầm nhẹ cho cà chua nhuyễn sánh. Thả ${formatQty(90*n)}g cá ngừ hộp vào đảo nhẹ tay 1 phút để miếng cá giữ nguyên khối.`
+              ],
+              warning: 'Chỉ đảo nhẹ để cá ngừ không bị nát vụn.'
+            },
+            {
+              id: 3, shortName: 'Ốp trứng lòng đào', title: 'Đập trứng vào chảo, đậy nắp & thưởng thức', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Hấp trứng lòng đào' },
+              timers: [{ label: 'Đậy nắp trứng 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 3, gạt sốt tạo hõm giữa chảo rồi đập ${formatQty(1*n)} quả trứng gà vào. Đậy nắp 2 phút đến khi lòng trắng chín đục, lòng đỏ còn dẻo.`,
+                `Tắt bếp, rắc tiêu xay và ngò rí lên trên, đặt chảo nóng ăn kèm ${formatQty(1*n)} ổ bánh mì giòn.`
+              ],
+              warning: 'Thích trứng chín kỹ thì đậy nắp thêm 45 giây rồi mới tắt bếp.'
+            }
+          ]
+        },
+        {
+          id: 'chao-trung-thit-bam-gung',
+          kcal: 405,
+          costVnd: 26000,
+          title: 'Cháo Trứng Gà Thịt Bằm Hành Gừng',
+          shortTitle: 'Cháo Trứng Thịt Bằm',
+          category: 'breakfast',
+          timeMin: 12,
+          difficulty: 'Rất dễ',
+          flavor: 'Ấm bụng giải cảm, ngọt thịt mềm trứng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/chao-trung-thit-bam-gung.webp',
+          requiredPantry: ['rice', 'egg', 'meat'],
+          optionalPantry: [],
+          heroDesc: 'Tô cháo nóng hổi giải cảm, mềm dịu dễ tiêu chỉ 12 phút nhờ mẹo nấu từ cơm nguội: thịt bằm ngọt thơm, trứng kéo vân lụa và gừng sợi ấm bụng.',
+          onePotLogic: '<strong>Xào săn thịt bằm với hành tím & nước mắm ngay trong nồi</strong> → <strong>Đổ cơm nguội + nước sôi nấu bung 7 phút</strong> → <strong>Khuấy vân trứng gà, thêm gừng sợi và hành lá</strong>.',
+          goldenTip: 'Dùng cơm nguội tán nhẹ với nước sôi giúp nồi cháo nở bung sánh mịn chỉ trong 7 phút thay vì ninh gạo 40 phút.',
+          substitutions: [
+            'Không có <strong>cơm nguội</strong>: dùng 60g gạo tẻ vo sạch ngâm 15 phút (hoặc gạo tấm), tăng thời gian ninh thêm 8 phút.',
+            'Không có <strong>thịt heo bằm</strong>: thay bằng thịt gà bằm hoặc tôm băm nhỏ đều ngọt thanh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm, Thịt & Trứng',
+              icon: 'utensils',
+              items: [
+                { id: 'cttb_rice', name: 'Cơm nguội (hoặc cơm trắng nấu sẵn)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 chén cơm đầy.' },
+                { id: 'cttb_meat', name: 'Thịt heo bằm (nạc vai có mỡ nhẹ)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Thịt nạc vai giúp cháo ngọt mềm không khô.' },
+                { id: 'cttb_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan tạo vân lụa hoặc thả nguyên quả.' }
+              ]
+            },
+            {
+              group: 'Nước nấu & Gia vị ấm bụng',
+              icon: 'flame',
+              items: [
+                { id: 'cttb_water', name: 'Nước lọc (nên dùng nước nóng)', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Tỉ lệ chuẩn cho cháo sánh mượt.' },
+                { id: 'cttb_ginger', name: 'Gừng tươi thái sợi mỏng (10g) + 1 củ hành tím băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm giải cảm đặc trưng.' },
+                { id: 'cttb_season', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa thanh ngọt dễ tiêu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm thịt bằm hành tím', intensity: 60, color: '#EA580C', level: '5–6', watt: '1000–1200W', temp: '150–170°C', tip: 'Đảo tơi thịt không vón cục' },
+            { stage: '2. Ninh bung cơm nguội thành cháo', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Sôi lăn tăn và khuấy đáy mỗi 2 phút' },
+            { stage: '3. Kéo vân trứng & ủ gừng hành', intensity: 22, color: '#0284C7', level: '2', watt: '450W', temp: '90°C', tip: 'Rót trứng vòng tròn chậm tay cho mượt' }
+          ],
+          rescueCases: [
+            { id: 'cttb-thick', label: 'Cháo nở đặc quá mức sau khi nấu', icon: 'droplets', cause: 'Cơm hút nước nhanh hoặc đun lửa lớn làm cạn nước.', fixes: ['Rót thêm 80–100ml nước sôi, khuấy nhẹ ở mức 3 khoảng 1 phút rồi nêm lại 1/2 muỗng cà phê nước mắm.'], dont: 'Không đổ nước lạnh làm cháo bị tách nước và tanh trứng.' },
+            { id: 'cttb-clump', label: 'Thịt bằm bị vón thành tảng lớn', icon: 'utensils', cause: 'Không đảo tơi thịt lúc xào hoặc đổ nước vào quá sớm.', fixes: ['Dùng muôi dầm nhẹ các cục thịt vào thành nồi lúc cháo đang sôi để thịt tơi ra.'], dont: 'Không xào thịt quá lâu khiến thịt khô xác.' },
+            { id: 'cttb-egg-fishy', label: 'Cháo có mùi hơi tanh trứng', icon: 'wind', cause: 'Đổ trứng khi cháo chưa đủ nóng.', fixes: ['Bật mức 4 khuấy sôi lại 30 giây, thêm gừng sợi, hành lá và rắc 1/4 muỗng cà phê tiêu xay.'], dont: 'Không tắt bếp trước khi trứng kịp chín.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thịt bằm', title: 'Phi hành tím & xào săn thịt bằm', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào tơi thịt' },
+              timers: [{ label: 'Xào thịt 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm hành tím băm rồi cho ${formatQty(80*n)}g thịt bằm vào đảo tơi 2 phút cùng 1/2 muỗng canh nước mắm.`
+              ],
+              warning: 'Dùng đũa đánh tơi thịt ngay khi vào nồi để thịt không dính cục.'
+            },
+            {
+              id: 2, shortName: 'Nấu bung cháo', title: 'Nấu cơm nguội nở bung sánh mịn', durationLabel: '7 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Ninh nhanh 7p' },
+              timers: [{ label: 'Nấu cháo 7p', seconds: 420 }],
+              instructions: [
+                `Cho ${formatQty(150*n)}g cơm nguội và ${formatQty(450*n)}ml nước lọc vào nồi, bật mức 7 cho sôi bùng rồi hạ ngay xuống mức 4.`,
+                `Nấu mở hé nắp 7 phút, thỉnh thoảng khuấy sát đáy và dùng lưng muôi miết nhẹ hạt cơm cho cháo sánh mịn. Nêm thêm 1/2 muỗng canh nước mắm và 1/2 muỗng cà phê hạt nêm.`
+              ],
+              warning: 'Mở hé nắp để nước cháo không sôi trào ra mặt bếp từ.'
+            },
+            {
+              id: 3, shortName: 'Kéo vân trứng', title: 'Rót trứng vân lụa, thêm gừng hành & tắt bếp', durationLabel: '2 phút',
+              heat: { level: 'Mức 2', watt: '450W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#0284C7', tag: 'Vân trứng lụa' },
+              timers: [{ label: 'Chín trứng 1p', seconds: 60 }],
+              instructions: [
+                `Hạ mức 2, khuấy cháo theo vòng tròn rồi rót từ từ ${formatQty(1*n)} quả trứng đã đánh tan vào để tạo vân trứng lụa mịn đẹp.`,
+                `Cho gừng thái sợi và hành lá cắt nhỏ vào khuấy 30 giây, tắt bếp và rắc tiêu xay lên trên.`
+              ],
+              warning: 'Nếu nấu cho bé nhỏ, giảm lượng gừng và bỏ qua tiêu xay.'
+            }
+          ]
+        },
+        {
+          id: 'mi-goi-trung-ca-chua-cai-thia',
+          kcal: 425,
+          costVnd: 20000,
+          title: 'Mì Nấu Trứng Cà Chua Cải Thìa 7 Phút',
+          shortTitle: 'Mì Trứng Cà Chua 7p',
+          category: 'breakfast',
+          timeMin: 7,
+          difficulty: 'Rất dễ',
+          flavor: 'Nước dùng chua thanh ngọt rau, sợi mì dai ngon',
+          hasSpiceControl: false,
+          image: './images/mi-goi-trung-ca-chua-cai-thia.webp',
+          requiredPantry: ['noodle', 'egg', 'tomato', 'cabbage'],
+          optionalPantry: [],
+          heroDesc: 'Nâng cấp gói mì sáng thành tô mì đủ rau đủ đạm chỉ 7 phút và 20k: xào cà chua tạo nước dùng đỏ ngọt thanh, nấu mì dai vừa và chần trứng lòng đào trong 1 nồi.',
+          onePotLogic: '<strong>Xào mềm cà chua với đầu hành tạo nền nước dùng</strong> → <strong>Đổ nước sôi thả mì + cải thìa</strong> → <strong>Đập trứng đậy nắp 90 giây cho lòng đào béo ngậy</strong>.',
+          goldenTip: 'Xào cà chua trước khi đổ nước giúp nước mì có màu đỏ tự nhiên và vị chua ngọt thanh, chỉ cần dùng 1/2 gói gia vị mì là đủ đậm đà và ít mặn hơn.',
+          substitutions: [
+            'Không có <strong>cải thìa</strong>: thay bằng cải ngọt, rau muống hoặc xà lách xoong.',
+            'Không dùng <strong>mì gói</strong>: thay bằng 75g mì trứng khô hoặc mì somen, tăng thời gian luộc thêm 1 phút.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì, Trứng & Rau',
+              icon: 'utensils',
+              items: [
+                { id: 'mgtc_noodle', name: 'Mì gói (dùng 1/2 gói bột nêm kèm theo)', baseQty: 1, unit: 'gói', badge: 'Bắt buộc', note: 'Khoảng 75g sợi mì.' },
+                { id: 'mgtc_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chần trực tiếp trong nồi.' },
+                { id: 'mgtc_tom', name: 'Cà chua chín bổ múi cau', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 quả to.' },
+                { id: 'mgtc_bok', name: 'Cải thìa (rửa sạch chẻ đôi)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt, bổ sung chất xơ.' }
+              ]
+            },
+            {
+              group: 'Nước & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'mgtc_water', name: 'Nước lọc', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập mì và rau.' },
+                { id: 'mgtc_season', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng canh nước mắm + 10g hành lá cắt khúc + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, không ngấy dầu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào cà chua tạo màu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào 2 phút cho cà chua ra nước đỏ đẹp' },
+            { stage: '2. Đun sôi thả mì & cải thìa', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Thả phần cuống cải trước lá 30 giây' },
+            { stage: '3. Chần trứng lòng đào', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy nắp 90 giây rồi tắt bếp ngay' }
+          ],
+          rescueCases: [
+            { id: 'mgtc-mushy', label: 'Sợi mì bị nở mềm quá nhanh', icon: 'clock', cause: 'Nấu mì quá 3 phút hoặc để ngâm lâu trong nồi nóng.', fixes: ['Tắt bếp và gắp mì ra tô trước, chỉ để nước dùng sôi thêm cho trứng chín rồi chan lên sau.'], dont: 'Không để mì sôi sùng sục ở mức 9 quá 2 phút.' },
+            { id: 'mgtc-salty', label: 'Nước mì bị mặn gắt', icon: 'droplets', cause: 'Cho hết cả gói muối mì kèm thêm nước mắm.', fixes: ['Pha thêm 80ml nước sôi và vắt 1/4 quả chanh hoặc thêm lát cà chua tươi để dịu mặn.'], dont: 'Không đổ hết gói gia vị mì khi đã nêm nước mắm.' },
+            { id: 'mgtc-broken-egg', label: 'Trứng chần bị vỡ tan lòng đỏ', icon: 'alert-triangle', cause: 'Nước đang sôi quá mạnh lúc đập trứng.', fixes: ['Hạ xuống mức 4 trước khi đập trứng, hoặc khuấy đều thành vân trứng lụa ăn cũng rất béo ngon.'], dont: 'Không khuấy đũa vào vị trí vừa thả trứng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào cà chua', title: 'Xào mềm cà chua tạo nền nước dùng đỏ đẹp', durationLabel: '2 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào ra sốt đỏ' },
+              timers: [{ label: 'Xào cà chua 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm phần đầu hành trắng rồi cho ${formatQty(100*n)}g cà chua múi cau vào xào 2 phút cùng 1/2 muỗng canh nước mắm cho mềm ra màu đỏ.`
+              ],
+              warning: 'Dầm nhẹ vài miếng cà chua để nước dùng có màu đẹp và vị ngọt thanh.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì & rau', title: 'Đun sôi nước, thả mì và cải thìa', durationLabel: '3 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Sôi đều giữ dai' },
+              timers: [{ label: 'Nấu mì rau 2p', seconds: 120 }],
+              instructions: [
+                `Đổ ${formatQty(400*n)}ml nước lọc vào nồi đun sôi, nêm 1/2 gói bột nêm của mì.`,
+                `Thả ${formatQty(1*n)} gói mì và ${formatQty(80*n)}g cải thìa vào nấu 1,5 phút cho sợi mì vừa tơi.`
+              ],
+              warning: 'Cho phần cuống cải thìa vào trước để chín đều với lá.'
+            },
+            {
+              id: 3, shortName: 'Chần trứng', title: 'Hạ lửa chần trứng lòng đào & tắt bếp', durationLabel: '2 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Chần trứng mượt' },
+              timers: [{ label: 'Chần trứng 90s', seconds: 90 }],
+              instructions: [
+                `Hạ mức 4 cho nước sôi lăn tăn, đập nhẹ ${formatQty(1*n)} quả trứng vào góc nồi, đậy nắp đúng 90 giây.`,
+                `Tắt bếp, rắc hành lá và tiêu xay lên mặt rồi múc ra tô dùng nóng ngay.`
+              ],
+              warning: 'Ăn ngay sau khi tắt bếp để sợi mì còn độ dai chuẩn.'
+            }
+          ]
+        },
+        {
+          id: 'nui-nau-thit-bam-ca-rot',
+          kcal: 430,
+          costVnd: 30000,
+          title: 'Nui Nấu Thịt Bằm Cà Rốt Ngọt Thanh',
+          shortTitle: 'Nui Thịt Bằm Cà Rốt',
+          category: 'breakfast',
+          timeMin: 15,
+          difficulty: 'Rất dễ',
+          flavor: 'Nước dùng trong ngọt cà rốt, nui mềm mượt',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/nui-nau-thit-bam-ca-rot.webp',
+          requiredPantry: ['pasta', 'meat', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Bữa sáng kinh điển cực hợp cho cả bé nhỏ lẫn người lớn: nấu trực tiếp nui ống cùng thịt bằm và cà rốt hạt lựu trong 1 nồi chỉ 15 phút mà nước vẫn trong ngọt.',
+          onePotLogic: '<strong>Xào thơm hành tím + thịt bằm + cà rốt</strong> → <strong>Đổ nước đun sôi thả nui khô nấu trực tiếp 9 phút</strong> → <strong>Nêm thanh nhẹ, rắc hành ngò và tiêu</strong>.',
+          goldenTip: 'Rửa sơ nui khô qua nước lạnh 1 lần trước khi thả vào nồi giúp loại bỏ lớp bột áo bên ngoài, nước súp nui sẽ trong veo không bị đục đặc.',
+          substitutions: [
+            'Không có <strong>thịt heo bằm</strong>: thay bằng thịt gà bằm, tôm tươi băm hoặc chả lụa cắt hạt lựu.',
+            'Muốn thêm rau: thả thêm 50g bông cải xanh hoặc bí đỏ cắt nhỏ cùng lúc với cà rốt.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Nui, Thịt & Cà rốt',
+              icon: 'utensils',
+              items: [
+                { id: 'nntb_nui', name: 'Nui ống khô (hoặc nui sao)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Rửa sơ nước lạnh trước khi nấu.' },
+                { id: 'nntb_meat', name: 'Thịt heo bằm', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Ướp nhanh với 1/2 muỗng cà phê hạt nêm.' },
+                { id: 'nntb_carrot', name: 'Cà rốt gọt vỏ cắt hạt lựu nhỏ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Cắt nhỏ 0.8cm để chín cùng lúc với nui.' }
+              ]
+            },
+            {
+              group: 'Nước dùng & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'nntb_water', name: 'Nước lọc', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Bù lượng nước nui hút khi nấu trực tiếp.' },
+                { id: 'nntb_arom', name: 'Hành tím băm (1 củ) + 15g hành lá ngò rí cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Dậy mùi thơm chuẩn vị súp Việt.' },
+                { id: 'nntb_season', name: 'Nước mắm (1 muỗng canh) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh ngọt tự nhiên.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thịt bằm & cà rốt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo tơi thịt cho dậy mùi thơm' },
+            { stage: '2. Đun sôi nước & nấu nui', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Sôi vừa, khuấy đáy 2 lần tránh dính nui' },
+            { stage: '3. Nêm nếm & thả hành ngò', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Nêm lúc sôi nhẹ rồi tắt bếp ngay' }
+          ],
+          rescueCases: [
+            { id: 'nntb-cloudy', label: 'Nước súp nui hơi sánh đục', icon: 'droplets', cause: 'Nui tiết tinh bột nhiều khi nấu trực tiếp.', fixes: ['Rót thêm 80ml nước sôi để làm loãng độ sánh, nước sẽ thanh và dễ húp lại ngay.'], dont: 'Không nấu nui quá thời gian trên bao bì.' },
+            { id: 'nntb-hard', label: 'Nui chín nhưng cà rốt còn hơi cứng', icon: 'clock', cause: 'Thái cà rốt miếng quá to.', fixes: ['Đậy nắp nấu thêm 2 phút ở mức 4 để cà rốt chín mềm đều.'], dont: 'Không để lửa lớn làm nui nát trong khi chờ cà rốt.' },
+            { id: 'nntb-scum', label: 'Nước dùng có nhiều bọt thịt', icon: 'wind', cause: 'Thịt bằm tiết đạm khi nước mới sôi.', fixes: ['Hớt sạch lớp bọt trắng ngay phút đầu khi nước vừa sôi bùng trước khi thả nui.'], dont: 'Không khuấy bọt tan ngược xuống nước.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thịt & cà rốt', title: 'Phi hành tím, xào săn thịt bằm & cà rốt', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào dậy vị ngọt' },
+              timers: [{ label: 'Xào thịt cà rốt 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm hành tím băm.`,
+                `Cho ${formatQty(80*n)}g thịt bằm và ${formatQty(60*n)}g cà rốt hạt lựu vào đảo tơi 2 phút cùng 1/2 muỗng cà phê hạt nêm cho săn thơm.`
+              ],
+              warning: 'Đảo tơi thịt bằm ngay từ đầu để thịt không vón tảng.'
+            },
+            {
+              id: 2, shortName: 'Nấu nui trực tiếp', title: 'Đổ nước đun sôi & nấu mềm nui trong 1 nồi', durationLabel: '10 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Nấu chín đều' },
+              timers: [{ label: 'Nấu nui 9p', seconds: 540 }],
+              instructions: [
+                `Đổ ${formatQty(500*n)}ml nước lọc vào nồi, bật mức 8 cho sôi bùng và hớt sạch bọt.`,
+                `Hạ mức 6, thả ${formatQty(75*n)}g nui đã rửa sơ vào nấu 9 phút (khuấy đáy nồi 2–3 lần để nui không dính đáy) đến khi nui và cà rốt mềm vừa ăn.`
+              ],
+              warning: 'Mở hé nắp trong lúc nấu nui để tránh nước sôi trào.'
+            },
+            {
+              id: 3, shortName: 'Nêm & hoàn thiện', title: 'Nêm thanh ngọt, rắc hành ngò & thưởng thức', durationLabel: '2 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Hoàn thiện thanh ngọt' },
+              timers: [{ label: 'Nêm nếm 1p', seconds: 60 }],
+              instructions: [
+                `Hạ mức 3, nêm ${formatQty(1*n)} muỗng canh nước mắm và 1/2 muỗng cà phê hạt nêm còn lại, nếm vừa miệng.`,
+                `Tắt bếp, rắc hành lá ngò rí cắt nhỏ và tiêu xay lên trên rồi múc ra tô dùng nóng.`
+              ],
+              warning: 'Bỏ qua tiêu xay nếu nấu cho trẻ nhỏ.'
+            }
+          ]
+        },
+        {
+          id: 'banh-kech-yen-mach-chuoi',
+          kcal: 360,
+          costVnd: 22000,
+          title: 'Bánh Kếch Yến Mạch Trứng Chuối 1 Chảo',
+          shortTitle: 'Bánh Kếch Yến Mạch',
+          category: 'breakfast',
+          timeMin: 10,
+          difficulty: 'Rất dễ',
+          flavor: 'Thơm lừng chuối nướng, mềm xốp không bột mì',
+          hasSpiceControl: false,
+          image: './images/banh-kech-yen-mach-chuoi.webp',
+          requiredPantry: ['oats', 'egg', 'milk'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Bữa sáng Eat Clean không cần bột mì trắng hay máy xay: chỉ cần dầm chuối chín trộn trứng, yến mạch và sữa tươi rồi áp chảo 10 phút là có chồng bánh kếch thơm nức.',
+          onePotLogic: '<strong>Dầm nhuyễn chuối + trứng + yến mạch + sữa tươi ngay trong tô</strong> → <strong>Áp chảo chống dính ở mức 3 mỗi mặt 2 phút</strong> → <strong>Xếp bánh rưới mật ong và chuối lát</strong>.',
+          goldenTip: 'Đổ miếng bánh nhỏ đường kính khoảng 8–10cm giúp dễ lật mặt không bị vỡ và bánh chín xốp đều từ trong ra ngoài.',
+          substitutions: [
+            'Không có <strong>bơ lạt</strong>: quét 1/2 muỗng cà phê dầu ăn hoặc dầu dừa lên chảo chống dính.',
+            'Muốn bánh bông xốp hơn: thêm 1/4 muỗng cà phê bột nở (baking powder) vào hỗn hợp bột.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Hỗn hợp bột bánh',
+              icon: 'utensils',
+              items: [
+                { id: 'bkym_oats', name: 'Yến mạch cán mịn (hoặc cán dẹt ngâm mềm)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, thay hoàn toàn bột mì.' },
+                { id: 'bkym_banana', name: 'Chuối chín mùi (dầm nhuyễn)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chuối càng chín đốm mật bánh càng thơm ngọt.' },
+                { id: 'bkym_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo độ kết dính và bông mềm.' },
+                { id: 'bkym_milk', name: 'Sữa tươi không đường', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp bột sánh dẻo vừa rót.' }
+              ]
+            },
+            {
+              group: 'Áp chảo & Ăn kèm',
+              icon: 'flame',
+              items: [
+                { id: 'bkym_butter', name: 'Bơ lạt (hoặc dầu ăn)', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Láng mỏng mặt chảo cho thơm.' },
+                { id: 'bkym_honey', name: 'Mật ong nguyên chất', baseQty: 1, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Rưới mặt bánh khi dùng nóng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Làm nóng chảo quét bơ', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Chảo ấm đều trước khi múc bột' },
+            { stage: '2. Áp chảo mặt 1 nổi bọt khí', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ để bánh chín lõi không cháy mặt' },
+            { stage: '3. Lật mặt 2 & giữ ấm', intensity: 22, color: '#0284C7', level: '2', watt: '450W', temp: '90°C', tip: 'Áp thêm 1,5 phút cho vàng nâu đẹp' }
+          ],
+          rescueCases: [
+            { id: 'bkym-break', label: 'Bánh bị vỡ khi lật mặt', icon: 'alert-triangle', cause: 'Đổ bánh quá to hoặc lật khi mặt dưới chưa se cứng.', fixes: ['Chờ đến khi viền bánh khô ráo và mặt trên nổi bọt khí li ti mới luồn sạn bản rộng lật dứt khoát; nếu đã vỡ, đảo nhẹ thành kiểu bánh kếch vụn (pancake scramble) ăn kèm mật ong vẫn rất ngon.'], dont: 'Không lật khi mặt bánh còn ướt lỏng.' },
+            { id: 'bkym-burn', label: 'Mặt ngoài sậm màu nhưng bên trong còn ướt', icon: 'flame', cause: 'Bếp để mức nhiệt cao (≥5) làm đường trong chuối cháy nhanh.', fixes: ['Hạ ngay xuống mức 2 và đậy nắp chảo 1 phút để hơi nóng làm chín đều phần lõi bánh.'], dont: 'Không áp chảo bánh chuối trên mức 4.' },
+            { id: 'bkym-runny', label: 'Hỗn hợp bột quá lỏng khó tạo hình', icon: 'droplets', cause: 'Quả chuối to nhiều nước hoặc rót dư sữa.', fixes: ['Thêm 1 muỗng canh yến mạch vào khuấy đều, nghỉ 2 phút cho yến mạch hút ẩm rồi mới đổ chảo.'], dont: 'Không đổ hết bột lỏng cùng lúc làm bánh mỏng dính.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Trộn bột chuối', title: 'Dầm chuối & trộn bột yến mạch trứng sữa', durationLabel: '3 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Trộn tay 2 phút' },
+              timers: [{ label: 'Nghỉ bột 2p', seconds: 120 }],
+              instructions: [
+                `Dầm nhuyễn ${formatQty(1*n)} quả chuối chín trong tô, đập ${formatQty(1*n)} quả trứng gà và rót ${formatQty(45*n)}ml sữa tươi vào khuấy đều.`,
+                `Trộn tiếp ${formatQty(45*n)}g yến mạch vào tô, để bột nghỉ 2 phút cho hạt yến mạch nở mềm sánh dẻo.`
+              ],
+              warning: 'Bột đạt chuẩn khi nhấc muỗng lên chảy thành dòng sệt đặc.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo mặt 1', title: 'Làm nóng chảo bơ & áp chảo mặt đầu tiên', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Vàng đều không cháy' },
+              timers: [{ label: 'Áp mặt 1 2p', seconds: 120 }],
+              instructions: [
+                `Bật mức 4 làm nóng chảo chống dính với ${formatQty(5*n)}g bơ lạt láng mỏng, rồi hạ ngay xuống mức 3.`,
+                `Múc từng muỗng canh đầy bột đổ thành bánh tròn đường kính 8–10cm (mỗi mẻ 3–4 cái), áp chảo 2 phút đến khi mặt trên nổi bọt khí li ti và viền bánh khô ráo.`
+              ],
+              warning: 'Giữ khoảng cách giữa các bánh để dễ luồn sạn lật.'
+            },
+            {
+              id: 3, shortName: 'Lật mặt & rưới mật', title: 'Lật mặt 2 chín xốp & rưới mật ong', durationLabel: '3 phút',
+              heat: { level: 'Mức 2', watt: '450W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#0284C7', tag: 'Chín xốp lõi' },
+              timers: [{ label: 'Áp mặt 2 90s', seconds: 90 }],
+              instructions: [
+                `Hạ mức 2, lật nhẹ từng chiếc bánh áp thêm 90 giây cho vàng thơm đều 2 mặt.`,
+                `Tắt bếp, xếp chồng bánh ra đĩa, rưới ${formatQty(1*n)} muỗng cà phê mật ong và dùng nóng.`
+              ],
+              warning: 'Nếu làm nhiều khẩu phần, lau sạch cặn bơ bằng giấy bếp trước khi đổ mẻ mới.'
+            }
+          ]
+        },
+        {
+          id: 'xoi-man-lap-xuong-chao',
+          kcal: 520,
+          costVnd: 32000,
+          title: 'Xôi Mặn Lạp Xưởng Trứng Cút Nấu Chảo',
+          shortTitle: 'Xôi Mặn Lạp Xưởng',
+          category: 'breakfast',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Hạt nếp dẻo bóng, mặn ngọt thơm hành phi lạp xưởng',
+          hasSpiceControl: false,
+          image: './images/xoi-man-lap-xuong-chao.webp',
+          requiredPantry: ['rice', 'sausage', 'egg'],
+          optionalPantry: [],
+          heroDesc: 'Bữa sáng no chắc bụng chuẩn vị Sài Gòn chỉ 15 phút trên 1 chảo chống dính: làm mỡ hành, áp chảo lạp xưởng rồi đảo nếp nấu sẵn quyện nước tương ngọt bóng đẹp.',
+          onePotLogic: '<strong>Áp chảo lạp xưởng & luộc nhanh trứng cút (hoặc dùng trứng cút đã luộc)</strong> → <strong>Đảo nếp dẻo với dầu hành & sốt tương ngọt ngay trong chảo</strong> → <strong>Xếp lạp xưởng, trứng cút, chà bông lên mặt</strong>.',
+          goldenTip: 'Áp chảo lạp xưởng với 2 muỗng canh nước lọc trước cho đến khi cạn nước rồi mới hạ lửa cho lạp xưởng tự tiết mỡ giúp miếng lạp xưởng căng bóng không bị cháy khét.',
+          substitutions: [
+            'Không có <strong>xôi trắng nấu sẵn</strong>: dùng 180g cơm dẻo nóng (hoặc ngâm 120g gạo nếp trước 4 tiếng rồi nấu chảo đậy nắp 12 phút).',
+            'Không có <strong>lạp xưởng</strong>: thay bằng xúc xích tươi hoặc chả lụa thái lát áp chảo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Xôi & Topping mặn',
+              icon: 'utensils',
+              items: [
+                { id: 'xmlx_rice', name: 'Xôi trắng nấu sẵn (hoặc gạo nếp đã đồ chín)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Mua sẵn hoặc dùng xôi dư bảo quản ngăn mát.' },
+                { id: 'xmlx_saus', name: 'Lạp xưởng tươi (cắt lát xéo mỏng)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 cây vừa.' },
+                { id: 'xmlx_egg', name: 'Trứng cút đã luộc bóc vỏ', baseQty: 4, unit: 'quả', badge: 'Bắt buộc', note: 'Hoặc thay bằng 1 quả trứng gà ốp la.' },
+                { id: 'xmlx_floss', name: 'Chà bông heo (ruốc) + 10g hành phi giòn', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tăng vị đậm đà chuẩn hàng xôi.' }
+              ]
+            },
+            {
+              group: 'Sốt nước tương & Mỡ hành',
+              icon: 'flame',
+              items: [
+                { id: 'xmlx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 15g hành lá cắt nhỏ + 30ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Làm dầu hành và áp lạp xưởng.' },
+                { id: 'xmlx_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê dầu hào + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rưới xôi mặn ngọt hài hòa.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp lạp xưởng với nước lọc', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Cạn nước là lạp xưởng tự bóng mỡ' },
+            { stage: '2. Đảo nóng xôi & mỡ hành', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Đảo đều tay cho hạt nếp mềm dẻo lại' },
+            { stage: '3. Rưới sốt & xếp topping', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Giữ chà bông và hành phi giòn thơm' }
+          ],
+          rescueCases: [
+            { id: 'xmlx-hard', label: 'Hạt xôi để tủ lạnh bị cứng lại', icon: 'droplets', cause: 'Thiếu hơi ẩm khi làm nóng trên chảo.', fixes: ['Rảy thêm 2 muỗng canh nước lọc lên xôi, đậy nắp ở mức 3 đúng 2 phút cho hơi nước làm hạt nếp dẻo mềm trở lại.'], dont: 'Không chiên khô trên lửa cao làm hạt nếp cứng sượng.' },
+            { id: 'xmlx-burn-saus', label: 'Lạp xưởng bị cháy cạnh đắng', icon: 'flame', cause: 'Lạp xưởng chứa nhiều đường, áp chảo lửa lớn không có nước.', fixes: ['Hạ ngay xuống mức 3, gắp lạp xưởng ra sớm ngay khi vừa lên màu đỏ cánh gián.'], dont: 'Không chiên lạp xưởng với nhiều dầu ở mức trên 5.' },
+            { id: 'xmlx-salty', label: 'Xôi bị mặn do rưới sốt quá tay', icon: 'sparkles', cause: 'Chà bông và lạp xưởng đều đã có vị mặn.', fixes: ['Trộn thêm 2–3 muỗng xôi trắng hoặc ăn kèm vài lát dưa leo tươi giúp cân bằng vị ngay.'], dont: 'Không rưới hết sốt một lần, hãy rưới 2/3 trước rồi nếm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp lạp xưởng', title: 'Áp chảo lạp xưởng bóng mỡ & làm thơm trứng cút', durationLabel: '5 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Áp căng bóng' },
+              timers: [{ label: 'Áp lạp xưởng 4p', seconds: 240 }],
+              instructions: [
+                `Cho ${formatQty(45*n)}g lạp xưởng cắt lát và ${formatQty(30*n)}ml nước lọc vào chảo ở mức 5 đun 3 phút đến khi cạn nước.`,
+                `Hạ mức 3 đảo thêm 1 phút cho lạp xưởng tiết mỡ bóng đẹp, thả ${formatQty(4*n)} quả trứng cút vào lăn nóng 30 giây rồi gạt sang mép chảo.`
+              ],
+              warning: 'Không bật lửa lớn sau khi nước cạn kẻo đường trong lạp xưởng bị cháy.'
+            },
+            {
+              id: 2, shortName: 'Đảo xôi & mỡ hành', title: 'Làm thơm mỡ hành & đảo dẻo xôi trắng', durationLabel: '6 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Dẻo bóng hạt nếp' },
+              timers: [{ label: 'Đảo nóng xôi 4p', seconds: 240 }],
+              instructions: [
+                `Cho ${formatQty(1*n)} muỗng cà phê dầu ăn và hành lá cắt nhỏ vào phần trống chảo đảo nhanh 20 giây cho dậy mùi mỡ hành.`,
+                `Cho ${formatQty(180*n)}g xôi trắng vào đảo đều với mỡ hành, đậy nắp 2 phút ở mức 3 cho hạt xôi dẻo nóng bốc khói.`
+              ],
+              warning: 'Nếu xôi hơi khô, rảy thêm 1 muỗng canh nước lọc trước khi đậy nắp.'
+            },
+            {
+              id: 3, shortName: 'Rưới sốt & bày mặt', title: 'Rưới sốt nước tương ngọt & xếp topping hoàn chỉnh', durationLabel: '4 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Trộn nhiệt dư' },
+              timers: [{ label: 'Trộn sốt 1p', seconds: 60 }],
+              instructions: [
+                `Pha tan nước tương, đường, dầu hào và tiêu xay trong chén nhỏ rồi rưới đều lên mặt xôi, đảo nhẹ 20 giây bằng nhiệt dư khi đã tắt bếp.`,
+                `Xếp lạp xưởng và trứng cút lên mặt chảo xôi, phủ ${formatQty(15*n)}g chà bông và hành phi giòn rồi thưởng thức nóng.`
+              ],
+              warning: 'Rắc hành phi sau cùng để giữ độ giòn rụm.'
+            }
+          ]
+        },
+        {
+          id: 'com-chien-toi-bo-trung',
+          kcal: 465,
+          costVnd: 20000,
+          title: 'Cơm Chiên Tỏi Bơ Trứng 8 Phút',
+          shortTitle: 'Cơm Chiên Tỏi Bơ 8p',
+          category: 'express',
+          timeMin: 8,
+          difficulty: 'Rất dễ',
+          flavor: 'Hạt cơm tơi ráo, thơm nồng tỏi phi và bơ béo',
+          hasSpiceControl: false,
+          image: './images/com-chien-toi-bo-trung.webp',
+          requiredPantry: ['rice', 'egg', 'butter'],
+          optionalPantry: [],
+          heroDesc: 'Món cứu đói siêu tốc 8 phút chỉ 20k từ cơm nguội: phi tỏi lát vàng giòn, đánh trứng bọc từng hạt cơm vàng ươm rồi dậy mùi bơ lạt và nước tương ngay trong 1 chảo.',
+          onePotLogic: '<strong>Phi tỏi lát vàng giòn vớt riêng 1/2 làm topping</strong> → <strong>Đảo cơm nguội săn hạt rồi đẩy sang mép bác trứng</strong> → <strong>Trộn bơ lạt, nước tương và hành lá ở lửa cao 1 phút</strong>.',
+          goldenTip: 'Rót nước tương vào mép chảo đang nóng thay vì đổ thẳng lên cơm để nước tương cháy cạnh nhẹ tạo mùi thơm "wok hei" cực cuốn.',
+          substitutions: [
+            'Không có <strong>bơ lạt</strong>: dùng 1 muỗng canh dầu ăn thường và tăng thêm 1 tép tỏi phi.',
+            'Muốn thêm đạm: cho thêm 50g xúc xích cắt hạt lựu hoặc ức gà xé đảo cùng bước phi tỏi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm & Trứng',
+              icon: 'utensils',
+              items: [
+                { id: 'cctb_rice', name: 'Cơm nguội để ráo (tơi hạt)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cơm để ngăn mát qua đêm chiên tơi nhất.' },
+                { id: 'cctb_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo độ béo và màu vàng đẹp.' }
+              ]
+            },
+            {
+              group: 'Tỏi, Bơ & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'cctb_garlic', name: 'Tỏi tươi (1/2 thái lát mỏng, 1/2 băm nhỏ)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 4 tép tỏi lớn.' },
+                { id: 'cctb_butter', name: 'Bơ lạt + 1 muỗng cà phê dầu ăn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ăn chống cháy bơ khi chiên lửa lớn.' },
+                { id: 'cctb_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 15g hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi thơm béo đặc trưng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi tỏi lát vàng giòn', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Vớt tỏi ra ngay khi vừa ngả vàng nhạt' },
+            { stage: '2. Đảo cơm săn & bác trứng', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Lửa cao giúp hạt cơm khô tơi không bết' },
+            { stage: '3. Đảo bơ lạt & rưới nước tương', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Rưới nước tương vào mép chảo cho thơm' }
+          ],
+          rescueCases: [
+            { id: 'cctb-garlic-burn', label: 'Tỏi phi bị sậm màu hơi đắng', icon: 'flame', cause: 'Để lửa quá lớn hoặc vớt tỏi muộn khi dầu còn rất nóng.', fixes: ['Gạt bỏ các lát tỏi cháy đen trước khi đổ cơm vào, chỉ giữ phần dầu thơm và thêm 1/2 muỗng cà phê bơ tươi ở bước cuối.'], dont: 'Không để tỏi cháy lẫn trong cơm vì sẽ làm đắng cả chảo.' },
+            { id: 'cctb-clump', label: 'Cơm chiên bị vón cục và ướt bết', icon: 'utensils', cause: 'Cơm mới nấu còn nhiều hơi ẩm hoặc chảo chưa đủ nóng.', fixes: ['Dàn mỏng cơm ra khắp mặt chảo ở mức 7 trong 40 giây không đảo để bay hơi ẩm rồi mới dùng sạn ép tơi.'], dont: 'Không cho thêm nước lọc vào chảo cơm chiên.' },
+            { id: 'cctb-bland', label: 'Cơm hơi nhạt chưa dậy vị bơ tỏi', icon: 'sparkles', cause: 'Cơm nguội nhiều nhưng nêm ít nước tương.', fixes: ['Rưới thêm 1/2 muỗng canh nước tương vào mép chảo nóng và rắc tiêu xay đảo nhanh 15 giây.'], dont: 'Không rắc muối hạt trực tiếp làm mặn không đều.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Phi tỏi giòn', title: 'Phi vàng giòn tỏi lát & giữ lại dầu thơm', durationLabel: '2 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Phi tỏi giòn rụm' },
+              timers: [{ label: 'Phi tỏi 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 4, cho nửa phần tỏi thái lát vào đảo đều 90 giây đến khi vừa vàng nhạt thì vớt nhanh ra đĩa nhỏ để giữ giòn.`
+              ],
+              warning: 'Vớt tỏi khi còn hơi vàng nhạt vì tỏi sẽ tiếp tục chín giòn bằng nhiệt dư.'
+            },
+            {
+              id: 2, shortName: 'Bác trứng & rang cơm', title: 'Bác trứng nhanh & đảo cơm nguội săn tơi', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Săn tơi hạt cơm' },
+              timers: [{ label: 'Chiên cơm 4p', seconds: 240 }],
+              instructions: [
+                `Tăng lên mức 7, cho phần tỏi băm còn lại vào dầu thơm 15 giây rồi đập ${formatQty(2*n)} quả trứng gà vào đảo nhanh 30 giây cho trứng tơi bông.`,
+                `Trút ${formatQty(200*n)}g cơm nguội vào chảo, dùng sạn ép nhẹ và đảo đều tay 3 phút đến khi từng hạt cơm nhảy lách tách tơi ráo.`
+              ],
+              warning: 'Không đậy nắp khi chiên cơm để tránh hơi nước làm nhão hạt.'
+            },
+            {
+              id: 3, shortName: 'Đảo bơ & nước tương', title: 'Thả bơ lạt, rưới nước tương mép chảo & rắc tỏi phi', durationLabel: '2 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Dậy mùi bơ tỏi' },
+              timers: [{ label: 'Đảo bơ 1p', seconds: 60 }],
+              instructions: [
+                `Hạ mức 5, thả ${formatQty(10*n)}g bơ lạt và 1/2 muỗng cà phê hạt nêm vào đảo cho bơ áo bóng từng hạt cơm, sau đó rưới ${formatQty(1*n)} muỗng canh nước tương dọc mép chảo nóng và đảo nhanh 30 giây.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ, tiêu xay và phần tỏi lát phi giòn lên trên rồi thưởng thức ngay.`
+              ],
+              warning: 'Thả bơ ở bước cuối giúp giữ trọn mùi thơm bơ mà không bị khét.'
+            }
+          ]
+        },
+        {
+          id: 'trung-chien-tom-bam-hanh',
+          kcal: 320,
+          costVnd: 32000,
+          title: 'Trứng Chiên Tôm Bằm Hành Lá 1 Chảo',
+          shortTitle: 'Trứng Chiên Tôm Bằm',
+          category: 'express',
+          timeMin: 10,
+          difficulty: 'Rất dễ',
+          flavor: 'Viền giòn ruột mềm xốp, ngọt đậm tôm tươi',
+          hasSpiceControl: false,
+          image: './images/trung-chien-tom-bam-hanh.webp',
+          requiredPantry: ['egg', 'shrimp'],
+          optionalPantry: [],
+          heroDesc: 'Món mặn Low-Carb giàu đạm (31g protein) hoàn tất đúng 10 phút trong 1 chảo: xào săn tôm tươi cho dậy mùi trước khi đổ trứng đánh bông giúp miếng trứng dày xốp, không bị ra nước.',
+          onePotLogic: '<strong>Áp chảo nhanh tôm cắt hạt lựu với hành tím cho săn ngọt</strong> → <strong>Đổ trứng gà đánh tan + hành lá phủ đều mặt tôm</strong> → <strong>Chiên giòn viền ở mức 5 rồi lật mặt 1 phút</strong>.',
+          goldenTip: 'Xào sơ tôm tươi 90 giây trước khi đổ trứng giúp tôm rút bớt nước, chín đỏ ngọt thịt và giữ miếng trứng chiên luôn phồng xốp không bị ướt đáy.',
+          substitutions: [
+            'Không có <strong>tôm tươi</strong>: thay bằng 100g thịt heo bằm hoặc mực tươi cắt hạt lựu.',
+            'Muốn thêm rau: trộn thêm 30g cà rốt bào sợi nhỏ hoặc nấm kim châm cắt ngắn vào tô trứng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Trứng & Tôm tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'tctb_egg', name: 'Trứng gà tươi', baseQty: 3, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh bông nhẹ với 1 muỗng canh nước lọc.' },
+                { id: 'tctb_shrimp', name: 'Tôm tươi bóc vỏ (bỏ chỉ lưng, cắt hạt lựu)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Cắt hạt lựu vừa ăn để tôm giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Hành & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'tctb_arom', name: 'Hành tím băm (1 củ) + 20g hành lá cắt nhỏ + 15ml nước lọc', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh và tạo màu xanh bắt mắt.' },
+                { id: 'tctb_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo viền trứng chiên giòn thơm.' },
+                { id: 'tctb_season', name: 'Nước mắm (1 muỗng cà phê) + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm dịu để giữ vị ngọt tự nhiên của tôm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào săn tôm hành tím', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo nhanh 90 giây cho tôm vừa hồng đỏ' },
+            { stage: '2. Chiên trứng phồng xốp mặt 1', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đậy nắp 1 phút để mặt trứng chín đều' },
+            { stage: '3. Lật áp mặt 2 vàng thơm', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Áp nhanh 1 phút giữ ruột mềm ẩm' }
+          ],
+          rescueCases: [
+            { id: 'tctb-watery', label: 'Đáy trứng bị ra nước và ướt mềm', icon: 'droplets', cause: 'Cho tôm sống trực tiếp vào trứng mà chưa xào sơ.', fixes: ['Mở nắp chảo, tăng nhẹ lên mức 6 khoảng 45 giây cho nước bốc hơi hết rồi mới lật mặt.'], dont: 'Không đậy nắp quá lâu làm hơi nước nhỏ xuống mặt trứng.' },
+            { id: 'tctb-break-flip', label: 'Miếng trứng to khó lật nguyên mảng', icon: 'utensils', cause: 'Chiên cho 2–4 người khiến mảng trứng dày nặng.', fixes: ['Úp một chiếc đĩa phẳng lên mặt chảo, lật ngược chảo ra đĩa rồi trượt nhẹ mặt chưa chín ngược vào chảo — đảm bảo tròn nguyên vẹn.'], dont: 'Không cố bẻ lật bằng 1 chiếc sạn nhỏ làm vỡ nát.' },
+            { id: 'tctb-dry', label: 'Trứng bị khô xác không mềm xốp', icon: 'flame', cause: 'Chiên quá lâu ở lửa lớn hoặc quên pha 1 muỗng nước lọc.', fixes: ['Tắt bếp sớm ngay khi mặt trên vừa ráo, ăn kèm nước mắm ớt tỏi chua ngọt để tăng độ ẩm mượt.'], dont: 'Không ép phẳng miếng trứng xuống đáy chảo khi chiên.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào săn tôm', title: 'Phi hành tím & xào săn tôm cắt hạt lựu', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Săn ngọt không ra nước' },
+              timers: [{ label: 'Xào tôm 90s', seconds: 90 }],
+              instructions: [
+                `Đánh tan ${formatQty(3*n)} quả trứng gà với ${formatQty(15*n)}ml nước lọc, ${formatQty(1*n)} muỗng cà phê nước mắm, tiêu xay và hành lá cắt nhỏ.`,
+                `Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, phi thơm hành tím rồi cho ${formatQty(100*n)}g tôm cắt hạt lựu vào đảo nhanh 90 giây đến khi tôm vừa chuyển hồng săn lại.`
+              ],
+              warning: 'Dàn đều tôm khắp đáy chảo trước khi rót trứng vào.'
+            },
+            {
+              id: 2, shortName: 'Chiên mặt 1', title: 'Đổ trứng phủ đều tôm & chiên giòn viền', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Giòn viền xốp ruột' },
+              timers: [{ label: 'Chiên mặt 1 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 5, rót từ từ tô trứng phủ đều mặt tôm, xoay nhẹ chảo cho trứng dàn tròn đẹp.`,
+                `Chiên mở nắp 2 phút cho viền trứng vàng giòn, sau đó đậy nắp 1 phút để mặt trên vừa se chín.`
+              ],
+              warning: 'Không bật mức trên 6 kẻo đáy trứng cháy trước khi mặt trên kịp đông.'
+            },
+            {
+              id: 3, shortName: 'Lật mặt & hoàn thiện', title: 'Lật áp vàng mặt 2 & cắt miếng thưởng thức', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Vàng đều 2 mặt' },
+              timers: [{ label: 'Áp mặt 2 1p', seconds: 60 }],
+              instructions: [
+                `Hạ mức 4, lật mặt trứng (có thể trượt qua đĩa nếu làm khẩu phần lớn) áp thêm 1 phút cho vàng thơm đều 2 mặt.`,
+                `Tắt bếp, rắc thêm hành lá và tiêu xay, cắt miếng tam giác dùng nóng kèm cơm trắng hoặc ăn không Low-Carb.`
+              ],
+              warning: 'Chấm kèm nước mắm ớt tỏi hoặc tương ớt sẽ cực kỳ bắt cơm.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.1.1 — SPRINT 2 ĐỢT 1 (CHỈ MỤC 110..119, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'com-tron-trung-xuc-xich-mayo',
+          kcal: 510,
+          costVnd: 28000,
+          title: 'Cơm Trộn Trứng Bác Xúc Xích Rong Biển',
+          shortTitle: 'Cơm Trứng Xúc Xích 8p',
+          category: 'express',
+          timeMin: 8,
+          difficulty: 'Rất dễ',
+          flavor: 'Béo mềm trứng bác, thơm xúc xích giòn rong biển',
+          hasSpiceControl: false,
+          image: './images/com-tron-trung-xuc-xich-mayo.webp',
+          requiredPantry: ['rice', 'egg', 'sausage', 'seaweed'],
+          optionalPantry: [],
+          heroDesc: 'Bữa cơm văn phòng thần tốc đúng 8 phút và 28k: áp chảo xúc xích xém cạnh, bác trứng mềm xốp ngay trên 1 chảo rồi trộn cơm nóng với nước tương ngọt, mayo và rong biển.',
+          onePotLogic: '<strong>Áp chảo xúc xích cắt xéo cho xém thơm</strong> → <strong>Gạt xúc xích sang mép, bác trứng mềm mượt 45 giây</strong> → <strong>Xếp lên cơm nóng rưới sốt nước tương, mayo và rong biển</strong>.',
+          goldenTip: 'Đổ trứng vào phần trống chảo khi lửa đang mức 5 và đẩy nhẹ từng lớp bằng sạn silicon giúp trứng đông mềm mượt như mây, trộn cơm cực béo.',
+          substitutions: [
+            'Không có <strong>xúc xích tươi</strong>: thay bằng chả lụa, thịt nguội hoặc thanh cua xé sợi.',
+            'Thích vị cay nhẹ: rưới thêm 1/2 muỗng cà phê tương ớt Sriracha cùng sốt mayonnaise.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm, Trứng & Xúc xích',
+              icon: 'utensils',
+              items: [
+                { id: 'cttx_rice', name: 'Cơm trắng nóng (hoặc cơm nguội hâm nóng)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 tô cơm vừa.' },
+                { id: 'cttx_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan cùng 1 muỗng canh nước lọc.' },
+                { id: 'cttx_saus', name: 'Xúc xích tươi (cắt lát xéo mỏng)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1,5 cây xúc xích.' },
+                { id: 'cttx_seaweed', name: 'Rong biển ăn liền cắt sợi + 1/2 muỗng cà phê mè rang', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn thơm kiểu Hàn.' }
+              ]
+            },
+            {
+              group: 'Sốt trộn & Dầu áp chảo',
+              icon: 'flame',
+              items: [
+                { id: 'cttx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 15ml nước lọc + 10g hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nước lọc pha trứng giúp trứng mềm ẩm.' },
+                { id: 'cttx_sauce', name: 'Sốt Mayonnaise (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê dầu mè', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bộ sốt trộn béo đậm không cần nêm thêm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo xúc xích xém thơm', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo 2 phút cho lát xúc xích hơi xém cạnh' },
+            { stage: '2. Bác trứng mềm xốp', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đẩy nhẹ từ viền vào giữa trong 45 giây' },
+            { stage: '3. Hâm cơm & rưới sốt trộn', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Rưới sốt mayo và rong biển sau khi tắt bếp' }
+          ],
+          rescueCases: [
+            { id: 'cttx-dry-egg', label: 'Trứng bác bị khô cứng mất độ béo', icon: 'flame', cause: 'Để lửa quá lớn hoặc đảo quá 1 phút.', fixes: ['Rưới thêm 1/2 muỗng canh sốt mayonnaise và 1/2 muỗng cà phê dầu mè trực tiếp lên trứng để bù độ mượt béo.'], dont: 'Không chiên trứng tiếp khi bề mặt đã khô hẳn.' },
+            { id: 'cttx-salty', label: 'Cơm trộn bị mặn quá vị', icon: 'droplets', cause: 'Xúc xích và rong biển ăn liền đều đã tẩm muối.', fixes: ['Trộn thêm 3–4 muỗng cơm trắng nóng hoặc vài lát dưa leo giòn để cân bằng vị ngay.'], dont: 'Không rưới thêm nước mắm lên cơm đã có nước tương.' },
+            { id: 'cttx-cold-rice', label: 'Cơm nguội còn cứng chưa nóng đều', icon: 'clock', cause: 'Dùng cơm lấy trực tiếp từ tủ lạnh.', fixes: ['Đặt cơm vào chảo cùng 1 muỗng canh nước lọc, đậy nắp ở mức 3 đúng 90 giây trước khi xếp trứng và xúc xích lên trên.'], dont: 'Không rưới mayonnaise lên cơm lạnh vì sốt khó quyện mùi thơm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp xúc xích', title: 'Áp chảo xém cạnh xúc xích cắt lát', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xém cạnh thơm' },
+              timers: [{ label: 'Áp xúc xích 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, cho ${formatQty(60*n)}g xúc xích cắt lát vào áp chảo 2 phút cho xém cạnh thơm lừng rồi gạt gọn sang một bên chảo.`
+              ],
+              warning: 'Đảo đều tay để xúc xích vàng đẹp hai mặt không bị cháy.'
+            },
+            {
+              id: 2, shortName: 'Bác trứng mềm', title: 'Bác trứng chín 85% mềm mượt ngay trong chảo', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Bác mềm mượt' },
+              timers: [{ label: 'Bác trứng 1p', seconds: 60 }],
+              instructions: [
+                `Đánh tan ${formatQty(2*n)} quả trứng gà cùng ${formatQty(15*n)}ml nước lọc và hành lá cắt nhỏ.`,
+                `Hạ mức 5, rót trứng vào phần trống chảo, đẩy nhẹ từ mép vào giữa khoảng 45–60 giây đến khi trứng đông mềm 85% thì tắt bếp ngay.`
+              ],
+              warning: 'Tắt bếp sớm để nhiệt dư làm trứng chín vừa tới, không khô.'
+            },
+            {
+              id: 3, shortName: 'Trộn sốt & thưởng thức', title: 'Xếp cơm, rưới sốt nước tương mayo & rong biển', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Hoàn thiện nhanh' },
+              timers: [{ label: 'Trộn sốt 1p', seconds: 60 }],
+              instructions: [
+                `Cho ${formatQty(200*n)}g cơm trắng nóng ra tô (hoặc bày thẳng trong chảo), xếp trứng bác và xúc xích lên trên.`,
+                `Rưới ${formatQty(1*n)} muỗng canh nước tương, 1/2 muỗng cà phê dầu mè, ${formatQty(1*n)} muỗng canh sốt mayonnaise, phủ ${formatQty(8*n)}g rong biển cắt sợi và mè rang rồi trộn đều thưởng thức.`
+              ],
+              warning: 'Rắc rong biển sau cùng để giữ độ giòn rụm.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-trung-sot-nam-dong-co',
+          kcal: 275,
+          costVnd: 28000,
+          title: 'Đậu Hũ Trứng Sốt Dầu Hào Nấm Đông Cô',
+          shortTitle: 'Đậu Hũ Trứng Nấm',
+          category: 'express',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Mềm tan béo mịn, sốt dầu hào nấm sánh đậm',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/dau-hu-trung-sot-nam-dong-co.webp',
+          requiredPantry: ['tofu', 'mushroom'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Món mặn mềm dịu Low-Carb siêu đưa cơm chỉ 12 phút trong 1 chảo: áp chảo vàng mặt khoanh đậu hũ trứng rồi om quyện cùng nấm đông cô và sốt dầu hào sánh bóng.',
+          onePotLogic: '<strong>Áp chảo 2 mặt khoanh đậu hũ trứng cho định hình vàng đẹp</strong> → <strong>Xào thơm tỏi & nấm đông cô ngay góc chảo</strong> → <strong>Đổ sốt dầu hào bột năng rim sánh 3 phút</strong>.',
+          goldenTip: 'Cắt đậu hũ trứng dày 1,5cm và chờ mặt dưới thật vàng giòn (2 phút) mới dùng sạn bản rộng lật nhẹ giúp từng khoanh tròn nguyên vẹn không bị vỡ nát.',
+          substitutions: [
+            'Không có <strong>đậu hũ trứng</strong>: thay bằng đậu hũ non hoặc đậu hũ trắng cắt khối vuông.',
+            'Muốn ăn <strong>thuần chay</strong>: thay đậu hũ trứng bằng đậu hũ non và dùng dầu hào chay.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'dhtn_tofu', name: 'Đậu hũ trứng (cắt khoanh dày 1,5cm)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 cây đậu hũ trứng tiêu chuẩn.' },
+                { id: 'dhtn_mush', name: 'Nấm đông cô tươi thái lát dày', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt umami đậm đà.' }
+              ]
+            },
+            {
+              group: 'Sốt dầu hào & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'dhtn_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1 muỗng canh dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo đậu và phi thơm nấm.' },
+                { id: 'dhtn_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bóng đậm đà vừa ăn.' },
+                { id: 'dhtn_starch', name: 'Nước lọc hòa tan với 1 muỗng cà phê bột năng', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt bám mượt lên mặt đậu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo vàng mặt đậu hũ trứng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Không đảo sớm, chờ 2 phút cho se vỏ' },
+            { stage: '2. Xào thơm tỏi & nấm đông cô', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào góc chảo cho nấm tiết mùi thơm' },
+            { stage: '3. Om sốt dầu hào sánh bóng', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Lắc nhẹ chảo thay vì đảo đũa kẻo vỡ đậu' }
+          ],
+          rescueCases: [
+            { id: 'dhtn-break', label: 'Đậu hũ trứng bị vỡ khi lật mặt', icon: 'alert-triangle', cause: 'Lật quá sớm khi vỏ chưa se hoặc chảo ít dầu.', fixes: ['Cứ để nguyên các miếng vỡ trong chảo, đổ sốt dầu hào bột năng vào om sánh sẽ thành món đậu hũ sốt nấm kiểu chảo nóng cực béo ngon.'], dont: 'Không dùng đũa gắp mạnh từng khoanh đậu mềm.' },
+            { id: 'dhtn-thick', label: 'Sốt bột năng bị đặc vón cục', icon: 'droplets', cause: 'Rót nước bột năng lúc chảo sôi quá mạnh hoặc quên khuấy đều trước khi rót.', fixes: ['Hạ mức 3, rót thêm 30ml nước lọc nóng và lắc tròn chảo nhẹ tay cho sốt tan sánh mượt lại.'], dont: 'Không bật mức cao khi đã cho bột năng.' },
+            { id: 'dhtn-salty', label: 'Sốt dầu hào hơi mặn', icon: 'sparkles', cause: 'Nước sốt cạn nhanh làm gia vị cô đặc.', fixes: ['Thêm 30ml nước lọc và 1/2 muỗng cà phê đường, đun nhẹ 30 giây cho sốt dịu lại.'], dont: 'Không thêm nước tương khi chưa nếm độ mặn của dầu hào.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo đậu', title: 'Áp chảo vàng đều 2 mặt đậu hũ trứng', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp vàng định hình' },
+              timers: [{ label: 'Áp đậu 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, xếp nhẹ ${formatQty(140*n)}g đậu hũ trứng cắt khoanh vào chảo.`,
+                `Áp yên 2 phút cho mặt dưới vàng giòn rồi dùng sạn lật nhẹ áp tiếp mặt còn lại 2 phút, sau đó đẩy gọn đậu sang nửa bên chảo.`
+              ],
+              warning: 'Thấm khô mặt đậu bằng giấy bếp trước khi áp chảo để không bắn dầu.'
+            },
+            {
+              id: 2, shortName: 'Xào nấm đông cô', title: 'Phi thơm tỏi & xào săn nấm đông cô', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Dậy mùi nấm' },
+              timers: [{ label: 'Xào nấm 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 5, cho tỏi băm vào phần trống chảo phi thơm 20 giây rồi thả ${formatQty(80*n)}g nấm đông cô thái lát vào đảo 2 phút cho nấm mềm thơm.`
+              ],
+              warning: 'Không xào nấm quá khô kẻo mất độ giòn mọng.'
+            },
+            {
+              id: 3, shortName: 'Om sốt dầu hào', title: 'Rưới sốt dầu hào bột năng rim sánh bóng', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Om sánh mượt' },
+              timers: [{ label: 'Om sốt 3p', seconds: 180 }],
+              instructions: [
+                `Khuấy đều ${formatQty(1*n)} muỗng canh dầu hào, 1/2 muỗng canh nước tương, 1/2 muỗng cà phê đường cùng hỗn hợp bột năng và ${formatQty(80*n)}ml nước lọc rồi rưới đều khắp chảo.`,
+                `Hạ mức 4 đun liu riu 3 phút, lắc tròn chảo cho sốt sánh bóng áo đều khoanh đậu và nấm. Tắt bếp, rắc hành lá và tiêu xay dùng nóng.`
+              ],
+              warning: 'Khuấy đều bát nước bột năng ngay trước khi rót để bột không lắng đáy.'
+            }
+          ]
+        },
+        {
+          id: 'thit-bam-xao-ca-chua-trung-cut',
+          kcal: 370,
+          costVnd: 32000,
+          title: 'Thịt Bằm Xào Cà Chua Trứng Cút 12 Phút',
+          shortTitle: 'Thịt Bằm Trứng Cút',
+          category: 'express',
+          timeMin: 12,
+          difficulty: 'Rất dễ',
+          flavor: 'Chua ngọt đậm đà sốt cà, béo bùi trứng cút',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/thit-bam-xao-ca-chua-trung-cut.webp',
+          requiredPantry: ['meat', 'tomato', 'egg'],
+          optionalPantry: [],
+          heroDesc: 'Món mặn cực hợp đóng hộp Meal Prep và trẻ nhỏ: thịt heo bằm sốt cà chua đỏ sánh quyện cùng trứng cút luộc bùi béo, hoàn tất gọn gàng trong 1 chảo đúng 12 phút.',
+          onePotLogic: '<strong>Phi hành tím xào săn tơi thịt bằm</strong> → <strong>Đổ cà chua băm nấu nhừ thành sốt đỏ</strong> → <strong>Thả trứng cút rim thấm 4 phút cho sốt kẹo bóng</strong>.',
+          goldenTip: 'Xắt cà chua hạt lựu nhỏ và thêm 1 muỗng canh tương cà giúp sốt lên màu đỏ cam đẹp mắt, sánh quyện nhanh chỉ trong 4 phút mà không cần ninh lâu.',
+          substitutions: [
+            'Không có <strong>trứng cút luộc sẵn</strong>: thay bằng 2 quả trứng gà luộc bổ tư hoặc đậu hũ trắng cắt khối.',
+            'Không có <strong>thịt heo bằm</strong>: thay bằng thịt bò bằm hoặc ức gà bằm cho phiên bản ít béo hơn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bằm, Trứng & Cà chua',
+              icon: 'utensils',
+              items: [
+                { id: 'tbtc_meat', name: 'Thịt heo bằm (nạc vai có mỡ nhẹ)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Mềm ngọt không bị khô khi hâm lại.' },
+                { id: 'tbtc_egg', name: 'Trứng cút đã luộc bóc vỏ', baseQty: 6, unit: 'quả', badge: 'Bắt buộc', note: 'Khứa nhẹ 1 đường nhỏ để thấm sốt nhanh.' },
+                { id: 'tbtc_tom', name: 'Cà chua chín thái hạt lựu nhỏ', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2 quả chín đỏ.' }
+              ]
+            },
+            {
+              group: 'Gia vị sốt cà',
+              icon: 'flame',
+              items: [
+                { id: 'tbtc_arom', name: 'Hành tím băm (1 củ) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm khử mùi thịt.' },
+                { id: 'tbtc_season', name: 'Nước mắm (1 muỗng canh) + 1 muỗng canh tương cà + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 60ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm cơm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào tơi thịt bằm hành tím', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đánh tơi thịt không vón cục' },
+            { stage: '2. Nấu nhừ cà chua ra sốt đỏ', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Dầm nhẹ cà chua cho nhanh sánh' },
+            { stage: '3. Rim trứng cút thấm sốt', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Rim mở nắp 4 phút cho sốt kẹo lại' }
+          ],
+          rescueCases: [
+            { id: 'tbtc-sour', label: 'Sốt cà chua bị chua gắt', icon: 'flame', cause: 'Cà chua chưa chín kỹ hoặc thiếu đường cân bằng.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh tương cà, rim thêm 1 phút cho vị chua dịu hẳn.'], dont: 'Không thêm nước mắm để át chua vì sẽ làm món quá mặn.' },
+            { id: 'tbtc-watery', label: 'Sốt bị loãng nhiều nước', icon: 'droplets', cause: 'Cà chua nhiều nước hoặc đậy nắp suốt lúc rim.', fixes: ['Mở nắp tăng lên mức 6 đảo đều 90 giây cho nước bay hơi bớt, sốt sẽ sánh đỏ lại ngay.'], dont: 'Không cho quá nhiều bột năng làm sốt đặc keo.' },
+            { id: 'tbtc-dry', label: 'Sốt cạn cháy sát đáy chảo', icon: 'alert-triangle', cause: 'Rim quá lâu ở mức nhiệt cao.', fixes: ['Hạ xuống mức 3, rót thêm 40ml nước lọc và khuấy nhẹ để hòa tan phần sốt bám mặt chảo.'], dont: 'Không để bếp quá mức 5 ở bước rim cuối.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào săn thịt', title: 'Phi hành tím & xào săn tơi thịt bằm', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn tơi' },
+              timers: [{ label: 'Xào thịt 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím băm rồi cho ${formatQty(100*n)}g thịt bằm vào đảo tơi 2,5 phút cùng 1/2 muỗng canh nước mắm cho săn thơm.`
+              ],
+              warning: 'Đảo đều tay cho hạt thịt tơi rời, không vón tảng.'
+            },
+            {
+              id: 2, shortName: 'Nấu sốt cà chua', title: 'Xào nhừ cà chua thành sốt đỏ sánh', durationLabel: '5 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Sốt đỏ sánh' },
+              timers: [{ label: 'Nấu sốt cà 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 5, cho ${formatQty(150*n)}g cà chua hạt lựu, ${formatQty(60*n)}ml nước lọc, ${formatQty(1*n)} muỗng canh tương cà, 1/2 muỗng canh nước mắm còn lại và 1 muỗng cà phê đường vào chảo.`,
+                `Đun 4 phút và dầm nhẹ miếng cà chua cho ra sốt đỏ cam sánh mịn.`
+              ],
+              warning: 'Nếm thử sốt để điều chỉnh độ chua ngọt trước khi thả trứng cút.'
+            },
+            {
+              id: 3, shortName: 'Rim trứng cút', title: 'Thả trứng cút rim thấm sốt & rắc hành tiêu', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim thấm vị' },
+              timers: [{ label: 'Rim trứng cút 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 4, thả ${formatQty(6*n)} quả trứng cút luộc vào chảo, đảo nhẹ và rim mở nắp 4 phút cho trứng áo đều lớp sốt cà chua thịt bằm bóng đẹp.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu xay. Có thể chia hộp bảo quản ngăn mát 3 ngày hâm lại vẫn ngon.`
+              ],
+              warning: 'Đảo nhẹ tay để trứng cút không bị vỡ lòng trắng.'
+            }
+          ]
+        },
+        {
+          id: 'tom-xao-bong-cai-toi-tieu',
+          kcal: 245,
+          costVnd: 42000,
+          title: 'Tôm Xào Bông Cải Xanh Tỏi Tiêu 10 Phút',
+          shortTitle: 'Tôm Xào Bông Cải 10p',
+          category: 'express',
+          timeMin: 10,
+          difficulty: 'Rất dễ',
+          flavor: 'Tôm giòn ngọt, bông cải xanh mướt thơm tỏi tiêu',
+          hasSpiceControl: false,
+          image: './images/tom-xao-bong-cai-toi-tieu.webp',
+          requiredPantry: ['shrimp', 'broccoli'],
+          optionalPantry: [],
+          heroDesc: 'Món Low-Carb giàu đạm (28g protein, chỉ 245 kcal) siêu gọn đúng 10 phút: chần-hấp nhanh bông cải ngay trong chảo với 3 muỗng nước rồi xào lửa lớn cùng tôm tươi tỏi tiêu.',
+          onePotLogic: '<strong>Hấp nhanh bông cải xanh với 3 muỗng nước đậy nắp 2 phút rồi vớt ráo</strong> → <strong>Phi tỏi áp chảo tôm tươi 2 phút</strong> → <strong>Đổ bông cải vào đảo sốt dầu hào tiêu 90 giây</strong>.',
+          goldenTip: 'Hấp bông cải bằng 3 muỗng nước ngay trong chảo thay vì luộc cả nồi nước giúp bông cải giữ trọn màu xanh ngọc, giòn ngọt và không tốn thêm nồi phụ.',
+          substitutions: [
+            'Không có <strong>bông cải xanh</strong>: thay bằng măng tây, đậu cô ve hoặc cải thìa cắt khúc.',
+            'Không có <strong>tôm tươi</strong>: thay bằng 120g ức gà thái lát mỏng hoặc mực tươi cắt khoanh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Tôm & Bông cải xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'txbc_shrimp', name: 'Tôm tươi bóc vỏ (chừa đuôi, rút chỉ lưng)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô nước để áp chảo săn giòn.' },
+                { id: 'txbc_broc', name: 'Bông cải xanh (tách nhánh nhỏ vừa ăn)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Tách nhánh đều cỡ để chín cùng lúc.' }
+              ]
+            },
+            {
+              group: 'Gia vị xào tỏi tiêu',
+              icon: 'flame',
+              items: [
+                { id: 'txbc_arom', name: 'Tỏi băm (3 tép) + 1 muỗng cà phê dầu ăn + 45ml nước lọc', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Nước lọc dùng để hấp nhanh bông cải.' },
+                { id: 'txbc_season', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Áo bóng nhẹ, giữ trọn vị ngọt tự nhiên.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Hấp nhanh bông cải xanh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp đúng 2 phút cho bông cải xanh giòn' },
+            { stage: '2. Áp chảo tôm tươi phi tỏi', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Lửa lớn giúp tôm săn cong không ra nước' },
+            { stage: '3. Xóc đều sốt dầu hào tiêu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo nhanh 1 phút rồi tắt bếp giữ độ giòn' }
+          ],
+          rescueCases: [
+            { id: 'txbc-soggy', label: 'Bông cải bị mềm nhũn ngả vàng', icon: 'clock', cause: 'Hấp đậy nắp quá lâu trên 4 phút.', fixes: ['Mở nắp ngay, đảo nhanh lửa lớn với tôm rồi tắt bếp lập tức để chặn quá trình chín tiếp.'], dont: 'Không đậy nắp sau khi đã đổ tôm và bông cải vào xào chung.' },
+            { id: 'txbc-watery', label: 'Chảo xào bị ra nhiều nước loãng', icon: 'droplets', cause: 'Tôm chưa thấm khô hoặc lửa xào quá nhỏ.', fixes: ['Tăng lên mức 8 đảo nhanh tay 45 giây cho nước rút cạn bớt rồi rắc thêm tiêu đen.'], dont: 'Không xào tôm ở mức dưới 6.' },
+            { id: 'txbc-bland', label: 'Bông cải bên trong hơi nhạt', icon: 'sparkles', cause: 'Bông cải dày nên chưa kịp ngấm sốt.', fixes: ['Rưới thêm 1/2 muỗng cà phê nước tương hoặc dầu hào vào mép chảo, đảo đều 20 giây trước khi trút ra đĩa.'], dont: 'Không rắc muối hạt trực tiếp làm mặn bề mặt tôm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Hấp bông cải', title: 'Hấp xanh giòn bông cải ngay trong chảo', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Hấp nhanh giữ xanh' },
+              timers: [{ label: 'Hấp bông cải 2p', seconds: 120 }],
+              instructions: [
+                `Cho ${formatQty(140*n)}g bông cải xanh, ${formatQty(45*n)}ml nước lọc và nhúm nhỏ hạt nêm vào chảo, bật mức 6 đậy nắp hấp đúng 2 phút đến khi bông cải xanh mướt vừa chín tới.`,
+                `Trút bông cải ra đĩa, đổ bỏ phần nước dư nếu còn và lau khô mặt chảo bằng giấy bếp.`
+              ],
+              warning: 'Không hấp quá 2,5 phút để bông cải giữ độ giòn sần sật.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo tôm', title: 'Phi thơm tỏi & áp chảo tôm săn ngọt', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Áp tôm lửa lớn' },
+              timers: [{ label: 'Xào tôm 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 7, phi thơm tỏi băm 15 giây rồi thả ${formatQty(130*n)}g tôm tươi vào đảo nhanh 2 phút đến khi tôm chuyển hồng cong đẹp.`
+              ],
+              warning: 'Thấm khô tôm trước khi thả vào chảo để tôm săn giòn thơm.'
+            },
+            {
+              id: 3, shortName: 'Xào chung sốt tiêu', title: 'Đảo quyện bông cải với sốt dầu hào tiêu đen', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xóc nhanh thấm sốt' },
+              timers: [{ label: 'Đảo sốt 90s', seconds: 90 }],
+              instructions: [
+                `Trút bông cải xanh trở lại chảo, rưới ${formatQty(1*n)} muỗng canh dầu hào và 1/2 muỗng cà phê hạt nêm, đảo nhanh tay 90 giây cho sốt áo bóng đều tôm và bông cải.`,
+                `Tắt bếp, rắc 1/2 muỗng cà phê tiêu đen xay lên trên và dùng nóng ngay.`
+              ],
+              warning: 'Ăn nóng để cảm nhận trọn vị giòn ngọt của bông cải và tôm.'
+            }
+          ]
+        },
+        {
+          id: 'com-noi-ca-hoi-nam-nhat',
+          kcal: 520,
+          costVnd: 58000,
+          title: 'Cơm Nấu Nồi Cá Hồi Nấm Kiểu Nhật',
+          shortTitle: 'Cơm Nồi Cá Hồi Nhật',
+          category: 'rice',
+          timeMin: 22,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm dẻo thơm xì dầu, béo ngọt cá hồi và nấm',
+          hasSpiceControl: false,
+          image: './images/com-noi-ca-hoi-nam-nhat.webp',
+          requiredPantry: ['rice', 'salmon', 'mushroom'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Phiên bản Takikomi Gohan nấu trọn trong 1 nồi bếp từ chỉ 22 phút: áp chảo xém da cá hồi cho hết tanh rồi nấu trực tiếp cùng gạo, nấm đông cô và xì dầu Nhật.',
+          onePotLogic: '<strong>Áp chảo xém 2 mặt phi lê cá hồi 2 phút rồi gắp ra đĩa</strong> → <strong>Đổ gạo vo sạch + nước + nước tương + nấm nấu đậy nắp 12 phút</strong> → <strong>Đặt cá hồi lên mặt cơm ủ chín hơi 5 phút rồi đánh tơi</strong>.',
+          goldenTip: 'Áp chảo xém sơ mặt cá hồi trước khi đặt lên nồi cơm giúp cá khóa mỡ thơm béo, không bao giờ bị tanh và không làm nhão hạt cơm.',
+          substitutions: [
+            'Không có <strong>cá hồi phi lê</strong>: thay bằng 120g phi lê cá basa hoặc ức gà cắt miếng áp chảo.',
+            'Không có <strong>nấm đông cô tươi</strong>: thay bằng nấm linh chi nâu (shimeji) hoặc nấm đùi gà cắt lát.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Gạo, Cá hồi & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'cnch_rice', name: 'Gạo tẻ dẻo (vo sạch để ráo nước)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Gạo Nhật hoặc gạo ST25 đều dẻo ngon.' },
+                { id: 'cnch_salmon', name: 'Cá hồi phi lê (thấm khô nước)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Giàu Omega-3 và đạm chất lượng cao.' },
+                { id: 'cnch_mush', name: 'Nấm đông cô tươi thái lát', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt thanh thấm vào từng hạt cơm.' }
+              ]
+            },
+            {
+              group: 'Nước nấu cơm & Gia vị Nhật',
+              icon: 'flame',
+              items: [
+                { id: 'cnch_water', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Tỉ lệ chuẩn giúp hạt cơm dẻo tơi không nhão.' },
+                { id: 'cnch_arom', name: 'Gừng tươi thái sợi mỏng (8g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi tanh cá hồi hoàn toàn.' },
+                { id: 'cnch_season', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 5g bơ lạt', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm trực tiếp vào nước nấu cơm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo xém mặt cá hồi', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp nhanh mỗi mặt 1 phút cho xém vàng thơm' },
+            { stage: '2. Đun sôi nước nấu cơm nấm', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Sôi bùng 1 phút rồi hạ ngay mức nhỏ' },
+            { stage: '3. Nấu chín cơm & hấp cá hồi', intensity: 22, color: '#0284C7', level: '2', watt: '450W', temp: '90°C', tip: 'Đậy nắp kín 12 phút, giữ hơi chín đều' },
+            { stage: '4. Ủ hơi & trộn tơi cá với bơ', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Ủ kín nắp 5 phút để hạt cơm ráo dẻo' }
+          ],
+          rescueCases: [
+            { id: 'cnch-undercook', label: 'Hạt cơm phía trên còn hơi sượng lõi', icon: 'clock', cause: 'Mở nắp nồi quá sớm làm thoát hơi nước.', fixes: ['Rảy thêm 2 muỗng canh nước sôi đều mặt cơm, đậy nắp kín đun mức 2 thêm 3 phút rồi ủ tắt bếp 4 phút.'], dont: 'Không khuấy đảo cơm khi hạt gạo còn sống.' },
+            { id: 'cnch-burn-bottom', label: 'Đáy nồi hơi sém cháy do nước tương', icon: 'flame', cause: 'Để mức nhiệt trên 3 khi nước cơm đã cạn.', fixes: ['Tắt bếp ngay, xới phần cơm bên trên ra tô (lớp cháy nhẹ kiểu cơm niêu rất thơm, chỉ bỏ phần cháy đen).'], dont: 'Không để bếp ở mức 4–5 suốt quá trình cạn nước.' },
+            { id: 'cnch-fishy', label: 'Cơm cá hồi có mùi hơi tanh nhẹ', icon: 'wind', cause: 'Bỏ qua bước áp chảo sơ cá hoặc thiếu gừng sợi.', fixes: ['Trộn thêm gừng sợi, hành lá, 1/2 muỗng cà phê dầu mè và vài giọt nước cốt chanh khi đánh tơi cơm.'], dont: 'Không đặt cá hồi sống chưa thấm khô trực tiếp lên gạo nguội.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo cá hồi', title: 'Áp chảo xém thơm 2 mặt phi lê cá hồi', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp xém khóa vị' },
+              timers: [{ label: 'Áp cá hồi 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong nồi đáy dày ở mức 6, áp chảo ${formatQty(110*n)}g cá hồi phi lê mỗi mặt 1 phút cho xém vàng thơm rồi gắp tạm ra đĩa.`
+              ],
+              warning: 'Không cần áp chín kỹ lõi vì cá sẽ chín tiếp bằng hơi cơm.'
+            },
+            {
+              id: 2, shortName: 'Nấu cơm & nấm', title: 'Đun sôi gạo cùng nước tương, nấm & đặt cá hồi', durationLabel: '13 phút',
+              heat: { level: 'Mức 2', watt: '450W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#0284C7', tag: 'Nấu cơm kín hơi' },
+              timers: [{ label: 'Nấu cơm 12p', seconds: 720 }],
+              instructions: [
+                `Cho ${formatQty(75*n)}g gạo đã vo sạch, ${formatQty(140*n)}ml nước lọc, ${formatQty(1.5*n)} muỗng canh nước tương, 1/2 muỗng cà phê đường và ${formatQty(60*n)}g nấm đông cô vào nồi, khuấy đều rồi bật mức 7 cho sôi bùng 1 phút.`,
+                `Hạ ngay xuống mức 2, đặt miếng cá hồi áp chảo và gừng thái sợi lên trên mặt gạo, đậy nắp kín nấu đúng 12 phút.`
+              ],
+              warning: 'Không mở nắp trong suốt 12 phút nấu để cơm chín dẻo đều.'
+            },
+            {
+              id: 3, shortName: 'Ủ hơi & trộn tơi', title: 'Tắt bếp ủ hơi 5 phút, thêm bơ & đánh tơi cơm', durationLabel: '5 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Ủ ráo hạt cơm' },
+              timers: [{ label: 'Ủ cơm 5p', seconds: 300 }],
+              instructions: [
+                `Tắt bếp, giữ nguyên nắp ủ thêm 5 phút cho hạt cơm ráo mặt và cá hồi chín mềm mọng.`,
+                `Mở nắp, thả ${formatQty(5*n)}g bơ lạt, 1/2 muỗng cà phê dầu mè và hành lá cắt nhỏ vào, dùng muôi nhẹ nhàng tách miếng cá hồi trộn tơi cùng cơm nóng rồi thưởng thức.`
+              ],
+              warning: 'Kiểm tra gắp bỏ xương cá (nếu có) trước khi trộn cơm cho bé.'
+            }
+          ]
+        },
+        {
+          id: 'com-chien-ca-ngu-cai-thia',
+          kcal: 475,
+          costVnd: 30000,
+          title: 'Cơm Chiên Cá Ngừ Hộp Cải Thìa 12 Phút',
+          shortTitle: 'Cơm Chiên Cá Ngừ',
+          category: 'rice',
+          timeMin: 12,
+          difficulty: 'Rất dễ',
+          flavor: 'Hạt cơm tơi thơm tỏi, ngọt cá ngừ giòn cải thìa',
+          hasSpiceControl: false,
+          image: './images/com-chien-ca-ngu-cai-thia.webp',
+          requiredPantry: ['rice', 'tuna', 'cabbage'],
+          optionalPantry: ['egg'],
+          heroDesc: 'Bữa trưa văn phòng giàu đạm (29g protein) chỉ 30k trong 12 phút: tận dụng cá ngừ đóng hộp xào săn cùng tỏi tiêu, đảo cơm tơi hạt và cải thìa giòn xanh trên 1 chảo.',
+          onePotLogic: '<strong>Phi tỏi áp chảo săn cá ngừ hộp cho ráo thơm</strong> → <strong>Đảo cơm nguội săn tơi cùng trứng gà</strong> → <strong>Thả cải thìa cắt nhỏ đảo nhanh lửa lớn 90 giây</strong>.',
+          goldenTip: 'Áp chảo cá ngừ hộp trên lửa lớn 90 giây cùng tỏi và tiêu đen trước khi cho cơm giúp cá săn chắc, dậy mùi thơm như cá nướng và hoàn toàn hết mùi đồ hộp.',
+          substitutions: [
+            'Không có <strong>cải thìa</strong>: thay bằng cải ngọt, đậu cô ve cắt hạt lựu hoặc bắp cải thái sợi.',
+            'Không có <strong>trứng gà</strong>: bỏ qua trứng vẫn đủ đạm và cực kỳ tơi ngon.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm, Cá ngừ & Cải thìa',
+              icon: 'utensils',
+              items: [
+                { id: 'cccn_rice', name: 'Cơm nguội để ráo hạt', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội để mát chiên tơi ráo nhất.' },
+                { id: 'cccn_tuna', name: 'Cá ngừ ngâm dầu/nước đóng hộp (chắt thật ráo)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2/3 hộp 140g.' },
+                { id: 'cccn_bok', name: 'Cải thìa (rửa sạch cắt khúc nhỏ 1,5cm)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cuống và lá.' },
+                { id: 'cccn_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Nên có', note: 'Giúp hạt cơm vàng tơi hấp dẫn.' }
+              ]
+            },
+            {
+              group: 'Gia vị chiên thơm',
+              icon: 'flame',
+              items: [
+                { id: 'cccn_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Có thể dùng dầu chắt từ hộp cá ngừ.' },
+                { id: 'cccn_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tiêu đen khử mùi cá ngừ cực chuẩn.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào săn cá ngừ phi tỏi tiêu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo cho cá ráo nước và hơi xém thơm' },
+            { stage: '2. Bác trứng & chiên tơi cơm', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Lửa cao giúp hạt cơm khô ráo nhảy chảo' },
+            { stage: '3. Đảo cải thìa giòn xanh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Cho cuống cải trước lá 30 giây' }
+          ],
+          rescueCases: [
+            { id: 'cccn-wet', label: 'Cơm chiên bị ướt do nước từ cá ngừ và rau', icon: 'droplets', cause: 'Chưa chắt kiệt nước hộp cá ngừ hoặc đảo rau quá lâu.', fixes: ['Tăng lên mức 8, dàn mỏng cơm khắp mặt chảo không đảo trong 40 giây cho bay hơi ẩm rồi đảo nhanh tắt bếp.'], dont: 'Không đậy nắp chảo khi chiên cơm.' },
+            { id: 'cccn-fishy', label: 'Cá ngừ còn hơi mùi tanh đồ hộp', icon: 'wind', cause: 'Cho cá vào muộn sau khi đã đổ cơm.', fixes: ['Rắc thêm 1/4 muỗng cà phê tiêu đen, hành lá và vắt 3–4 giọt nước cốt chanh lên cơm nóng.'], dont: 'Không đổ cả phần nước ngâm trong hộp cá vào chảo.' },
+            { id: 'cccn-crushed', label: 'Thịt cá ngừ bị nát vụn hết', icon: 'utensils', cause: 'Ép mạnh tay bằng sạn khi đảo cơm.', fixes: ['Đẩy cá sang mép chảo trong lúc ép tơi cơm nguội, chỉ trộn đều lại ở phút cuối.'], dont: 'Không dầm nát miếng cá lúc mới mở hộp.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào săn cá ngừ', title: 'Phi tỏi & áp chảo săn thơm cá ngừ hộp', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Khử tanh thơm săn' },
+              timers: [{ label: 'Xào cá ngừ 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm tỏi băm rồi cho ${formatQty(90*n)}g cá ngừ hộp đã chắt ráo vào áp chảo 2 phút cùng 1/4 muỗng cà phê tiêu đen đến khi cá săn thơm, gạt sang mép chảo.`
+              ],
+              warning: 'Nhẹ tay để giữ các thớ cá ngừ thành từng miếng vừa ăn.'
+            },
+            {
+              id: 2, shortName: 'Chiên tơi cơm', title: 'Bác trứng & chiên tơi hạt cơm nguội', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Tơi ráo hạt cơm' },
+              timers: [{ label: 'Chiên cơm 4p', seconds: 240 }],
+              instructions: [
+                `Tăng lên mức 7, đập ${formatQty(1*n)} quả trứng gà vào phần trống chảo đảo nhanh 30 giây cho trứng tơi bông.`,
+                `Trút ${formatQty(200*n)}g cơm nguội vào chảo, ép tơi và đảo đều cùng cá ngừ khoảng 3 phút cho hạt cơm khô ráo săn bóng.`
+              ],
+              warning: 'Giữ lửa lớn để cơm tơi hạt và không dính đáy.'
+            },
+            {
+              id: 3, shortName: 'Đảo cải thìa & nêm', title: 'Thả cải thìa giòn xanh, rưới nước tương & hoàn thiện', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Giòn xanh dậy vị' },
+              timers: [{ label: 'Đảo cải thìa 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 6, cho phần cuống của ${formatQty(90*n)}g cải thìa vào đảo 1 phút rồi cho tiếp phần lá cải vào đảo 45 giây cho vừa xanh giòn.`,
+                `Nêm 1/2 muỗng cà phê hạt nêm và rưới ${formatQty(1*n)} muỗng canh nước tương dọc mép chảo đảo đều 20 giây. Tắt bếp, rắc hành lá và tiêu đen còn lại rồi dùng nóng.`
+              ],
+              warning: 'Không xào lá cải quá lâu kẻo rau ra nước làm ướt cơm.'
+            }
+          ]
+        },
+        {
+          id: 'com-ga-xao-sa-ot-1-chao',
+          kcal: 520,
+          costVnd: 34000,
+          title: 'Cơm Gà Xào Sả Ớt 1 Chảo Đậm Vị',
+          shortTitle: 'Cơm Gà Xào Sả Ớt',
+          category: 'rice',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Thơm nồng sả phi, gà săn đậm vị mặn ngọt cay ấm',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/com-ga-xao-sa-ot-1-chao.webp',
+          requiredPantry: ['rice', 'chicken'],
+          optionalPantry: [],
+          heroDesc: 'Món tủ dân văn phòng cực đưa cơm và giữ vị ngon 3 ngày Meal Prep: đùi gà áp chảo vàng da không cần chiên ngập dầu rồi rim sả ớt thơm lừng, ăn kèm cơm nóng ngay trên chảo.',
+          onePotLogic: '<strong>Áp chảo xém vàng thịt đùi gà cho tiết mỡ thơm</strong> → <strong>Phi vàng sả băm, tỏi và ớt ngay trong mỡ gà</strong> → <strong>Rim nước mắm đường kẹo bóng áo đều miếng gà</strong>.',
+          goldenTip: 'Áp chảo mặt da gà xuống trước ở mức 6 giúp da tiết mỡ thơm tự nhiên, miếng thịt săn mọng và không cần thêm nhiều dầu ăn.',
+          substitutions: [
+            'Không có <strong>má đùi gà</strong>: thay bằng ức gà cắt miếng vuông (giảm thời gian rim xuống 3 phút để không khô).',
+            'Không ăn cay: chọn mức <strong>Không cay (Mild)</strong> để giữ trọn hương sả thơm dịu hợp cho cả bé.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Gà & Cơm ăn kèm',
+              icon: 'utensils',
+              items: [
+                { id: 'cgso_chicken', name: 'Thịt đùi gà lọc xương (cắt miếng vừa ăn 3cm)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Thịt đùi mềm mọng, hâm lại vẫn ngon.' },
+                { id: 'cgso_rice', name: 'Cơm trắng nóng ăn kèm', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Hoặc chia hộp Meal Prep ăn 2–3 bữa.' }
+              ]
+            },
+            {
+              group: 'Sả ớt & Sốt rim đậm đà',
+              icon: 'flame',
+              items: [
+                { id: 'cgso_arom', name: 'Sả cây băm nhỏ (25g) + 2 tép tỏi băm + 1 quả ớt sừng/ớt hiểm cắt lát + 15g hành lá cắt khúc', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Điều chỉnh lượng ớt theo mức độ cay đã chọn.' },
+                { id: 'cgso_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu điều (tạo màu đẹp)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giúp gà lên màu vàng cam bắt mắt.' },
+                { id: 'cgso_season', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 40ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rim mặn ngọt kẹo bóng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo xém vàng thịt gà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp mặt da trước 3 phút cho tiết mỡ vàng' },
+            { stage: '2. Phi vàng sả băm tỏi ớt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều tay cho sả dậy mùi không cháy đen' },
+            { stage: '3. Rim sốt mắm đường kẹo bóng', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Rim mở nắp đến khi sốt sệt bám quanh thịt' }
+          ],
+          rescueCases: [
+            { id: 'cgso-burn-lemongrass', label: 'Sả băm bị cháy sậm có vị đắng', icon: 'flame', cause: 'Phi sả quá sớm trên lửa lớn từ lúc thịt chưa chín.', fixes: ['Gạt bớt phần sả cháy đen ra mép chảo, thêm 30ml nước lọc và 1/2 muỗng cà phê đường rim nhẹ để làm dịu vị.'], dont: 'Không cho sả vào cùng lúc với thịt gà sống.' },
+            { id: 'cgso-too-spicy', label: 'Gà xào bị cay quá mức chịu đựng', icon: 'flame', cause: 'Dùng ớt hiểm nhiều hạt ở bước phi dầu.', fixes: ['Gắp bỏ bớt lát ớt, thêm 1 muỗng cà phê đường và 2 muỗng canh nước lọc đảo nhẹ 1 phút rồi ăn kèm nhiều cơm nóng và dưa leo.'], dont: 'Không đảo mạnh làm hạt ớt vỡ tiết thêm dầu cay.' },
+            { id: 'cgso-dry', label: 'Thịt gà bị khô và hơi mặn', icon: 'droplets', cause: 'Rim cạn quá lửa.', fixes: ['Rót thêm 30ml nước lọc nóng vào chảo lắc đều ở mức 3 khoảng 30 giây để tạo lại lớp sốt mềm bóng chan cơm.'], dont: 'Không rim ở mức trên 5 khi nước sốt đã bắt đầu sệt.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ qua hoàn toàn ớt hiểm (chỉ dùng 2–3 lát ớt sừng bỏ hạt để tạo màu đẹp mà không cay).'
+              : spice === 'hot'
+                ? `Cho ${formatQty(2*n)} quả ớt hiểm băm nhỏ (kèm 1/2 muỗng cà phê ớt bột) phi cùng sả để đạt độ cay bùng nổ chuẩn vị miền Trung.`
+                : `Cho ${formatQty(1*n)} quả ớt sừng/ớt hiểm cắt lát vào phi cùng sả để đạt độ cay ấm hài hòa.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo thịt gà', title: 'Áp chảo vàng săn đùi gà cho tiết mỡ thơm', durationLabel: '6 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp vàng săn thịt' },
+                timers: [{ label: 'Áp chảo gà 5p', seconds: 300 }],
+                instructions: [
+                  `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn và dầu điều ở mức 6, cho ${formatQty(150*n)}g thịt đùi gà (úp mặt da xuống trước) áp chảo 3 phút cho vàng cạnh rồi lật đảo thêm 2 phút cho săn đều.`,
+                  `Gạt thịt gà sang một bên chảo để chừa khoảng trống phi sả.`
+                ],
+                warning: 'Thấm khô miếng gà trước khi áp chảo để da nhanh vàng và không bắn dầu.'
+              },
+              {
+                id: 2, shortName: 'Phi sả tỏi ớt', title: 'Phi thơm sả băm, tỏi & điều chỉnh độ cay', durationLabel: '4 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi sả dậy mùi' },
+                timers: [{ label: 'Phi sả 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ mức 5, cho ${formatQty(25*n)}g sả băm và tỏi băm vào phần mỡ gà đảo đều 2 phút đến khi sả ngả vàng thơm nức.`,
+                  `${spiceNote} Đảo chung thịt gà với sả tỏi 1 phút cho quyện mùi.`
+                ],
+                warning: 'Đảo liên tục phần sả ở mức 5 để sả vàng giòn mà không cháy khét.'
+              },
+              {
+                id: 3, shortName: 'Rim mắm đường', title: 'Rim sốt mắm đường kẹo bóng & dọn kèm cơm nóng', durationLabel: '8 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim thấm kẹo bóng' },
+                timers: [{ label: 'Rim gà 6p', seconds: 360 }],
+                instructions: [
+                  `Pha ${formatQty(1.5*n)} muỗng canh nước mắm, 1 muỗng cà phê đường, 1/2 muỗng cà phê hạt nêm cùng ${formatQty(40*n)}ml nước lọc rồi rưới đều vào chảo.`,
+                  `Hạ mức 4 rim mở nắp 6 phút, đảo đều tay đến khi nước sốt sệt lại bám bóng từng miếng gà và sả. Tắt bếp, cho hành lá cắt khúc và tiêu xay vào đảo nhanh, dọn ăn cùng ${formatQty(180*n)}g cơm trắng nóng.`
+                ],
+                warning: 'Món cực hợp đóng hộp Meal Prep trữ ngăn mát 3 ngày.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'com-suon-bam-trung-op-la',
+          kcal: 550,
+          costVnd: 32000,
+          title: 'Cơm Thịt Heo Bằm Rang Tiêu Trứng Ốp La',
+          shortTitle: 'Cơm Thịt Bằm Rang Tiêu',
+          category: 'rice',
+          timeMin: 15,
+          difficulty: 'Rất dễ',
+          flavor: 'Thịt bằm rang cháy cạnh đậm mặn ngọt, béo lòng đào',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/com-suon-bam-trung-op-la.webp',
+          requiredPantry: ['rice', 'pork', 'egg'],
+          optionalPantry: [],
+          heroDesc: 'Bữa cơm nhà siêu hao cơm chỉ 32k và 15 phút: chiên trước trứng ốp la viền giòn rồi tận dụng luôn chảo rang thịt heo bằm cháy cạnh thơm nồng nước mắm tiêu đen.',
+          onePotLogic: '<strong>Ốp la trứng viền giòn lòng đào trước rồi gắp ra đĩa</strong> → <strong>Rang cháy cạnh thịt heo bằm với hành tỏi</strong> → <strong>Rim nước mắm đường tiêu đen sệt bóng rồi đặt trứng ốp la lên cơm</strong>.',
+          goldenTip: 'Rang thịt bằm đến khi hơi xém vàng cạnh trước khi nêm nước mắm đường giúp thịt thơm lừng kiểu thịt nướng và bảo quản Meal Prep không bị ra nước.',
+          substitutions: [
+            'Không có <strong>thịt ba chỉ/nạc vai bằm</strong>: thay bằng thịt bò bằm hoặc ức gà bằm (thêm 1 muỗng cà phê dầu ăn).',
+            'Thích cay ấm: thêm 1/2 muỗng cà phê sa tế hoặc ớt tươi cắt lát ở bước rim nước mắm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt heo, Trứng & Cơm',
+              icon: 'utensils',
+              items: [
+                { id: 'csbt_pork', name: 'Thịt heo bằm (nạc vai hoặc ba chỉ bằm thô)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Bằm thô vừa ăn giúp thịt có độ dai ngon.' },
+                { id: 'csbt_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Ốp la viền giòn lòng đào.' },
+                { id: 'csbt_rice', name: 'Cơm trắng nóng ăn kèm', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Chan mỡ thịt rang tiêu cực tốn cơm.' }
+              ]
+            },
+            {
+              group: 'Gia vị rang cháy cạnh',
+              icon: 'flame',
+              items: [
+                { id: 'csbt_arom', name: 'Hành tím băm (1 củ) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Dùng dầu chiên trứng để phi thơm.' },
+                { id: 'csbt_season', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 30ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp thịt lên màu nâu cánh gián đẹp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chiên trứng ốp la viền giòn', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Chiên 90 giây cho viền giòn, lòng đỏ dẻo' },
+            { stage: '2. Rang xém cạnh thịt heo bằm', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Dàn mỏng 1 phút rồi đảo cho xém vàng' },
+            { stage: '3. Rim mắm đường tiêu đen', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Rim kẹo 3 phút cho gia vị thấm sâu' }
+          ],
+          rescueCases: [
+            { id: 'csbt-salty', label: 'Thịt rang bị mặn gắt khi cạn nước', icon: 'droplets', cause: 'Nêm quá tay nước mắm lúc thịt đã cạn kiệt.', fixes: ['Rót thêm 30ml nước lọc và 1/2 muỗng cà phê đường đun sôi 30 giây cho loãng bớt độ mặn, trộn vỡ lòng đỏ trứng ốp la lên ăn cùng sẽ dịu hẳn.'], dont: 'Không rang khô tiếp khi thấy vị đã hơi đậm.' },
+            { id: 'csbt-dry', label: 'Thịt bằm bị khô cứng như ruốc', icon: 'flame', cause: 'Dùng thịt nạc hoàn toàn và rang lửa lớn quá lâu.', fixes: ['Thêm 1 muỗng cà phê dầu hào và 30ml nước lọc đảo nhanh ở mức 4 cho thịt mềm ẩm bóng mượt lại.'], dont: 'Không rang thịt nạc quá 6 phút.' },
+            { id: 'csbt-egg-stick', label: 'Trứng ốp la bị dính chảo rách lòng đỏ', icon: 'alert-triangle', cause: 'Đập trứng khi chảo chưa đủ nóng hoặc thiếu dầu.', fixes: ['Bác nhanh trứng thành trứng đảo mềm rồi bày bên cạnh cơm thịt bằm ăn vẫn béo ngon.'], dont: 'Không cạy trứng lúc lòng trắng chưa đông định hình.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Ốp la trứng', title: 'Chiên trứng ốp la viền giòn lòng đào', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Viền giòn lòng đào' },
+              timers: [{ label: 'Ốp trứng 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, đập ${formatQty(1*n)} quả trứng gà vào chiên 90–120 giây cho viền giòn vàng, lòng đỏ còn dẻo rồi gắp riêng ra đĩa.`
+              ],
+              warning: 'Giữ lại phần dầu còn trong chảo để rang thịt.'
+            },
+            {
+              id: 2, shortName: 'Rang cháy cạnh thịt', title: 'Rang xém vàng thịt heo bằm với hành tỏi', durationLabel: '6 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Rang xém thơm' },
+              timers: [{ label: 'Rang thịt 5p', seconds: 300 }],
+              instructions: [
+                `Bật mức 7, cho ${formatQty(120*n)}g thịt heo bằm vào dàn mỏng 1 phút rồi đảo tơi 3 phút đến khi thịt rút nước và hơi xém vàng cạnh.`,
+                `Hạ mức 5, cho hành tím và tỏi băm vào đảo thêm 1 phút cho dậy mùi thơm lừng.`
+              ],
+              warning: 'Cho hành tỏi vào sau khi thịt đã săn giúp hành tỏi không bị cháy đen.'
+            },
+            {
+              id: 3, shortName: 'Rim mắm tiêu', title: 'Rim mắm đường tiêu đen & dọn kèm cơm trứng', durationLabel: '6 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Kẹo cánh gián' },
+              timers: [{ label: 'Rim thịt 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 4, đổ ${formatQty(1*n)} muỗng canh nước mắm, 1/2 muỗng canh nước tương, 1 muỗng cà phê đường và ${formatQty(30*n)}ml nước lọc vào chảo rim 4 phút đến khi sốt kẹo bóng màu cánh gián.`,
+                `Tắt bếp, rắc 1/2 muỗng cà phê tiêu đen xay và hành lá cắt nhỏ. Dọn thịt rang cùng ${formatQty(180*n)}g cơm trắng nóng và đặt trứng ốp la lên trên.`
+              ],
+              warning: 'Thịt rang tiêu để nguội đóng hộp bảo quản ngăn mát 3 ngày vẫn giữ nguyên độ thơm.'
+            }
+          ]
+        },
+        {
+          id: 'uc-ga-sot-mat-ong-mu-tat',
+          kcal: 320,
+          costVnd: 34000,
+          title: 'Ức Gà Áp Chảo Sốt Mật Ong Mù Tạt',
+          shortTitle: 'Ức Gà Mật Ong Mù Tạt',
+          category: 'eatclean',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Ức gà mềm mọng không khô, sốt mật ong mù tạt chua ngọt dịu',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/uc-ga-sot-mat-ong-mu-tat.webp',
+          requiredPantry: ['chicken', 'broccoli'],
+          optionalPantry: [],
+          heroDesc: 'Bữa Eat Clean siêu giàu đạm (40g protein, Low-Carb 20g, chỉ 320 kcal) hoàn tất trong 1 chảo 15 phút: áp chảo ức gà mềm mọng rồi áo sốt mật ong mù tạt vàng ăn kèm bông cải xanh.',
+          onePotLogic: '<strong>Áp chảo ức gà đậy nắp 2 mặt cho chín mọng nước</strong> → <strong>Hấp nhanh bông cải xanh ngay phần trống chảo</strong> → <strong>Rưới sốt mật ong mù tạt rim bóng 2 phút</strong>.',
+          goldenTip: 'Xẻ đôi miếng ức gà theo chiều ngang cho mỏng đều 1,5cm và áp chảo đậy nắp ở mức 5 giúp ức gà chín đều bên trong mà giữ trọn nước ngọt, tuyệt đối không bị khô bã.',
+          substitutions: [
+            'Không có <strong>mù tạt vàng (Dijon/Yellow mustard)</strong>: thay bằng 1/2 muỗng canh nước cốt chanh + 1/2 muỗng cà phê bột nghệ nhẹ.',
+            'Không có <strong>bông cải xanh</strong>: thay bằng măng tây, đậu cô ve hoặc cà rốt thái que.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Ức gà & Rau xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'ugmo_chicken', name: 'Ức gà phi lê (xẻ ngang dày đều 1,5cm)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: '40g protein nạc cực chuẩn cho Eat Clean.' },
+                { id: 'ugmo_broc', name: 'Bông cải xanh tách nhánh nhỏ', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, ăn kèm sốt rất hợp.' }
+              ]
+            },
+            {
+              group: 'Sốt mật ong mù tạt',
+              icon: 'flame',
+              items: [
+                { id: 'ugmo_oil', name: 'Dầu ô liu (hoặc dầu ăn, 1 muỗng cà phê) + 2 tép tỏi băm + 50ml nước lọc', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu, giữ trọn chuẩn Eat Clean.' },
+                { id: 'ugmo_sauce', name: 'Mật ong (1 muỗng canh) + 1 muỗng canh mù tạt vàng + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê nước cốt chanh + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới vào chảo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo ức gà vàng mặt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp mỗi mặt 2,5 phút cho xém vàng thơm' },
+            { stage: '2. Hấp chín mọng gà & bông cải', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Thêm nước đậy nắp 3 phút cho chín đều lõi' },
+            { stage: '3. Rim sốt mật ong mù tạt', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ để mật ong sánh bóng không cháy' }
+          ],
+          rescueCases: [
+            { id: 'ugmo-dry', label: 'Ức gà lỡ áp chảo hơi khô', icon: 'flame', cause: 'Miếng gà cắt quá dày hoặc nấu lửa cao quá lâu.', fixes: ['Thái lát mỏng xéo 1cm rồi đảo nhanh 30 giây trong phần sốt mật ong mù tạt pha thêm 2 muỗng nước ấm để thịt hút ẩm trở lại.'], dont: 'Không áp chảo ức gà ở mức trên 7.' },
+            { id: 'ugmo-burn-honey', label: 'Sốt mật ong bị sậm màu nhanh', icon: 'alert-triangle', cause: 'Rưới sốt mật ong khi chảo còn đang rất nóng.', fixes: ['Tắt bếp 10 giây hoặc hạ ngay xuống mức 3, thêm 2 muỗng canh nước lọc khuấy tan phần sốt rồi mới rưới lên gà.'], dont: 'Không đun mật ong ở mức nhiệt trên 4.' },
+            { id: 'ugmo-tangy', label: 'Vị mù tạt hơi hăng nồng', icon: 'sparkles', cause: 'Dùng mù tạt Dijon đặc hơn mù tạt vàng thường.', fixes: ['Thêm 1/2 muỗng cà phê mật ong và 1 muỗng canh nước ấm khuấy đều trên lửa nhỏ 30 giây cho dịu vị hăng.'], dont: 'Không dùng mù tạt xanh wasabi thay cho mù tạt vàng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo ức gà', title: 'Áp chảo vàng thơm 2 mặt ức gà phi lê', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp vàng khóa nước' },
+              timers: [{ label: 'Áp ức gà 5p', seconds: 300 }],
+              instructions: [
+                `Ướp nhanh ${formatQty(160*n)}g ức gà với 1/4 muỗng cà phê tiêu xay và 1/2 muỗng canh nước tương.`,
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ô liu ở mức 6, áp chảo ức gà mỗi mặt 2,5 phút đến khi hai mặt vàng thơm đẹp mắt.`
+              ],
+              warning: 'Không ấn đè miếng ức gà xuống chảo kẻo làm chảy hết nước ngọt.'
+            },
+            {
+              id: 2, shortName: 'Hấp bông cải', title: 'Cho bông cải xanh vào hấp chung 1 chảo', durationLabel: '5 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Chín mọng 1 chảo' },
+              timers: [{ label: 'Hấp chung 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 4, xếp ${formatQty(120*n)}g bông cải xanh vào khoảng trống quanh miếng gà, rưới ${formatQty(50*n)}ml nước lọc và tỏi băm vào chảo rồi đậy nắp hấp 3 phút cho bông cải xanh giòn và ức gà chín đều lõi.`
+              ],
+              warning: 'Mở nắp ngay sau 3 phút để giữ màu xanh mướt của bông cải.'
+            },
+            {
+              id: 3, shortName: 'Rim sốt mật ong', title: 'Rưới sốt mật ong mù tạt rim bóng & cắt lát', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Áo sốt bóng mượt' },
+              timers: [{ label: 'Rim sốt 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 3, khuấy tan ${formatQty(1*n)} muỗng canh mật ong, ${formatQty(1*n)} muỗng canh mù tạt vàng và 1/2 muỗng cà phê nước cốt chanh rồi rưới đều lên ức gà, rim nhỏ lửa 2 phút cho sốt sánh bóng.`,
+                `Tắt bếp, để ức gà nghỉ 1 phút rồi thái lát xéo dày 1,5cm, rưới phần sốt còn lại trong chảo lên trên và dùng nóng (hoặc chia hộp Meal Prep).`
+              ],
+              warning: 'Để gà nghỉ 1 phút trước khi cắt giúp nước thịt giữ lại trong thớ, cực kỳ mềm mọng.'
+            }
+          ]
+        },
+        {
+          id: 'ca-basa-ap-chao-chanh-day',
+          kcal: 290,
+          costVnd: 35000,
+          title: 'Cá Basa Áp Chảo Sốt Chanh Dây Ít Dầu',
+          shortTitle: 'Cá Basa Sốt Chanh Dây',
+          category: 'eatclean',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Thịt cá mềm ngọt không tanh, sốt chanh dây chua thanh thơm lừng',
+          hasSpiceControl: false,
+          image: './images/ca-basa-ap-chao-chanh-day.webp',
+          requiredPantry: ['fish', 'veggies'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Bữa Eat Clean chuẩn vị nhà hàng chỉ 35k và 14 phút: phi lê cá basa áp chảo vàng mặt không cần rán ngập dầu, rưới sốt chanh dây tươi chua ngọt sánh mượt khử tanh tuyệt đối.',
+          onePotLogic: '<strong>Áp chảo vàng 2 mặt phi lê cá basa cùng đậu que/măng tây</strong> → <strong>Gạt rau cá sang mép, nấu sốt nước cốt chanh dây + mật ong 2 phút</strong> → <strong>Rưới sốt lên mặt cá tắt bếp ngay</strong>.',
+          goldenTip: 'Thấm thật khô miếng cá basa bằng giấy bếp và chờ mặt dưới xém vàng 3 phút mới lật giúp miếng cá nguyên vẹn, không bị dính chảo hay vỡ nát.',
+          substitutions: [
+            'Không có <strong>cá basa phi lê</strong>: thay bằng cá diêu hồng phi lê, cá chẽm hoặc cá hồi phi lê.',
+            'Không có <strong>đậu cô ve</strong>: thay bằng măng tây, bông cải xanh hoặc bí ngòi thái lát áp chảo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá basa & Rau áp chảo',
+              icon: 'utensils',
+              items: [
+                { id: 'cbcd_fish', name: 'Cá basa phi lê (rửa sạch, thấm thật khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm, giá mềm, dễ mua siêu thị.' },
+                { id: 'cbcd_veg', name: 'Đậu cô ve (hoặc măng tây, tước xơ cắt khúc)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo chung 1 chảo cho giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Sốt chanh dây tươi & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'cbcd_pass', name: 'Chanh dây tươi (lọc lấy nước cốt, giữ lại 1/2 muỗng cà phê hạt cho đẹp)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo mùi thơm nhiệt đới và khử tanh cá hoàn hảo.' },
+                { id: 'cbcd_oil', name: 'Dầu ăn (1 muỗng cà phê) + 5g bơ lạt + 2 tép tỏi băm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Bơ lạt làm sốt chanh dây sánh bóng thơm ngậy.' },
+                { id: 'cbcd_season', name: 'Mật ong (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 40ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua thanh của chanh dây.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo vàng mặt cá & đậu que', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đặt yên cá 3 phút cho se mặt trước khi lật' },
+            { stage: '2. Nấu sốt chanh dây mật ong', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Đun liu riu 2 phút cho sốt sánh nhẹ' },
+            { stage: '3. Hòa bơ lạt tạo độ bóng', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Thả bơ lúc tắt bếp để sốt bóng mượt không tách dầu' }
+          ],
+          rescueCases: [
+            { id: 'cbcd-break', label: 'Phi lê cá basa bị vỡ khi lật', icon: 'alert-triangle', cause: 'Cá chưa rã đông/thấm khô hẳn hoặc lật quá sớm.', fixes: ['Dùng sạn bản rộng đỡ từ đáy miếng cá lật nhẹ 1 lần duy nhất; nếu lỡ tách miếng, xếp gọn lại rồi rưới sốt chanh dây phủ lên vẫn rất đẹp mắt.'], dont: 'Không lật đi lật lại cá basa nhiều lần.' },
+            { id: 'cbcd-sour', label: 'Sốt chanh dây bị quá chua', icon: 'flame', cause: 'Quả chanh dây còn xanh nhiều axit.', fixes: ['Thêm 1 muỗng cà phê mật ong (hoặc đường) và 1 muỗng canh nước lọc khuấy tan ở mức 3 khoảng 30 giây là vị dịu thanh ngay.'], dont: 'Không đun sôi sùng sục sốt chanh dây quá lâu làm mất mùi thơm.' },
+            { id: 'cbcd-watery-fish', label: 'Cá basa tiết nhiều nước khi áp chảo', icon: 'droplets', cause: 'Cá đông lạnh rã đông chưa ép ráo nước.', fixes: ['Nghiêng chảo dùng muỗng múc bỏ phần nước cá tiết ra trước khi lật mặt, sau đó bật mức 6 áp thêm 1 phút cho vàng mặt.'], dont: 'Không đổ nước sốt chanh dây vào khi trong chảo vẫn còn nhiều nước cá.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo cá & rau', title: 'Áp chảo vàng 2 mặt phi lê cá basa cùng đậu cô ve', durationLabel: '7 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp vàng giòn mặt' },
+              timers: [{ label: 'Áp chảo cá 6p', seconds: 360 }],
+              instructions: [
+                `Ướp nhẹ ${formatQty(160*n)}g cá basa phi lê đã thấm khô với 1/4 muỗng cà phê muối và tiêu xay.`,
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, đặt cá vào áp yên 3 phút cho mặt dưới vàng giòn. Xếp ${formatQty(100*n)}g đậu cô ve vào góc chảo, lật nhẹ miếng cá áp thêm 3 phút cho cá và rau chín đều rồi gắp ra đĩa.`
+              ],
+              warning: 'Giữ chảo chống dính đủ nóng ở mức 6 trước khi đặt cá để không bị dính.'
+            },
+            {
+              id: 2, shortName: 'Nấu sốt chanh dây', title: 'Phi tỏi & nấu sốt chanh dây mật ong sánh thơm', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sốt chua thanh' },
+              timers: [{ label: 'Nấu sốt 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 3, cho tỏi băm vào chảo đảo thơm 20 giây, sau đó đổ nước cốt của ${formatQty(1*n)} quả chanh dây, ${formatQty(40*n)}ml nước lọc, ${formatQty(1*n)} muỗng canh mật ong và 1/4 muỗng cà phê muối còn lại vào.`,
+                `Đun liu riu 2,5 phút đến khi sốt hơi sánh lại và dậy mùi thơm chanh dây.`
+              ],
+              warning: 'Nếm thử để chỉnh độ chua ngọt theo độ chín của quả chanh dây.'
+            },
+            {
+              id: 3, shortName: 'Hòa bơ & rưới cá', title: 'Tắt bếp hòa bơ lạt bóng mượt & rưới lên cá nóng', durationLabel: '3 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Đánh bóng sốt bơ' },
+              timers: [{ label: 'Hòa bơ 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp, thả ${formatQty(5*n)}g bơ lạt vào chảo sốt khuấy tròn cho bơ tan quyện tạo độ sánh bóng mượt.`,
+                `Rưới đều sốt chanh dây lên miếng cá basa và đậu cô ve áp chảo, rắc tiêu xay và thưởng thức nóng ngay.`
+              ],
+              warning: 'Chỉ cho bơ lạt sau khi tắt bếp để sốt bóng mịn và không bị tách dầu.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.2.0 — SPRINT 1 ĐỢT 2 (CHỈ MỤC 120..129, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'dau-hu-mapo-nam-huong-chay',
+          kcal: 250,
+          costVnd: 25000,
+          title: 'Đậu Hũ Sốt Tứ Xuyên Nấm Hương Chay',
+          shortTitle: 'Mapo Tofu Nấm Chay',
+          category: 'vegan',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Đậu mềm tan, sốt tương ớt đậu bùi cay ấm đậm cơm',
+          hasSpiceControl: true,
+          softDigest: false,
+          image: './images/dau-hu-mapo-nam-huong-chay.webp',
+          requiredPantry: ['tofu', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản Mapo Tofu thuần chay 100% chỉ 25k và 15 phút: thay thịt bằm bằng nấm hương băm nhỏ xào thơm dậy mùi umami, om cùng đậu hũ non mềm mượt và sốt tương ớt đậu Tứ Xuyên.',
+          onePotLogic: '<strong>Xào thơm nấm hương băm + gừng tỏi + tương đậu cay</strong> → <strong>Đổ nước lọc + nước tương đun sôi rồi thả đậu hũ cắt khối om 5 phút</strong> → <strong>Rưới bột năng tạo độ sánh bóng và dầu mè</strong>.',
+          goldenTip: 'Ngâm đậu hũ non cắt khối trong nước ấm pha nhúm muối 2 phút trước khi cho vào chảo giúp miếng đậu săn nhẹ bên ngoài, đảo om không bị nát mà bên trong vẫn mềm tan.',
+          substitutions: [
+            'Không có <strong>tương đậu cay (Doubanjiang)</strong>: thay bằng 1/2 muỗng canh tương hột băm nhuyễn + 1/2 muỗng cà phê sa tế chay.',
+            'Không dùng <strong>hành tỏi (ăn chay trường)</strong>: thay bằng hành boa-rô (tỏi tây) thái nhỏ phi thơm với gừng băm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Nấm hương',
+              icon: 'utensils',
+              items: [
+                { id: 'dhmp_tofu', name: 'Đậu hũ non (hoặc đậu hũ trắng mềm, cắt khối vuông 2cm)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm thực vật, mềm mịn dễ tiêu.' },
+                { id: 'dhmp_mush', name: 'Nấm hương tươi (hoặc nấm đông cô băm hạt lựu nhỏ)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt thay thế thịt bằm.' }
+              ]
+            },
+            {
+              group: 'Sốt Tứ Xuyên chay & Tạo sánh',
+              icon: 'flame',
+              items: [
+                { id: 'dhmp_arom', name: 'Gừng băm (5g) + 2 tép tỏi băm + 15g hành lá (hoặc hành boa-rô) + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt.' },
+                { id: 'dhmp_sauce', name: 'Tương đậu Tứ Xuyên (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo khẩu vị.' },
+                { id: 'dhmp_starch', name: 'Nước lọc (hòa tan sẵn với 1 muỗng cà phê bột năng)', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt đỏ sánh bám đều mặt đậu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào nấm hương & tương đậu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào thơm nấm cho rút ẩm dậy mùi' },
+            { stage: '2. Om đậu hũ thấm sốt', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Dùng lưng muôi đẩy nhẹ, không đảo mạnh' },
+            { stage: '3. Xuống bột năng sánh bóng', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Rưới từ từ và lắc tròn chảo cho mượt' }
+          ],
+          rescueCases: [
+            { id: 'dhmp-broken', label: 'Đậu hũ non bị vỡ vụn trong chảo', icon: 'alert-triangle', cause: 'Dùng đũa khuấy mạnh tay thay vì lắc chảo.', fixes: ['Chuyển sang dùng lưng muôi đẩy nhẹ từ mép chảo vào giữa; đậu vỡ chan lên cơm trắng nóng ăn kiểu sốt sánh vẫn cực kỳ ngon.'], dont: 'Không dùng sạn cứng đảo lật đậu hũ non.' },
+            { id: 'dhmp-salty', label: 'Sốt tương đậu bị mặn quá vị', icon: 'droplets', cause: 'Một số loại tương đậu Tứ Xuyên có độ mặn cao.', fixes: ['Thêm 40ml nước lọc và 1/2 muỗng cà phê đường đun nhẹ 1 phút cho dịu mặn.'], dont: 'Không nêm thêm muối khi đã dùng tương đậu và nước tương.' },
+            { id: 'dhmp-spicy', label: 'Món bị quá cay hoặc tê nồng', icon: 'flame', cause: 'Cho nhiều tương đậu cay hoặc ớt bột.', fixes: ['Thêm 30ml nước lọc, 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu mè để bọc dịu vị cay tức thì.'], dont: 'Không thêm nước tương để chữa cay.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Thay tương đậu cay bằng 1 muỗng canh tương hột ngọt băm nhỏ (bỏ hoàn toàn ớt/sa tế) để có vị bùi thơm dịu không cay.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(1.5*n)} muỗng canh tương đậu cay Tứ Xuyên kèm 1/2 muỗng cà phê dầu ớt (hoặc hoa tiêu xay) phi đỏ dầu cực đã.`
+                : `Cho ${formatQty(1*n)} muỗng canh tương đậu Tứ Xuyên vào đảo 1 phút cho lên màu đỏ cam cay ấm vừa phải.`;
+            return [
+              {
+                id: 1, shortName: 'Xào nấm & sốt', title: 'Phi gừng tỏi, xào nấm hương & tương đậu', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào nấm dậy mùi' },
+                timers: [{ label: 'Xào nấm 3p', seconds: 180 }],
+                instructions: [
+                  `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm gừng băm và tỏi băm 20 giây rồi cho ${formatQty(70*n)}g nấm hương băm nhỏ vào đảo 2 phút cho săn thơm.`,
+                  `${spiceLine}`
+                ],
+                warning: 'Xào nấm thật thơm trước khi đổ nước để tạo vị ngọt đậm tự nhiên.'
+              },
+              {
+                id: 2, shortName: 'Om đậu hũ non', title: 'Đổ nước sốt & om nhẹ đậu hũ thấm vị', durationLabel: '7 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Om mềm thấm vị' },
+                timers: [{ label: 'Om đậu hũ 5p', seconds: 300 }],
+                instructions: [
+                  `Rót 2/3 lượng trong ${formatQty(120*n)}ml nước lọc (phần chưa pha bột năng), ${formatQty(1*n)} muỗng canh nước tương và 1/2 muỗng cà phê đường vào chảo đun sôi nhẹ.`,
+                  `Hạ mức 4, thả nhẹ ${formatQty(200*n)}g đậu hũ cắt khối vào om 5 phút, thi thoảng lắc tròn chảo cho đậu thấm đều sốt.`
+                ],
+                warning: 'Không khuấy mạnh tay kẻo vỡ các khối đậu hũ mềm.'
+              },
+              {
+                id: 3, shortName: 'Tạo sánh & dầu mè', title: 'Xuống bột năng sánh bóng, rưới dầu mè & tắt bếp', durationLabel: '4 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sánh bóng mượt' },
+                timers: [{ label: 'Sánh sốt 2p', seconds: 120 }],
+                instructions: [
+                  `Hạ mức 3, khuấy tan 1 muỗng cà phê bột năng trong phần nước lọc còn lại rồi rưới vòng quanh chảo, đẩy nhẹ bằng lưng muôi 2 phút đến khi sốt sánh đỏ bóng mượt.`,
+                  `Tắt bếp, rưới 1/2 muỗng cà phê dầu mè, rắc hành lá (hoặc hành boa-rô) và tiêu xay rồi dùng nóng cùng cơm trắng.`
+                ],
+                warning: 'Dùng nóng ngay khi sốt còn sánh mượt để cảm nhận trọn vị.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'nam-dui-ga-rim-tuong-toi-chay',
+          kcal: 210,
+          costVnd: 28000,
+          title: 'Nấm Đùi Gà Rim Nước Tương Tỏi Ớt Chay',
+          shortTitle: 'Nấm Đùi Gà Rim Tương',
+          category: 'vegan',
+          timeMin: 14,
+          difficulty: 'Rất dễ',
+          flavor: 'Nấm giòn dai như bào ngư, sốt tương tỏi mặn ngọt bóng đẹp',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/nam-dui-ga-rim-tuong-toi-chay.webp',
+          requiredPantry: ['mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món chay Low-Carb (chỉ 210 kcal) siêu hao cơm và giữ vị 3 ngày Meal Prep: khía caro nấm đùi gà áp chảo vàng thơm không ngập dầu rồi rim sốt nước tương tỏi ớt sánh bóng.',
+          onePotLogic: '<strong>Khía caro mặt nấm đùi gà, áp chảo không dầu 3 phút cho rút nước</strong> → <strong>Thêm dầu ăn phi tỏi ớt ngay góc chảo</strong> → <strong>Rim sốt nước tương đường kẹo bóng 4 phút</strong>.',
+          goldenTip: 'Áp chảo khô nấm đùi gà 3 phút đầu tiên giúp nấm bốc hơi nước thừa, trở nên dai giòn sần sật và hút sốt nước tương sâu vào tận lõi.',
+          substitutions: [
+            'Không có <strong>nấm đùi gà</strong>: thay bằng nấm bào ngư lớn hoặc nấm đông cô tươi cắt đôi.',
+            'Ăn chay không ngũ vị tân: thay tỏi bằng hành boa-rô băm và gừng băm nhỏ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Nguyên liệu chính',
+              icon: 'utensils',
+              items: [
+                { id: 'ndgr_mush', name: 'Nấm đùi gà tươi (cắt khoanh dày 1,5cm, khía caro 2 mặt)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Khía caro nông giúp thấm sốt cực nhanh.' }
+              ]
+            },
+            {
+              group: 'Sốt rim nước tương tỏi ớt',
+              icon: 'flame',
+              items: [
+                { id: 'ndgr_arom', name: 'Tỏi băm (3 tép) + 1 quả ớt cắt lát + 15g hành lá cắt nhỏ + 1/2 muỗng cà phê mè rang', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Chỉnh lượng ớt theo mức cay.' },
+                { id: 'ndgr_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Áp vàng nấm và dậy hương.' },
+                { id: 'ndgr_sauce', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 50ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan sẵn trước khi rưới rim.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo khô rút nước nấm', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp 2 mặt đến khi nấm xém vàng thơm' },
+            { stage: '2. Phi tỏi ớt thơm góc chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo nhanh 30 giây cho dậy mùi tỏi' },
+            { stage: '3. Rim sốt tương kẹo bóng', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Lật mặt nấm giữa chừng cho thấm đều' }
+          ],
+          rescueCases: [
+            { id: 'ndgr-watery', label: 'Nấm ra nhiều nước làm loãng sốt', icon: 'droplets', cause: 'Bỏ qua bước áp chảo khô ban đầu.', fixes: ['Mở nắp tăng lên mức 6 rim thêm 2 phút cho nước rút sệt lại thành lớp sốt bóng.'], dont: 'Không đậy nắp khi đang rim nấm.' },
+            { id: 'ndgr-salty', label: 'Nấm hút sốt bị hơi mặn', icon: 'sparkles', cause: 'Rim cạn kiệt nước quá nhanh.', fixes: ['Thêm 30ml nước lọc và 1/2 muỗng cà phê đường đảo nhẹ 30 giây rồi gắp nấm ra ăn kèm cơm trắng.'], dont: 'Không thêm nước tương trực tiếp lên nấm đã rim.' },
+            { id: 'ndgr-garlic-burn', label: 'Tỏi phi bị cháy sậm khi rim', icon: 'flame', cause: 'Cho tỏi vào chảo từ lúc đang áp chảo nấm ở mức 6.', fixes: ['Gạt bỏ phần tỏi cháy trước khi đổ sốt, thêm tỏi băm mới sau khi đã hạ mức 4.'], dont: 'Không phi tỏi cùng lúc với bước áp chảo khô.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ qua ớt hiểm, chỉ thêm 2 lát ớt chuông đỏ (hoặc bỏ hẳn ớt) để giữ vị mặn ngọt dịu thơm cho bé.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(2*n)} quả ớt hiểm băm cùng 1/2 muỗng cà phê sa tế chay vào phi chung với tỏi cho vị cay nồng bùng vị.`
+                : `Cho ${formatQty(1*n)} quả ớt tươi cắt lát vào phi nhanh cùng tỏi tạo vị cay ấm dịu.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo khô nấm', title: 'Áp chảo vàng 2 mặt nấm đùi gà cho dai giòn', durationLabel: '5 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp vàng dai giòn' },
+                timers: [{ label: 'Áp chảo nấm 4p', seconds: 240 }],
+                instructions: [
+                  `Xếp ${formatQty(200*n)}g nấm đùi gà đã khía caro vào chảo chống dính ở mức 6 (chưa cho dầu), áp mỗi mặt 2 phút đến khi nấm rút nước và hơi xém cạnh vàng thơm.`,
+                  `Đẩy nấm sang một bên chảo để chuẩn bị phi thơm tỏi ớt.`
+                ],
+                warning: 'Không đổ dầu ngay từ đầu vì nấm sẽ hút hết dầu gây ngấy.'
+              },
+              {
+                id: 2, shortName: 'Phi tỏi ớt', title: 'Phi thơm tỏi băm & chỉnh độ cay', durationLabel: '3 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi tỏi dậy mùi' },
+                timers: [{ label: 'Phi tỏi 1p', seconds: 60 }],
+                instructions: [
+                  `Hạ mức 5, cho ${formatQty(1*n)} muỗng cà phê dầu ăn và tỏi băm vào phần trống chảo phi thơm 30 giây.`,
+                  `${spiceNote} Đảo đều nấm với tỏi ớt cho quyện hương.`
+                ],
+                warning: 'Giữ mức 5 để tỏi vàng thơm không bị cháy đắng.'
+              },
+              {
+                id: 3, shortName: 'Rim sốt tương', title: 'Rim sốt nước tương kẹo bóng & rắc mè rang', durationLabel: '6 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim bóng áo sốt' },
+                timers: [{ label: 'Rim nấm 5p', seconds: 300 }],
+                instructions: [
+                  `Hạ mức 4, đổ hỗn hợp ${formatQty(1.5*n)} muỗng canh nước tương, 1/2 muỗng canh dầu hào chay, 1 muỗng cà phê đường và ${formatQty(50*n)}ml nước lọc vào chảo.`,
+                  `Rim mở nắp 5 phút, lật đều 2 mặt nấm đến khi sốt sệt bóng bám quanh từng khoanh nấm. Tắt bếp, rưới 1/2 muỗng cà phê dầu mè, rắc hành lá, tiêu xay và mè rang.`
+                ],
+                warning: 'Hợp chia hộp Meal Prep ăn kèm cơm gạo lứt hoặc cơm trắng.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'ca-tim-kho-tieu-dau-hu-chay',
+          kcal: 235,
+          costVnd: 24000,
+          title: 'Cà Tím Kho Tiêu Đậu Hũ 1 Nồi Chay',
+          shortTitle: 'Cà Tím Kho Tiêu Chay',
+          category: 'vegan',
+          timeMin: 18,
+          difficulty: 'Rất dễ',
+          flavor: 'Cà tím mềm ngọt không ngấy dầu, kho tiêu đậm đà đưa cơm',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/ca-tim-kho-tieu-dau-hu-chay.webp',
+          requiredPantry: ['tofu', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Món kho chay mộc mạc chuẩn cơm nhà chỉ 24k và 18 phút: cà tím giữ nguyên sắc tím đẹp không cần chiên ngập dầu, kho sánh cùng đậu hũ chiên và tiêu đen cay thơm.',
+          onePotLogic: '<strong>Áp chảo sơ đậu hũ & cà tím với 1 muỗng cà phê dầu</strong> → <strong>Đổ sốt kho nước tương đường nâu đậy nắp om mềm 8 phút</strong> → <strong>Mở nắp kho kẹo sốt rắc tiêu đen và hành lá</strong>.',
+          goldenTip: 'Ngâm cà tím vừa cắt vào tô nước pha 1/2 muỗng cà phê muối trong 5 phút rồi vắt nhẹ trước khi nấu giúp cà tím không bị thâm đen và không hút dầu.',
+          substitutions: [
+            'Không có <strong>đậu hũ chiên sẵn</strong>: dùng đậu hũ trắng cắt khối áp chảo vàng 4 phút trước khi thả cà tím.',
+            'Muốn đậm mùi hơn: thêm 1/2 muỗng cà phê tương hột hoặc vài lát gừng sợi khi kho.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cà tím & Đậu hũ',
+              icon: 'utensils',
+              items: [
+                { id: 'ctkt_eggp', name: 'Cà tím tươi (cắt khúc 4cm, chẻ tư ngâm nước muối loãng)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 quả cà tím vừa.' },
+                { id: 'ctkt_tofu', name: 'Đậu hũ chiên sẵn (cắt khối vuông vừa ăn)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Hút nước kho tiêu đậm đà.' }
+              ]
+            },
+            {
+              group: 'Nước kho tiêu chay',
+              icon: 'flame',
+              items: [
+                { id: 'ctkt_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nền kho thơm nức.' },
+                { id: 'ctkt_sauce', name: 'Nước tương (2 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 100ml nước lọc', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Kho sánh màu cánh gián đẹp mắt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi thơm & áp sơ cà tím đậu hũ', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo nhanh 2 phút cho cà tím săn mặt' },
+            { stage: '2. Om mềm cà tím đậy nắp', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy nắp 8 phút để cà chín mềm thấm vị' },
+            { stage: '3. Kho kẹo nước rắc tiêu', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Mở nắp 3 phút cho sốt sánh kẹo' }
+          ],
+          rescueCases: [
+            { id: 'ctkt-mushy', label: 'Cà tím bị mềm nhũn nát hết miếng', icon: 'clock', cause: 'Đảo mạnh tay quá nhiều lần trong lúc kho.', fixes: ['Ngưng đảo bằng đũa, chỉ lắc nhẹ nồi cho sốt áo đều rồi múc nhẹ ra đĩa ăn kèm cơm nóng.'], dont: 'Không kho cà tím quá 15 phút.' },
+            { id: 'ctkt-dark', label: 'Cà tím bị thâm xỉn màu', icon: 'sparkles', cause: 'Cắt cà tím xong để ngoài không khí lâu không ngâm nước muối.', fixes: ['Rưới thêm 1/2 muỗng cà phê dầu ăn bóng mặt và rắc nhiều hành lá xanh cùng ớt lát đỏ để đĩa ăn tươi mắt hơn.'], dont: 'Không ngâm cà tím trong nước nóng.' },
+            { id: 'ctkt-salty', label: 'Nước kho cạn quá nên hơi mặn', icon: 'droplets', cause: 'Mở nắp kho quá lâu ở lửa vừa.', fixes: ['Thêm 40ml nước lọc nóng và 1/2 muỗng cà phê đường đun sôi lại 30 giây là nước kho dịu mượt ngay.'], dont: 'Không để nồi kho cạn khô hoàn toàn.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào sơ cà đậu', title: 'Phi hành tỏi & áp sơ cà tím cùng đậu hũ', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp săn giữ màu' },
+              timers: [{ label: 'Áp sơ 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím và tỏi băm 20 giây.`,
+                `Cho ${formatQty(180*n)}g cà tím đã vớt ráo và ${formatQty(100*n)}g đậu hũ chiên vào đảo đều 2,5 phút cho cà tím hơi săn cạnh.`
+              ],
+              warning: 'Đảo nhẹ tay để vỏ cà tím tiếp xúc đều mặt nồi.'
+            },
+            {
+              id: 2, shortName: 'Om mềm thấm vị', title: 'Đổ nước kho tương & đậy nắp om mềm cà tím', durationLabel: '9 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Om mềm thấm sốt' },
+              timers: [{ label: 'Om cà tím 8p', seconds: 480 }],
+              instructions: [
+                `Pha ${formatQty(2*n)} muỗng canh nước tương, 1/2 muỗng canh dầu hào chay, 1 muỗng cà phê đường cùng ${formatQty(100*n)}ml nước lọc rồi đổ vào nồi.`,
+                `Đun sôi rồi hạ mức 4, đậy nắp om 8 phút cho cà tím chín mềm và đậu hũ ngấm đẫm nước kho.`
+              ],
+              warning: 'Không mở nắp đảo nhiều lần trong khi om.'
+            },
+            {
+              id: 3, shortName: 'Kho kẹo & rắc tiêu', title: 'Mở nắp kho sánh nước & rắc tiêu đen hành lá', durationLabel: '5 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Kho kẹo cánh gián' },
+              timers: [{ label: 'Kho kẹo 4p', seconds: 240 }],
+              instructions: [
+                `Mở nắp, hạ mức 3 kho thêm 4 phút đến khi nước kho sánh kẹo lại khoảng 1/3 ban đầu.`,
+                `Tắt bếp, rắc 1/2 muỗng cà phê tiêu đen xay và hành lá cắt nhỏ lên mặt nồi rồi dùng nóng với cơm trắng.`
+              ],
+              warning: 'Đóng hộp bảo quản ngăn mát 3 ngày hâm lại vẫn mềm thơm.'
+            }
+          ]
+        },
+        {
+          id: 'mi-xao-gion-rau-cu-nam-chay',
+          kcal: 395,
+          costVnd: 26000,
+          title: 'Mì Xào Rau Củ Nấm Đông Cô Chay 1 Chảo',
+          shortTitle: 'Mì Xào Nấm Rau Chay',
+          category: 'vegan',
+          timeMin: 15,
+          difficulty: 'Rất dễ',
+          flavor: 'Sợi mì tơi bóng không bết, rau giòn ngọt nấm đậm đà',
+          hasSpiceControl: false,
+          image: './images/mi-xao-gion-rau-cu-nam-chay.webp',
+          requiredPantry: ['noodle', 'mushroom', 'cabbage'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Đĩa mì xào chay đủ rau nấm thơm ngon chuẩn quán chỉ 26k trong 15 phút: trụng nhanh mì chay rồi xào lửa lớn trên chính chiếc chảo đó cùng cải thìa, cà rốt và nấm đông cô.',
+          onePotLogic: '<strong>Trụng mềm mì chay 2 phút trong chảo rồi vớt ráo trộn 1/2 muỗng dầu</strong> → <strong>Xào lửa lớn nấm đông cô + cà rốt + cải thìa</strong> → <strong>Thả mì đảo quyện sốt nước tương dầu hào chay 2 phút</strong>.',
+          goldenTip: 'Trụng mì chín 80% rồi xả sơ nước nguội và trộn 1/2 muỗng cà phê dầu ăn giúp sợi mì tơi bóng, khi xào lửa lớn tuyệt đối không bị dính chảo hay nát vụn.',
+          substitutions: [
+            'Không có <strong>mì chay khô</strong>: thay bằng mì gói chay (bỏ gói súp) hoặc mì sợi tươi không trứng.',
+            'Không có <strong>cải thìa</strong>: thay bằng cải ngọt, bắp cải thái sợi hoặc giá đỗ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì chay, Nấm & Rau củ',
+              icon: 'utensils',
+              items: [
+                { id: 'mxrc_noodle', name: 'Mì chay khô (loại không trứng)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Trụng chín 80% để sợi còn độ dai.' },
+                { id: 'mxrc_mush', name: 'Nấm đông cô tươi thái lát', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt tự nhiên cho đĩa mì.' },
+                { id: 'mxrc_bok', name: 'Cải thìa (rửa sạch cắt khúc) + 40g cà rốt thái sợi', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Đủ sắc xanh cam, giòn ngọt nhiều xơ.' }
+              ]
+            },
+            {
+              group: 'Nước trụng & Sốt xào chay',
+              icon: 'flame',
+              items: [
+                { id: 'mxrc_water', name: 'Nước lọc (dùng trụng mì)', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt mì.' },
+                { id: 'mxrc_oil', name: 'Dầu ăn (1,5 muỗng cà phê) + 2 tép tỏi băm (hoặc hành boa-rô) + 1/2 muỗng cà phê dầu mè', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chống dính sợi mì và phi thơm.' },
+                { id: 'mxrc_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh dầu hào chay + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước để áo đều từng sợi mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Trụng nhanh mì chín 80%', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Trụng đúng 2 phút rồi vớt ra để ráo' },
+            { stage: '2. Xào nấm, cà rốt & cải thìa', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Lửa lớn giúp rau xanh giòn không ra nước' },
+            { stage: '3. Xóc mì quyện sốt đậm đà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Dùng đũa đảo tơi 2 phút rồi tắt bếp' }
+          ],
+          rescueCases: [
+            { id: 'mxrc-sticky', label: 'Sợi mì bị dính chùm vào nhau khi xào', icon: 'utensils', cause: 'Trụng mì quá chín hoặc quên trộn dầu ăn sau khi vớt.', fixes: ['Rưới thêm 2 muỗng canh nước lọc và 1/2 muỗng cà phê dầu mè vào chảo, dùng đũa gỡ tơi sợi mì ở mức 5.'], dont: 'Không dùng sạn dầm mạnh làm đứt nát sợi mì.' },
+            { id: 'mxrc-watery', label: 'Rau tiết nhiều nước làm nhạt đĩa mì', icon: 'droplets', cause: 'Xào rau ở mức lửa nhỏ quá lâu.', fixes: ['Tăng lên mức 8 đảo nhanh 45 giây cho nước rút bớt, nêm thêm 1/2 muỗng canh nước tương dọc mép chảo.'], dont: 'Không đậy nắp khi đang xào mì và rau.' },
+            { id: 'mxrc-bland', label: 'Sợi mì chưa thấm đều gia vị', icon: 'sparkles', cause: 'Đổ sốt từng góc thay vì pha tan trước.', fixes: ['Rưới thêm 1/2 muỗng canh dầu hào chay pha 1 muỗng nước ấm rồi đảo đều 30 giây trước khi tắt bếp.'], dont: 'Không rắc bột nêm khô trực tiếp lên mì đã xào.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Trụng mì tơi', title: 'Trụng nhanh mì chay chín 80% & trộn dầu tơi sợi', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Trụng nhanh giữ dai' },
+              timers: [{ label: 'Trụng mì 2p', seconds: 120 }],
+              instructions: [
+                `Đun sôi ${formatQty(400*n)}ml nước lọc ở mức 8, thả ${formatQty(75*n)}g mì chay vào trụng đúng 2 phút cho vừa tơi mềm (chín 80%) thì vớt ra rổ để ráo, trộn với 1/2 muỗng cà phê dầu ăn.`,
+                `Đổ bỏ nước luộc và lau khô lòng chảo bằng giấy bếp.`
+              ],
+              warning: 'Không trụng mì quá mềm kẻo khi xào dễ bị bở nát.'
+            },
+            {
+              id: 2, shortName: 'Xào nấm & rau', title: 'Xào lửa lớn nấm đông cô, cà rốt & cải thìa', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Xào giòn rau xanh' },
+              timers: [{ label: 'Xào rau nấm 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn còn lại ở mức 7, phi thơm tỏi băm (hoặc hành boa-rô) 15 giây.`,
+                `Cho ${formatQty(60*n)}g nấm đông cô và cà rốt thái sợi vào đảo 2 phút, sau đó thêm cải thìa cắt khúc vào đảo thêm 90 giây cho rau vừa chín giòn.`
+              ],
+              warning: 'Cho phần cuống cải vào trước lá 30 giây để chín đều.'
+            },
+            {
+              id: 3, shortName: 'Xóc mì quyện sốt', title: 'Thả mì xóc đều sốt tương dầu hào & hoàn thiện', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xóc đều bóng mượt' },
+              timers: [{ label: 'Xào mì 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 6, thả mì đã trụng vào chảo cùng hỗn hợp ${formatQty(1.5*n)} muỗng canh nước tương, ${formatQty(1*n)} muỗng canh dầu hào chay và 1/2 muỗng cà phê đường.`,
+                `Dùng đũa xóc đảo tơi tay 2,5–3 phút cho sợi mì săn bóng thấm đẫm sốt. Tắt bếp, rưới 1/2 muỗng cà phê dầu mè, rắc tiêu xay và thưởng thức nóng.`
+              ],
+              warning: 'Ăn kèm nước tương ớt cắt lát sẽ cực kỳ bắt vị.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-non-sot-bong-cai-chay',
+          kcal: 205,
+          costVnd: 28000,
+          title: 'Đậu Hũ Non Sốt Nấm Bông Cải Xanh Chay',
+          shortTitle: 'Đậu Hũ Non Bông Cải',
+          category: 'vegan',
+          timeMin: 12,
+          difficulty: 'Rất dễ',
+          flavor: 'Thanh mát nhẹ bụng, đậu mềm tan quyện nấm và bông cải giòn',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/dau-hu-non-sot-bong-cai-chay.webp',
+          requiredPantry: ['tofu', 'broccoli', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món thuần chay Low-Carb siêu nhẹ bụng (chỉ 205 kcal, 16g carb) hoàn tất trong 12 phút: hấp nhanh bông cải xanh mướt rồi om cùng nấm đông cô và đậu hũ non trong sốt nấm sánh thanh.',
+          onePotLogic: '<strong>Hấp nhanh bông cải xanh với 3 muỗng nước trong chảo 2 phút</strong> → <strong>Xào thơm nấm đông cô với nước tương chay</strong> → <strong>Thả đậu hũ non và nước bột năng om sánh 3 phút</strong>.',
+          goldenTip: 'Xếp đậu hũ non vào sau cùng khi sốt nấm đã sôi và chỉ dùng muỗng múc sốt rưới lên mặt đậu giúp từng khối đậu trắng mịn nguyên vẹn như ngoài nhà hàng.',
+          substitutions: [
+            'Không có <strong>bông cải xanh</strong>: thay bằng cải thìa chẻ đôi hoặc măng tây cắt khúc.',
+            'Không có <strong>đậu hũ non</strong>: thay bằng đậu hũ trắng mềm cắt miếng dày 1,5cm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ, Bông cải & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'dhbc_tofu', name: 'Đậu hũ non (loại hộp 300g, cắt khối vuông nhẹ tay)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Dùng 1/2 hộp cho 1 khẩu phần.' },
+                { id: 'dhbc_broc', name: 'Bông cải xanh tách nhánh vừa ăn', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ và vitamin C.' },
+                { id: 'dhbc_mush', name: 'Nấm đông cô tươi thái lát', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt thanh tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Sốt nấm sánh thanh',
+              icon: 'flame',
+              items: [
+                { id: 'dhbc_arom', name: 'Gừng thái sợi (5g) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 10g hành lá', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Gừng giúp món chay ấm bụng hơn.' },
+                { id: 'dhbc_sauce', name: 'Dầu hào chay (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Quảng Đông.' },
+                { id: 'dhbc_water', name: 'Nước lọc (dùng hấp bông cải và hòa 1 muỗng cà phê bột năng)', baseQty: 130, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo lớp sốt trong sánh mượt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Hấp nhanh bông cải xanh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp 2 phút rồi vớt ra giữ màu xanh' },
+            { stage: '2. Xào nấm & nấu nền sốt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào thơm gừng nấm trước khi đổ nước' },
+            { stage: '3. Om đậu hũ non & tạo sánh', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ lắc nhẹ chảo để đậu không vỡ' }
+          ],
+          rescueCases: [
+            { id: 'dhbc-watery', label: 'Đậu hũ non tiết nước làm loãng sốt', icon: 'droplets', cause: 'Chưa chắt ráo nước trong hộp đậu hũ non.', fixes: ['Hòa thêm 1/2 muỗng cà phê bột năng với 1 muỗng nước lạnh rưới vòng mép chảo, đun nhẹ 30 giây cho sốt sánh lại.'], dont: 'Không khuấy mạnh tay làm vỡ đậu.' },
+            { id: 'dhbc-hard-broc', label: 'Bông cải còn hơi cứng sượng', icon: 'clock', cause: 'Nhánh bông cải tách quá to.', fixes: ['Đậy nắp chảo thêm 90 giây ở mức 4 trước khi thả đậu hũ non vào.'], dont: 'Không đun lửa lớn làm bông cải ngả màu vàng úa.' },
+            { id: 'dhbc-bland', label: 'Đậu hũ bên trong hơi nhạt', icon: 'sparkles', cause: 'Đậu hũ non có vị thanh tự nhiên.', fixes: ['Múc sốt nấm rưới đều lên mặt đậu và dọn kèm chén nước tương ớt cắt lát chấm nhẹ.'], dont: 'Không ướp muối trực tiếp lên đậu hũ non vì sẽ làm đậu ra nước.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Hấp bông cải', title: 'Hấp xanh giòn bông cải ngay trong chảo', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Hấp giữ xanh giòn' },
+              timers: [{ label: 'Hấp bông cải 2p', seconds: 120 }],
+              instructions: [
+                `Cho ${formatQty(120*n)}g bông cải xanh và 40ml (trong tổng ${formatQty(130*n)}ml) nước lọc vào chảo ở mức 6, đậy nắp hấp đúng 2 phút rồi vớt bông cải ra đĩa.`
+              ],
+              warning: 'Giữ lại phần nước hấp ngọt rau trong chảo (nếu còn ít) để nấu sốt.'
+            },
+            {
+              id: 2, shortName: 'Xào nấm & nấu sốt', title: 'Phi gừng xào nấm đông cô & nấu nước sốt chay', durationLabel: '5 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Sốt nấm ngọt thanh' },
+              timers: [{ label: 'Xào nấm 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 5, cho ${formatQty(1*n)} muỗng cà phê dầu ăn và gừng thái sợi vào phi thơm 15 giây, sau đó thả ${formatQty(60*n)}g nấm đông cô vào đảo 2 phút.`,
+                `Đổ phần nước lọc còn lại (chừa 2 muỗng canh để hòa bột năng), ${formatQty(1*n)} muỗng canh dầu hào chay, 1/2 muỗng canh nước tương và 1/2 muỗng cà phê hạt nêm chay vào đun sôi nhẹ.`
+              ],
+              warning: 'Nếm thử nền sốt trước khi thả đậu hũ non.'
+            },
+            {
+              id: 3, shortName: 'Om đậu & tạo sánh', title: 'Thả đậu hũ non, bông cải & rưới bột năng sánh mượt', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sánh thanh mềm mịn' },
+              timers: [{ label: 'Om đậu 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 3, xếp nhẹ ${formatQty(150*n)}g đậu hũ non và bông cải xanh vào chảo om 2 phút, dùng muỗng rưới nước sốt lên mặt đậu.`,
+                `Rót hỗn hợp 1 muỗng cà phê bột năng hòa nước vào mép chảo, lắc tròn nhẹ 1 phút cho sốt sánh bóng. Tắt bếp, rưới 1/2 muỗng cà phê dầu mè, rắc hành lá và tiêu xay.`
+              ],
+              warning: 'Ăn nóng riêng kiểu Low-Carb hoặc chan cơm trắng đều rất thanh mát.'
+            }
+          ]
+        },
+        {
+          id: 'bi-do-kho-dau-phong-chay',
+          kcal: 335,
+          costVnd: 24000,
+          title: 'Bí Đỏ Kho Đậu Phộng Nước Dừa Chay',
+          shortTitle: 'Bí Đỏ Kho Đậu Phộng',
+          category: 'vegan',
+          timeMin: 22,
+          difficulty: 'Rất dễ',
+          flavor: 'Bí đỏ dẻo ngọt, đậu phộng bùi béo thơm cốt dừa',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/bi-do-kho-dau-phong-chay.webp',
+          requiredPantry: ['pumpkin', 'milk'],
+          optionalPantry: [],
+          heroDesc: 'Món kho chay miền Nam béo bùi ấm bụng chỉ 24k và 22 phút: bí đỏ dẻo bùi kết hợp đậu phộng tươi (lạc) hầm mềm trong nước cốt dừa và nước tương, cực hợp cả gia đình và trẻ nhỏ.',
+          onePotLogic: '<strong>Xào sơ bí đỏ & đậu phộng luộc với hành tím và nước tương</strong> → <strong>Đổ nước lọc + nước cốt dừa kho nhỏ lửa 14 phút</strong> → <strong>Mở nắp kho sánh béo rồi rắc hành lá và tiêu</strong>.',
+          goldenTip: 'Dùng đậu phộng đã luộc mềm sẵn (hoặc ngâm nước nóng 30 phút) giúp rút ngắn thời gian kho xuống đúng 15 phút mà hạt đậu vẫn bùi tan cùng lúc với bí đỏ.',
+          substitutions: [
+            'Không có <strong>đậu phộng luộc sẵn</strong>: thay bằng hạt sen tươi hoặc đậu gà đóng hộp đã chín.',
+            'Muốn giảm béo: thay nước cốt dừa bằng nước dừa tươi để món có vị ngọt thanh nhẹ hơn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bí đỏ & Đậu phộng',
+              icon: 'utensils',
+              items: [
+                { id: 'bdkd_pump', name: 'Bí đỏ hồ lô (gọt vỏ cắt khối vuông dày 3cm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Cắt miếng dày để kho mềm dẻo không nát.' },
+                { id: 'bdkd_pean', name: 'Đậu phộng tươi đã luộc mềm (hoặc lạc bóc vỏ ngâm mềm)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tăng đạm thực vật và vị bùi béo.' }
+              ]
+            },
+            {
+              group: 'Nước cốt dừa & Gia vị kho',
+              icon: 'flame',
+              items: [
+                { id: 'bdkd_coco', name: 'Nước cốt dừa đóng hộp (loại nguyên chất)', baseQty: 70, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm đặc trưng miền Nam.' },
+                { id: 'bdkd_water', name: 'Nước lọc (hoặc nước dừa tươi)', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp bí chín mềm trước khi rút sốt.' },
+                { id: 'bdkd_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô) + 15g hành lá + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy mùi nồi kho.' },
+                { id: 'bdkd_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm mặn ngọt dịu hài hòa.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thấm bí đỏ & đậu phộng', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều 2 phút cho bí áo gia vị' },
+            { stage: '2. Kho mềm bí đỏ đậy nắp', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Sôi liu riu 12 phút để bí chín dẻo' },
+            { stage: '3. Rót cốt dừa kho sánh béo', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ 4 phút để cốt dừa không tách dầu' }
+          ],
+          rescueCases: [
+            { id: 'bdkd-mushy', label: 'Bí đỏ chín quá mềm bắt đầu nát thành bột', icon: 'clock', cause: 'Cắt miếng bí quá mỏng hoặc khuấy đảo mạnh tay.', fixes: ['Tắt bếp sớm ngay khi xiên đũa qua bí thấy mềm, phần bí tan nhẹ vào nước cốt dừa sẽ tạo sốt sệt cực béo ngon để chan cơm.'], dont: 'Không khuấy mạnh khi bí đã chín mềm.' },
+            { id: 'bdkd-split', label: 'Nước cốt dừa bị tách dầu nổi váng', icon: 'flame', cause: 'Cho nước cốt dừa từ đầu và đun sôi mạnh quá lâu.', fixes: ['Hạ mức 2, thêm 2 muỗng canh nước lọc khuấy nhẹ vòng tròn cho nước sốt mượt lại.'], dont: 'Không bật mức trên 4 sau khi đã rót nước cốt dừa.' },
+            { id: 'bdkd-hard-peanut', label: 'Đậu phộng vẫn hơi sượng cứng', icon: 'alert-triangle', cause: 'Dùng đậu phộng khô chưa luộc sơ trước.', fixes: ['Gắp riêng bí đỏ ra đĩa trước, thêm 60ml nước lọc đậy nắp ninh đậu phộng thêm 8 phút rồi mới trộn bí lại.'], dont: 'Không ninh chung tiếp kẻo bí đỏ nát nhừ.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thấm bí đậu', title: 'Phi hành & xào thấm bí đỏ cùng đậu phộng', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào thấm gia vị' },
+              timers: [{ label: 'Xào bí 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm hành tím (hoặc hành boa-rô) 20 giây.`,
+                `Cho ${formatQty(180*n)}g bí đỏ cắt khối và ${formatQty(45*n)}g đậu phộng luộc vào đảo nhẹ 2,5 phút cùng 1/2 muỗng canh nước tương cho bí săn mặt.`
+              ],
+              warning: 'Đảo nhẹ tay để các góc bí đỏ không bị dập.'
+            },
+            {
+              id: 2, shortName: 'Kho mềm bí đỏ', title: 'Đổ nước lọc kho mềm bí đỏ & đậu phộng', durationLabel: '12 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Kho chín dẻo' },
+              timers: [{ label: 'Kho bí 12p', seconds: 720 }],
+              instructions: [
+                `Đổ ${formatQty(120*n)}ml nước lọc, ${formatQty(1*n)} muỗng canh nước tương còn lại, 1 muỗng cà phê đường và 1/2 muỗng cà phê hạt nêm chay vào nồi đun sôi.`,
+                `Hạ mức 4 đậy nắp kho 12 phút đến khi xiên đũa qua miếng bí thấy mềm dẻo.`
+              ],
+              warning: 'Lắc nhẹ nồi ở phút thứ 6 để bí thấm đều không dính đáy.'
+            },
+            {
+              id: 3, shortName: 'Kho cốt dừa sánh', title: 'Rót nước cốt dừa kho sánh béo & hoàn thiện', durationLabel: '6 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sánh béo cốt dừa' },
+              timers: [{ label: 'Kho cốt dừa 4p', seconds: 240 }],
+              instructions: [
+                `Mở nắp, hạ mức 3 rồi rót ${formatQty(70*n)}ml nước cốt dừa vào nồi kho liu riu thêm 4 phút cho nước kho sánh béo thơm lừng.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu xay lên trên rồi thưởng thức nóng cùng cơm trắng.`
+              ],
+              warning: 'Cho nước cốt dừa ở bước cuối giúp giữ trọn mùi thơm và độ sánh mượt.'
+            }
+          ]
+        },
+        {
+          id: 'chao-nam-bao-ngu-dau-xanh-chay',
+          kcal: 325,
+          costVnd: 22000,
+          title: 'Cháo Nấm Bào Ngư Đậu Xanh Chay 1 Nồi',
+          shortTitle: 'Cháo Nấm Đậu Xanh',
+          category: 'vegan',
+          timeMin: 20,
+          difficulty: 'Rất dễ',
+          flavor: 'Sánh bùi đậu xanh, ngọt thơm nấm bào ngư ấm bụng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/chao-nam-bao-ngu-dau-xanh-chay.webp',
+          requiredPantry: ['rice', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Tô cháo chay thanh mát, mềm dịu dễ tiêu chỉ 22k và 20 phút: ninh nhanh đậu xanh cà vỏ cùng cơm nguội trong 1 nồi, xào thơm nấm bào ngư với gừng sợi bày lên mặt.',
+          onePotLogic: '<strong>Xào thơm nấm bào ngư + gừng + nước tương rồi múc riêng 1/2 làm topping</strong> → <strong>Đổ đậu xanh cà vỏ + cơm nguội + nước nấu bung 14 phút</strong> → <strong>Trộn đều nêm thanh nhẹ, rắc hành ngò tiêu</strong>.',
+          goldenTip: 'Xào nấm bào ngư cháy cạnh nhẹ với chút nước tương ngay trong nồi nấu cháo trước khi đổ nước giúp nồi cháo chay có vị ngọt sâu như ninh xương rau củ.',
+          substitutions: [
+            'Không có <strong>nấm bào ngư</strong>: thay bằng nấm rơm, nấm đùi gà xé sợi hoặc nấm đông cô tươi.',
+            'Không có <strong>cơm nguội</strong>: dùng 55g gạo tẻ vo sạch rang sơ 2 phút cho thơm rồi nấu thêm 6 phút.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm, Đậu xanh & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'cnbn_rice', name: 'Cơm nguội (hoặc cơm trắng nấu sẵn)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Giúp cháo sánh bung nhanh trong 14 phút.' },
+                { id: 'cnbn_mung', name: 'Đậu xanh cà vỏ (vo sạch, ngâm nước ấm 10 phút)', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Bổ sung đạm thực vật và vị bùi thơm.' },
+                { id: 'cnbn_mush', name: 'Nấm bào ngư tươi (rửa sạch xé sợi vừa ăn)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt, tạo nước dùng umami.' }
+              ]
+            },
+            {
+              group: 'Nước nấu & Gia vị chay',
+              icon: 'flame',
+              items: [
+                { id: 'cnbn_water', name: 'Nước lọc', baseQty: 520, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ độ sánh mượt cho cả gạo và đậu xanh.' },
+                { id: 'cnbn_arom', name: 'Gừng tươi thái sợi (8g) + 15g hành lá ngò rí cắt nhỏ + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Ấm bụng và dậy hương.' },
+                { id: 'cnbn_season', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ thanh mát.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm nấm bào ngư gừng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào ráo nước cho nấm hơi xém vàng thơm' },
+            { stage: '2. Ninh bung đậu xanh & cơm nguội', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Mở hé nắp và khuấy đáy mỗi 3 phút' },
+            { stage: '3. Hoàn thiện dầu mè & hành ngò', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Bày nấm xào và gừng sợi lên mặt cháo nóng' }
+          ],
+          rescueCases: [
+            { id: 'cnbn-thick', label: 'Cháo đậu xanh đặc nhanh khi nguội', icon: 'droplets', cause: 'Đậu xanh nở bung hút nhiều nước.', fixes: ['Rót thêm 80–100ml nước sôi vào nồi khuấy đều ở mức 3 khoảng 1 phút là sánh mịn lại ngay.'], dont: 'Không châm nước lạnh làm cháo bị tách nước.' },
+            { id: 'cnbn-boil-over', label: 'Bọt đậu xanh sôi trào ra bếp từ', icon: 'flame', cause: 'Đậy nắp kín ở mức nhiệt cao.', fixes: ['Hạ ngay xuống mức 4, hớt sạch lớp bọt đầu và luôn mở hé nắp trong suốt quá trình ninh.'], dont: 'Không đậy nắp kín khi ninh cháo đậu xanh.' },
+            { id: 'cnbn-bland', label: 'Cháo có vị hơi nhạt', icon: 'sparkles', cause: 'Đậu xanh nhiều tinh bột làm dịu vị mặn.', fixes: ['Nêm thêm 1/2 muỗng canh nước tương, 1/2 muỗng cà phê dầu mè và tiêu xay khi múc ra tô.'], dont: 'Không cho quá nhiều muối làm mất vị ngọt thanh của nấm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào nấm thơm', title: 'Xào săn thơm nấm bào ngư với gừng & nước tương', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào nấm đậm vị' },
+              timers: [{ label: 'Xào nấm 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, cho nửa lượng gừng thái sợi và ${formatQty(90*n)}g nấm bào ngư vào đảo 3 phút cùng 1/2 muỗng canh nước tương cho nấm săn thơm.`,
+                `Gắp riêng 2/3 phần nấm đẹp ra chén để bày lên mặt tô, giữ lại 1/3 trong nồi nấu ngọt nước.`
+              ],
+              warning: 'Vắt nhẹ nấm bào ngư sau khi rửa để nấm xào nhanh xém thơm.'
+            },
+            {
+              id: 2, shortName: 'Ninh cháo đậu xanh', title: 'Nấu bung đậu xanh cà vỏ & cơm nguội sánh mịn', durationLabel: '14 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Ninh sánh bùi' },
+              timers: [{ label: 'Ninh cháo 13p', seconds: 780 }],
+              instructions: [
+                `Cho ${formatQty(30*n)}g đậu xanh cà vỏ, ${formatQty(130*n)}g cơm nguội và ${formatQty(520*n)}ml nước lọc vào nồi, bật mức 7 cho sôi bùng và hớt bọt.`,
+                `Hạ mức 4, mở hé nắp nấu 13 phút (khuấy sát đáy mỗi 3 phút) đến khi đậu xanh và hạt cơm nở bung sánh mịn. Nêm 1/2 muỗng canh nước tương còn lại và ${formatQty(1*n)} muỗng cà phê hạt nêm chay.`
+              ],
+              warning: 'Dùng lưng muôi miết nhẹ đậu và cơm vào thành nồi giúp cháo nhanh sánh hơn.'
+            },
+            {
+              id: 3, shortName: 'Hoàn thiện tô cháo', title: 'Bày nấm xào, rưới dầu mè & rắc gừng hành', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Dậy hương dầu mè' },
+              timers: [{ label: 'Ủ thơm 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp, rưới 1/2 muỗng cà phê dầu mè vào nồi khuấy đều.`,
+                `Múc cháo ra tô, xếp phần nấm bào ngư đã xào, gừng sợi còn lại, hành lá ngò rí và tiêu xay lên trên rồi dùng nóng.`
+              ],
+              warning: 'Rất thích hợp cho bữa sáng nhẹ bụng hoặc tối thanh đạm.'
+            }
+          ]
+        },
+        {
+          id: 'bun-gao-lut-xao-cai-thao-chay',
+          kcal: 340,
+          costVnd: 26000,
+          title: 'Bún Gạo Lứt Xào Cải Thảo Nấm Kim Châm',
+          shortTitle: 'Bún Gạo Lứt Xào Chay',
+          category: 'vegan',
+          timeMin: 15,
+          difficulty: 'Rất dễ',
+          flavor: 'Sợi bún lứt dai bùi, giòn ngọt cải thảo nấm kim châm',
+          hasSpiceControl: false,
+          image: './images/bun-gao-lut-xao-cai-thao-chay.webp',
+          requiredPantry: ['noodle', 'cabbage', 'mushroom'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Món chay chuẩn Eat Clean chỉ 340 kcal và 26k trong 15 phút: sợi bún gạo lứt giàu chất xơ xào tơi không dính chảo cùng cải thảo, cà rốt và nấm kim châm giòn sần sật.',
+          onePotLogic: '<strong>Luộc mềm bún gạo lứt 4 phút trong chảo rồi vớt xả nước lạnh</strong> → <strong>Xào lửa lớn cải thảo, cà rốt & nấm kim châm</strong> → <strong>Thả bún xóc nhanh với sốt nước tương dầu mè 2 phút</strong>.',
+          goldenTip: 'Xả bún gạo lứt qua nước lạnh ngay sau khi luộc rồi để thật ráo giúp loại bỏ nhựa gạo, sợi bún khi xào săn dai và tơi rời từng sợi.',
+          substitutions: [
+            'Không có <strong>bún gạo lứt khô</strong>: thay bằng phở gạo lứt khô hoặc miến dong.',
+            'Không có <strong>nấm kim châm</strong>: thay bằng nấm đùi gà thái sợi hoặc nấm bào ngư xé nhỏ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bún gạo lứt, Cải thảo & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'bglx_bun', name: 'Bún gạo lứt khô', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ số đường huyết thấp, no lâu.' },
+                { id: 'bglx_cab', name: 'Cải thảo (thái sợi vừa ăn) + 35g cà rốt thái sợi', baseQty: 135, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cuống trắng và lá cải thảo.' },
+                { id: 'bglx_mush', name: 'Nấm kim châm (cắt gốc, tách nhánh nhỏ)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt tự nhiên, chín rất nhanh.' }
+              ]
+            },
+            {
+              group: 'Nước luộc & Sốt xào thanh nhẹ',
+              icon: 'flame',
+              items: [
+                { id: 'bglx_water', name: 'Nước lọc (dùng luộc bún)', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt bún.' },
+                { id: 'bglx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu mè + 15g hành lá + 1/2 muỗng cà phê mè rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu chuẩn Eat Clean.' },
+                { id: 'bglx_sauce', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước khi rưới lên bún.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Luộc mềm bún gạo lứt', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Luộc 4 phút rồi xả nước lạnh ngay' },
+            { stage: '2. Xào giòn cải thảo & nấm', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Xào lửa lớn cho rau giòn không ra nước' },
+            { stage: '3. Xóc bún quyện sốt dầu mè', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo nhẹ tay 2 phút cho sợi bún bóng tơi' }
+          ],
+          rescueCases: [
+            { id: 'bglx-clump', label: 'Bún gạo lứt dính bết thành khối', icon: 'utensils', cause: 'Bỏ qua bước xả nước lạnh sau khi luộc.', fixes: ['Rưới 2 muỗng canh nước ấm pha 1/2 muỗng cà phê dầu mè lên bún, dùng 2 đôi đũa gỡ tơi ở mức 5.'], dont: 'Không luộc bún gạo lứt quá 6 phút.' },
+            { id: 'bglx-soggy', label: 'Cải thảo ra nhiều nước dưới đáy chảo', icon: 'droplets', cause: 'Xào cải thảo ở mức nhiệt thấp dưới 6.', fixes: ['Tăng lên mức 8 đảo nhanh tay 45 giây cho nước bay hơi bớt rồi trút ra đĩa ngay.'], dont: 'Không đậy nắp khi đang xào bún và cải thảo.' },
+            { id: 'bglx-hard', label: 'Sợi bún còn hơi cứng lõi', icon: 'clock', cause: 'Bún gạo lứt sợi dày chưa ngấm đủ nước lúc luộc.', fixes: ['Rưới thêm 30ml nước lọc vào chảo lúc xào, đậy nắp đúng 45 giây ở mức 4 cho hơi nước làm mềm sợi bún.'], dont: 'Không đổ quá nhiều nước làm nhão rau.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Luộc & xả bún', title: 'Luộc mềm bún gạo lứt & xả nước lạnh cho tơi', durationLabel: '5 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Luộc dai bùi' },
+              timers: [{ label: 'Luộc bún 4p', seconds: 240 }],
+              instructions: [
+                `Đun sôi ${formatQty(450*n)}ml nước lọc ở mức 8, thả ${formatQty(70*n)}g bún gạo lứt vào luộc 4 phút đến khi sợi vừa mềm dai thì vớt ra xả ngay dưới nước lạnh để ráo.`,
+                `Đổ bỏ nước luộc và lau khô chảo bằng giấy bếp.`
+              ],
+              warning: 'Xả nước lạnh là bí quyết giúp bún gạo lứt không bị bết dính.'
+            },
+            {
+              id: 2, shortName: 'Xào cải thảo & nấm', title: 'Xào lửa lớn cải thảo, cà rốt & nấm kim châm', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Xào giòn ít dầu' },
+              timers: [{ label: 'Xào rau nấm 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 7, cho phần cuống trắng cải thảo và cà rốt sợi vào đảo 2 phút.`,
+                `Thêm phần lá cải thảo và ${formatQty(80*n)}g nấm kim châm vào đảo nhanh tay 90 giây cho vừa chín giòn.`
+              ],
+              warning: 'Nấm kim châm chín rất nhanh, chỉ đảo 90 giây để giữ độ giòn.'
+            },
+            {
+              id: 3, shortName: 'Xóc bún & dầu mè', title: 'Thả bún gạo lứt xóc sốt tương & rắc mè rang', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xóc tơi thấm vị' },
+              timers: [{ label: 'Xóc bún 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 6, cho bún gạo lứt đã ráo vào chảo cùng hỗn hợp ${formatQty(1.5*n)} muỗng canh nước tương, 1/2 muỗng canh dầu hào chay và 1/2 muỗng cà phê đường.`,
+                `Dùng đũa xóc tơi đều tay 2,5 phút cho bún thấm sốt. Tắt bếp, rưới 1/2 muỗng cà phê dầu mè, rắc hành lá, tiêu xay và mè rang lên trên.`
+              ],
+              warning: 'Món ăn nhẹ bụng, không dầu mỡ, rất hợp cho bữa tối Eat Clean.'
+            }
+          ]
+        },
+        {
+          id: 'uc-ga-hap-gung-cai-thao',
+          kcal: 225,
+          costVnd: 32000,
+          title: 'Ức Gà Hấp Gừng Cải Thảo 1 Nồi Thanh Ngọt',
+          shortTitle: 'Ức Gà Hấp Cải Thảo',
+          category: 'eatclean',
+          timeMin: 16,
+          difficulty: 'Rất dễ',
+          flavor: 'Ức gà mềm mọng ngọt thanh, thơm ấm mùi gừng hành',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/uc-ga-hap-gung-cai-thao.webp',
+          requiredPantry: ['chicken', 'cabbage'],
+          optionalPantry: [],
+          heroDesc: 'Bữa tối Eat Clean siêu ít calo (225 kcal, 38g protein, chỉ 4g chất béo) không cần một giọt dầu chiên: lót cải thảo dưới đáy nồi hấp-om ức gà gừng hành cực mềm mọng và dễ tiêu.',
+          onePotLogic: '<strong>Lót lá cải thảo kín đáy nồi chống dính & tạo nước ngọt</strong> → <strong>Xếp ức gà thái lát + gừng sợi + nước tương lên trên</strong> → <strong>Đậy nắp hấp-om mức 4 đúng 10 phút</strong>.',
+          goldenTip: 'Lót cải thảo dưới đáy nồi tạo thành lớp đệm hơi nước tự nhiên giúp ức gà chín mềm mọng bằng hơi, đồng thời lá cải hút trọn nước ngọt thịt gà cực kỳ ngon miệng.',
+          substitutions: [
+            'Không có <strong>cải thảo</strong>: thay bằng bắp cải xanh cắt miếng lớn hoặc bí ngồi thái khoanh dày lót đáy nồi.',
+            'Không ăn <strong>ức gà</strong>: thay bằng 160g phi lê cá basa hoặc thịt thăn heo thái mỏng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Ức gà & Cải thảo',
+              icon: 'utensils',
+              items: [
+                { id: 'ughc_chicken', name: 'Ức gà phi lê (thái lát xéo dày 1cm)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Thái lát mỏng đều giúp chín nhanh và thấm vị.' },
+                { id: 'ughc_cab', name: 'Cải thảo tươi (rửa sạch cắt khúc lớn 5cm)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Lót đáy nồi tạo nước ngọt tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Gừng hành & Gia vị thanh đạm',
+              icon: 'flame',
+              items: [
+                { id: 'ughc_arom', name: 'Gừng tươi thái sợi mỏng (12g) + 20g hành lá cắt khúc + 1/2 muỗng cà phê dầu mè', baseQty: 32, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi gà và tạo mùi thơm ấm bụng.' },
+                { id: 'ughc_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 80ml nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ướp nhanh ức gà và tạo nước hấp thanh ngọt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi tạo hơi nhanh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp 2 phút cho nồi bốc hơi sôi đều' },
+            { stage: '2. Hấp-om chín mọng ức gà', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Giữ nắp kín 9 phút để ức gà mềm mọng' },
+            { stage: '3. Ủ hành lá & rưới dầu mè', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Ủ tắt bếp 2 phút giữ trọn độ mọng nước' }
+          ],
+          rescueCases: [
+            { id: 'ughc-dry', label: 'Ức gà bị hơi khô do hấp quá giờ', icon: 'clock', cause: 'Hấp ở mức lửa cao quá 14 phút.', fixes: ['Múc phần nước súp cải thảo nóng dưới đáy nồi chan đẫm lên mặt gà và rưới thêm 1/2 muỗng cà phê dầu mè để thịt mềm lại ngay.'], dont: 'Không để bếp ở mức 7–9 trong lúc hấp.' },
+            { id: 'ughc-raw', label: 'Miếng gà dày ở giữa vẫn hơi hồng', icon: 'alert-triangle', cause: 'Thái lát ức gà quá dày trên 2cm.', fixes: ['Đậy nắp bật mức 4 hấp thêm đúng 3 phút đến khi xiên đũa thấy nước tiết ra trong suốt.'], dont: 'Không ăn ức gà khi lõi còn hồng.' },
+            { id: 'ughc-bland', label: 'Cải thảo phía dưới hơi nhạt', icon: 'sparkles', cause: 'Cải thảo tiết nhiều nước ngọt làm loãng gia vị.', fixes: ['Chấm nhẹ gà và cải thảo với nước tương gừng ớt cắt lát — vừa đậm vị vừa kiểm soát lượng muối.'], dont: 'Không rắc nhiều muối vào nồi làm mất vị ngọt thanh của cải thảo.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Ướp gà & xếp nồi', title: 'Ướp nhanh ức gà & xếp lớp trên nền cải thảo', durationLabel: '4 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Xếp lớp 1 nồi' },
+              timers: [{ label: 'Xếp nồi 2p', seconds: 120 }],
+              instructions: [
+                `Trộn nhanh ${formatQty(160*n)}g ức gà thái lát với ${formatQty(1*n)} muỗng canh nước tương, 1/2 muỗng canh dầu hào, 1/2 muỗng cà phê hạt nêm, tiêu xay và nửa lượng gừng sợi.`,
+                `Lót toàn bộ ${formatQty(160*n)}g cải thảo cắt khúc xuống đáy nồi (phần cuống trắng ở dưới, lá ở trên), xếp đều ức gà lên mặt cải thảo, rải phần gừng sợi còn lại và rót ${formatQty(80*n)}ml nước lọc vào mép nồi.`
+              ],
+              warning: 'Xếp các lát gà dàn mỏng 1 lớp để chín đều cùng lúc.'
+            },
+            {
+              id: 2, shortName: 'Hấp-om ức gà', title: 'Đun sôi tạo hơi & hấp chín mọng ức gà', durationLabel: '10 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Hấp mọng không dầu' },
+              timers: [{ label: 'Hấp ức gà 9p', seconds: 540 }],
+              instructions: [
+                `Đậy nắp kín, bật mức 6 khoảng 2 phút cho nồi sôi bốc hơi mạnh rồi hạ ngay xuống mức 4.`,
+                `Giữ nắp kín hấp-om đúng 8–9 phút cho ức gà chín mềm mọng và cải thảo chín ngọt nước.`
+              ],
+              warning: 'Không mở nắp giữa chừng để giữ kín hơi nóng.'
+            },
+            {
+              id: 3, shortName: 'Rưới dầu mè & ủ', title: 'Thả hành lá, rưới dầu mè & ủ 2 phút trước khi ăn', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Ủ thơm dầu mè' },
+              timers: [{ label: 'Ủ hành 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp, mở nắp rải hành lá cắt khúc và rưới 1/2 muỗng cà phê dầu mè lên mặt gà, đậy nắp ủ thêm 1 phút cho hành chín xanh thơm.`,
+                `Dùng nóng ngay trong nồi cùng phần nước cải thảo ngọt thanh.`
+              ],
+              warning: 'Món cực nhẹ bụng, hợp cho cả người đang siết cân lẫn trẻ nhỏ.'
+            }
+          ]
+        },
+        {
+          id: 'tom-ap-chao-mang-tay-chanh',
+          kcal: 215,
+          costVnd: 48000,
+          title: 'Tôm Áp Chảo Măng Tây Tỏi Chanh Ít Dầu',
+          shortTitle: 'Tôm Măng Tây Tỏi Chanh',
+          category: 'eatclean',
+          timeMin: 12,
+          difficulty: 'Rất dễ',
+          flavor: 'Tôm săn giòn ngọt, măng tây thanh mát dậy hương tỏi chanh',
+          hasSpiceControl: false,
+          image: './images/tom-ap-chao-mang-tay-chanh.webp',
+          requiredPantry: ['shrimp', 'broccoli'],
+          optionalPantry: [],
+          heroDesc: 'Bữa Eat Clean Low-Carb chuẩn nhà hàng (215 kcal, 28g protein, chỉ 8g carb) hoàn tất đúng 12 phút trong 1 chảo: áp chảo nhanh măng tây xanh giòn cùng tôm tươi phi tỏi và nước cốt chanh thơm mát.',
+          onePotLogic: '<strong>Áp chảo măng tây với 1 muỗng dầu ô liu và 2 muỗng nước trong 3 phút</strong> → <strong>Đẩy măng tây sang mép, áp chảo tôm tươi phi tỏi 3 phút</strong> → <strong>Tắt bếp vắt nước cốt chanh tươi và rắc tiêu đen</strong>.',
+          goldenTip: 'Chỉ vắt nước cốt chanh vào chảo sau khi đã tắt bếp giúp giữ trọn hương thơm tươi mát của tinh dầu chanh và không làm măng tây bị xỉn màu xanh.',
+          substitutions: [
+            'Không có <strong>măng tây xanh</strong>: thay bằng đậu cô ve tước xơ hoặc bông cải xanh tách nhánh nhỏ.',
+            'Không có <strong>dầu ô liu</strong>: thay bằng 1 muỗng cà phê dầu ăn thường hoặc dầu gạo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Tôm tươi & Măng tây',
+              icon: 'utensils',
+              items: [
+                { id: 'tamt_shrimp', name: 'Tôm tươi bóc vỏ (chừa đuôi, rút chỉ lưng, thấm khô)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo xém cạnh thơm.' },
+                { id: 'tamt_asp', name: 'Măng tây xanh (bẻ bỏ phần gốc già, cắt khúc 5cm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, giòn ngọt tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Tỏi, Chanh & Gia vị Eat Clean',
+              icon: 'flame',
+              items: [
+                { id: 'tamt_arom', name: 'Tỏi băm (3 tép) + 1/2 quả chanh tươi (vắt lấy 1 muỗng canh nước cốt) + 1,5 muỗng cà phê dầu ô liu', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm Địa Trung Hải thanh nhẹ.' },
+                { id: 'tamt_season', name: 'Muối (1/2 muỗng cà phê) + 1/2 muỗng cà phê tiêu đen xay + 30ml nước lọc', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít gia vị công nghiệp, giữ trọn vị ngọt hải sản.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo xanh giòn măng tây', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Rưới 2 muỗng nước giúp măng chín đều không cháy' },
+            { stage: '2. Áp chảo săn tôm & phi tỏi', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Áp mỗi mặt tôm 90 giây cho cong hồng đẹp' },
+            { stage: '3. Tắt bếp rưới nước cốt chanh', intensity: 0, color: '#16A34A', level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', tip: 'Giữ măng tây xanh mướt và dậy hương chanh' }
+          ],
+          rescueCases: [
+            { id: 'tamt-woody', label: 'Phần gốc măng tây còn xơ dai', icon: 'alert-triangle', cause: 'Chưa bẻ bỏ đủ đoạn gốc già.', fixes: ['Dùng dao gọt bỏ lớp vỏ xanh cứng bên ngoài đoạn gốc trước khi cắt khúc, hoặc tách riêng phần gốc xào trước 2 phút.'], dont: 'Không xào quá lâu làm phần ngọn măng bị nhũn.' },
+            { id: 'tamt-garlic-burn', label: 'Tỏi băm bị cháy sậm khi áp tôm lửa lớn', icon: 'flame', cause: 'Cho tỏi vào trước khi áp tôm ở mức 7.', fixes: ['Áp tôm chín 80% rồi mới hạ mức 5 thả tỏi băm vào đảo 30 giây cuối cùng.'], dont: 'Không phi tỏi quá 30 giây ở mức trên 6.' },
+            { id: 'tamt-sour', label: 'Vắt chanh hơi nhiều làm món bị chua', icon: 'sparkles', cause: 'Quả chanh mọng nước nhiều axit.', fixes: ['Rắc thêm 1/4 muỗng cà phê muối (hoặc 1/2 muỗng cà phê mật ong) và đảo nhẹ 10 giây cho dịu vị chua.'], dont: 'Không đun sôi lại sau khi đã vắt nước cốt chanh.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo măng tây', title: 'Áp chảo xanh giòn măng tây với dầu ô liu', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp giòn xanh mướt' },
+              timers: [{ label: 'Áp măng tây 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng 1/2 muỗng cà phê dầu ô liu ở mức 6, cho ${formatQty(120*n)}g măng tây cắt khúc và ${formatQty(30*n)}ml nước lọc cùng 1/4 muỗng cà phê muối vào đảo 3 phút đến khi nước cạn và măng tây xanh giòn vừa chín tới.`,
+                `Đẩy gọn măng tây sang một mép chảo.`
+              ],
+              warning: 'Không xào măng tây quá 4 phút kẻo mất độ giòn ngọt.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo tôm tỏi', title: 'Áp chảo săn ngọt tôm tươi & phi thơm tỏi', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Áp tôm xém thơm' },
+              timers: [{ label: 'Áp chảo tôm 3p', seconds: 180 }],
+              instructions: [
+                `Tăng mức 7, thêm ${formatQty(1*n)} muỗng cà phê dầu ô liu còn lại vào phần trống chảo, xếp ${formatQty(140*n)}g tôm tươi (đã ướp 1/4 muỗng cà phê muối còn lại) áp mỗi mặt 90 giây đến khi tôm chuyển hồng cong đẹp.`,
+                `Hạ mức 5, cho tỏi băm vào đảo nhanh cùng tôm và măng tây trong 30 giây cho dậy mùi thơm lừng.`
+              ],
+              warning: 'Cho tỏi vào phút cuối ở mức 5 để tỏi thơm vàng mà không bị cháy.'
+            },
+            {
+              id: 3, shortName: 'Vắt chanh & rắc tiêu', title: 'Tắt bếp rưới nước cốt chanh tươi & tiêu đen', durationLabel: '3 phút',
+              heat: { level: 'Tắt bếp (0)', watt: '0W (Tắt)', temp: 'Tắt bếp', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Dậy hương chanh tươi' },
+              timers: [{ label: 'Trộn chanh 1p', seconds: 60 }],
+              instructions: [
+                `Tắt bếp hoàn toàn, rưới nước cốt của ${formatQty(0.5*n)} quả chanh tươi và 1/2 muỗng cà phê tiêu đen xay đều khắp chảo.`,
+                `Đảo nhẹ 15 giây bằng nhiệt dư rồi bày ra đĩa dùng nóng ngay.`
+              ],
+              warning: 'Có thể thêm vài lát chanh tươi trang trí khi dọn bàn.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.2.1 — SPRINT 2 ĐỢT 2 (CHỈ MỤC 130..139, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'dau-hu-nhoi-ga-bam-sot-ca',
+          kcal: 275,
+          costVnd: 32000,
+          title: 'Đậu Hũ Nhồi Gà Băm Sốt Cà Chua',
+          shortTitle: 'Đậu Nhồi Gà Sốt Cà',
+          category: 'eatclean',
+          timeMin: 20,
+          difficulty: 'Trung bình',
+          flavor: 'Nhân gà mọng ngọt, vỏ đậu vàng nhẹ thấm sốt cà chua thanh',
+          hasSpiceControl: false,
+          mealPrep: true,
+          softDigest: true,
+          image: './images/dau-hu-nhoi-ga-bam-sot-ca.webp',
+          requiredPantry: ['tofu', 'chicken', 'tomato'],
+          optionalPantry: ['mushroom'],
+          heroDesc: 'Phiên bản Eat Clean của đậu nhồi thịt: thay thịt ba rọi nhiều mỡ bằng ức gà băm trộn nấm mèo/nấm hương và áp chảo ít dầu rồi om ngay trong sốt cà chua tươi 1 chảo.',
+          onePotLogic: '<strong>Áp chảo mặt nhân gà xuống trước 4 phút cho định hình vàng thơm</strong> → <strong>Đẩy đậu sang mép chảo, xào cà chua băm cho nhuyễn sốt</strong> → <strong>Thêm nước lọc om nhỏ lửa 8 phút cho nhân chín mọng</strong>.',
+          goldenTip: 'Trộn thêm 1 muỗng cà phê nước lọc vào ức gà băm khi ướp giúp nhân gà giữ ẩm, không bị khô bở khi om.',
+          substitutions: [
+            'Không có <strong>ức gà băm</strong>: thay bằng thịt nạc vai heo băm hoặc cá thác lác nạo đều rất dẻo thơm.',
+            'Không có <strong>nấm hương tươi</strong>: thay bằng nấm mèo (mộc nhĩ) ngâm nở băm nhỏ giúp nhân giòn sần sật.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Nhân ức gà',
+              icon: 'utensils',
+              items: [
+                { id: 'dhng_tofu', name: 'Đậu hũ trắng cứng (cắt miếng vuông dày, khoét rỗng giữa)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô mặt ngoài trước khi áp chảo.' },
+                { id: 'dhng_chk', name: 'Ức gà băm nhuyễn (trộn 20g nấm hương băm nhỏ)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm nạc, ít chất béo bão hòa.' },
+                { id: 'dhng_tom', name: 'Cà chua chín đỏ (bỏ hạt, thái hạt lựu nhỏ)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt thanh tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Gia vị ướp nhân & Nấu sốt',
+              icon: 'flame',
+              items: [
+                { id: 'dhng_arom', name: 'Hành tím băm (10g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và phi sốt.' },
+                { id: 'dhng_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Eat Clean.' },
+                { id: 'dhng_wat', name: 'Nước lọc', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp om nhân gà chín đều bên trong.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo khóa mặt nhân gà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Úp mặt nhân xuống trước 3 phút để không rơi nhân' },
+            { stage: '2. Xào nhuyễn sốt cà chua', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Dằm nhẹ cà chua cho ra màu đỏ đẹp' },
+            { stage: '3. Om đậy nắp thấm sốt', intensity: 44, color: '#E8961E', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy nắp 8 phút để nhân chín tới và mềm ẩm' }
+          ],
+          rescueCases: [
+            { id: 'dhng-fall', label: 'Nhân gà bị bung khỏi miếng đậu khi lật', icon: 'alert-triangle', cause: 'Lật quá sớm khi mặt nhân chưa kịp chín kết dính.', fixes: ['Để yên mặt nhân áp chảo đủ 3 phút ở mức 6 mới lật; nếu lỡ rơi, om chung phần nhân rơi vào sốt cà chua làm sốt thịt bằm rưới lên đậu vẫn ngon.'], dont: 'Không nhồi nhân quá đầy lồi cao khỏi mặt đậu.' },
+            { id: 'dhng-sour', label: 'Sốt cà chua bị chua gắt', icon: 'droplets', cause: 'Cà chua chưa chín kỹ hoặc xào chưa tới.', fixes: ['Thêm 1/2 muỗng cà phê đường và đun mở nắp thêm 2 phút cho bay bớt vị chua gắt.'], dont: 'Không thêm nước mắm để chữa chua.' },
+            { id: 'dhng-dry', label: 'Nhân ức gà bị khô cứng', icon: 'flame', cause: 'Om lửa quá to làm cạn nước nhanh.', fixes: ['Thêm 40ml nước lọc, hạ mức 3 và đậy nắp om nhẹ 2 phút để đậu và gà hút lại độ ẩm.'], dont: 'Không chiên ngập dầu miếng đậu quá lâu.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nhồi & áp chảo', title: 'Trộn nhân ức gà, nhồi đậu & áp chảo mặt nhân', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo định hình' },
+              timers: [{ label: 'Áp chảo 4p', seconds: 240 }],
+              instructions: [
+                `Trộn ${formatQty(120*n)}g ức gà băm với nửa phần hành tím băm, 1/2 muỗng cà phê hạt nêm và 1/4 muỗng cà phê tiêu xay, nhồi chặt vào ${formatQty(180*n)}g đậu hũ đã khoét giữa.`,
+                `Quét ${formatQty(1*n)} muỗng cà phê dầu ăn vào chảo ở mức 6, úp mặt nhân gà xuống trước áp chảo 3 phút cho vàng thơm rồi lật áp nhẹ mặt dưới 1 phút.`
+              ],
+              warning: 'Thấm khô đậu hũ trước khi áp chảo để không bị bắn dầu.'
+            },
+            {
+              id: 2, shortName: 'Làm sốt cà chua', title: 'Xào mềm cà chua tạo sốt đỏ sánh', durationLabel: '6 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào sốt cà chua' },
+              timers: [{ label: 'Xào sốt 4p', seconds: 240 }],
+              instructions: [
+                `Gạt nhẹ các miếng đậu sang một bên chảo, cho phần hành tím băm còn lại và ${formatQty(140*n)}g cà chua hạt lựu vào xào ở mức 5 khoảng 4 phút.`,
+                `Dùng muôi dằm nhẹ cho cà chua mềm nhuyễn rồi nêm ${formatQty(1*n)} muỗng canh nước mắm và 1/2 muỗng cà phê đường.`
+              ],
+              warning: 'Đảo đều phần cà chua ở khoảng trống chảo để không làm nát đậu.'
+            },
+            {
+              id: 3, shortName: 'Om chín mọng', title: 'Đổ nước lọc om thấm vị & rắc hành lá', durationLabel: '8 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#E8961E', tag: 'Om đậy nắp' },
+              timers: [{ label: 'Om đậu 7p', seconds: 420 }],
+              instructions: [
+                `Rót ${formatQty(100*n)}ml nước lọc vào chảo, dàn đều các miếng đậu giữa sốt cà chua, hạ mức 4 đậy nắp om 7 phút cho nhân gà chín mọng.`,
+                `Mở nắp, rắc hành lá cắt nhỏ và rưới đều sốt cà chua sánh đỏ lên mặt đậu rồi tắt bếp.`
+              ],
+              warning: 'Dùng muôi múc sốt rưới lên mặt nhân gà giữa chừng để đậm vị.'
+            }
+          ]
+        },
+        {
+          id: 'ca-thu-hap-xi-dau-gung-hanh',
+          kcal: 250,
+          costVnd: 52000,
+          title: 'Cá Thu Hấp Xì Dầu Gừng Hành',
+          shortTitle: 'Cá Thu Hấp Xì Dầu',
+          category: 'eatclean',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Thịt cá thu chắc ngọt không tanh, xì dầu gừng hành thơm lừng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/ca-thu-hap-xi-dau-gung-hanh.webp',
+          requiredPantry: ['fish'],
+          optionalPantry: [],
+          heroDesc: 'Món hấp Eat Clean chuẩn vị nhà hàng Quảng Đông ngay trong 1 nồi sâu lòng: cá thu giàu Omega-3 hấp cách thủy vừa chín tới cùng gừng sợi, hành lá và sốt nước tương dầu mè thanh ngọt.',
+          onePotLogic: '<strong>Đun sôi nước đáy nồi lót xửng hấp</strong> → <strong>Đặt đĩa cá thu phủ gừng sợi hấp kín nắp 9 phút</strong> → <strong>Chắt bớt nước tanh, rưới sốt xì dầu dầu mè và hành lá ủ nóng 2 phút</strong>.',
+          goldenTip: 'Đặt 2 chiếc đũa sạch dưới lát cá thu trên đĩa giúp hơi nóng lưu thông đều cả mặt dưới, cá chín nhanh và không bị ngấm nước đọng.',
+          substitutions: [
+            'Không có <strong>cá thu cắt lát</strong>: thay bằng phi lê cá chẽm (cá vược), cá diêu hồng hoặc cá basa cắt khúc.',
+            'Không có <strong>dầu mè</strong>: thay bằng 1 muỗng cà phê dầu ô liu làm nóng nhẹ rưới lên hành lá cho dậy mùi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá thu & Rau thơm khử tanh',
+              icon: 'utensils',
+              items: [
+                { id: 'cthx_fish', name: 'Cá thu cắt lát dày 2cm (rửa sạch bằng nước muối loãng, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm và Omega-3 tốt cho tim mạch.' },
+                { id: 'cthx_ging', name: 'Gừng tươi thái sợi mảnh (15g) + 20g hành lá chẻ sợi dài', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh cá hoàn toàn và tạo mùi thơm.' }
+              ]
+            },
+            {
+              group: 'Sốt xì dầu hấp & Nước hấp',
+              icon: 'flame',
+              items: [
+                { id: 'cthx_soy', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới lên cá.' },
+                { id: 'cthx_wat', name: 'Nước lọc (dùng hấp đáy nồi và 20ml pha loãng sốt)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ tạo hơi mạnh suốt 10 phút hấp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi mạnh tạo hơi hấp', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Nước phải sôi bùng mới đặt đĩa cá vào' },
+            { stage: '2. Hấp chín cá thu vừa tới', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Giữ kín nắp 9 phút để cá không bị khô xác' },
+            { stage: '3. Rưới sốt xì dầu ủ hành', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy nắp ủ thêm 2 phút cho hành lá chín xanh' }
+          ],
+          rescueCases: [
+            { id: 'cthx-fishy', label: 'Cá hấp vẫn còn thoang thoảng mùi tanh', icon: 'alert-triangle', cause: 'Để nguyên nước đọng trong đĩa sau khi hấp hoặc đặt cá vào khi nước chưa sôi.', fixes: ['Nghiêng đĩa chắt bỏ hoàn toàn nước đọng sau bước hấp, rắc thêm gừng sợi mới và rưới sốt nước tương dầu mè hấp lại 1 phút.'], dont: 'Không hấp cá từ lúc nước còn nguội.' },
+            { id: 'cthx-raw', label: 'Sát xương giữa lát cá vẫn còn hơi hồng', icon: 'flame', cause: 'Lát cá dày hơn 2,5cm hoặc hơi nước yếu.', fixes: ['Đậy nắp hấp thêm 3 phút ở mức 7, kiểm tra thấy dùng đũa tách dễ thớ thịt là đạt.'], dont: 'Không mở nắp kiểm tra liên tục làm mất hơi.' },
+            { id: 'cthx-salty', label: 'Nước sốt xì dầu hơi mặn', icon: 'droplets', cause: 'Rưới nước tương nguyên chất chưa pha loãng.', fixes: ['Rưới thêm 20ml nước sôi nóng và 1/4 muỗng cà phê đường trực tiếp quanh đĩa cá.'], dont: 'Không thêm nước mắm vào sốt xì dầu hấp.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Sơ chế & đun sôi', title: 'Xếp cá thu lên đĩa & đun sôi nước đáy nồi', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Tạo hơi mạnh' },
+              timers: [{ label: 'Đun sôi 3p', seconds: 180 }],
+              instructions: [
+                `Xếp nửa phần gừng thái sợi xuống đáy đĩa sứ, đặt ${formatQty(160*n)}g cá thu lên trên, phủ tiếp phần gừng sợi còn lại và rắc 1/4 muỗng cà phê tiêu xay.`,
+                `Đổ phần lớn trong ${formatQty(350*n)}ml nước lọc (chừa lại 20ml để pha sốt) vào nồi có xửng hấp, đun ở mức 8 khoảng 3 phút cho nước sôi mạnh bốc hơi.`
+              ],
+              warning: 'Chỉ đặt đĩa cá vào khi nước đã sôi bùng để khóa ngọt và khử tanh.'
+            },
+            {
+              id: 2, shortName: 'Hấp kín cá thu', title: 'Hấp cá thu chín mọng vừa tới', durationLabel: '9 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Hấp hơi đều' },
+              timers: [{ label: 'Hấp cá 9p', seconds: 540 }],
+              instructions: [
+                `Đặt đĩa cá vào xửng, hạ mức 6 và đậy nắp kín hấp đúng 9 phút cho thịt cá thu chuyển trắng đục và săn ngọt.`,
+                `Trong lúc chờ, hòa tan ${formatQty(1.5*n)} muỗng canh nước tương, 20ml nước lọc, 1/2 muỗng cà phê đường, 1/2 muỗng cà phê dầu mè và 1/2 muỗng cà phê dầu ăn.`
+              ],
+              warning: 'Không hấp quá 12 phút kẻo thớ cá thu bị khô bã.'
+            },
+            {
+              id: 3, shortName: 'Rưới sốt & ủ hành', title: 'Chắt nước đọng, rưới xì dầu & phủ hành lá', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Ủ thơm hành gừng' },
+              timers: [{ label: 'Ủ sốt 2p', seconds: 120 }],
+              instructions: [
+                `Mở nắp, nghiêng nhẹ đĩa chắt bỏ nước cá tiết ra trong đĩa (bước này giúp món thanh ngọt không tanh).`,
+                `Rải hành lá chẻ sợi lên mặt cá, rưới đều bát sốt nước tương dầu mè rồi đậy nắp ủ ở mức 4 đúng 2 phút trước khi nhấc ra dùng nóng.`
+              ],
+              warning: 'Dùng kẹp gắp đĩa hoặc lót tay chống bỏng khi nghiêng chắt nước.'
+            }
+          ]
+        },
+        {
+          id: 'trung-hap-nam-kim-cham-tom',
+          kcal: 230,
+          costVnd: 30000,
+          title: 'Trứng Hấp Nấm Kim Châm Tôm',
+          shortTitle: 'Trứng Hấp Tôm Nấm',
+          category: 'eatclean',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Trứng mịn mượt như pudding, tôm giòn ngọt quyện nấm kim châm thanh dịu',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/trung-hap-nam-kim-cham-tom.webp',
+          requiredPantry: ['egg', 'shrimp', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Bữa tối Eat Clean siêu nhẹ bụng chỉ 230 kcal nhưng cung cấp tới 26g đạm sạch từ trứng gà và tôm tươi, hấp cách thủy lửa nhỏ trong 1 nồi cho bề mặt mịn mướt không rỗ.',
+          onePotLogic: '<strong>Đánh trứng pha nước ấm lọc rây cùng nấm kim châm</strong> → <strong>Hấp lửa nhỏ đậy kín miệng bát 8 phút cho đông mặt</strong> → <strong>Xếp tôm tươi lên trên hấp tiếp 3 phút và rưới xì dầu dầu mè</strong>.',
+          goldenTip: 'Tỷ lệ vàng trứng : nước ấm là 1 : 1,5 và luôn lọc qua rây + đậy đĩa nhỏ lên miệng bát trứng khi hấp để bề mặt mịn bóng như bánh flan.',
+          substitutions: [
+            'Không có <strong>tôm tươi</strong>: thay bằng thịt ức gà băm hấp sơ hoặc sò điệp đều ngọt thanh.',
+            'Không có <strong>nấm kim châm</strong>: thay bằng nấm linh chi nâu (nấm hải sản) hoặc đậu hũ non thái hạt lựu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Trứng gà, Tôm & Nấm kim châm',
+              icon: 'utensils',
+              items: [
+                { id: 'thnk_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan nhẹ tay theo một chiều để ít bọt khí.' },
+                { id: 'thnk_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ, rút chỉ lưng)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Xếp lên mặt lúc trứng vừa se để tôm không chìm.' },
+                { id: 'thnk_mush', name: 'Nấm kim châm (cắt gốc, rửa sạch, cắt khúc 3cm)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, tạo độ giòn nhẹ.' }
+              ]
+            },
+            {
+              group: 'Nước pha trứng & Rưới mặt',
+              icon: 'flame',
+              items: [
+                { id: 'thnk_wat', name: 'Nước lọc ấm (150ml pha trứng + 250ml đổ đáy nồi hấp)', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng mịn không tách nước.' },
+                { id: 'thnk_seas', name: 'Nước mắm (1/2 muỗng cà phê pha trứng) + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay + 10g hành lá cắt nhỏ', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới nước tương và dầu mè sau khi hấp xong.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi nước đáy nồi hấp', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Sôi rồi lập tức hạ nhỏ lửa trước khi hấp' },
+            { stage: '2. Hấp trứng mịn với nấm', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ đều giúp mặt trứng láng mịn không rỗ' },
+            { stage: '3. Xếp tôm hấp chín đỏ', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: '3 phút là tôm cong đỏ giòn ngọt vừa tới' }
+          ],
+          rescueCases: [
+            { id: 'thnk-pitted', label: 'Mặt trứng bị rỗ tổ ong hoặc chảy nước', icon: 'alert-triangle', cause: 'Hấp lửa quá to (trên mức 5) hoặc nước đọng từ nắp nhỏ xuống bát.', fixes: ['Hạ ngay xuống mức 3 và úp một chiếc đĩa nhỏ lên miệng bát trứng; trứng rỗ ăn vẫn béo thơm, rưới thêm nước tương dầu mè để hòa vị.'], dont: 'Không hấp trứng ở mức 7–9.' },
+            { id: 'thnk-runny', label: 'Giữa bát trứng vẫn còn lỏng sau 8 phút', icon: 'flame', cause: 'Bát sứ quá sâu và dày nên nhiệt truyền chậm.', fixes: ['Đậy nắp hấp tiếp ở mức 4 thêm 3–4 phút cho tới khi lắc nhẹ bát thấy mặt trứng rung đàn hồi như thạch là chín.'], dont: 'Không tăng lửa đột ngột lên mức 8.' },
+            { id: 'thnk-pale', label: 'Món hơi nhạt vị', icon: 'droplets', cause: 'Lượng nước pha trứng nhiều hơn bình thường.', fixes: ['Rưới thêm 1 muỗng cà phê nước tương và 1/2 muỗng cà phê dầu mè lên mặt bát trứng nóng là đậm đà ngay.'], dont: 'Không cho quá nhiều muối vào trứng sống vì dễ làm trứng tách nước.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Pha trứng & đun nước', title: 'Đánh trứng lọc rây & đun sôi nước đáy nồi', durationLabel: '3 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Chuẩn bị hơi hấp' },
+              timers: [{ label: 'Đun nước 2p', seconds: 120 }],
+              instructions: [
+                `Đánh tan ${formatQty(2*n)} quả trứng gà với 1/2 muỗng cà phê nước mắm và ${formatQty(150*n)}ml nước lọc ấm (trích từ tổng ${formatQty(400*n)}ml), lọc qua rây vào bát sứ nông lòng rồi thả ${formatQty(60*n)}g nấm kim châm vào.`,
+                `Đổ phần nước lọc còn lại (${formatQty(250*n)}ml) vào nồi có xửng hấp, đun sôi ở mức 7 khoảng 2 phút.`
+              ],
+              warning: 'Vớt sạch bọt khí trên mặt bát trứng trước khi đặt vào nồi.'
+            },
+            {
+              id: 2, shortName: 'Hấp mịn mặt trứng', title: 'Hấp lửa nhỏ tạo kết cấu trứng mịn như flan', durationLabel: '8 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Hấp lửa nhỏ mịn' },
+              timers: [{ label: 'Hấp trứng 8p', seconds: 480 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, đặt bát trứng vào xửng, đậy một chiếc đĩa nhỏ lên miệng bát rồi đậy nắp nồi hấp 8 phút cho mặt trứng vừa đông se lại.`
+              ],
+              warning: 'Giữ cố định mức 3 suốt 8 phút để trứng không bị sôi rỗ.'
+            },
+            {
+              id: 3, shortName: 'Hấp tôm & hoàn thiện', title: 'Xếp tôm tươi hấp chín & rưới xì dầu dầu mè', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Hấp chín tôm' },
+              timers: [{ label: 'Hấp tôm 3p', seconds: 180 }],
+              instructions: [
+                `Mở nắp, xếp đều ${formatQty(70*n)}g tôm đã bóc vỏ lên trên mặt trứng đã se, đậy nắp hấp ở mức 4 đúng 3 phút cho tôm chuyển đỏ hồng giòn ngọt.`,
+                `Tắt bếp, rưới ${formatQty(1*n)} muỗng cà phê nước tương, 1/2 muỗng cà phê dầu mè, rắc tiêu xay và hành lá cắt nhỏ rồi dùng nóng.`
+              ],
+              warning: 'Không hấp tôm quá 4 phút để giữ độ giòn ngọt tự nhiên.'
+            }
+          ]
+        },
+        {
+          id: 'bo-xao-bong-cai-nam-huong',
+          kcal: 250,
+          costVnd: 48000,
+          title: 'Bò Xào Bông Cải Xanh Nấm Hương',
+          shortTitle: 'Bò Xào Bông Cải',
+          category: 'eatclean',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Thịt bò mềm ngọt không dai, bông cải xanh giòn sần sật sốt tiêu thơm',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/bo-xao-bong-cai-nam-huong.webp',
+          requiredPantry: ['meat', 'broccoli', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món tủ của dân tập gym và Eat Clean: thịt bò nạc giàu sắt xào nhanh lửa lớn trong 1 chảo cùng bông cải xanh và nấm hương, áo lớp sốt dầu hào tiêu đen bóng mướt cực ít dầu.',
+          onePotLogic: '<strong>Hấp nhanh bông cải xanh với 30ml nước lọc ngay trong chảo 3 phút</strong> → <strong>Xào nấm hương & thịt bò ướp bột bắp lửa lớn 2 phút</strong> → <strong>Trộn đều bông cải với sốt tiêu đen tắt bếp ngay</strong>.',
+          goldenTip: 'Áo thịt bò thái mỏng với 1/2 muỗng cà phê bột bắp và 1/2 muỗng cà phê dầu ăn trước khi xào giúp miếng bò mềm mọng và không bị chảy nước.',
+          substitutions: [
+            'Không có <strong>thịt bò thăn/nạc mông</strong>: thay bằng thịt ức gà thái lát mỏng hoặc thịt nạc thăn heo đều hợp sốt.',
+            'Không có <strong>nấm hương tươi</strong>: thay bằng nấm đùi gà thái lát hoặc nấm mỡ nâu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bò & Rau nấm xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'bxbc_beef', name: 'Thịt bò thăn hoặc nạc mông (thái lát mỏng ngang thớ)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Thái ngang thớ để bò mềm tuyệt đối.' },
+                { id: 'bxbc_broc', name: 'Bông cải xanh (tách nhánh vừa ăn, rửa sạch)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Giàu vitamin C và chất xơ.' },
+                { id: 'bxbc_mush', name: 'Nấm hương tươi (cắt chân, khứa chữ thập mặt mũ)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tăng vị ngọt umami cho món xào.' }
+              ]
+            },
+            {
+              group: 'Gia vị ướp bò & Sốt xào ít dầu',
+              icon: 'flame',
+              items: [
+                { id: 'bxbc_arom', name: 'Tỏi băm (2 tép) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mượt.' },
+                { id: 'bxbc_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia đôi ướp bò và rưới sốt cuối.' },
+                { id: 'bxbc_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Làm chín xanh bông cải mà không cần luộc nồi riêng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Hấp nhanh bông cải xanh', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp 3 phút cho bông cải chín giòn xanh mướt' },
+            { stage: '2. Xào lửa lớn thịt bò & nấm', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Chảo thật nóng, đảo nhanh 90 giây giữ bò mềm' },
+            { stage: '3. Trộn sốt tiêu đen hoàn thiện', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo đều 1 phút rồi tắt bếp ngay kẻo bò dai' }
+          ],
+          rescueCases: [
+            { id: 'bxbc-tough', label: 'Thịt bò xào xong bị dai cứng', icon: 'alert-triangle', cause: 'Xào lửa nhỏ quá lâu làm thịt bò tiết hết nước.', fixes: ['Lần sau luôn bật mức 8 và chỉ xào bò 90 giây; nếu đã lỡ dai, hạ mức 3 thêm 30ml nước lọc đậy nắp om mềm 2 phút rồi tắt bếp.'], dont: 'Không xào thịt bò quá 3 phút ở lửa nhỏ.' },
+            { id: 'bxbc-hardbroc', label: 'Bông cải xanh vẫn còn hơi cứng sượng', icon: 'flame', cause: 'Nhánh bông cải cắt hơi to.', fixes: ['Gắp thịt bò ra đĩa tạm, thêm 20ml nước lọc vào chảo đậy nắp hấp bông cải thêm 2 phút rồi trút bò lại đảo nhanh.'], dont: 'Không để thịt bò trong chảo khi hấp lại bông cải.' },
+            { id: 'bxbc-watery', label: 'Chảo xào bị ra nhiều nước loãng', icon: 'droplets', cause: 'Bông cải hoặc nấm rửa chưa ráo nước.', fixes: ['Mở mức 8 đảo nhanh tay 45 giây cho nước rút bớt và sánh bám nhờ lớp bột bắp ướp bò.'], dont: 'Không đậy nắp ở bước xào cuối.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Ướp bò & hấp bông cải', title: 'Ướp nhanh thịt bò & làm chín xanh bông cải trong chảo', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Chần hơi 1 chảo' },
+              timers: [{ label: 'Hấp bông cải 3p', seconds: 180 }],
+              instructions: [
+                `Ướp ${formatQty(120*n)}g thịt bò thái mỏng với 1/2 muỗng canh nước tương, 1/2 muỗng cà phê bột bắp, 1/4 muỗng cà phê tiêu đen và nửa phần dầu ăn.`,
+                `Cho ${formatQty(130*n)}g bông cải xanh và ${formatQty(40*n)}ml nước lọc vào chảo, bật mức 6 đậy nắp hấp nhanh 3 phút cho bông cải vừa chín xanh giòn rồi vớt tạm ra bát.`
+              ],
+              warning: 'Giữ bông cải giòn 80%, không hấp nhũn vì lát nữa còn đảo sốt.'
+            },
+            {
+              id: 2, shortName: 'Xào bò & nấm lửa lớn', title: 'Phi tỏi xào nấm hương & thịt bò chín tái mềm', durationLabel: '5 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Xào lửa lớn' },
+              timers: [{ label: 'Xào nấm & bò 4p', seconds: 240 }],
+              instructions: [
+                `Lau nhanh chảo khô, cho phần dầu ăn còn lại vào mức 7 phi thơm tỏi băm và đảo ${formatQty(60*n)}g nấm hương 2 phút cho săn thơm.`,
+                `Tăng lên mức 8, trải đều thịt bò vào chảo đảo nhanh tay khoảng 90 giây đến khi bò vừa chuyển màu nâu nhạt (chín 85%).`
+              ],
+              warning: 'Trải rộng thịt bò không chồng đống để bò áp chảo thơm mà không chảy nước.'
+            },
+            {
+              id: 3, shortName: 'Áo sốt hoàn thiện', title: 'Trút bông cải vào áo dầu hào & tiêu đen', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Đảo sốt nhanh' },
+              timers: [{ label: 'Trộn sốt 2p', seconds: 120 }],
+              instructions: [
+                `Trút bông cải xanh trở lại chảo, rưới ${formatQty(1*n)} muỗng canh dầu hào và phần tiêu đen xay còn lại, hạ mức 6 đảo đều tay 1–2 phút cho sốt bóng phủ đều rau và bò.`,
+                `Tắt bếp ngay để giữ thịt bò mềm mọng và bông cải xanh mướt.`
+              ],
+              warning: 'Không để món quá lâu trên chảo nóng sau khi đã tắt bếp.'
+            }
+          ]
+        },
+        {
+          id: 'muc-hap-gung-sa-1-noi',
+          kcal: 165,
+          costVnd: 46000,
+          title: 'Mực Hấp Gừng Sả 1 Nồi',
+          shortTitle: 'Mực Hấp Gừng Sả',
+          category: 'eatclean',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Mực giòn sần sật ngọt lịm, dậy hương sả gừng lá chanh không dầu mỡ',
+          hasSpiceControl: true,
+          image: './images/muc-hap-gung-sa-1-noi.webp',
+          requiredPantry: ['squid'],
+          optionalPantry: [],
+          heroDesc: 'Món Eat Clean siêu ít calo (165 kcal) và gần như không chất béo nhưng giàu 28g đạm biển: mực ống hấp nhanh 5 phút trên lớp sả đập dập và gừng sợi trong 1 nồi duy nhất.',
+          onePotLogic: '<strong>Lót sả đập dập + gừng sợi + nước lọc đun sôi dậy mùi</strong> → <strong>Thả mực ống cắt khoanh hấp kín lửa lớn đúng 5 phút</strong> → <strong>Pha nước chấm mắm gừng chanh ớt dùng ngay</strong>.',
+          goldenTip: 'Mực chín cực nhanh: hấp đúng 5 phút tính từ lúc đậy nắp khi nước đang sôi mạnh, vớt ra ngay mực sẽ giòn sần sật và không bị teo dai.',
+          substitutions: [
+            'Không có <strong>mực ống tươi</strong>: thay bằng mực trứng, bạch tuộc nhỏ hoặc tôm sú hấp cùng sả gừng đều rất ngon.',
+            'Không có <strong>lá chanh</strong>: thay bằng vỏ chanh bào mỏng hoặc vài nhánh rau răm/hành lá.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mực tươi & Thảo mộc hấp',
+              icon: 'utensils',
+              items: [
+                { id: 'mhgs_sqd', name: 'Mực ống tươi (làm sạch túi mực, cắt khoanh dày 1,5cm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Đạm biển siêu nạc, ngọt tự nhiên.' },
+                { id: 'mhgs_herb', name: 'Sả cây đập dập cắt khúc (2 nhánh) + 15g gừng tươi thái sợi + 4 lá chanh', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh hoàn toàn và tạo mùi thơm nồng ấm.' },
+                { id: 'mhgs_wat', name: 'Nước lọc (dùng tạo hơi sả gừng)', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Đun sôi bùng cùng sả trước khi cho mực.' }
+              ]
+            },
+            {
+              group: 'Nước chấm mắm gừng chanh ớt',
+              icon: 'flame',
+              items: [
+                { id: 'mhgs_dip', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng canh nước cốt chanh + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 1 trái ớt đỏ', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha nhanh trong lúc chờ hấp mực.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi nước sả gừng', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Sôi bùng tỏa hương sả mới thả mực vào' },
+            { stage: '2. Hấp nhanh mực giòn ngọt', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Hấp kín đúng 5 phút không quá lửa' },
+            { stage: '3. Tắt bếp vớt mực dùng nóng', intensity: 0, color: '#64748B', level: 'Tắt', watt: '0W', temp: 'Nghỉ', tip: 'Vớt mực ra ngay kẻo hơi nóng làm mực teo dai' }
+          ],
+          rescueCases: [
+            { id: 'mhgs-rubbery', label: 'Mực bị teo nhỏ và hơi dai', icon: 'alert-triangle', cause: 'Hấp quá 7 phút hoặc ngâm mực trong nồi sau khi tắt bếp.', fixes: ['Vớt mực ra đĩa ngay lập tức, cắt khoanh mỏng hơn và chấm đẫm mắm gừng chanh để cân bằng độ giòn.'], dont: 'Không hấp mực lửa riu riu quá lâu.' },
+            { id: 'mhgs-watery', label: 'Mực hấp ra nhiều nước nhạt', icon: 'droplets', cause: 'Mực đông lạnh rã đông chưa thấm khô.', fixes: ['Dùng rây vớt ráo mực và chấm cùng nước mắm gừng pha đậm hơn 1/2 muỗng cà phê nước mắm.'], dont: 'Không đổ nước hấp quá ngập mực.' },
+            { id: 'mhgs-spicy', label: 'Nước chấm mắm gừng quá cay', icon: 'flame', cause: 'Giã ớt kèm hạt quá nhiều.', fixes: ['Thêm 1 muỗng cà phê nước lọc ấm và 1/4 muỗng cà phê đường khuấy đều để làm dịu độ cay.'], dont: 'Không thêm chanh khi đã quá cay vì vị chua làm cảm giác cay gắt hơn.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt tươi khi hấp và khi pha nước chấm, chỉ dùng gừng băm và nước cốt chanh cho vị thơm ấm dịu nhẹ.'
+              : spice === 'hot'
+                ? `Thả thêm ${formatQty(1*n)} trái ớt đỏ cắt lát vào nồi hấp cùng sả gừng và giã thêm 1 trái ớt hiểm vào bát mắm gừng chanh cho cay bùng vị.`
+                : `Rải vài lát ớt đỏ lên mặt mực cho đẹp mắt và cho ${formatQty(0.5*n)} trái ớt băm vào bát nước mắm gừng chanh cay vừa.`;
+            return [
+              {
+                id: 1, shortName: 'Nấu nước sả gừng', title: 'Đun sôi nước cùng sả đập dập & gừng sợi', durationLabel: '3 phút',
+                heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Sôi thơm sả gừng' },
+                timers: [{ label: 'Đun sả gừng 3p', seconds: 180 }],
+                instructions: [
+                  `Xếp sả cây đập dập, nửa phần gừng thái sợi và 1/4 muỗng cà phê muối xuống đáy nồi, đổ ${formatQty(150*n)}ml nước lọc đun ở mức 8 khoảng 3 phút cho sôi bùng dậy mùi thơm.`
+                ],
+                warning: 'Nước sả gừng phải sôi mạnh trước khi cho mực để mực không bị tanh.'
+              },
+              {
+                id: 2, shortName: 'Hấp nhanh mực tươi', title: 'Đặt mực lên lớp sả hấp kín đúng 5 phút', durationLabel: '6 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Hấp nhanh giòn ngọt' },
+                timers: [{ label: 'Hấp mực 5p', seconds: 300 }],
+                instructions: [
+                  `Xếp ${formatQty(180*n)}g mực ống cắt khoanh lên trên lớp sả (hoặc đặt lên xửng hấp), rải phần gừng sợi còn lại, lá chanh vò nhẹ và tiêu xay.`,
+                  `Đậy nắp kín hấp ở mức 7 đúng 5 phút đến khi khoanh mực cuộn trắng đục và căng mọng. ${spiceNote}`
+                ],
+                warning: 'Canh đúng 5 phút, không kéo dài thời gian kẻo mực bị dai.'
+              },
+              {
+                id: 3, shortName: 'Pha chấm & thưởng thức', title: 'Vớt mực ra ngay & pha mắm gừng chanh', durationLabel: '2 phút',
+                heat: { level: 'Tắt bếp', watt: '0W', temp: 'Nghỉ', ledCount: 0, isOffHighlight: true, color: '#64748B', tag: 'Hoàn thiện' },
+                timers: [],
+                instructions: [
+                  `Tắt bếp và gắp mực ra đĩa ngay để mực giữ trọn độ giòn ngọt.`,
+                  `Khuấy tan ${formatQty(1*n)} muỗng canh nước mắm, ${formatQty(0.5*n)} muỗng canh nước cốt chanh, 1/2 muỗng cà phê đường và phần gừng băm còn lại rồi chấm nóng cùng mực.`
+                ],
+                warning: 'Ăn nóng ngay khi mực còn tỏa hương sả gừng lá chanh.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'ca-hoi-hap-bi-do-rong-bien',
+          kcal: 295,
+          costVnd: 62000,
+          title: 'Cá Hồi Hấp Bí Đỏ Rong Biển',
+          shortTitle: 'Cá Hồi Hấp Bí Đỏ',
+          category: 'eatclean',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Cá hồi béo bùi mềm tan, bí đỏ ngọt dẻo quyện rong biển thanh mát',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/ca-hoi-hap-bi-do-rong-bien.webp',
+          requiredPantry: ['salmon', 'pumpkin', 'seaweed'],
+          optionalPantry: [],
+          heroDesc: 'Bữa ăn cân bằng hoàn hảo kiểu Nhật trong 1 nồi hấp: phi lê cá hồi giàu Omega-3 hấp cùng bí đỏ giàu beta-carotene và rong biển wakame mềm thanh, không cần dùng thêm dầu chiên.',
+          onePotLogic: '<strong>Hấp trước lát bí đỏ 5 phút cho gần mềm</strong> → <strong>Đặt phi lê cá hồi phủ gừng và rong biển vào hấp chung 8 phút</strong> → <strong>Rưới nước tương dầu mè ủ nóng 2 phút</strong>.',
+          goldenTip: 'Thái bí đỏ dày khoảng 1,5cm và hấp trước cá hồi 5 phút giúp cả bí đỏ lẫn cá hồi chín tới đồng thời — bí bùi mềm mà cá vẫn béo mọng không khô.',
+          substitutions: [
+            'Không có <strong>bí đỏ</strong>: thay bằng khoai lang Nhật cắt lát dày 1,5cm hoặc củ cải trắng đều rất hợp vị.',
+            'Không có <strong>rong biển wakame khô</strong>: thay bằng cải bó xôi (rau bina) cho vào 2 phút cuối.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá hồi, Bí đỏ & Rong biển',
+              icon: 'utensils',
+              items: [
+                { id: 'chhb_sal', name: 'Phi lê cá hồi tươi (thấm khô, ướp nhẹ muối tiêu)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm và chất béo tốt Omega-3.' },
+                { id: 'chhb_pump', name: 'Bí đỏ gọt vỏ (cắt miếng dày 1,5cm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tinh bột chậm ngọt tự nhiên, mềm dễ tiêu.' },
+                { id: 'chhb_sea', name: 'Rong biển wakame khô (ngâm nước 3 phút cho nở, vắt ráo)', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Bổ sung khoáng chất và vị ngọt biển thanh.' }
+              ]
+            },
+            {
+              group: 'Gừng khử tanh & Sốt rưới kiểu Nhật',
+              icon: 'flame',
+              items: [
+                { id: 'chhb_arom', name: 'Gừng tươi thái sợi (10g) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi cá hồi và làm dậy vị béo.' },
+                { id: 'chhb_soy', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê dầu mè', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới cuối cùng sau khi cá chín.' },
+                { id: 'chhb_wat', name: 'Nước lọc (dùng hấp đáy nồi)', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ hơi suốt 15 phút hấp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Hấp trước bí đỏ gần chín', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Đun sôi rồi hấp bí đỏ 5 phút trước' },
+            { stage: '2. Hấp cá hồi & rong biển', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Lửa vừa 8 phút giữ thớ cá hồi mềm ẩm' },
+            { stage: '3. Rưới sốt nước tương dầu mè', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Ủ nhẹ 2 phút cho thấm mùi dầu mè' }
+          ],
+          rescueCases: [
+            { id: 'chhb-hardpump', label: 'Cá hồi chín rồi mà bí đỏ còn hơi cứng', icon: 'alert-triangle', cause: 'Miếng bí đỏ cắt quá dày trên 2,5cm.', fixes: ['Gắp phi lê cá hồi ra đĩa trước để không bị khô, đậy nắp hấp riêng bí đỏ thêm 4 phút rồi bày lại cùng nhau.'], dont: 'Không để cá hồi hấp quá lâu cùng bí chưa chín.' },
+            { id: 'chhb-drysal', label: 'Cá hồi bị ra đốm trắng và hơi khô', icon: 'flame', cause: 'Hấp ở mức công suất quá cao (mức 8–9).', fixes: ['Rưới thêm 1/2 muỗng cà phê dầu mè và 1 muỗng cà phê nước tương lên bề mặt cá để tăng độ mềm bóng.'], dont: 'Không hấp cá hồi ở mức 8–9.' },
+            { id: 'chhb-sea', label: 'Rong biển bị hơi mặn mùi biển', icon: 'droplets', cause: 'Chưa xả sạch muối biển sau khi ngâm nở.', fixes: ['Chấm nhẹ rong biển với lát bí đỏ ngọt bùi và vắt thêm vài giọt chanh nếu có để cân vị thanh mát.'], dont: 'Không rắc thêm muối trực tiếp lên rong biển.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Hấp trước bí đỏ', title: 'Đun sôi nước & hấp trước bí đỏ 5 phút', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Hấp bí đỏ trước' },
+              timers: [{ label: 'Hấp bí đỏ 5p', seconds: 300 }],
+              instructions: [
+                `Xếp ${formatQty(120*n)}g bí đỏ cắt miếng dày 1,5cm ra viền đĩa sứ (chừa khoảng trống ở giữa cho cá).`,
+                `Đổ ${formatQty(300*n)}ml nước lọc vào nồi có xửng hấp, đun sôi ở mức 7 rồi đặt đĩa bí vào đậy nắp hấp trước 5 phút.`
+              ],
+              warning: 'Ướp nhẹ phi lê cá hồi với 1/4 muỗng cà phê muối và tiêu xay trong lúc chờ bí.'
+            },
+            {
+              id: 2, shortName: 'Hấp cá hồi & rong biển', title: 'Đặt cá hồi, gừng & rong biển hấp chín mọng', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Hấp cá lửa vừa' },
+              timers: [{ label: 'Hấp cá hồi 8p', seconds: 480 }],
+              instructions: [
+                `Mở nắp, đặt ${formatQty(140*n)}g phi lê cá hồi vào giữa đĩa, xếp ${formatQty(8*n)}g rong biển wakame đã ngâm nở sang một góc và phủ gừng thái sợi lên mặt cá.`,
+                `Hạ mức 5, đậy nắp hấp 8 phút cho thớ cá hồi chuyển màu hồng cam nhạt mềm ẩm và bí đỏ chín bùi.`
+              ],
+              warning: 'Giữ mức 5 để cá hồi chín dịu, không tiết nhiều nhựa trắng.'
+            },
+            {
+              id: 3, shortName: 'Rưới sốt kiểu Nhật', title: 'Rưới nước tương dầu mè & ủ nóng', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Ủ thơm sốt' },
+              timers: [{ label: 'Ủ sốt 2p', seconds: 120 }],
+              instructions: [
+                `Rưới đều ${formatQty(1*n)} muỗng canh nước tương và 1/2 muỗng cà phê dầu mè lên cá hồi và rong biển.`,
+                `Đậy nắp ủ nhẹ ở mức 3 khoảng 2 phút rồi tắt bếp, dùng nóng trực tiếp trên đĩa.`
+              ],
+              warning: 'Dùng kẹp lấy đĩa cẩn thận vì đĩa sứ rất nóng.'
+            }
+          ]
+        },
+        {
+          id: 'salad-am-uc-ga-ca-chua-trung',
+          kcal: 300,
+          costVnd: 36000,
+          title: 'Salad Ấm Ức Gà Cà Chua Trứng',
+          shortTitle: 'Salad Ấm Gà Trứng',
+          category: 'eatclean',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Ức gà áp chảo vàng thơm, cà chua nổ mọng ngọt quyện sốt chanh dầu ô liu',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/salad-am-uc-ga-ca-chua-trung.webp',
+          requiredPantry: ['chicken', 'tomato', 'egg', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Giải pháp cho người ăn Eat Clean nhưng sợ lạnh bụng khi ăn rau sống: ức gà áp chảo mọng nước, trứng luộc lòng đào và cải bó xôi áp nóng nhanh cùng cà chua bi ngay trên 1 chảo.',
+          onePotLogic: '<strong>Luộc trứng lòng đào 6 phút ngay trong chảo rồi đổ nước đi</strong> → <strong>Áp chảo ức gà với dầu ô liu và tỏi 5 phút</strong> → <strong>Đảo nhanh cà chua bi và rau cải bó xôi trên hơi nóng còn lại rồi rưới sốt chanh</strong>.',
+          goldenTip: 'Đập dẹt nhẹ miếng ức gà dày đều 1,5cm trước khi áp chảo giúp gà chín đều trong 4 phút mà bên trong vẫn ứ nước ngọt.',
+          substitutions: [
+            'Không có <strong>cải bó xôi (rau bina)</strong>: thay bằng cải thìa non, cải ngọt non hoặc xà lách romaine áp ấm nhanh 30 giây.',
+            'Không có <strong>dầu ô liu</strong>: thay bằng dầu ăn thực vật thông thường + 1/2 muỗng cà phê mè rang.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Ức gà, Trứng & Rau củ ấm',
+              icon: 'utensils',
+              items: [
+                { id: 'saug_chk', name: 'Ức gà phi lê (đập nhẹ dày đều 1,5cm)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Cung cấp nguồn đạm nạc dồi dào.' },
+                { id: 'saug_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Luộc lòng đào 6 phút béo bùi.' },
+                { id: 'saug_tom', name: 'Cà chua bi (để nguyên trái hoặc bổ đôi)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo nóng sẽ nổ vỏ ngọt đậm.' },
+                { id: 'saug_veg', name: 'Rau cải bó xôi tươi (hoặc cải xanh non, rửa sạch để ráo)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Làm héo ấm nhẹ giữ nguyên vitamin.' }
+              ]
+            },
+            {
+              group: 'Sốt chanh dầu ô liu & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'saug_oil', name: 'Dầu ô liu (1,5 muỗng cà phê) + 1 tép tỏi băm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Dùng 1 nửa áp chảo, 1 nửa pha sốt.' },
+                { id: 'saug_dress', name: 'Nước cốt chanh (1 muỗng cà phê) + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê mè trắng rang', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới trộn ấm sau khi tắt bếp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Luộc trứng lòng đào nhanh', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Đúng 6 phút là lòng đỏ dẻo sánh đẹp' },
+            { stage: '2. Áp chảo ức gà vàng mọng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Mỗi mặt 2 phút, đậy nắp 1 phút cuối' },
+            { stage: '3. Áp ấm cà chua & rau xanh', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Đảo 1 phút cho rau vừa xẹp ấm là tắt bếp' }
+          ],
+          rescueCases: [
+            { id: 'saug-drychk', label: 'Ức gà áp chảo hơi khô xơ', icon: 'alert-triangle', cause: 'Áp chảo quá lâu trên 6 phút.', fixes: ['Thái lát mỏng chéo thớ và rưới đều phần sốt nước cốt chanh dầu ô liu nước tương lên lát gà khi còn ấm để thấm mềm.'], dont: 'Không ấn mạnh miếng ức gà xuống chảo làm chảy nước ngọt.' },
+            { id: 'saug-soggy', label: 'Rau cải bó xôi bị nhũn quá tay', icon: 'droplets', cause: 'Đảo rau trên lửa lớn quá 2 phút.', fixes: ['Tắt bếp ngay lập tức và gắp rau ra đĩa rộng cho thoát hơi; rắc thêm mè trắng rang để tăng kết cấu giòn bùi.'], dont: 'Không đậy nắp khi đảo rau xanh.' },
+            { id: 'saug-peel', label: 'Trứng luộc khó bóc vỏ', icon: 'flame', cause: 'Bóc lúc trứng còn quá nóng.', fixes: ['Vớt trứng ngâm ngay vào bát nước mát 1 phút trong lúc áp chảo ức gà sẽ bóc vỏ trơn tuột.'], dont: 'Không luộc trứng trực tiếp từ tủ lạnh ở mức 9 kẻo nứt vỏ.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Luộc trứng lòng đào', title: 'Luộc trứng 6 phút ngay trong chảo sâu lòng', durationLabel: '6 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Luộc trứng nhanh' },
+              timers: [{ label: 'Luộc trứng 6p', seconds: 360 }],
+              instructions: [
+                `Cho nước ngập nửa quả trứng vào chảo sâu lòng, bật mức 7 đun sôi rồi nhẹ nhàng thả ${formatQty(1*n)} quả trứng gà vào luộc đúng 6 phút.`,
+                `Vớt trứng ngâm bát nước mát cho dễ bóc, đổ bỏ nước luộc và lau khô lòng chảo.`
+              ],
+              warning: 'Ướp nhanh ức gà với 1/4 muỗng cà phê muối và tiêu xay trong lúc luộc trứng.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo ức gà', title: 'Áp chảo ức gà vàng 2 mặt chín mọng', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo khóa nước' },
+              timers: [{ label: 'Áp chảo gà 4p', seconds: 240 }],
+              instructions: [
+                `Quét 1 muỗng cà phê dầu ô liu vào chảo ở mức 6, đặt ${formatQty(140*n)}g ức gà vào áp chảo mỗi mặt 2 phút cho xém vàng thơm (đậy nắp 1 phút cuối cho chín sâu bên trong).`,
+                `Gắp ức gà ra thớt để nghỉ 1 phút rồi thái lát chéo dày 1cm.`
+              ],
+              warning: 'Để thịt nghỉ 1 phút trước khi thái giúp nước ngọt không chảy ra ngoài.'
+            },
+            {
+              id: 3, shortName: 'Áp ấm rau & trộn sốt', title: 'Đảo nóng cà chua bi, cải bó xôi & rưới sốt chanh', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Áp ấm giữ vitamin' },
+              timers: [{ label: 'Áp rau cà chua 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 4, tận dụng hương gà còn trong chảo cho tỏi băm và ${formatQty(80*n)}g cà chua bi vào đảo 1 phút cho cà chua nổ vỏ thơm, thả ${formatQty(80*n)}g rau cải bó xôi đảo 1 phút cho vừa xẹp ấm rồi tắt bếp.`,
+                `Xếp ức gà thái lát và trứng lòng đào bổ đôi lên trên, rưới hỗn hợp ${formatQty(1*n)} muỗng cà phê nước cốt chanh, ${formatQty(1*n)} muỗng cà phê nước tương, 1/2 muỗng cà phê dầu ô liu còn lại và rắc mè trắng rang.`
+              ],
+              warning: 'Trộn sốt sau khi đã tắt bếp để giữ trọn mùi thơm chanh tươi và dầu ô liu.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-ap-chao-sot-me-rang',
+          kcal: 240,
+          costVnd: 22000,
+          title: 'Đậu Hũ Áp Chảo Sốt Mè Rang',
+          shortTitle: 'Đậu Hũ Sốt Mè Rang',
+          category: 'vegan',
+          timeMin: 13,
+          difficulty: 'Dễ',
+          flavor: 'Đậu hũ giòn rụm vỏ ngoài, sốt mè rang chua dịu béo bùi thuần chay',
+          hasSpiceControl: false,
+          mealPrep: true,
+          softDigest: true,
+          image: './images/dau-hu-ap-chao-sot-me-rang.webp',
+          requiredPantry: ['tofu'],
+          optionalPantry: [],
+          heroDesc: 'Món chay siêu tiết kiệm chỉ 22k và 13 phút: đậu hũ trắng áp chảo ít dầu vàng giòn hai mặt, áo lớp sốt mè rang thuần chay tự pha từ mè trắng rang giã mịn, nước tương và giấm gạo thanh béo.',
+          onePotLogic: '<strong>Áp chảo đậu hũ thấm khô 2 mặt vàng giòn trong 6 phút</strong> → <strong>Pha sốt mè rang chay ngay lúc chờ áp chảo</strong> → <strong>Hạ lửa nhỏ rưới sốt mè áo bóng mặt đậu trong 2 phút</strong>.',
+          goldenTip: 'Thấm thật khô nước trên miếng đậu hũ bằng khăn giấy và chờ mặt dưới vàng giòn mới lật giúp miếng đậu không dính chảo mà chỉ cần đúng 1 muỗng cà phê dầu ăn.',
+          substitutions: [
+            'Không có <strong>mè trắng rang giã nhuyễn</strong>: thay bằng 1 muỗng canh sốt mè rang chay đóng chai (chọn loại không trứng) hoặc 1 muỗng canh đậu phộng rang giã mịn.',
+            'Không có <strong>giấm gạo</strong>: thay bằng 1 muỗng cà phê nước cốt chanh hoặc tắc tươi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ áp chảo',
+              icon: 'utensils',
+              items: [
+                { id: 'dhmr_tofu', name: 'Đậu hũ trắng cứng (cắt lát chữ nhật dày 1,5cm, thấm khô)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm thực vật, dễ áp chảo không vỡ.' },
+                { id: 'dhmr_oil', name: 'Dầu ăn thực vật (1 muỗng cà phê) + 10g hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo ít dầu vẫn vàng đẹp.' }
+              ]
+            },
+            {
+              group: 'Sốt mè rang thuần chay tự pha',
+              icon: 'flame',
+              items: [
+                { id: 'dhmr_ses', name: 'Mè trắng rang vàng (giã mịn 3/4, chừa 1/4 rắc mặt)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ béo thơm tự nhiên không cần sữa hay trứng.' },
+                { id: 'dhmr_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê giấm gạo + 1 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng mặn ngọt chua dịu.' },
+                { id: 'dhmr_wat', name: 'Nước lọc ấm', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp đánh sốt mè sánh mịn dễ bám đậu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo mặt đầu vàng giòn', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Không xê dịch miếng đậu trong 3 phút đầu' },
+            { stage: '2. Trở mặt áp giòn đều', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Lật nhẹ tay cho vàng đều cả 2 mặt' },
+            { stage: '3. Rưới sốt mè rang áo bóng', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Đun lửa nhỏ 2 phút để sốt bám thơm không cháy' }
+          ],
+          rescueCases: [
+            { id: 'dhmr-stick', label: 'Đậu hũ bị dính mặt chảo khi lật', icon: 'alert-triangle', cause: 'Chảo chưa đủ nóng hoặc lật quá sớm khi vỏ chưa se.', fixes: ['Tắt bếp nghỉ 30 giây cho hơi nóng tách lớp vỏ rồi luồn sạn mỏng lật nhẹ sẽ tróc nguyên miếng.'], dont: 'Không cạy mạnh khi miếng đậu còn mềm.' },
+            { id: 'dhmr-thick', label: 'Sốt mè rang bị đặc vón cục', icon: 'droplets', cause: 'Nước pha sốt hơi ít hoặc lửa quá cao khi rưới sốt.', fixes: ['Hạ mức 2, thêm 20ml nước lọc ấm và khuấy nhẹ quanh chảo cho sốt tan sánh mượt trở lại.'], dont: 'Không đun sốt mè ở mức 7–9.' },
+            { id: 'dhmr-sour', label: 'Vị sốt hơi chua gắt mùi giấm', icon: 'flame', cause: 'Giấm gạo có độ chua cao.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu mè đảo đều 30 giây là vị béo dịu lại ngay.'], dont: 'Không thêm nước tương quá nhiều làm mặn.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo mặt đầu', title: 'Áp chảo đậu hũ vàng giòn mặt thứ nhất', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo ít dầu' },
+              timers: [{ label: 'Áp mặt 1 · 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong chảo chống dính ở mức 6, xếp đều ${formatQty(200*n)}g đậu hũ đã thấm khô vào áp chảo yên 4 phút cho mặt dưới vàng giòn.`,
+                `Trong lúc chờ, giã mịn 3/4 phần trong ${formatQty(15*n)}g mè trắng rang rồi trộn đều với ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(1*n)} muỗng cà phê giấm gạo, ${formatQty(1*n)} muỗng cà phê đường, 1/2 muỗng cà phê dầu mè và ${formatQty(30*n)}ml nước lọc ấm.`
+              ],
+              warning: 'Không đảo lật đậu hũ trong 3 phút đầu để tạo lớp vỏ vàng đẹp.'
+            },
+            {
+              id: 2, shortName: 'Trở mặt áp giòn', title: 'Lật đậu áp chảo vàng đều mặt còn lại', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Giòn đều 2 mặt' },
+              timers: [{ label: 'Áp mặt 2 · 4p', seconds: 240 }],
+              instructions: [
+                `Dùng sạn mỏng lật nhẹ từng lát đậu, áp tiếp mặt còn lại ở mức 6 khoảng 4 phút cho vàng giòn cả hai mặt.`
+              ],
+              warning: 'Có thể khứa nhẹ vài đường nông trên mặt đậu để lát nữa thấm sốt sâu hơn.'
+            },
+            {
+              id: 3, shortName: 'Áo sốt mè rang', title: 'Hạ lửa nhỏ rưới sốt mè rang & rắc hành', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Áo sốt sánh béo' },
+              timers: [{ label: 'Áo sốt 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, rưới đều bát sốt mè rang chay lên từng miếng đậu hũ, lắc tròn chảo đun nhẹ 2 phút cho sốt sánh lại bám đều hai mặt.`,
+                `Tắt bếp, rắc phần mè trắng rang còn lại và hành lá cắt nhỏ rồi dùng nóng.`
+              ],
+              warning: 'Luôn hạ mức 3 trước khi rưới sốt mè để sốt không bị khét đáy chảo.'
+            }
+          ]
+        },
+        {
+          id: 'com-gao-lut-ga-nam-tieu-den',
+          kcal: 375,
+          costVnd: 38000,
+          title: 'Cơm Gạo Lứt Gà Nấm Tiêu Đen',
+          shortTitle: 'Cơm Lứt Gà Nấm',
+          category: 'eatclean',
+          timeMin: 24,
+          difficulty: 'Trung bình',
+          flavor: 'Hạt gạo lứt dẻo thơm quyện ức gà nấm hương đậm sốt tiêu đen cay ấm',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/com-gao-lut-ga-nam-tieu-den.webp',
+          requiredPantry: ['rice', 'chicken', 'mushroom', 'broccoli'],
+          optionalPantry: [],
+          heroDesc: 'Bữa cơm Eat Clean no lâu đủ 3 nhóm chất trong đúng 1 nồi: gạo lứt dẻo mềm nấu trực tiếp cùng ức gà thái hạt lựu, nấm hương và bông cải xanh đượm hương tiêu đen.',
+          onePotLogic: '<strong>Xào săn ức gà và nấm hương với tỏi tiêu đen trong nồi</strong> → <strong>Đổ gạo lứt đã ngâm sơ + nước lọc + sốt nước tương đun sôi rồi hạ lửa nhỏ nấu 14 phút</strong> → <strong>Thả bông cải xanh ủ hơi 4 phút cuối cho chín xanh</strong>.',
+          goldenTip: 'Ngâm gạo lứt trước 20 phút trong nước ấm (hoặc dùng gạo lứt dẻo Điện Biên/ST25 lứt) giúp cơm chín dẻo mềm chỉ trong 14 phút nấu bếp từ.',
+          substitutions: [
+            'Không có <strong>gạo lứt</strong>: thay bằng gạo trắng dẻo (giảm lượng nước lọc xuống còn 110ml/khẩu phần và nấu 11 phút).',
+            'Không có <strong>bông cải xanh</strong>: thay bằng đậu Hà Lan, đậu que cắt khúc hoặc cà rốt hạt lựu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Gạo lứt, Ức gà & Rau nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'cglg_rice', name: 'Gạo lứt dẻo (vo sạch, ngâm nước ấm 20 phút rồi để ráo)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tinh bột chậm no lâu, giàu chất xơ.' },
+                { id: 'cglg_chk', name: 'Ức gà phi lê (cắt khối vuông 2cm)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm sạch giúp giữ cơ.' },
+                { id: 'cglg_mush', name: 'Nấm hương tươi (thái lát dày) + 60g bông cải xanh tách nhánh nhỏ', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Bông cải cho vào cuối cùng để giữ màu xanh.' }
+              ]
+            },
+            {
+              group: 'Sốt tiêu đen & Nước nấu cơm',
+              icon: 'flame',
+              items: [
+                { id: 'cglg_arom', name: 'Tỏi băm (2 tép) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu đen xay thô thơm nồng khi xào.' },
+                { id: 'cglg_sauce', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu đẹp và vị đậm đà cho hạt cơm.' },
+                { id: 'cglg_wat', name: 'Nước lọc', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ nước chuẩn giúp gạo lứt chín dẻo không nhão.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm gà & nấm tiêu đen', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào săn mặt gà và nấm cho dậy hương tiêu' },
+            { stage: '2. Nấu cơm gạo lứt đậy kín nắp', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Đun sôi ở mức 7 rồi hạ mức 3 nấu 14 phút' },
+            { stage: '3. Ủ bông cải xanh trên mặt cơm', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '95°C', tip: 'Đậy nắp ủ 4 phút cho bông cải chín giòn xanh' }
+          ],
+          rescueCases: [
+            { id: 'cglg-hard', label: 'Hạt gạo lứt còn hơi sượng cứng', icon: 'alert-triangle', cause: 'Gạo lứt chưa được ngâm đủ mềm hoặc cạn nước sớm.', fixes: ['Rưới đều thêm 40ml nước sôi nóng quanh mép nồi, đậy kín nắp nấu tiếp ở mức 2 thêm 5 phút rồi ủ 3 phút.'], dont: 'Không mở nắp đảo cơm liên tục lúc đang nấu.' },
+            { id: 'cglg-burn', label: 'Đáy nồi có mùi khét nhẹ', icon: 'flame', cause: 'Quên hạ từ mức 7 xuống mức 3 sau khi nước sôi.', fixes: ['Tắt bếp ngay, xới lấy phần cơm và gà phía trên sang bát mà không cạo lớp cháy đáy nồi.'], dont: 'Không đổ nước lạnh vào khi nồi đang khét.' },
+            { id: 'cglg-bland', label: 'Cơm hơi nhạt so với khẩu vị', icon: 'droplets', cause: 'Lượng nước tương nấu chung bị thấm đều vào gạo.', fixes: ['Rưới thêm 1/2 muỗng canh nước tương và rắc thêm tiêu đen xay khi xới tơi cơm nóng.'], dont: 'Không cho quá nhiều dầu hào từ đầu vì dễ khét đáy nồi.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào gà nấm tiêu đen', title: 'Phi tỏi xào săn ức gà & nấm hương tiêu đen', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào dậy hương' },
+              timers: [{ label: 'Xào gà nấm 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong nồi đáy dày ở mức 6, phi thơm tỏi băm rồi cho ${formatQty(130*n)}g ức gà cắt khối và phần nấm hương (50g/khẩu phần) vào đảo 3 phút cho săn mặt.`,
+                `Nêm ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(0.5*n)} muỗng canh dầu hào và 1/2 muỗng cà phê tiêu đen xay thô, đảo đều 1 phút.`
+              ],
+              warning: 'Dùng nồi chống dính hoặc inox đáy dày để nấu cơm không bị bén đáy.'
+            },
+            {
+              id: 2, shortName: 'Nấu cơm gạo lứt', title: 'Cho gạo lứt & nước lọc nấu chín dẻo', durationLabel: '14 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#D97706', tag: 'Nấu cơm lửa nhỏ' },
+              timers: [{ label: 'Nấu cơm lứt 14p', seconds: 840 }],
+              instructions: [
+                `Trút ${formatQty(60*n)}g gạo lứt đã ngâm ráo và ${formatQty(150*n)}ml nước lọc vào nồi, dàn phẳng mặt gạo và gà nấm, bật mức 7 đun sôi bùng trong 2 phút.`,
+                `Hạ ngay xuống mức 3, đậy kín nắp nấu 12 phút cho hạt gạo lứt hút cạn nước và nở dẻo.`
+              ],
+              warning: 'Giữ kín nắp trong suốt 12 phút để hơi nóng làm chín đều gạo lứt.'
+            },
+            {
+              id: 3, shortName: 'Ủ bông cải & xới cơm', title: 'Xếp bông cải xanh ủ hơi 4 phút & xới tơi', durationLabel: '4 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '95°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Ủ chín xanh rau' },
+              timers: [{ label: 'Ủ bông cải 4p', seconds: 240 }],
+              instructions: [
+                `Mở nắp nhanh tay xếp phần bông cải xanh (60g/khẩu phần) lên mặt cơm, hạ mức 2 đậy kín nắp ủ 4 phút cho bông cải chín xanh giòn và cơm ráo mặt.`,
+                `Tắt bếp, dùng muôi xới tơi cơm gà nấm tiêu đen và thưởng thức nóng.`
+              ],
+              warning: 'Nếu làm Meal Prep, để cơm nguội hoàn toàn mới đóng hộp giữ độ tơi.'
+            }
+          ]
+        },
+        {
+          id: 'com-tron-rau-cu-dau-hu-chay',
+          kcal: 370,
+          costVnd: 26000,
+          title: 'Cơm Trộn Rau Củ Đậu Hũ Chay',
+          shortTitle: 'Cơm Trộn Chay 1 Chảo',
+          category: 'vegan',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Đậu hũ giòn béo, rau củ ngọt giòn quyện cơm nóng và sốt trộn Hàn chay đậm đà',
+          hasSpiceControl: true,
+          image: './images/com-tron-rau-cu-dau-hu-chay.webp',
+          requiredPantry: ['rice', 'tofu', 'veggies', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản Bibimbap thuần chay siêu gọn trong 1 chảo: tận dụng cơm nguội áp nóng tạo lớp cháy giòn nhẹ, xếp đậu hũ áp chảo, cà rốt, nấm hương, cải thìa và rưới sốt trộn tùy chỉnh độ cay.',
+          onePotLogic: '<strong>Áp chảo đậu hũ cắt khối vàng giòn rồi gạt sang góc chảo</strong> → <strong>Xào nhanh cà rốt, nấm hương và cải thìa theo từng góc</strong> → <strong>Dàn cơm nguội áp nóng, rưới sốt trộn chay và đảo đều</strong>.',
+          goldenTip: 'Xào riêng từng góc rau củ ngay trên mặt chảo lớn rồi mới dàn cơm nguội xuống giữa giúp món ăn giữ màu sắc bắt mắt như thố đá Hàn Quốc mà không phải rửa nhiều nồi.',
+          substitutions: [
+            'Không có <strong>tương ớt Hàn Quốc (Gochujang)</strong>: thay bằng 1/2 muỗng canh tương ớt Việt Nam trộn 1/2 muỗng canh nước tương và 1/2 muỗng cà phê dầu mè.',
+            'Không có <strong>cải thìa</strong>: thay bằng cải bó xôi, giá đỗ hoặc dưa leo thái sợi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm, Đậu hũ & Rau củ ngũ sắc',
+              icon: 'utensils',
+              items: [
+                { id: 'ctrc_rice', name: 'Cơm trắng nguội hoặc cơm gạo lứt nấu sẵn', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội tơi hạt áp chảo sẽ giòn thơm.' },
+                { id: 'ctrc_tofu', name: 'Đậu hũ trắng cứng (cắt khối vuông 1,5cm, thấm khô)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Nguồn đạm thực vật chính của món.' },
+                { id: 'ctrc_veg', name: 'Cải thìa (60g cắt đôi) + 40g cà rốt thái sợi + 40g nấm hương thái lát', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Đủ chất xơ và màu sắc bắt mắt.' }
+              ]
+            },
+            {
+              group: 'Sốt trộn Bibimbap chay & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'ctrc_arom', name: 'Tỏi băm (2 tép) + 1,5 muỗng cà phê dầu ăn + 1/2 muỗng cà phê mè trắng rang', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Dùng áp chảo đậu và xào rau củ.' },
+                { id: 'ctrc_sauce', name: 'Tương ớt Hàn Quốc chay (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1/2 muỗng cà phê giấm gạo', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo sở thích.' },
+                { id: 'ctrc_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Pha loãng sốt để dễ trộn đều vào cơm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo đậu hũ vàng giòn', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp giòn các mặt đậu cho thơm bùi' },
+            { stage: '2. Xào nhanh rau củ & nấm', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo nhanh giữ độ giòn ngọt của rau' },
+            { stage: '3. Áp nóng cơm & rưới sốt trộn', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Áp đáy cơm 2 phút cho xém thơm rồi tắt bếp trộn' }
+          ],
+          rescueCases: [
+            { id: 'ctrc-soggy', label: 'Cơm trộn bị ướt nhão', icon: 'alert-triangle', cause: 'Cải thìa tiết nhiều nước hoặc pha sốt quá loãng.', fixes: ['Mở mức 6 dàn rộng cơm ra mặt chảo áp thêm 90 giây không đảo để hơi nước bốc lên và đáy cơm se giòn lại.'], dont: 'Không đậy nắp ở bước áp cơm.' },
+            { id: 'ctrc-spicy', label: 'Sốt trộn Hàn Quốc bị quá cay', icon: 'flame', cause: 'Cho nhiều tương ớt Gochujang.', fixes: ['Thêm 1 muỗng cà phê dầu mè, 1/2 muỗng cà phê đường và thêm 30g cơm trắng trộn đều để dịu cay tức thì.'], dont: 'Không thêm nước tương để chữa cay kẻo mặn.' },
+            { id: 'ctrc-stick', label: 'Cơm bị dính cháy chặt đáy chảo', icon: 'alert-triangle', cause: 'Áp cơm lửa quá lớn trên mức 7.', fixes: ['Tắt bếp, rưới 1 muỗng cà phê dầu mè quanh viền chảo và chờ 30 giây cho lớp cơm cháy tự bong giòn.'], dont: 'Không dùng vật sắc cạo mặt chảo chống dính.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? `Pha sốt không cay gồm ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(1*n)} muỗng cà phê dầu mè, ${formatQty(1*n)} muỗng cà phê đường, 1/2 muỗng cà phê giấm gạo và ${formatQty(30*n)}ml nước lọc (bỏ hoàn toàn tương ớt).`
+              : spice === 'hot'
+                ? `Pha sốt cay nồng gồm ${formatQty(1.5*n)} muỗng canh tương ớt Hàn Quốc chay, ${formatQty(1*n)} muỗng canh nước tương, 1/2 muỗng cà phê ớt bột, ${formatQty(1*n)} muỗng cà phê đường, ${formatQty(1*n)} muỗng cà phê dầu mè, 1/2 muỗng cà phê giấm gạo và ${formatQty(30*n)}ml nước lọc.`
+                : `Pha sốt cay vừa gồm ${formatQty(1*n)} muỗng canh tương ớt Hàn Quốc chay, ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(1*n)} muỗng cà phê đường, ${formatQty(1*n)} muỗng cà phê dầu mè, 1/2 muỗng cà phê giấm gạo và ${formatQty(30*n)}ml nước lọc.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo đậu hũ', title: 'Áp chảo đậu hũ cắt khối vàng đều 4 mặt', durationLabel: '5 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp giòn đậu hũ' },
+                timers: [{ label: 'Áp đậu hũ 4p', seconds: 240 }],
+                instructions: [
+                  `Làm nóng 1 muỗng cà phê dầu ăn trong chảo lớn ở mức 6, cho ${formatQty(120*n)}g đậu hũ cắt khối vào áp chảo 4 phút cho vàng giòn các cạnh rồi gạt gọn sang một góc chảo.`,
+                  `Trong lúc chờ, chuẩn bị bát sốt: ${spiceLine}`
+                ],
+                warning: 'Thấm khô đậu hũ trước khi áp để mặt đậu giòn rụm không dính chảo.'
+              },
+              {
+                id: 2, shortName: 'Xào rau củ nấm', title: 'Xào nhanh cà rốt, nấm hương & cải thìa', durationLabel: '6 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Xào giòn rau củ' },
+                timers: [{ label: 'Xào rau nấm 5p', seconds: 300 }],
+                instructions: [
+                  `Thêm 1/2 muỗng cà phê dầu ăn còn lại vào khoảng trống chảo, phi thơm tỏi băm 20 giây rồi cho lần lượt cà rốt sợi và nấm hương lát (tổng nhóm rau củ ${formatQty(140*n)}g) vào đảo 3 phút cho thơm mềm.`,
+                  `Thả cải thìa vào đảo nhanh 2 phút cho vừa chín xanh giòn rồi đẩy toàn bộ rau củ và đậu hũ ra sát viền chảo.`
+                ],
+                warning: 'Đảo nhanh tay ở mức 6 để cải thìa xanh giòn và không ra nước.'
+              },
+              {
+                id: 3, shortName: 'Áp cơm & trộn sốt', title: 'Áp nóng cơm ở giữa chảo, rưới sốt & trộn đều', durationLabel: '4 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Áp cơm thơm giòn' },
+                timers: [{ label: 'Áp nóng cơm 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ mức 5, dàn ${formatQty(130*n)}g cơm nguội vào giữa lòng chảo áp nóng 3 phút cho cơm tơi và xém thơm nhẹ ở đáy.`,
+                  `Tắt bếp, rưới bát sốt trộn lên trên, rắc mè trắng rang rồi trộn đều cơm cùng đậu hũ và rau củ ngay trong chảo để thưởng thức.`
+                ],
+                warning: 'Trộn đều ngay khi chảo còn nóng để sốt dầu mè dậy mùi thơm nhất.'
+              }
+            ];
+          }
+        },
+        // ====================================================================
+        // V12.3.0 — SPRINT 1 ĐỢT 3 (CHỈ MỤC 140..149, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'thit-bam-rang-tieu-hanh-la',
+          kcal: 310,
+          costVnd: 26000,
+          title: 'Thịt Bằm Rang Tiêu Hành Lá 1 Chảo',
+          shortTitle: 'Thịt Bằm Rang Tiêu',
+          category: 'home',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Thịt bằm tơi xém cạnh mặn ngọt đậm đà, thơm nồng tiêu xay và hành lá',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/thit-bam-rang-tieu-hanh-la.webp',
+          requiredPantry: ['pork'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nhà "cứu đói" quốc dân chỉ 26k và 12 phút: thịt nạc vai bằm rang xém nhẹ trên chảo bếp từ cho tơi ráo mỡ, rim quyện nước mắm đường nâu và phủ ngập hành lá tiêu đen ăn cực hao cơm.',
+          onePotLogic: '<strong>Phi thơm hành tím với dầu ăn rồi đảo tơi thịt bằm lửa lớn 4 phút</strong> → <strong>Rưới hỗn hợp nước mắm + đường + nước lọc rim cạn sánh 4 phút</strong> → <strong>Rắc tiêu xay và hành lá đảo nhanh tắt bếp</strong>.',
+          goldenTip: 'Đảo thịt bằm ở mức 7 trong 3 phút đầu để nước thịt bốc hơi hết và bề mặt xém vàng nhẹ trước khi cho nước mắm — thịt sẽ thơm bùi kiểu rang chứ không bị nhạt như luộc.',
+          substitutions: [
+            'Không có <strong>thịt nạc vai heo bằm</strong>: thay bằng thịt ức gà băm hoặc thịt bò băm (thêm 1/2 muỗng cà phê dầu ăn để thịt không khô).',
+            'Muốn ăn kiểu <strong>kho quẹt đậm hơn</strong>: thêm 15g tôm khô ngâm mềm giã nhỏ vào đảo cùng thịt ở bước 1.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bằm & Hành thơm',
+              icon: 'utensils',
+              items: [
+                { id: 'tbrt_pork', name: 'Thịt nạc vai heo bằm (có xen vân mỡ cho mềm ngọt)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Chọn nạc vai giúp rang xong vẫn mọng không khô.' },
+                { id: 'tbrt_arom', name: 'Hành tím thái lát mỏng (15g) + 25g hành lá cắt khúc nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím phi thơm tạo mùi đặc trưng cơm nhà.' }
+              ]
+            },
+            {
+              group: 'Nước sốt rang mặn ngọt',
+              icon: 'flame',
+              items: [
+                { id: 'tbrt_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp lên màu cánh gián đẹp mắt.' },
+                { id: 'tbrt_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp gia vị tan đều thấm sâu vào từng hạt thịt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Rang tơi xém thịt bằm', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Dằm tơi thịt, đảo đến khi ráo nước và xém cạnh' },
+            { stage: '2. Rim nước mắm keo bóng', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Rim nhỏ lửa cho sốt sệt bám quanh thịt' },
+            { stage: '3. Rắc tiêu & hành lá tắt bếp', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '95°C', tip: 'Đảo 20 giây cho hành chín xanh thơm lừng' }
+          ],
+          rescueCases: [
+            { id: 'tbrt-clump', label: 'Thịt bằm bị vón thành cục to', icon: 'alert-triangle', cause: 'Bỏ thịt vào chảo nguội và không dằm tơi ngay lúc đầu.', fixes: ['Dùng cạnh sạn gỗ ấn dằm liên tục khi thịt còn ẩm ở bước 1; thịt sẽ tự tách hạt đều.'], dont: 'Không để thịt chín cứng mới bắt đầu dằm.' },
+            { id: 'tbrt-salty', label: 'Thịt rang bị hơi mặn gắt', icon: 'droplets', cause: 'Nước mắm có độ đạm cao hoặc rim quá khô.', fixes: ['Thêm 30ml nước lọc và 1/2 muỗng cà phê đường đun sôi lại 1 phút rồi rắc thêm hành lá để cân bằng.'], dont: 'Không nêm thêm hạt nêm khi đã có 1,5 muỗng canh nước mắm.' },
+            { id: 'tbrt-burn', label: 'Đường cháy khét dưới đáy chảo', icon: 'flame', cause: 'Để lửa quá lớn (mức 7–8) sau khi đã đổ sốt mắm đường.', fixes: ['Tắt bếp ngay, gạt phần thịt rang lên đĩa và tránh cạo lớp cháy đáy chảo.'], dont: 'Không rim mắm đường ở mức trên 5.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Rang tơi thịt bằm', title: 'Phi hành tím & rang xém tơi thịt bằm', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Rang tơi xém cạnh' },
+              timers: [{ label: 'Rang thịt 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong chảo ở mức 7, phi thơm hành tím thái lát 30 giây rồi trút ${formatQty(130*n)}g thịt bằm vào.`,
+                `Dùng sạn gỗ dằm tơi liên tục và rang 4 phút cho thịt săn ráo nước, bề mặt xém vàng nhẹ.`
+              ],
+              warning: 'Đảo cho thịt thật tơi trước khi rưới nước mắm để từng hạt thịt thấm đều.'
+            },
+            {
+              id: 2, shortName: 'Rim mặn ngọt', title: 'Rưới nước mắm đường rim sánh thấm vị', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim sánh đậm đà' },
+              timers: [{ label: 'Rim thịt 4p', seconds: 240 }],
+              instructions: [
+                `Hạ bếp xuống mức 4, rưới hỗn hợp ${formatQty(1.5*n)} muỗng canh nước mắm, ${formatQty(1*n)} muỗng cà phê đường, 1/2 muỗng cà phê nước tương và ${formatQty(30*n)}ml nước lọc vào chảo.`,
+                `Rim liu riu 4 phút, đảo đều tay đến khi nước sốt rút sệt lại và áo bóng nâu cánh gián quanh thịt.`
+              ],
+              warning: 'Canh lửa mức 4 để sốt sánh bóng mà không bị khét đường.'
+            },
+            {
+              id: 3, shortName: 'Tiêu & hành lá', title: 'Rắc tiêu đen & hành lá đảo thơm', durationLabel: '2 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '95°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Hoàn thiện thơm nồng' },
+              timers: [{ label: 'Đảo hành 1p', seconds: 60 }],
+              instructions: [
+                `Rắc 1/2 muỗng cà phê tiêu đen xay và toàn bộ hành lá cắt nhỏ vào chảo, đảo nhanh 30–60 giây ở mức 2 cho hành vừa chín xanh rồi tắt bếp.`
+              ],
+              warning: 'Ăn nóng với cơm trắng hoặc trộn bún tươi kèm dưa leo cực kỳ bắt cơm.'
+            }
+          ]
+        },
+        {
+          id: 'ga-xao-sa-ot-la-chanh-1-chao',
+          kcal: 340,
+          costVnd: 35000,
+          title: 'Gà Xào Sả Ớt Lá Chanh 1 Chảo',
+          shortTitle: 'Gà Xào Sả Ớt',
+          category: 'home',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Thịt đùi gà săn ngọt bóng đẹp, dậy hương sả băm cay ấm quyện lá chanh thái sợi',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/ga-xao-sa-ot-la-chanh-1-chao.webp',
+          requiredPantry: ['chicken'],
+          optionalPantry: [],
+          heroDesc: 'Món mặn đưa cơm kinh điển của mọi gia đình Việt: đùi gà góc tư chặt miếng vừa ăn xào săn trong 1 chảo với sả băm vàng thơm, nước mắm đường nâu và lá chanh thái chỉ thơm nức mũi.',
+          onePotLogic: '<strong>Áp chảo xém cạnh thịt gà cho săn chắc không tanh</strong> → <strong>Đẩy gà sang góc chảo, phi vàng sả băm tỏi ớt cho thơm lừng</strong> → <strong>Rưới sốt mắm đường rim sệt 6 phút và thả lá chanh cuối cùng</strong>.',
+          goldenTip: 'Áp chảo thịt gà trước rồi mới cho sả băm vào phi sau giúp sả chín vàng thơm giòn mà không bao giờ bị cháy đắng ở cuối quá trình nấu.',
+          substitutions: [
+            'Không có <strong>đùi gà lọc xương</strong>: thay bằng cánh gà chặt đôi hoặc ức gà cắt khối (giảm thời gian rim xuống 4 phút).',
+            'Không có <strong>lá chanh tươi</strong>: thay bằng 1/2 muỗng cà phê vỏ chanh bào mỏng rắc lên ngay khi tắt bếp.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt gà & Sả lá chanh',
+              icon: 'utensils',
+              items: [
+                { id: 'gxso_chk', name: 'Thịt đùi gà lọc xương (cắt miếng vuông 3cm, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Thịt đùi săn mọng, không bị khô bở.' },
+                { id: 'gxso_lem', name: 'Sả băm nhỏ (25g) + 2 tép tỏi băm + 5 lá chanh thái chỉ mỏng + 1 trái ớt đỏ thái lát', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Tạo tầng hương đặc trưng không thể thiếu.' }
+              ]
+            },
+            {
+              group: 'Gia vị xào rim đậm đà',
+              icon: 'flame',
+              items: [
+                { id: 'gxso_oil', name: 'Dầu ăn (1,5 muỗng cà phê)', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo săn mặt gà và phi sả.' },
+                { id: 'gxso_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu vàng nâu bóng đẹp.' },
+                { id: 'gxso_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp thịt gà chín đều bên trong và thấm sốt sả.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo săn xém đùi gà', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Áp mặt da xuống trước cho ra mỡ thơm' },
+            { stage: '2. Phi sả tỏi ớt & rim gà', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Rim sệt nước sốt thấm sâu vào từng miếng gà' },
+            { stage: '3. Thả lá chanh đảo nhanh', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Đảo 30 giây tắt bếp để lá chanh không đắng' }
+          ],
+          rescueCases: [
+            { id: 'gxso-burntlem', label: 'Sả băm bị xém đen và hơi đắng', icon: 'alert-triangle', cause: 'Cho sả vào phi từ đầu quá lâu ở lửa lớn.', fixes: ['Hạ ngay xuống mức 4, thêm 30ml nước lọc và 1/2 muỗng cà phê đường đảo nhanh cho dịu vị rồi thả lá chanh tươi át mùi.'], dont: 'Không phi sả ở mức 8–9.' },
+            { id: 'gxso-spicy', label: 'Món gà bị quá cay đối với trẻ nhỏ', icon: 'flame', cause: 'Ớt đảo lâu trên chảo tiết nhiều tinh dầu cay.', fixes: ['Gắp bỏ lát ớt, thêm 1/2 muỗng cà phê đường và 20ml nước lọc đảo 1 phút cho vị dịu êm lại.'], dont: 'Không thêm nước mắm để chữa cay.' },
+            { id: 'gxso-pale', label: 'Gà lên màu hơi nhạt chưa bắt mắt', icon: 'droplets', cause: 'Chưa áp xém mặt gà đủ lâu.', fixes: ['Thêm 1/2 muỗng cà phê nước tương hoặc 1/4 muỗng cà phê dầu điều đảo đều 1 phút ở mức 5 sẽ lên màu cánh gián ngay.'], dont: 'Không kéo dài thời gian rim quá 10 phút làm thịt gà khô.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt tươi, chỉ phi vàng thơm sả băm và tỏi băm để cả nhà và trẻ nhỏ đều ăn ngon.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(1.5*n)} trái ớt đỏ băm kèm lát ớt hiểm vào phi cùng sả tỏi cho dậy vị cay tê đậm đà.`
+                : `Cho ${formatQty(1*n)} trái ớt đỏ thái lát vào đảo cùng sả tỏi tạo vị cay ấm vừa phải.`;
+            return [
+              {
+                id: 1, shortName: 'Áp săn đùi gà', title: 'Áp chảo vàng săn thịt đùi gà', durationLabel: '5 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Áp săn mặt gà' },
+                timers: [{ label: 'Áp chảo gà 5p', seconds: 300 }],
+                instructions: [
+                  `Làm nóng ${formatQty(8*n)}ml dầu ăn trong chảo ở mức 7, xếp ${formatQty(160*n)}g đùi gà cắt miếng (úp mặt da xuống trước) áp chảo 5 phút, trở mặt cho gà săn vàng cạnh.`
+                ],
+                warning: 'Thấm khô thịt gà trước khi cho vào chảo để gà xém thơm không bị bắn dầu.'
+              },
+              {
+                id: 2, shortName: 'Phi sả & rim thấm', title: 'Phi thơm sả tỏi ớt & rim sốt mắm đường', durationLabel: '8 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi sả & rim sệt' },
+                timers: [{ label: 'Rim gà sả 7p', seconds: 420 }],
+                instructions: [
+                  `Hạ mức 5, gạt gà sang một góc chảo rồi cho sả băm và tỏi băm vào phi vàng thơm 90 giây. ${spiceLine}`,
+                  `Đảo đều sả với gà, rưới ${formatQty(1.5*n)} muỗng canh nước mắm, ${formatQty(1*n)} muỗng cà phê đường, 1/2 muỗng cà phê hạt nêm, 1/2 muỗng cà phê nước tương, tiêu xay và ${formatQty(40*n)}ml nước lọc, rim mở nắp 6 phút cho sốt rút sệt bóng.`
+                ],
+                warning: 'Đảo đều tay ở 2 phút cuối để sả băm bám phủ đều quanh từng miếng gà.'
+              },
+              {
+                id: 3, shortName: 'Thả lá chanh', title: 'Rải lá chanh thái chỉ & tắt bếp', durationLabel: '2 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Dậy hương lá chanh' },
+                timers: [{ label: 'Đảo lá chanh 1p', seconds: 60 }],
+                instructions: [
+                  `Hạ mức 3, rải toàn bộ lá chanh thái chỉ mỏng vào chảo đảo nhanh 30 giây cho tinh dầu lá chanh bốc thơm nức rồi tắt bếp ngay.`
+                ],
+                warning: 'Không đun lá chanh quá 1 phút kẻo lá chanh chuyển màu thâm và hơi đắng.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'muc-xao-dua-ca-chua-1-chao',
+          kcal: 235,
+          costVnd: 44000,
+          title: 'Mực Xào Dứa Cà Chua Cần Tây',
+          shortTitle: 'Mực Xào Dứa Cần Tây',
+          category: 'home',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Mực khứa vảy rồng giòn sần sật, chua ngọt thanh mát từ dứa tươi và cà chua',
+          hasSpiceControl: false,
+          image: './images/muc-xao-dua-ca-chua-1-chao.webp',
+          requiredPantry: ['squid', 'tomato', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Món xào chua ngọt giải ngán cực kỳ đưa cơm trong 14 phút: mực tươi khứa hoa xào lửa lớn 1 chảo cùng dứa chín vàng, cà chua múi cau và cần tây giòn thơm, không hề bị ra nước tanh.',
+          onePotLogic: '<strong>Chần nhanh mực 45 giây với gừng ngay trong chảo rồi vớt ráo</strong> → <strong>Phi tỏi xào dứa và cà chua 4 phút tạo sốt chua ngọt</strong> → <strong>Trút mực và cần tây đảo lửa lớn 90 giây là xong</strong>.',
+          goldenTip: 'Trụng sơ mực với lát gừng 45 giây rồi đổ bỏ nước trụng trước khi xào là bí quyết vàng giúp mực săn giòn, tạo hoa đẹp và hoàn toàn không tiết nước tanh khi xào.',
+          substitutions: [
+            'Không có <strong>cần tây</strong>: thay bằng hành tây thái múi cau + hành lá cắt khúc cũng rất hợp mùi dứa.',
+            'Không có <strong>mực ống tươi</strong>: thay bằng tôm sú bóc vỏ hoặc phi lê cá basa cắt miếng áp săn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mực tươi & Rau củ chua ngọt',
+              icon: 'utensils',
+              items: [
+                { id: 'mxdc_sqd', name: 'Mực ống tươi (làm sạch, khứa vảy rồng cắt miếng vừa ăn)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Khứa nhẹ giúp mực nở hoa đẹp và thấm sốt.' },
+                { id: 'mxdc_pine', name: 'Dứa (thơm) gọt mắt thái lát (80g) + 80g cà chua bổ múi cau + 40g cần tây cắt khúc', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt thanh dịu.' }
+              ]
+            },
+            {
+              group: 'Gừng tỏi & Gia vị xào',
+              icon: 'flame',
+              items: [
+                { id: 'mxdc_arom', name: 'Gừng thái lát (5g để chần mực) + 2 tép tỏi băm + 1,5 muỗng cà phê dầu ăn', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Gừng khử sạch mùi tanh hải sản.' },
+                { id: 'mxdc_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa tôn vị ngọt tự nhiên của mực và dứa.' },
+                { id: 'mxdc_wat', name: 'Nước lọc (dùng chần sơ mực)', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi chần 45 giây.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chần nhanh mực với gừng', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Trụng đúng 45 giây rồi vớt ra rổ ráo ngay' },
+            { stage: '2. Xào dứa & cà chua ra sốt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào dứa hơi xém cạnh sẽ ngọt thơm hơn' },
+            { stage: '3. Đảo lửa lớn mực & cần tây', intensity: 89, color: '#16A34A', level: '8', watt: '1600W', temp: '200°C', tip: 'Xào nhanh 90 giây giữ mực giòn sần sật' }
+          ],
+          rescueCases: [
+            { id: 'mxdc-watery', label: 'Chảo xào bị ra nhiều nước loãng', icon: 'droplets', cause: 'Bỏ qua bước chần sơ mực hoặc xào ở lửa nhỏ.', fixes: ['Tăng ngay lên mức 8 đảo mở nắp 1 phút cho nước rút bớt, hoặc hòa 1/2 muỗng cà phê bột năng với 15ml nước rưới vào làm sốt sánh bóng.'], dont: 'Không đậy nắp khi xào mực.' },
+            { id: 'mxdc-sour', label: 'Món bị hơi chua gắt do dứa chưa chín kỹ', icon: 'alert-triangle', cause: 'Dứa còn xanh hoặc cà chua chua.', fixes: ['Thêm 1/2 muỗng cà phê đường và đảo nhanh 30 giây cho vị chua ngọt dịu lại ngay.'], dont: 'Không thêm giấm hay chanh vào món này.' },
+            { id: 'mxdc-tough', label: 'Mực hơi dai do xào quá lâu', icon: 'flame', cause: 'Đảo mực trên chảo quá 4 phút.', fixes: ['Tắt bếp và trút mực ra đĩa ngay lập tức để dừng quá trình truyền nhiệt dư từ đáy chảo.'], dont: 'Không để mực nóng lâu trong chảo sau khi tắt bếp.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Chần sơ mực', title: 'Chần nhanh mực 45 giây với gừng & lau chảo', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Khử tanh khóa giòn' },
+              timers: [{ label: 'Đun & chần mực 3p', seconds: 180 }],
+              instructions: [
+                `Đun sôi ${formatQty(250*n)}ml nước lọc với vài lát gừng trong chảo ở mức 8, thả ${formatQty(160*n)}g mực vào chần nhanh đúng 45 giây cho mực vừa cuộn hoa thì vớt ra rổ để ráo.`,
+                `Đổ bỏ nước chần và dùng khăn giấy lau khô lòng chảo.`
+              ],
+              warning: 'Không chần mực quá 1 phút kẻo mực bị chín kỹ trước khi xào.'
+            },
+            {
+              id: 2, shortName: 'Xào dứa cà chua', title: 'Phi tỏi xào thơm dứa & cà chua tạo sốt', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào rau củ chua ngọt' },
+              timers: [{ label: 'Xào dứa cà 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng 1,5 muỗng cà phê dầu ăn ở mức 6, phi thơm tỏi băm 20 giây rồi cho dứa lát và cà chua múi cau (từ tổng ${formatQty(200*n)}g rau củ) vào đảo 3 phút cho dứa thơm và cà chua hơi mềm.`,
+                `Nêm ${formatQty(1*n)} muỗng canh dầu hào, ${formatQty(0.5*n)} muỗng canh nước mắm và 1/2 muỗng cà phê đường, đảo đều 1 phút.`
+              ],
+              warning: 'Giữ cà chua còn nguyên múi cau để đĩa xào đẹp mắt.'
+            },
+            {
+              id: 3, shortName: 'Xào mực & cần tây', title: 'Đảo lửa lớn mực với cần tây & tiêu xay', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#16A34A', tag: 'Xào nhanh lửa lớn' },
+              timers: [{ label: 'Đảo mực cần 2p', seconds: 120 }],
+              instructions: [
+                `Tăng lên mức 8, trút mực đã chần ráo vào đảo nhanh 1 phút cho mực thấm đều sốt dứa cà chua.`,
+                `Thả cần tây cắt khúc và rắc 1/4 muỗng cà phê tiêu xay vào đảo thêm 30–45 giây cho cần tây vừa chín xanh giòn rồi tắt bếp trút ra đĩa ngay.`
+              ],
+              warning: 'Dùng nóng ngay khi mực còn giòn sần sật và cần tây thơm lừng.'
+            }
+          ]
+        },
+        {
+          id: 'ca-nuc-kho-ca-chua-1-noi',
+          kcal: 310,
+          costVnd: 32000,
+          title: 'Cá Nục Kho Cà Chua Mềm Xương',
+          shortTitle: 'Cá Nục Kho Cà Chua',
+          category: 'braise',
+          timeMin: 25,
+          difficulty: 'Trung bình',
+          flavor: 'Thịt cá nục chắc ngọt thấm đẫm sốt cà chua đỏ sánh mặn ngọt đậm vị miền Trung',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/ca-nuc-kho-ca-chua-1-noi.webp',
+          requiredPantry: ['fish', 'tomato'],
+          optionalPantry: [],
+          heroDesc: 'Món kho quốc dân siêu tiết kiệm chỉ 32k: cá nục áp chảo săn da ngay trong nồi rồi kho liu riu cùng cà chua tươi, hành tím và nước mắm đường đến khi sốt đỏ sánh bám trọn thớ cá.',
+          onePotLogic: '<strong>Áp chảo sơ cá nục 2 mặt 4 phút giúp cá chắc thịt không vỡ</strong> → <strong>Đẩy cá sang mép, xào nhuyễn cà chua với hành tím tạo sốt đỏ</strong> → <strong>Đổ nước lọc kho nhỏ lửa 15 phút cho cá thấm sâu</strong>.',
+          goldenTip: 'Rửa sạch màng đen trong bụng cá nục và thấm thật khô rồi áp sơ 2 mặt với ít dầu trước khi kho giúp cá thơm bùi, tuyệt đối không tanh và không bị nát.',
+          substitutions: [
+            'Không có <strong>cá nục tươi</strong>: thay bằng cá trích, cá saba (cá thu Nhật) cắt khúc hoặc cá bạc má đều kho cực ngon.',
+            'Muốn <strong>vị ngọt thanh hơn</strong>: thay nước lọc bằng nước dừa tươi (giảm bớt 1/2 muỗng cà phê đường).'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá nục & Cà chua tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'cnkc_fish', name: 'Cá nục tươi (làm sạch ruột, bỏ màng đen, thấm khô)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm và Omega-3, giá siêu tiết kiệm.' },
+                { id: 'cnkc_tom', name: 'Cà chua chín đỏ (bổ múi cau hoặc băm nhỏ)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu đỏ tự nhiên và vị chua nhẹ giúp mềm xương cá.' }
+              ]
+            },
+            {
+              group: 'Gia vị kho đậm đà',
+              icon: 'flame',
+              items: [
+                { id: 'cnkc_arom', name: 'Hành tím băm (15g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn + 1 trái ớt đỏ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt cà chua.' },
+                { id: 'cnkc_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê hạt nêm', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà chuẩn vị kho ăn cơm.' },
+                { id: 'cnkc_wat', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập xâm xấp thân cá khi kho 15 phút.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp sơ cá nục săn da', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp mỗi mặt 2 phút giúp cá chắc thịt không vỡ' },
+            { stage: '2. Xào nhuyễn sốt cà chua', intensity: 56, color: '#DC2626', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào kỹ cà chua cho lên màu đỏ cam bóng đẹp' },
+            { stage: '3. Kho liu riu thấm xương', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Kho đậy nắp 12 phút, mở nắp 3 phút cho sốt sánh' }
+          ],
+          rescueCases: [
+            { id: 'cnkc-broken', label: 'Cá nục bị nát khi trở mặt', icon: 'alert-triangle', cause: 'Đảo bằng đũa quá nhiều trong lúc kho.', fixes: ['Không dùng đũa đảo cá trong nồi kho; chỉ cầm hai quai nồi lắc tròn nhẹ và dùng muôi múc sốt rưới lên thân cá.'], dont: 'Không trở cá liên tục khi cá đã mềm.' },
+            { id: 'cnkc-dry', label: 'Sốt cà chua bị cạn đặc trước khi cá thấm', icon: 'droplets', cause: 'Kho ở mức công suất quá cao (trên mức 5).', fixes: ['Châm thêm 50ml nước sôi nóng quanh mép nồi, hạ mức 3 và kho tiếp cho đến khi sốt sánh vừa ý.'], dont: 'Không châm nước lạnh vào nồi cá đang sôi vì dễ gây mùi tanh.' },
+            { id: 'cnkc-sour', label: 'Sốt kho hơi chua gắt', icon: 'flame', cause: 'Cà chua còn xanh hoặc nhiều hạt.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng cà phê nước mắm đun nhẹ 2 phút để làm tròn vị.'], dont: 'Không đậy nắp kín suốt phút cuối khi muốn giảm vị chua.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt tươi và chỉ rắc 1/4 muỗng cà phê tiêu xay cuối cùng để vị cà chua ngọt dịu hợp cả nhà.'
+              : spice === 'hot'
+                ? `Thả ${formatQty(1.5*n)} trái ớt đỏ đập dập vào kho cùng sốt cà chua từ đầu và rắc thêm tiêu đen xay cho cay nồng ấm bụng.`
+                : `Thả ${formatQty(1*n)} trái ớt đỏ thái lát vào mặt nồi ở 5 phút cuối cho cay thơm nhẹ.`;
+            return [
+              {
+                id: 1, shortName: 'Áp sơ cá nục', title: 'Áp chảo săn hai mặt cá nục chống nát', durationLabel: '5 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp săn thân cá' },
+                timers: [{ label: 'Áp sơ cá 4p', seconds: 240 }],
+                instructions: [
+                  `Làm nóng 1,5 muỗng cà phê dầu ăn trong nồi đáy rộng ở mức 6, xếp ${formatQty(180*n)}g cá nục đã thấm khô vào áp sơ mỗi mặt 2 phút cho lớp da săn vàng nhẹ rồi gạt gọn sang một bên nồi.`
+                ],
+                warning: 'Chỉ áp săn mặt ngoài để giữ nguyên hình dáng cá, không cần chiên giòn.'
+              },
+              {
+                id: 2, shortName: 'Xào sốt cà chua', title: 'Phi hành tỏi & xào mềm cà chua tạo sốt đỏ', durationLabel: '5 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#DC2626', tag: 'Tạo màu sốt đỏ' },
+                timers: [{ label: 'Xào cà chua 4p', seconds: 240 }],
+                instructions: [
+                  `Hạ mức 5, cho hành tím băm và tỏi băm vào khoảng trống nồi phi thơm 30 giây, trút ${formatQty(150*n)}g cà chua vào đảo dằm nhẹ 3 phút cho cà chua nhuyễn ra màu đỏ đẹp.`,
+                  `Nêm ${formatQty(1.5*n)} muỗng canh nước mắm, ${formatQty(1*n)} muỗng cà phê đường và 1/2 muỗng cà phê hạt nêm.`
+                ],
+                warning: 'Xào kỹ cà chua với dầu ăn sẽ tạo màu đỏ tự nhiên không cần phẩm màu.'
+              },
+              {
+                id: 3, shortName: 'Kho liu riu thấm vị', title: 'Đổ nước kho nhỏ lửa 15 phút & rắc hành tiêu', durationLabel: '15 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#D97706', tag: 'Kho mềm thấm sốt' },
+                timers: [{ label: 'Kho cá 15p', seconds: 900 }],
+                instructions: [
+                  `Rót ${formatQty(140*n)}ml nước lọc vào nồi, dàn đều cá nục ngập trong sốt cà chua, đun sôi rồi hạ mức 3 đậy nắp kho 12 phút. ${spiceLine}`,
+                  `Mở nắp kho thêm 3 phút cho sốt rút sánh sệt bám quanh thân cá, rắc tiêu đen xay và hành lá cắt nhỏ rồi tắt bếp.`
+                ],
+                warning: 'Cá nục kho cà chua để qua bữa hâm lại ăn càng mềm thấm và ngon hơn.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'thit-kho-tieu-xanh-1-noi',
+          kcal: 420,
+          costVnd: 36000,
+          title: 'Thịt Ba Chỉ Kho Tiêu Xanh Quẹt Cơm',
+          shortTitle: 'Thịt Kho Tiêu Xanh',
+          category: 'braise',
+          timeMin: 22,
+          difficulty: 'Dễ',
+          flavor: 'Ba chỉ mềm bóng màu cánh gián, cay thơm đặc trưng hạt tiêu xanh tươi nổ bùi',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/thit-kho-tieu-xanh-1-noi.webp',
+          requiredPantry: ['pork'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản nâng cấp thơm nức của thịt kho tiêu truyền thống: thịt ba chỉ thắng mỡ nhẹ rồi kho sệt trong 1 nồi cùng tiêu xanh tươi nguyên chùm đập dập, nước mắm ngon và nước màu đường thốt nốt.',
+          onePotLogic: '<strong>Áp chảo thịt ba chỉ ra bớt mỡ thừa và xém vàng cạnh</strong> → <strong>Thắng nhanh đường ngay trong nồi với hành tỏi tạo màu cánh gián</strong> → <strong>Kho nhỏ lửa 14 phút cùng nước mắm và tiêu xanh đập dập</strong>.',
+          goldenTip: 'Áp chảo thịt ba chỉ trước cho tiết bớt 20% mỡ thừa rồi chắt bớt mỡ đi giúp miếng thịt kho săn trong, béo ngậy mà ăn không hề bị ngấy.',
+          substitutions: [
+            'Không có <strong>tiêu xanh tươi nguyên chùm</strong>: thay bằng 1 muỗng cà phê tiêu đen hạt đập dập thô.',
+            'Không ăn nhiều mỡ: thay thịt ba chỉ bằng <strong>thịt nạc dăm (nạc vai giòn)</strong> cắt khối dày 1,5cm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt ba chỉ & Tiêu xanh tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'tktx_pork', name: 'Thịt ba chỉ heo (cắt miếng dày 1,2cm vừa ăn)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Chọn miếng có 3 lớp nạc mỡ xen kẽ đều.' },
+                { id: 'tktx_pep', name: 'Tiêu xanh tươi (2 nhánh đập nhẹ một nửa) + 15g hành tím băm + 2 tép tỏi băm + 15g hành lá + 1 trái ớt đỏ', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu xanh thơm nồng, cay thanh không gắt.' }
+              ]
+            },
+            {
+              group: 'Gia vị kho keo cánh gián',
+              icon: 'flame',
+              items: [
+                { id: 'tktx_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thắng 1 phần đường lấy màu cánh gián tự nhiên.' },
+                { id: 'tktx_wat', name: 'Nước lọc', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Kho sệt quẹt cơm hoặc chấm rau luộc.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp săn thịt ba chỉ rút mỡ', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chắt bớt mỡ thừa để nồi thịt kho thanh không ngấy' },
+            { stage: '2. Thắng caramel & đảo thấm', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đường vừa chuyển màu nâu hổ phách lập tức đảo thịt' },
+            { stage: '3. Kho liu riu tiêu xanh sệt bóng', intensity: 33, color: '#B45309', level: '3', watt: '600W', temp: '110°C', tip: 'Kho 14 phút cho mỡ trong và nước sốt keo sệt' }
+          ],
+          rescueCases: [
+            { id: 'tktx-bitter', label: 'Nước màu thắng bị hơi sẫm đắng', icon: 'alert-triangle', cause: 'Để đường sôi trên bếp quá lâu sau khi đã nâu.', fixes: ['Rửa nhanh nồi thắng lại hoặc nếu đã đổ thịt, thêm 1/2 muỗng cà phê đường và 30ml nước lọc để dịu vị đắng.'], dont: 'Không thắng đường ở mức 8–9.' },
+            { id: 'tktx-salty', label: 'Thịt kho cạn nước bị hơi mặn', icon: 'droplets', cause: 'Kho quá khô làm muối cô đặc.', fixes: ['Thêm 40ml nước sôi nóng và 1/2 muỗng cà phê đường đun sôi lăn tăn 1 phút cho sốt loãng vừa chấm rau luộc.'], dont: 'Không thêm nước mắm ở phút cuối.' },
+            { id: 'tktx-hard', label: 'Miếng ba chỉ vẫn còn hơi dai bì', icon: 'flame', cause: 'Cắt miếng dày quá 2cm.', fixes: ['Thêm 50ml nước nóng, đậy nắp kho thêm 6 phút ở mức 3 cho phần bì mềm dẻo.'], dont: 'Không kho lửa lớn liên tục làm cạn nước trước khi thịt mềm.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Chỉ thả 1 nhánh tiêu xanh nguyên chùm không đập dập và bỏ ớt tươi để lấy hương thơm tiêu xanh dịu nhẹ.'
+              : spice === 'hot'
+                ? `Đập dập cả ${formatQty(2*n)} nhánh tiêu xanh kèm ${formatQty(1.5*n)} trái ớt đỏ cắt lát và 1/2 muỗng cà phê tiêu đen xay cho vị cay nồng bùng vị.`
+                : `Đập nhẹ 1 nhánh tiêu xanh, để nguyên 1 nhánh cho đẹp mắt kèm ${formatQty(1*n)} trái ớt đỏ cắt lát cho vị cay ấm vừa phải.`;
+            return [
+              {
+                id: 1, shortName: 'Áp săn ba chỉ', title: 'Áp chảo xém cạnh ba chỉ cho ra bớt mỡ thừa', durationLabel: '5 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Rút mỡ thơm thịt' },
+                timers: [{ label: 'Áp ba chỉ 4p', seconds: 240 }],
+                instructions: [
+                  `Cho ${formatQty(150*n)}g thịt ba chỉ vào nồi đáy dày (không cần thêm dầu), bật mức 6 áp chảo đảo đều 4 phút cho cạnh thịt xém vàng và tiết mỡ thơm, chắt bớt phần mỡ thừa nếu quá nhiều.`
+                ],
+                warning: 'Giữ lại khoảng 1 muỗng cà phê mỡ trong nồi để phi hành tỏi và thắng đường.'
+              },
+              {
+                id: 2, shortName: 'Thắng màu & đảo mắm', title: 'Thắng đường cánh gián & đảo thấm gia vị', durationLabel: '3 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Lên màu cánh gián' },
+                timers: [{ label: 'Thắng màu 2p', seconds: 120 }],
+                instructions: [
+                  `Gạt thịt sang mép nồi, cho ${formatQty(1.5*n)} muỗng cà phê đường vào phần mỡ ấm ở mức 5 khuấy nhẹ đến khi đường tan chuyển màu nâu hổ phách.`,
+                  `Lập tức cho hành tím băm, tỏi băm và đảo đều với thịt ba chỉ, rưới ${formatQty(1.5*n)} muỗng canh nước mắm và 1/2 muỗng cà phê nước tương cho dậy mùi thơm.`
+                ],
+                warning: 'Canh sát màu đường, vừa chuyển nâu cánh gián là đảo thịt ngay kẻo cháy đắng.'
+              },
+              {
+                id: 3, shortName: 'Kho tiêu xanh sệt', title: 'Kho nhỏ lửa 14 phút cùng tiêu xanh & rắc hành', durationLabel: '14 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#B45309', tag: 'Kho keo bóng đẹp' },
+                timers: [{ label: 'Kho thịt 14p', seconds: 840 }],
+                instructions: [
+                  `Rót ${formatQty(120*n)}ml nước lọc vào nồi đun sôi, hạ mức 3 đậy nắp kho 10 phút cho thịt mềm trong. ${spiceLine}`,
+                  `Mở nắp kho thêm 4 phút cho nước sốt rút sánh bóng, rắc hành lá cắt nhỏ rồi tắt bếp dùng nóng với cơm trắng và dưa leo.`
+                ],
+                warning: 'Chừa lại một lớp nước sốt sệt đáy nồi để rưới cơm hoặc chấm rau luộc cực ngon.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'ga-kho-gung-sa-1-noi',
+          kcal: 360,
+          costVnd: 36000,
+          title: 'Gà Kho Gừng Sả Ấm Bụng 1 Nồi',
+          shortTitle: 'Gà Kho Gừng Sả',
+          category: 'braise',
+          timeMin: 22,
+          difficulty: 'Dễ',
+          flavor: 'Thịt gà săn mềm thấm vị mặn ngọt, gừng sợi và sả thơm nồng ấm bụng ngày mưa',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/ga-kho-gung-sa-1-noi.webp',
+          requiredPantry: ['chicken'],
+          optionalPantry: [],
+          heroDesc: 'Món kho ruột ấm bụng những ngày mưa lạnh: đùi gà chặt miếng vừa ăn kho trong 1 nồi với ngập gừng tươi thái sợi, sả băm và nước mắm thắng đường vàng óng đưa cơm.',
+          onePotLogic: '<strong>Ướp nhanh gà với gừng băm và nước mắm</strong> → <strong>Thắng nhẹ đường tạo màu cánh gián, phi sả gừng và xào săn gà 5 phút</strong> → <strong>Đổ nước lọc kho nhỏ lửa 14 phút cho cạn sệt bóng</strong>.',
+          goldenTip: 'Chia đôi lượng gừng: một nửa xào thơm từ đầu để thấm vào thịt gà, nửa còn lại cho vào ở 4 phút cuối để gừng sợi còn giữ độ giòn thơm cay ấm.',
+          substitutions: [
+            'Không có <strong>đùi gà</strong>: thay bằng thịt vịt chặt miếng (tăng thêm 10g gừng thái sợi để khử mùi vịt hoàn toàn).',
+            'Muốn <strong>món béo thơm hơn</strong>: thay 1/2 lượng nước lọc bằng nước dừa tươi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt gà & Gừng sả thơm',
+              icon: 'utensils',
+              items: [
+                { id: 'gkgs_chk', name: 'Đùi gà hoặc má đùi gà (chặt miếng vừa ăn 3–4cm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Thịt chắc ngọt, kho lâu không bở.' },
+                { id: 'gkgs_ging', name: 'Gừng tươi thái sợi (25g) + 15g sả băm + 10g hành tím băm + 15g hành lá cắt nhỏ', baseQty: 65, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sả làm ấm bụng và khử mùi gà tuyệt đối.' }
+              ]
+            },
+            {
+              group: 'Gia vị kho mặn ngọt',
+              icon: 'flame',
+              items: [
+                { id: 'gkgs_oil', name: 'Dầu ăn (1 muỗng cà phê)', baseQty: 5, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng thắng đường và phi thơm gừng sả.' },
+                { id: 'gkgs_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa chuẩn cơm nhà.' },
+                { id: 'gkgs_wat', name: 'Nước lọc', baseQty: 130, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ kho mềm thịt gà trong 14 phút.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Thắng đường & xào săn gà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào săn gà với nửa phần gừng sả cho dậy mùi' },
+            { stage: '2. Kho liu riu thấm thịt', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy nắp kho 10 phút giúp gà chín mềm sát xương' },
+            { stage: '3. Thêm gừng sợi kho sánh', intensity: 33, color: '#B45309', level: '3', watt: '600W', temp: '110°C', tip: 'Mở nắp 4 phút cuối cho nước kho sóng sánh' }
+          ],
+          rescueCases: [
+            { id: 'gkgs-spicy', label: 'Vị gừng bị quá cay nồng', icon: 'flame', cause: 'Dùng gừng già quá nhiều.', fixes: ['Thêm 1/2 muỗng cà phê đường và 30ml nước lọc đun thêm 2 phút để làm dịu độ cay gừng.'], dont: 'Không đập nát toàn bộ gừng già mà nên thái sợi mảnh.' },
+            { id: 'gkgs-dry', label: 'Nồi gà bị cạn nước sớm trước khi mềm', icon: 'droplets', cause: 'Không đậy nắp hoặc để mức lửa trên 6.', fixes: ['Châm thêm 50ml nước sôi nóng, hạ mức 3 và đậy nắp kho tiếp 5 phút.'], dont: 'Không châm nước lạnh vào gà đang kho nóng.' },
+            { id: 'gkgs-bland', label: 'Thịt gà bên trong còn hơi nhạt', icon: 'alert-triangle', cause: 'Miếng gà chặt quá to và chưa ướp trước.', fixes: ['Dùng đũa xăm nhẹ vài lỗ vào miếng gà, nêm thêm 1/2 muỗng cà phê nước mắm và đảo đều 2 phút ở mức 4.'], dont: 'Không chặt miếng gà to quá 5cm khi kho nhanh 20 phút.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Thắng màu & xào gà', title: 'Thắng đường cánh gián, phi sả gừng & xào săn gà', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn lên màu' },
+              timers: [{ label: 'Xào săn gà 5p', seconds: 300 }],
+              instructions: [
+                `Làm nóng ${formatQty(5*n)}ml dầu ăn với 1 muỗng cà phê đường (trích từ tổng ${formatQty(1.5*n)} muỗng cà phê) ở mức 5 đến khi đường chuyển nâu cánh gián thì cho hành tím băm, sả băm và nửa phần gừng sợi vào phi thơm 30 giây.`,
+                `Tăng mức 6, trút ${formatQty(180*n)}g thịt gà vào đảo săn 4 phút cùng ${formatQty(1.5*n)} muỗng canh nước mắm, phần đường còn lại và 1/2 muỗng cà phê hạt nêm.`
+              ],
+              warning: 'Đảo săn mặt gà trước khi đổ nước giúp thịt gà chắc ngọt và không bị tanh.'
+            },
+            {
+              id: 2, shortName: 'Kho mềm thịt gà', title: 'Đổ nước lọc đậy nắp kho liu riu 10 phút', durationLabel: '11 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Kho mềm thấm vị' },
+              timers: [{ label: 'Kho gà 10p', seconds: 600 }],
+              instructions: [
+                `Rót ${formatQty(130*n)}ml nước lọc vào nồi đun sôi, hạ mức 4 đậy nắp kho liu riu 10 phút (giữa chừng trở mặt gà 1 lần cho thấm đều).`
+              ],
+              warning: 'Giữ lửa đều mức 4 để nước kho sôi lăn tăn nhẹ nhàng.'
+            },
+            {
+              id: 3, shortName: 'Thả gừng cuối & sánh sốt', title: 'Cho nửa gừng sợi còn lại kho sánh & rắc hành tiêu', durationLabel: '5 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#B45309', tag: 'Kho sánh bóng' },
+              timers: [{ label: 'Kho sánh 4p', seconds: 240 }],
+              instructions: [
+                `Mở nắp, thả nửa phần gừng thái sợi còn lại vào nồi, hạ mức 3 kho mở nắp thêm 4 phút cho nước kho sệt lại ánh màu nâu vàng hấp dẫn.`,
+                `Rắc tiêu xay và hành lá cắt nhỏ rồi tắt bếp thưởng thức nóng cùng cơm trắng.`
+              ],
+              warning: 'Nước gà kho gừng sả chan cơm nóng hoặc chấm rau cải luộc đều tuyệt vời.'
+            }
+          ]
+        },
+        {
+          id: 'ba-chi-xao-kim-chi-1-chao',
+          kcal: 385,
+          costVnd: 35000,
+          title: 'Ba Chỉ Xào Kim Chi Đưa Cơm',
+          shortTitle: 'Ba Chỉ Xào Kim Chi',
+          category: 'home',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Ba chỉ béo xém quyện kim chi chua cay đậm đà, thơm lừng dầu mè và mè rang',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/ba-chi-xao-kim-chi-1-chao.webp',
+          requiredPantry: ['pork', 'kimchi'],
+          optionalPantry: ['tofu'],
+          heroDesc: 'Món "dọn tủ lạnh" siêu bắt cơm chỉ 14 phút trong 1 chảo: thịt ba chỉ thái mỏng áp chảo xém cạnh béo thơm, xào quyện kim chi cải thảo chua cay và hành tây ngọt giòn.',
+          onePotLogic: '<strong>Áp chảo thịt ba chỉ thái mỏng ra mỡ thơm trong 4 phút</strong> → <strong>Trút kim chi cắt khúc + nước kim chi + gia vị xào săn 5 phút</strong> → <strong>Thả hành tây, dầu mè và mè rang đảo nhanh 2 phút</strong>.',
+          goldenTip: 'Dùng kim chi đã muối chua sâu (trên 5 ngày) và thêm 1 muỗng cà phê đường khi xào sẽ làm dịu vị chua gắt, tạo ra vị chua ngọt cay cực kỳ bùng nổ.',
+          substitutions: [
+            'Không có <strong>thịt ba chỉ heo</strong>: thay bằng ba chỉ bò Mỹ thái lát mỏng hoặc đậu hũ áp chảo (phiên bản nhẹ bụng).',
+            'Muốn <strong>no lâu hơn</strong>: xếp thêm 100g đậu hũ trắng cắt lát quanh viền chảo ở bước 3 thành món Dubu Kimchi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt ba chỉ & Kim chi',
+              icon: 'utensils',
+              items: [
+                { id: 'bcxc_pork', name: 'Thịt ba chỉ heo (thái lát mỏng 3mm vừa ăn)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp xào nhanh chín và xém cạnh ngon.' },
+                { id: 'bcxc_kim', name: 'Kim chi cải thảo cắt khúc (kèm 2 muỗng canh nước kim chi)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Nước kim chi giúp món xào đậm vị và lên màu đỏ đẹp.' },
+                { id: 'bcxc_oni', name: 'Hành tây thái múi cau mỏng (40g) + 2 tép tỏi băm + 15g hành lá cắt khúc', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây tạo vị ngọt tự nhiên cân bằng vị chua.' }
+              ]
+            },
+            {
+              group: 'Gia vị xào đậm vị',
+              icon: 'flame',
+              items: [
+                { id: 'bcxc_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1/2 muỗng cà phê mè trắng rang + 1/2 muỗng canh tương ớt Hàn Quốc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường cân bằng độ chua của kim chi.' },
+                { id: 'bcxc_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt kim chi thấm mềm vào từng lát thịt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp xém ba chỉ thái mỏng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Không cần dầu ăn vì ba chỉ tự tiết mỡ thơm' },
+            { stage: '2. Xào thấm kim chi & sốt', intensity: 56, color: '#DC2626', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào đủ 5 phút cho kim chi mềm quyện mỡ thịt' },
+            { stage: '3. Thả hành tây & dầu mè', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Giữ hành tây còn giòn ngọt rồi tắt bếp' }
+          ],
+          rescueCases: [
+            { id: 'bcxc-sour', label: 'Kim chi xào xong vẫn hơi chua gắt', icon: 'alert-triangle', cause: 'Kim chi để tủ lạnh quá lâu đã lên men mạnh.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu mè đảo đều 1 phút để vị chua dịu tròn lại ngay.'], dont: 'Không thêm giấm hay chanh.' },
+            { id: 'bcxc-spicy', label: 'Món bị quá cay so với khẩu vị', icon: 'flame', cause: 'Nước kim chi kết hợp tương ớt quá nhiều.', fixes: ['Thêm 30ml nước lọc, 1/2 muỗng cà phê đường và cắt thêm ít đậu hũ trắng hoặc hành tây đảo chung để hút bớt độ cay.'], dont: 'Không thêm nước tương để chữa cay.' },
+            { id: 'bcxc-oily', label: 'Chảo xào bị hơi nhiều mỡ thừa', icon: 'droplets', cause: 'Miếng ba chỉ có tỷ lệ mỡ cao.', fixes: ['Nghiêng chảo dùng muỗng múc bớt 1–2 muỗng mỡ sau bước áp chảo thịt trước khi cho kim chi vào.'], dont: 'Không đổ thêm dầu ăn vào chảo ngay từ đầu.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Vắt nhẹ bớt nước kim chi, bỏ hoàn toàn tương ớt Hàn Quốc và thêm 1/2 muỗng cà phê đường để món chua ngọt dịu rất ít cay.'
+              : spice === 'hot'
+                ? `Cho thêm ${formatQty(1*n)} muỗng canh tương ớt Hàn Quốc và 1/2 muỗng cà phê ớt bột vào đảo cùng kim chi cho cay nồng đỏ rực.`
+                : `Cho ${formatQty(0.5*n)} muỗng canh tương ớt Hàn Quốc vào đảo đều tạo vị cay ấm hài hòa.`;
+            return [
+              {
+                id: 1, shortName: 'Áp xém ba chỉ', title: 'Áp chảo thịt ba chỉ thái mỏng cho xém thơm', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp xém ra mỡ thơm' },
+                timers: [{ label: 'Áp ba chỉ 4p', seconds: 240 }],
+                instructions: [
+                  `Đặt chảo lên bếp ở mức 6 (không cần dầu ăn), cho ${formatQty(130*n)}g thịt ba chỉ thái mỏng vào áp chảo 4 phút cho cạnh thịt xém vàng và tiết mỡ thơm; chắt bớt mỡ thừa nếu nhiều.`
+                ],
+                warning: 'Thịt ba chỉ xém cạnh sẽ thơm bùi và đỡ ngấy hơn hẳn khi xào kim chi.'
+              },
+              {
+                id: 2, shortName: 'Xào quyện kim chi', title: 'Phi tỏi, xào kim chi & sốt đậm đà', durationLabel: '6 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#DC2626', tag: 'Xào thấm vị' },
+                timers: [{ label: 'Xào kim chi 5p', seconds: 300 }],
+                instructions: [
+                  `Hạ mức 5, cho tỏi băm vào phi thơm 20 giây rồi trút ${formatQty(130*n)}g kim chi (kèm nước kim chi) vào đảo đều với thịt. ${spiceLine}`,
+                  `Nêm ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(1*n)} muỗng cà phê đường và ${formatQty(30*n)}ml nước lọc, xào đều tay 5 phút cho kim chi mềm bóng thấm vị thịt.`
+                ],
+                warning: 'Xào đủ 5 phút để mỡ ba chỉ bọc lấy sợi kim chi, giảm hẳn vị chua gắt.'
+              },
+              {
+                id: 3, shortName: 'Hành tây & dầu mè', title: 'Đảo nhanh hành tây, rưới dầu mè & rắc mè rang', durationLabel: '3 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Hoàn thiện thơm béo' },
+                timers: [{ label: 'Đảo hành tây 2p', seconds: 120 }],
+                instructions: [
+                  `Thả hành tây múi cau vào đảo ở mức 4 khoảng 2 phút cho hành vừa chín tới còn độ giòn ngọt.`,
+                  `Tắt bếp, rưới ${formatQty(1*n)} muỗng cà phê dầu mè, rắc hành lá cắt khúc và mè trắng rang rồi dùng nóng với cơm trắng.`
+                ],
+                warning: 'Rưới dầu mè sau khi tắt bếp để giữ trọn hương thơm đặc trưng.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'bo-luc-lac-hanh-tay-1-chao',
+          kcal: 320,
+          costVnd: 54000,
+          title: 'Bò Lúc Lắc Ớt Chuông Hành Tây 1 Chảo',
+          shortTitle: 'Bò Lúc Lắc 1 Chảo',
+          category: 'home',
+          timeMin: 15,
+          difficulty: 'Trung bình',
+          flavor: 'Khối thịt bò bên ngoài xém thơm bơ tỏi, bên trong mọng hồng quyện rau củ giòn ngọt',
+          hasSpiceControl: false,
+          image: './images/bo-luc-lac-hanh-tay-1-chao.webp',
+          requiredPantry: ['meat', 'veggies'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Món ngon đãi tiệc ngay tại nhà chỉ trong 15 phút và 1 chảo bếp từ: thịt thăn bò cắt quân cờ áp chảo lửa lớn khóa nước ngọt, lắc nhanh với sốt dầu hào bơ tỏi, ớt chuông và hành tây giòn rụm.',
+          onePotLogic: '<strong>Ướp nhanh khối bò với dầu hào, tỏi và tiêu đen</strong> → <strong>Áp chảo rau củ ớt chuông hành tây 3 phút rồi gắp ra đĩa</strong> → <strong>Áp lửa lớn khối bò 2 phút, thả bơ lạt và trút rau củ lắc đều 1 phút</strong>.',
+          goldenTip: 'Chảo phải thật nóng (mức 8) và xếp khối bò thưa nhau không chồng chất giúp bò xém cạnh thơm lừng kiểu nhà hàng mà bên trong vẫn mềm mọng nước.',
+          substitutions: [
+            'Không có <strong>bơ lạt</strong>: thay bằng 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè để tăng độ bóng thơm.',
+            'Không có <strong>ớt chuông xanh/đỏ</strong>: thay bằng cà chua bi và hành tây thái vuông.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bò quân cờ & Rau củ giòn',
+              icon: 'utensils',
+              items: [
+                { id: 'bll_beef', name: 'Thịt thăn bò hoặc vai bò mềm (cắt khối vuông 2cm, thấm khô)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô mặt bò là bí quyết để áp chảo xém cạnh.' },
+                { id: 'bll_veg', name: 'Ớt chuông đỏ và xanh cắt vuông (70g) + 50g hành tây cắt vuông', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giữ độ giòn ngọt và màu sắc rực rỡ.' }
+              ]
+            },
+            {
+              group: 'Sốt lúc lắc & Bơ tỏi',
+              icon: 'flame',
+              items: [
+                { id: 'bll_fat', name: 'Dầu ăn (1,5 muỗng cà phê) + 10g bơ lạt + 3 tép tỏi băm + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Bơ lạt cho vào phút cuối giúp thịt thơm béo.' },
+                { id: 'bll_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị sốt thanh không ngấy.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào giòn ớt chuông & hành tây', intensity: 78, color: '#16A34A', level: '7', watt: '1400W', temp: '185°C', tip: 'Đảo nhanh 3 phút cho rau củ giòn ngọt rồi gắp ra' },
+            { stage: '2. Áp chảo lửa lớn khối bò', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Áp 2 phút không đảo quá sớm để bò xém vàng' },
+            { stage: '3. Lắc sốt dầu hào & bơ lạt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Lắc chảo nhanh 1 phút cho bơ tan quyện rồi tắt bếp' }
+          ],
+          rescueCases: [
+            { id: 'bll-watery', label: 'Thịt bò bị chảy nước luộc chứ không xém cạnh', icon: 'droplets', cause: 'Chảo chưa đủ nóng hoặc cho quá nhiều bò chồng chất.', fixes: ['Khi làm từ 3–4 khẩu phần, chia thịt bò áp chảo làm 2 mẻ (mỗi mẻ 90 giây ở mức 8) rồi mới trút chung lại lắc sốt bơ.'], dont: 'Không áp chảo bò ở mức dưới 7.' },
+            { id: 'bll-tough', label: 'Khối thịt bò hơi dai', icon: 'alert-triangle', cause: 'Áp chảo quá lâu trên 4 phút làm bò chín kỹ mất nước.', fixes: ['Tắt bếp ngay, trút ra đĩa để nghỉ 1 phút và chấm thêm chút muối tiêu chanh cho mềm vị.'], dont: 'Không để thịt bò nằm tiếp trong chảo nóng sau khi tắt bếp.' },
+            { id: 'bll-burntbut', label: 'Bơ bị cháy sẫm mùi khét', icon: 'flame', cause: 'Cho bơ lạt vào chảo từ lúc đầu ở mức 8.', fixes: ['Luôn chỉ thả bơ lạt ở 30 giây cuối cùng sau khi đã hạ xuống mức 6.'], dont: 'Không dùng bơ lạt thay dầu ăn ở bước áp chảo lửa lớn.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Ướp bò & xào rau củ', title: 'Ướp nhanh khối bò & xào giòn ớt chuông hành tây', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#16A34A', tag: 'Xào giòn rau củ' },
+              timers: [{ label: 'Xào rau củ 3p', seconds: 180 }],
+              instructions: [
+                `Ướp ${formatQty(140*n)}g thịt bò cắt vuông với nửa phần dầu hào, 1/4 muỗng cà phê tiêu đen và 1/2 muỗng cà phê dầu ăn trong 2 phút.`,
+                `Làm nóng 1/2 muỗng cà phê dầu ăn ở mức 7, đảo nhanh ${formatQty(120*n)}g ớt chuông và hành tây trong 3 phút cho xém cạnh giòn ngọt rồi trút tạm ra đĩa.`
+              ],
+              warning: 'Giữ ớt chuông và hành tây còn giòn 80%, không xào mềm nhũn.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo lửa lớn bò', title: 'Áp chảo khối bò mức 8 khóa mọng nước', durationLabel: '5 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Áp xém lửa lớn' },
+              timers: [{ label: 'Áp chảo bò 3p', seconds: 180 }],
+              instructions: [
+                `Thêm 1/2 muỗng cà phê dầu ăn còn lại vào chảo đang nóng ở mức 8, xếp trải đều các khối bò (không chồng lên nhau) giữ yên 45 giây cho xém vàng mặt dưới rồi lắc đảo nhanh thêm 90 giây đến khi bò chín tái mềm 80%.`
+              ],
+              warning: 'Chảo thật nóng giúp tạo lớp vỏ Maillard thơm lừng bên ngoài.'
+            },
+            {
+              id: 3, shortName: 'Lắc sốt bơ tỏi', title: 'Thả tỏi bơ lạt, rưới sốt & lắc đều với rau củ', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Lắc sốt bóng mướt' },
+              timers: [{ label: 'Lắc sốt 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 6, thả ${formatQty(10*n)}g bơ lạt và tỏi băm vào chảo đảo thơm 20 giây, trút rau củ trở lại chảo cùng hỗn hợp phần dầu hào còn lại, ${formatQty(0.5*n)} muỗng canh nước tương, 1/2 muỗng cà phê đường và 1/2 muỗng cà phê giấm gạo.`,
+                `Lắc tròn chảo đảo đều tay 1 phút cho sốt bơ bóng phủ khắp miếng bò, rắc phần tiêu đen xay còn lại rồi tắt bếp dùng nóng ngay.`
+              ],
+              warning: 'Ăn kèm cơm trắng, bánh mì hoặc khoai tây áp chảo đều chuẩn vị nhà hàng.'
+            }
+          ]
+        },
+        {
+          id: 'suon-non-kho-nuoc-dua-1-noi',
+          kcal: 410,
+          costVnd: 46000,
+          title: 'Sườn Non Kho Nước Dừa Thơm Bùi',
+          shortTitle: 'Sườn Kho Nước Dừa',
+          category: 'braise',
+          timeMin: 25,
+          difficulty: 'Trung bình',
+          flavor: 'Sườn mềm róc xương ánh màu hổ phách, vị ngọt thanh béo nhẹ từ nước dừa tươi',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/suon-non-kho-nuoc-dua-1-noi.webp',
+          requiredPantry: ['ribs'],
+          optionalPantry: [],
+          heroDesc: 'Món kho đậm vị Nam Bộ gói gọn trong 1 nồi bếp từ: sườn non chặt khúc áp xém cạnh rồi om trong nước dừa tươi ngọt thanh cho đến khi nước rút sánh vàng cánh gián và thịt mềm róc xương.',
+          onePotLogic: '<strong>Chần nhanh sườn 3 phút ngay trong nồi rồi xả sạch</strong> → <strong>Áp săn sườn với hành tỏi và nước mắm 4 phút</strong> → <strong>Đổ nước dừa tươi kho nhỏ lửa 16 phút cho mềm bóng</strong>.',
+          goldenTip: 'Nước dừa tươi khi kho cạn sẽ tự caramen hóa tạo màu vàng hổ phách óng ả và vị ngọt thanh tự nhiên, không cần thắng nhiều đường.',
+          substitutions: [
+            'Không có <strong>nước dừa tươi</strong>: thay bằng nước lọc + 1,5 muỗng cà phê đường thốt nốt (hoặc đường nâu) thắng màu.',
+            'Muốn <strong>món phong phú hơn</strong>: thả thêm 5 quả trứng cút luộc bóc vỏ vào kho chung ở 10 phút cuối.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Sườn non & Nước dừa tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'snkd_ribs', name: 'Sườn non heo (chặt khúc ngắn 3cm, rửa sạch)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Chặt khúc nhỏ giúp sườn mềm nhanh trong 25 phút.' },
+                { id: 'snkd_coco', name: 'Nước dừa tươi nguyên chất', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo vị ngọt thanh và màu hổ phách tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Gia vị kho đậm vị',
+              icon: 'flame',
+              items: [
+                { id: 'snkd_arom', name: 'Hành tím thái lát (15g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm trước khi áp săn sườn.' },
+                { id: 'snkd_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hài hòa với vị ngọt sẵn của nước dừa.' },
+                { id: 'snkd_wat', name: 'Nước lọc (dùng chần sơ khử hôi sườn)', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi chần 3 phút.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chần sơ làm sạch sườn non', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Chần 3 phút giúp nước kho trong và thơm' },
+            { stage: '2. Áp xém sườn thấm nước mắm', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo săn cạnh sườn với hành tỏi cho thơm nồng' },
+            { stage: '3. Om nước dừa mềm róc xương', intensity: 33, color: '#B45309', level: '3', watt: '600W', temp: '110°C', tip: 'Đậy nắp 12 phút, mở nắp 4 phút cho nước dừa sánh vàng' }
+          ],
+          rescueCases: [
+            { id: 'snkd-tough', label: 'Sườn kho xong vẫn còn hơi dai sát xương', icon: 'alert-triangle', cause: 'Khúc sườn chặt to hoặc kho mở nắp quá sớm.', fixes: ['Thêm 60ml nước sôi nóng, đậy kín nắp om tiếp ở mức 3 thêm 6 phút cho thịt mềm róc xương.'], dont: 'Không kho sườn mở nắp ở mức 7–8.' },
+            { id: 'snkd-sweet', label: 'Nước kho hơi ngọt do dừa quá ngọt', icon: 'droplets', cause: 'Dừa xiêm có độ ngọt cao kết hợp thêm đường.', fixes: ['Nêm thêm 1/2 muỗng cà phê nước mắm và rắc thêm tiêu đen xay để cân lại vị mặn thơm.'], dont: 'Không cho thêm đường khi nước dừa đã rất ngọt.' },
+            { id: 'snkd-pale', label: 'Sườn chưa lên màu cánh gián đẹp', icon: 'flame', cause: 'Nước dừa còn hơi nhiều chưa rút keo.', fixes: ['Mở nắp tăng mức 5 đun thêm 2–3 phút đảo đều tay, đường tự nhiên trong nước dừa sẽ tự sẫm màu vàng óng.'], dont: 'Không bỏ đi phần nước kho sánh đáy nồi.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Chần sạch sườn', title: 'Chần sơ sườn non 3 phút khử bọt hôi', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Chần sạch sườn' },
+              timers: [{ label: 'Chần sườn 3p', seconds: 180 }],
+              instructions: [
+                `Cho ${formatQty(180*n)}g sườn non và ${formatQty(250*n)}ml nước lọc vào nồi đun sôi ở mức 8 khoảng 3 phút cho ra hết bọt bẩn.`,
+                `Đổ nước chần đi, rửa nhanh sườn và lau khô lòng nồi.`
+              ],
+              warning: 'Chần sơ giúp nồi sườn kho trong, thơm bùi và không còn mùi hôi xương.'
+            },
+            {
+              id: 2, shortName: 'Áp săn sườn', title: 'Phi hành tỏi & áp săn sườn thấm nước mắm', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp săn thấm mắm' },
+              timers: [{ label: 'Áp săn sườn 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím thái lát và tỏi băm 30 giây rồi trút sườn vào đảo săn 3 phút cho xém cạnh.`,
+                `Rưới ${formatQty(1.5*n)} muỗng canh nước mắm, 1/2 muỗng cà phê đường và 1/2 muỗng cà phê hạt nêm, đảo đều 1 phút cho sườn thấm gia vị.`
+              ],
+              warning: 'Đảo săn sườn giúp từng miếng sườn đậm vị từ bên trong.'
+            },
+            {
+              id: 3, shortName: 'Kho nước dừa sánh', title: 'Đổ nước dừa tươi kho mềm 16 phút & rắc hành tiêu', durationLabel: '16 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#B45309', tag: 'Om nước dừa bóng đẹp' },
+              timers: [{ label: 'Kho sườn 16p', seconds: 960 }],
+              instructions: [
+                `Rót ${formatQty(160*n)}ml nước dừa tươi vào nồi đun sôi, hạ mức 3 đậy nắp kho liu riu 12 phút cho thịt sườn mềm róc xương.`,
+                `Mở nắp kho thêm 4 phút cho nước dừa rút sệt sánh màu hổ phách bám bóng quanh sườn, rắc tiêu xay và hành lá cắt nhỏ rồi tắt bếp.`
+              ],
+              warning: 'Nước sườn kho nước dừa sệt sánh ăn với cơm trắng và dưa cải chua cực bắt vị.'
+            }
+          ]
+        },
+        {
+          id: 'tom-xao-dau-que-toi-1-chao',
+          kcal: 240,
+          costVnd: 42000,
+          title: 'Tôm Xào Đậu Que Tỏi Mặn Ngọt',
+          shortTitle: 'Tôm Xào Đậu Que',
+          category: 'home',
+          timeMin: 13,
+          difficulty: 'Dễ',
+          flavor: 'Tôm sú giòn đỏ ngọt thịt, đậu que xanh mướt giòn rụm quyện hương tỏi phi',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/tom-xao-dau-que-toi-1-chao.webp',
+          requiredPantry: ['shrimp', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nhà thanh gọn đủ đạm đủ rau chỉ trong 13 phút và 1 chảo: đậu que cắt vát hấp chín xanh giòn ngay trong chảo rồi xào lửa lớn cùng tôm tươi bóc vỏ và tỏi phi thơm lừng.',
+          onePotLogic: '<strong>Hấp nhanh đậu que với 40ml nước lọc ngay trong chảo 4 phút cho chín xanh</strong> → <strong>Phi tỏi xào tôm tươi lửa lớn 2 phút đến khi vừa chuyển đỏ</strong> → <strong>Trút đậu que vào áo sốt dầu hào tiêu xay 2 phút</strong>.',
+          goldenTip: 'Cắt vát xéo quả đậu que dày 3–4cm rồi hấp nhanh 4 phút với chút nước trước khi xào giúp đậu chín đều không bị hăng sống mà vẫn giữ màu xanh ngọc bắt mắt.',
+          substitutions: [
+            'Không có <strong>đậu que (đậu cô ve)</strong>: thay bằng đậu đũa cắt khúc, đậu Hà Lan trái hoặc măng tây xanh.',
+            'Không có <strong>tôm tươi</strong>: thay bằng thịt nạc thăn heo thái mỏng hoặc thịt ức gà xào cùng đậu que.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Tôm tươi & Đậu que xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'txdq_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ, rút chỉ lưng, thấm khô)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp tôm áp chảo săn giòn ngọt.' },
+                { id: 'txdq_bean', name: 'Đậu que tươi (tước xơ 2 đầu, rửa sạch, cắt vát xéo 4cm)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, giòn ngọt tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Tỏi phi & Gia vị xào thanh',
+              icon: 'flame',
+              items: [
+                { id: 'txdq_arom', name: 'Tỏi băm (3 tép) + 1,5 muỗng cà phê dầu ăn + 10g hành lá cắt khúc', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi nhiều một chút sẽ rất dậy mùi đậu que.' },
+                { id: 'txdq_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng cà phê nước mắm + 1/4 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ tôn vị ngọt của tôm.' },
+                { id: 'txdq_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp hấp chín đều đậu que trong chảo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Hấp nhanh đậu que xanh giòn', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp 4 phút cho đậu hết mùi hăng sống' },
+            { stage: '2. Phi tỏi xào tôm lửa lớn', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Đảo 2 phút khi tôm vừa cong đỏ hồng' },
+            { stage: '3. Trộn đậu que áo dầu hào', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo đều 2 phút rồi tắt bếp giữ tôm giòn' }
+          ],
+          rescueCases: [
+            { id: 'txdq-rawbean', label: 'Đậu que vẫn còn hơi cứng và mùi hăng', icon: 'alert-triangle', cause: 'Hấp chưa đủ 4 phút hoặc quả đậu quá già.', fixes: ['Gắp tôm ra đĩa tạm, thêm 30ml nước lọc vào chảo đậy nắp đun đậu thêm 2 phút cho chín hẳn rồi trút tôm lại đảo nhanh.'], dont: 'Không ăn đậu que còn sống cứng.' },
+            { id: 'txdq-overcook', label: 'Tôm bị teo nhỏ và hơi khô', icon: 'flame', cause: 'Xào tôm quá 4 phút trên lửa lớn.', fixes: ['Tắt bếp ngay lập tức và trút món ra đĩa để tôm không bị hút thêm nhiệt dư từ chảo.'], dont: 'Không cho tôm vào xào cùng đậu sống từ đầu.' },
+            { id: 'txdq-bland', label: 'Đậu que hơi nhạt bên ngoài', icon: 'droplets', cause: 'Vỏ đậu que trơn khó bám gia vị.', fixes: ['Rưới thêm 1/2 muỗng cà phê nước mắm và đảo đều tay 30 giây ở mức 6 cho gia vị bám bóng vỏ đậu.'], dont: 'Không cho quá nhiều nước ở bước cuối làm loãng sốt.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Hấp xanh đậu que', title: 'Hấp nhanh đậu que 4 phút ngay trong chảo', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Chín xanh không hăng' },
+              timers: [{ label: 'Hấp đậu que 4p', seconds: 240 }],
+              instructions: [
+                `Cho ${formatQty(130*n)}g đậu que cắt vát và ${formatQty(40*n)}ml nước lọc vào chảo, bật mức 6 đậy nắp hấp nhanh 4 phút cho đậu chín xanh giòn hết mùi hăng rồi trút tạm ra bát và lau khô chảo.`
+              ],
+              warning: 'Nhớ tước sạch hai đường xơ dọc cạnh đậu que để ăn không bị dai.'
+            },
+            {
+              id: 2, shortName: 'Xào tôm phi tỏi', title: 'Phi thơm tỏi & xào săn tôm tươi', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Xào tôm giòn đỏ' },
+              timers: [{ label: 'Xào tôm 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng 1,5 muỗng cà phê dầu ăn ở mức 7, phi thơm tỏi băm 20 giây rồi cho ${formatQty(130*n)}g tôm đã thấm khô vào đảo nhanh tay 2 phút đến khi tôm vừa chuyển màu đỏ hồng săn chắc.`
+              ],
+              warning: 'Ướp nhẹ tôm với 1/4 muỗng cà phê tiêu xay trước khi xào cho thơm.'
+            },
+            {
+              id: 3, shortName: 'Áo sốt hoàn thiện', title: 'Trút đậu que áo dầu hào & rắc hành tiêu', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Áo sốt bóng mướt' },
+              timers: [{ label: 'Đảo sốt 2p', seconds: 120 }],
+              instructions: [
+                `Trút đậu que trở lại chảo, hạ mức 6, rưới ${formatQty(1*n)} muỗng canh dầu hào, 1/2 muỗng cà phê nước mắm và 1/4 muỗng cà phê đường, đảo đều tay 2 phút cho sốt bóng bám đều tôm và đậu.`,
+                `Rắc hành lá cắt khúc và tiêu xay rồi tắt bếp trút ra đĩa dùng nóng.`
+              ],
+              warning: 'Đảo nhanh tay không đậy nắp để đậu que giữ nguyên màu xanh mướt.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.3.1 — SPRINT 2 ĐỢT 3 (CHỈ MỤC 150..159, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'pho-bo-tai-nam-1-noi',
+          kcal: 510,
+          costVnd: 52000,
+          title: 'Phở Bò Tái Nạm Nhanh 1 Nồi',
+          shortTitle: 'Phở Bò Tái Nạm',
+          category: 'noodle',
+          timeMin: 24,
+          difficulty: 'Trung bình',
+          flavor: 'Nước dùng trong veo thơm nồng thảo mộc nướng, thịt bò tái mềm ngọt',
+          hasSpiceControl: true,
+          image: './images/pho-bo-tai-nam-1-noi.webp',
+          requiredPantry: ['meat', 'noodle'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản Phở Bò 1 nồi siêu tốc chỉ 24 phút cho người bận rộn: áp chảo trực tiếp hành tây, gừng và gói gia vị phở (quế, hồi, thảo quả) ngay trong nồi rồi hầm nhanh bò nạm, chan nóng lên bánh phở và bò tái.',
+          onePotLogic: '<strong>Áp chảo khô gừng, hành tây và quế hồi ngay trong nồi 3 phút cho dậy mùi nướng</strong> → <strong>Đổ nước lọc hầm bò nạm và củ cải 16 phút tạo nước dùng ngọt trong</strong> → <strong>Trụng nhanh bánh phở và thịt bò tái ngay trong nước sôi</strong>.',
+          goldenTip: 'Áp chảo khô lát gừng và hành tây xém cạnh ngay đáy nồi trước khi đổ nước là bí quyết giúp nước phở nấu nhanh 20 phút vẫn thơm chuẩn vị hàng phở lâu năm.',
+          substitutions: [
+            'Không có <strong>bò nạm</strong>: dùng toàn bộ 140g thịt bò thăn thái mỏng làm Phở Bò Tái nhanh chỉ mất 16 phút.',
+            'Không có <strong>gói thảo mộc phở khô</strong>: dùng 1 viên gia vị phở bò chuẩn hòa cùng gừng nướng và hành tây.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bò & Bánh phở',
+              icon: 'utensils',
+              items: [
+                { id: 'pbtn_beef', name: 'Thịt bò thăn thái mỏng (80g ăn tái) + 60g bò nạm thái lát mỏng', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng ngang thớ giúp bò tái mềm tan.' },
+                { id: 'pbtn_nood', name: 'Bánh phở tươi (hoặc bánh phở khô đã ngâm mềm)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Trụng nhanh 30 giây trong nước sôi trước khi chan.' }
+              ]
+            },
+            {
+              group: 'Thảo mộc nướng & Nước dùng phở',
+              icon: 'flame',
+              items: [
+                { id: 'pbtn_herb', name: 'Gừng tươi đập dập (15g) + 40g hành tây bổ đôi + 1 hoa hồi + 1 thanh quế nhỏ + 20g hành lá và ngò rí + 1 miếng chanh + 1 trái ớt đỏ', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo khô cho thơm nồng như nướng than.' },
+                { id: 'pbtn_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1 muỗng cà phê đường phèn + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường phèn giúp nước phở ngọt thanh không gắt.' },
+                { id: 'pbtn_wat', name: 'Nước lọc', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập tô phở nóng hổi cho 1 người ăn no.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo khô gừng hành & quế hồi', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp khô 3 phút cho xém cạnh dậy mùi thảo mộc' },
+            { stage: '2. Hầm nước dùng & bò nạm', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Sôi lăn tăn nhẹ giữ nước dùng trong veo' },
+            { stage: '3. Trụng bánh phở & bò tái', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Chan nước sôi bùng giúp bò tái chuyển hồng mềm' }
+          ],
+          rescueCases: [
+            { id: 'pbtn-cloudy', label: 'Nước phở bị hơi đục', icon: 'droplets', cause: 'Đun sôi sục quá mạnh ở mức 8–9 và không hớt bọt.', fixes: ['Hạ xuống mức 4, dùng muôi hớt sạch bọt trên mặt và vớt bỏ bã quế hồi, nước dùng sẽ lắng trong trở lại.'], dont: 'Không khuấy mạnh tay khi đang hầm nước dùng.' },
+            { id: 'pbtn-herbstrong', label: 'Mùi quế hồi bị quá nồng hắc', icon: 'alert-triangle', cause: 'Để hoa hồi và quế ngâm quá lâu trong nồi.', fixes: ['Vớt bỏ ngay hoa hồi và thanh quế ra khỏi nồi, thêm 60ml nước lọc đun sôi lại 1 phút cho hương thơm thanh dịu.'], dont: 'Không dùng quá 1 hoa hồi cho 1 khẩu phần.' },
+            { id: 'pbtn-tough', label: 'Thịt bò tái bị chín kỹ hơi dai', icon: 'flame', cause: 'Thả bò tái vào nồi nấu lâu thay vì chỉ chần qua nước sôi.', fixes: ['Xếp thịt bò thái mỏng trực tiếp lên mặt bánh phở trong tô rồi mới chan nước dùng đang sôi bùng lên trên.'], dont: 'Không đun thịt bò tái quá 20 giây.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt tươi và tương ớt, chỉ vắt lát chanh tươi để giữ trọn vị ngọt thanh dịu của nước phở.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(1.5*n)} trái ớt đỏ thái lát cùng 1 muỗng cà phê tương ớt phở và rắc đậm tiêu xay cho tô phở cay nồng đã miệng.`
+                : `Thêm ${formatQty(1*n)} trái ớt đỏ thái lát và vắt miếng chanh tươi tạo vị cay chua hài hòa.`;
+            return [
+              {
+                id: 1, shortName: 'Áp khô thảo mộc', title: 'Áp chảo khô gừng, hành tây & quế hồi dậy mùi', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Nướng thơm 1 nồi' },
+                timers: [{ label: 'Áp thơm gia vị 3p', seconds: 180 }],
+                instructions: [
+                  `Đặt nồi khô lên bếp ở mức 6, cho gừng đập dập, hành tây bổ đôi (chừa 10g thái lát mỏng ăn sống), hoa hồi và thanh quế vào áp khô 3 phút đến khi cạnh hành gừng xém nâu thơm lừng.`
+                ],
+                warning: 'Không cần cho dầu ăn ở bước này để nước phở thanh và không bị váng dầu.'
+              },
+              {
+                id: 2, shortName: 'Hầm nước dùng phở', title: 'Hầm bò nạm cùng thảo mộc 16 phút lấy nước ngọt', durationLabel: '16 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Hầm trong ngọt thanh' },
+                timers: [{ label: 'Hầm nước phở 16p', seconds: 960 }],
+                instructions: [
+                  `Đổ ${formatQty(550*n)}ml nước lọc và phần bò nạm (60g/khẩu phần) vào nồi đun sôi, hớt sạch bọt rồi hạ mức 4 đậy nắp hé hầm 16 phút.`,
+                  `Nêm ${formatQty(1*n)} muỗng canh nước mắm, 1/2 muỗng cà phê muối, ${formatQty(1*n)} muỗng cà phê đường phèn và 1/2 muỗng cà phê hạt nêm, vớt bỏ bã gừng, hoa hồi và quế.`
+                ],
+                warning: 'Hớt bọt kỹ sau khi sôi giúp nước phở trong veo như ngoài tiệm.'
+              },
+              {
+                id: 3, shortName: 'Trụng phở & bò tái', title: 'Trụng bánh phở, chan nước sôi lên bò tái & thưởng thức', durationLabel: '4 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Chan nóng bò tái' },
+                timers: [{ label: 'Đun sôi chan 2p', seconds: 120 }],
+                instructions: [
+                  `Tăng bếp lên mức 7 cho nước dùng sôi bùng, nhúng nhanh ${formatQty(150*n)}g bánh phở qua rây trong 30 giây rồi cho ra tô.`,
+                  `Xếp thịt bò nạm đã hầm mềm và thịt bò thăn thái mỏng (80g/khẩu phần) lên mặt bánh phở, rắc hành tây thái mỏng, hành lá ngò rí và tiêu xay rồi chan ngập nước dùng đang sôi bùng. ${spiceLine}`
+                ],
+                warning: 'Ăn nóng ngay khi thịt bò tái vừa chuyển màu hồng mềm ngọt.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'bun-thit-nuong-ap-chao-1-chao',
+          kcal: 500,
+          costVnd: 38000,
+          title: 'Bún Thịt Xào Sả Mè Kiểu Bún Thịt Nướng',
+          shortTitle: 'Bún Thịt Xào Sả Mè',
+          category: 'noodle',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Thịt heo áp xém thơm lừng sả mè, ăn mát lành với bún tươi, rau sống và mắm chua ngọt',
+          hasSpiceControl: true,
+          image: './images/bun-thit-nuong-ap-chao-1-chao.webp',
+          requiredPantry: ['pork', 'noodle', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Thèm Bún Thịt Nướng mà không cần lò than hay nồi chiên: thịt nạc vai ướp sả băm mật ong mè rang áp chảo xém cạnh thơm nức trong 1 chảo bếp từ, trộn cùng bún tươi, rau sống và nước mắm chua ngọt.',
+          onePotLogic: '<strong>Ướp nhanh thịt vai thái mỏng với sả, tỏi, nước mắm, đường và mè rang</strong> → <strong>Áp chảo lửa vừa 7 phút cho thịt xém vàng dậy mùi nướng</strong> → <strong>Pha nước mắm chanh tỏi ớt chan lên bát bún rau sống</strong>.',
+          goldenTip: 'Thêm 1/2 muỗng cà phê dầu mè và 1/2 muỗng cà phê nước tương vào phần ướp giúp miếng thịt áp chảo có mùi thơm và màu nâu óng giống hệt nướng than hoa.',
+          substitutions: [
+            'Không có <strong>thịt nạc vai heo</strong>: thay bằng thịt đùi gà lọc xương thái lát mỏng hoặc thịt bò xào sả.',
+            'Không có <strong>bún tươi</strong>: dùng bún khô luộc nhanh trong chảo trước rồi đổ nước đi, lau khô để áp chảo thịt.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt heo ướp sả mè & Bún rau',
+              icon: 'utensils',
+              items: [
+                { id: 'btn_pork', name: 'Thịt nạc vai heo (thái lát mỏng 3mm bản rộng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Nạc vai có vân mỡ giúp thịt mềm mọng khi áp chảo.' },
+                { id: 'btn_bun', name: 'Bún tươi (hoặc bún khô đã trụng mềm ráo nước)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Nguồn tinh bột nhẹ bụng dễ ăn.' },
+                { id: 'btn_veg', name: 'Dưa leo thái sợi (40g) + 30g cà rốt thái sợi + 40g xà lách rau thơm + 10g đậu phộng rang giã dập', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn mát giải ngán tuyệt vời.' }
+              ]
+            },
+            {
+              group: 'Gia vị ướp kiểu nướng & Mắm chua ngọt',
+              icon: 'flame',
+              items: [
+                { id: 'btn_mar', name: 'Sả băm nhỏ (15g) + 2 tép tỏi băm + 1 muỗng cà phê mè trắng rang + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê nước tương', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm sả mè đặc trưng bún thịt nướng.' },
+                { id: 'btn_dip', name: 'Nước mắm (2 muỗng canh) + 1,5 muỗng canh đường + 1 muỗng canh nước cốt chanh + 1 trái ớt đỏ', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia 1/3 ướp thịt, 2/3 pha nước mắm chan bún.' },
+                { id: 'btn_wat', name: 'Nước lọc ấm (dùng pha nước mắm chua ngọt)', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ pha mắm chan bún thanh vừa không mặn gắt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Làm nóng chảo & áp xém thịt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Trải mỏng từng lát thịt cho xém vàng thơm' },
+            { stage: '2. Rim nhanh cho thấm sả mè', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều 2 phút cuối để sả vàng giòn không khét' },
+            { stage: '3. Trình bày bát bún & chan mắm', intensity: 0, color: '#16A34A', level: 'Tắt', watt: '0W', temp: 'Nghỉ', tip: 'Xếp thịt nóng lên bún rau rồi chan mắm chua ngọt' }
+          ],
+          rescueCases: [
+            { id: 'btn-burnt', label: 'Đường ướp thịt bị cháy đen đáy chảo', icon: 'flame', cause: 'Bật lửa quá to mức 8–9 khi thịt có ướp đường.', fixes: ['Hạ ngay xuống mức 5, gạt bớt vụn sả cháy và thêm 15ml nước lọc láng chảo lấy lại phần sốt nâu bóng.'], dont: 'Không áp chảo thịt ướp đường ở mức trên 6.' },
+            { id: 'btn-salty', label: 'Nước mắm chan bún bị mặn', icon: 'droplets', cause: 'Pha thiếu nước lọc ấm hoặc nước mắm độ đạm cao.', fixes: ['Thêm 30ml nước lọc ấm, 1/2 muỗng cà phê đường và vài giọt nước cốt chanh khuấy tan là tròn vị.'], dont: 'Không chan nước mắm nguyên chất lên bún.' },
+            { id: 'btn-dry', label: 'Thịt áp chảo hơi khô', icon: 'alert-triangle', cause: 'Dùng thịt nạc thăn và áp chảo quá 10 phút.', fixes: ['Chan trực tiếp nước mắm chua ngọt lên mặt thịt nóng trong bát bún và trộn đều cùng dưa leo rau sống.'], dont: 'Không cắt lát thịt quá dày trên 5mm.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt tươi khi pha nước mắm để trẻ nhỏ và người không ăn cay thưởng thức trọn vị.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(1.5*n)} trái ớt đỏ băm nhuyễn vào bát nước mắm tỏi chanh để vị chua ngọt cay bùng đã miệng.`
+                : `Cho ${formatQty(1*n)} trái ớt đỏ băm vào bát nước mắm chua ngọt tạo vị cay thơm vừa phải.`;
+            return [
+              {
+                id: 1, shortName: 'Ướp thịt & pha mắm', title: 'Ướp nhanh thịt sả mè & pha bát nước mắm chua ngọt', durationLabel: '6 phút',
+                heat: { level: 'Tắt bếp', watt: '0W', temp: 'Chuẩn bị', ledCount: 0, isOffHighlight: true, color: '#64748B', tag: 'Sơ chế & ướp' },
+                timers: [],
+                instructions: [
+                  `Ướp ${formatQty(140*n)}g thịt vai thái mỏng với sả băm, nửa phần tỏi băm, 1/2 muỗng canh nước mắm, 1/2 muỗng canh đường, 1/2 muỗng cà phê nước tương, 1/2 muỗng cà phê dầu mè và mè trắng rang trong 5 phút.`,
+                  `Khuấy tan phần nước mắm còn lại (${formatQty(1.5*n)} muỗng canh), ${formatQty(1*n)} muỗng canh đường, ${formatQty(1*n)} muỗng canh nước cốt chanh, ${formatQty(60*n)}ml nước lọc ấm và nửa phần tỏi băm còn lại. ${spiceLine}`
+                ],
+                warning: 'Khuấy tan đường với nước ấm trước rồi mới cho nước mắm và chanh giúp tỏi ớt nổi đẹp.'
+              },
+              {
+                id: 2, shortName: 'Áp chảo xém thịt', title: 'Áp chảo thịt sả mè vàng xém thơm kiểu nướng', durationLabel: '8 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp xém thơm lừng' },
+                timers: [{ label: 'Áp chảo thịt 7p', seconds: 420 }],
+                instructions: [
+                  `Quét ${formatQty(1*n)} muỗng cà phê dầu ăn vào chảo ở mức 6, trải đều từng lát thịt (gạt bớt phần sả băm dư lại để cho vào sau) áp chảo 5 phút, trở mặt cho hai mặt xém nâu óng thơm nức.`,
+                  `Hạ mức 5, cho phần sả băm còn lại vào đảo đều cùng thịt thêm 2 phút cho sả vàng thơm bám quanh thịt rồi tắt bếp.`
+                ],
+                warning: 'Áp ở mức 5–6 để đường caramen hóa tạo màu cánh gián đẹp mà không bị cháy.'
+              },
+              {
+                id: 3, shortName: 'Trình bày bát bún', title: 'Xếp bún, rau sống, thịt nóng & chan nước mắm', durationLabel: '3 phút',
+                heat: { level: 'Tắt bếp', watt: '0W', temp: 'Nghỉ', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Hoàn thiện' },
+                timers: [],
+                instructions: [
+                  `Xếp rau xà lách thơm, dưa leo cà rốt sợi và ${formatQty(150*n)}g bún tươi vào tô lớn, gắp thịt xào sả mè nóng hổi lên trên.`,
+                  `Rắc đậu phộng rang giã dập và chan đều bát nước mắm chua ngọt tỏi ớt rồi trộn đều thưởng thức.`
+                ],
+                warning: 'Ăn ngay khi thịt còn nóng giòn quyện vị mát lành của rau sống.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'bun-moc-suon-non-1-noi',
+          kcal: 480,
+          costVnd: 44000,
+          title: 'Bún Mọc Sườn Non Nấm Hương 1 Nồi',
+          shortTitle: 'Bún Mọc Sườn Non',
+          category: 'noodle',
+          timeMin: 26,
+          difficulty: 'Trung bình',
+          flavor: 'Nước dùng xương sườn trong ngọt thanh, viên mọc giò sống nấm hương dai giòn sần sật',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/bun-moc-suon-non-1-noi.webp',
+          requiredPantry: ['ribs', 'mushroom', 'noodle'],
+          optionalPantry: ['pork'],
+          heroDesc: 'Tô Bún Mọc chuẩn vị Hà Nội gói gọn trong 1 nồi bếp từ: sườn non hầm ngọt nước cùng nấm hương thơm lừng, thả từng viên mọc trộn mộc nhĩ nổi lên chín căng mọng, cực dễ ăn cho cả người lớn lẫn trẻ nhỏ.',
+          onePotLogic: '<strong>Chần nhanh sườn non 3 phút rồi rửa sạch ngay trong nồi</strong> → <strong>Đổ nước lọc hầm sườn và nấm hương 16 phút lấy nước dùng trong</strong> → <strong>Nặn thả viên mọc nấu sôi 5 phút rồi chan lên bún tươi</strong>.',
+          goldenTip: 'Trộn giò sống với mộc nhĩ băm nhuyễn và 1/4 muỗng cà phê tiêu xay, thoa lớp dầu ăn mỏng lên muỗng trước khi múc thả vào nồi giúp viên mọc tròn bóng không dính muỗng.',
+          substitutions: [
+            'Không có <strong>giò sống</strong>: thay bằng thịt nạc vai heo băm nhuyễn trộn 1/2 muỗng cà phê bột năng và 1/2 muỗng cà phê nước mắm quết dẻo.',
+            'Muốn <strong>thêm vị giòn ngọt</strong>: thả thêm 50g dọc mùng (bạc hà) hoặc măng khô luộc kỹ vào nồi nước dùng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Sườn non, Mọc nấm & Bún',
+              icon: 'utensils',
+              items: [
+                { id: 'bmsn_ribs', name: 'Sườn non heo (chặt khúc ngắn 3cm)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt thanh tự nhiên cho nước dùng.' },
+                { id: 'bmsn_moc', name: 'Giò sống (70g trộn 10g nấm mèo băm nhỏ) + 30g nấm hương tươi', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Viên mọc dai giòn quyện mùi thơm nấm hương.' },
+                { id: 'bmsn_bun', name: 'Bún tươi sợi nhỏ', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Trụng nhanh nước sôi cho nóng tơi.' }
+              ]
+            },
+            {
+              group: 'Hành thơm & Gia vị nước dùng',
+              icon: 'flame',
+              items: [
+                { id: 'bmsn_arom', name: 'Hành tím đập dập (15g) + 20g hành lá và rau mùi cắt nhỏ + 1 muỗng cà phê hành phi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím giúp nước dùng thơm ngọt không hôi.' },
+                { id: 'bmsn_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu bún mọc Bắc.' },
+                { id: 'bmsn_wat', name: 'Nước lọc (250ml chần sườn + 550ml nấu nước dùng)', baseQty: 800, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ nước chần để nước dùng trong veo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chần sạch sườn non khử bọt', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Chần 3 phút rồi xả sạch giúp nước dùng trong vắt' },
+            { stage: '2. Hầm sườn non & nấm hương', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Hầm lửa nhỏ 16 phút cho sườn mềm và ngọt nước' },
+            { stage: '3. Thả viên mọc nấu chín nổi', intensity: 56, color: '#16A34A', level: '5', watt: '1000W', temp: '150°C', tip: 'Mọc nổi lên mặt nước thêm 2 phút là chín tới' }
+          ],
+          rescueCases: [
+            { id: 'bmsn-cloudy', label: 'Nước dùng bị đục màu', icon: 'droplets', cause: 'Bỏ qua bước chần sườn hoặc đun sôi quá mạnh.', fixes: ['Hạ xuống mức 4 hớt sạch bọt nổi trên mặt và giữ nước sôi lăn tăn nhẹ nhàng.'], dont: 'Không đậy nắp kín bưng khi nước đang sôi ở mức 8.' },
+            { id: 'bmsn-brokenmoc', label: 'Viên mọc bị bở hoặc tách rời', icon: 'alert-triangle', cause: 'Thả mọc khi nước đang sôi sùng sục quá mạnh.', fixes: ['Hạ xuống mức 4 trước khi múc từng viên mọc thả nhẹ vào nồi, chờ viên định hình săn lại mới tăng mức 5.'], dont: 'Không đảo khuấy mạnh khi mọc mới thả vào.' },
+            { id: 'bmsn-bland', label: 'Nước dùng hơi nhạt vị', icon: 'flame', cause: 'Tỷ lệ nước nhiều hơn lượng xương.', fixes: ['Nêm thêm 1/2 muỗng canh nước mắm ngon và 1/4 muỗng cà phê hạt nêm, rắc thêm hành phi thơm lừng.'], dont: 'Không nêm quá nhiều muối làm nước dùng bị chát.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Chần sạch sườn', title: 'Chần sơ sườn non 3 phút & trộn mọc nấm mèo', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Chần sạch xương' },
+              timers: [{ label: 'Chần sườn 3p', seconds: 180 }],
+              instructions: [
+                `Cho ${formatQty(100*n)}g sườn non và ${formatQty(250*n)}ml nước lọc (trích từ tổng ${formatQty(800*n)}ml) vào nồi đun sôi 3 phút ở mức 8, đổ bỏ nước chần và rửa sạch nồi.`,
+                `Trong lúc chờ, trộn đều phần giò sống với nấm mèo băm nhỏ và 1/4 muỗng cà phê tiêu xay.`
+              ],
+              warning: 'Rửa sạch cặn bám quanh thành nồi giúp nước dùng bún mọc trong veo.'
+            },
+            {
+              id: 2, shortName: 'Hầm sườn & nấm hương', title: 'Hầm sườn non với hành tím & nấm hương 16 phút', durationLabel: '16 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Hầm ngọt nước' },
+              timers: [{ label: 'Hầm sườn 16p', seconds: 960 }],
+              instructions: [
+                `Cho sườn đã chần, hành tím đập dập, nấm hương tươi và ${formatQty(550*n)}ml nước lọc còn lại vào nồi đun sôi, hớt bọt rồi hạ mức 4 đậy nắp hé hầm 16 phút.`,
+                `Nêm ${formatQty(1*n)} muỗng canh nước mắm, 1/2 muỗng cà phê muối, 1/2 muỗng cà phê hạt nêm và 1/2 muỗng cà phê đường.`
+              ],
+              warning: 'Nấm hương tươi hầm cùng sườn tạo mùi thơm đặc trưng rất thanh ngọt.'
+            },
+            {
+              id: 3, shortName: 'Thả mọc & chan bún', title: 'Viên mọc thả nồi chín nổi & chan lên bún nóng', durationLabel: '6 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#16A34A', tag: 'Nấu chín viên mọc' },
+              timers: [{ label: 'Nấu mọc 5p', seconds: 300 }],
+              instructions: [
+                `Dùng muỗng múc từng viên mọc thả nhẹ vào nồi nước dùng ở mức 5, nấu khoảng 4–5 phút đến khi tất cả viên mọc nổi căng lên mặt nước là chín.`,
+                `Trụng nhanh ${formatQty(150*n)}g bún tươi ra tô, múc sườn non, viên mọc, nấm hương và chan ngập nước dùng nóng, rắc hành lá rau mùi và hành phi thơm lừng.`
+              ],
+              warning: 'Thưởng thức nóng kèm chanh ớt hoặc tương ớt Bắc đều rất hợp vị.'
+            }
+          ]
+        },
+        {
+          id: 'mi-xao-bo-cai-ngot-1-chao',
+          kcal: 500,
+          costVnd: 45000,
+          title: 'Mì Trứng Xào Bò Cải Ngọt 1 Chảo',
+          shortTitle: 'Mì Xào Bò Cải Ngọt',
+          category: 'noodle',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Sợi mì trứng tơi dai bóng sốt dầu hào, thịt bò mềm ngọt quyện cải ngọt xanh giòn',
+          hasSpiceControl: false,
+          image: './images/mi-xao-bo-cai-ngot-1-chao.webp',
+          requiredPantry: ['noodle', 'meat', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Món mì xào tiệm Hoa làm cực gọn chỉ trong 1 chảo bếp từ và 15 phút: trụng mì trứng vừa chín tới rồi xào lửa lớn với thịt bò thăn mềm mọng, cải ngọt xanh mướt và sốt dầu hào tiêu đen.',
+          onePotLogic: '<strong>Trụng mì trứng 2 phút ngay trong chảo rồi vớt ráo trộn chút dầu</strong> → <strong>Xào lửa lớn thịt bò 90 giây rồi gắp ra đĩa</strong> → <strong>Xào cải ngọt, trút mì và bò vào áo sốt dầu hào 3 phút</strong>.',
+          goldenTip: 'Trụng mì trứng chỉ 80% độ chín (khoảng 90 giây – 2 phút) rồi xả nước mát và trộn 1/2 muỗng cà phê dầu ăn giúp sợi mì xào tơi bóng, dai ngon không bao giờ bị bở dính.',
+          substitutions: [
+            'Không có <strong>cải ngọt</strong>: thay bằng cải thìa, cải rổ hoặc bông cải xanh tách nhánh nhỏ.',
+            'Không có <strong>mì trứng tươi/khô</strong>: thay bằng 1 vắt mì gói (trụng 1 phút) hoặc mì udon tươi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì trứng, Thịt bò & Cải ngọt',
+              icon: 'utensils',
+              items: [
+                { id: 'mxbc_nood', name: 'Mì trứng khô (1 vắt lớn)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Sợi mì vàng dai thơm, xào không nát.' },
+                { id: 'mxbc_beef', name: 'Thịt bò thăn (thái lát mỏng ngang thớ)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn nhanh tay để bò mềm ngọt.' },
+                { id: 'mxbc_veg', name: 'Rau cải ngọt (rửa sạch, cắt khúc 4cm, để riêng cọng và lá) + 30g hành tây thái múi mỏng', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Xào cọng cải trước lá giúp chín đều giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Sốt xào tiệm Hoa & Nước trụng',
+              icon: 'flame',
+              items: [
+                { id: 'mxbc_arom', name: 'Tỏi băm (2 tép) + 2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp (ướp bò)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mọng không chảy nước.' },
+                { id: 'mxbc_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê tiêu đen xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy sẵn trong bát để rưới đều khi xào.' },
+                { id: 'mxbc_wat', name: 'Nước lọc (dùng trụng mì trứng)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Trụng mì trứng vừa chín 80%', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Trụng nhanh 2 phút rồi trộn dầu ăn chống dính' },
+            { stage: '2. Xào lửa lớn thịt bò chín tái', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '200°C', tip: 'Đảo bò 90 giây rồi gắp ra ngay giữ mềm' },
+            { stage: '3. Xào cải ngọt & áp sốt mì bò', intensity: 78, color: '#16A34A', level: '7', watt: '1400W', temp: '185°C', tip: 'Dùng đũa đánh tơi mì cho sốt áo bóng đều' }
+          ],
+          rescueCases: [
+            { id: 'mxbc-clump', label: 'Sợi mì bị dính cục khi xào', icon: 'alert-triangle', cause: 'Trụng mì quá mềm và quên áo dầu ăn.', fixes: ['Rưới thêm 20ml nước lọc và 1/2 muỗng cà phê dầu mè vào chảo, dùng 2 chiếc đũa tách nhẹ mì ở mức 6 là tơi ra ngay.'], dont: 'Không trụng mì trứng quá 3 phút.' },
+            { id: 'mxbc-tough', label: 'Thịt bò bị hơi dai', icon: 'flame', cause: 'Để thịt bò nằm chung trong chảo suốt lúc xào mì.', fixes: ['Luôn gắp thịt bò ra đĩa sau bước 2 và chỉ trút trở lại đảo chung 30 giây cuối cùng.'], dont: 'Không xào thịt bò ở mức dưới 7.' },
+            { id: 'mxbc-pale', label: 'Sợi mì chưa lên màu nâu bóng đẹp', icon: 'droplets', cause: 'Cho sốt không đều tay.', fixes: ['Hòa sẵn dầu hào và nước tương vào bát trước khi rưới vòng quanh mì đang đảo nóng.'], dont: 'Không đổ trực tiếp gia vị vào một chỗ trên mặt mì.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Trụng mì & ướp bò', title: 'Trụng mì trứng 2 phút & ướp nhanh thịt bò', durationLabel: '5 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Trụng mì tơi dai' },
+              timers: [{ label: 'Đun & trụng mì 4p', seconds: 240 }],
+              instructions: [
+                `Ướp ${formatQty(110*n)}g thịt bò thái mỏng với 1/2 muỗng cà phê bột bắp, 1/2 muỗng canh nước tương (trích từ tổng ${formatQty(1*n)} muỗng canh) và 1/4 muỗng cà phê tiêu xay.`,
+                `Đun sôi ${formatQty(350*n)}ml nước lọc trong chảo ở mức 8, thả ${formatQty(80*n)}g mì trứng vào trụng đúng 2 phút rồi vớt ráo, trộn 1/2 muỗng cà phê dầu ăn cho tơi sợi. Đổ bỏ nước và lau khô chảo.`
+              ],
+              warning: 'Khuấy sẵn bát sốt gồm dầu hào, phần nước tương còn lại, đường và dầu mè.'
+            },
+            {
+              id: 2, shortName: 'Xào tái thịt bò', title: 'Phi tỏi xào nhanh thịt bò chín tái 90 giây', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Xào bò lửa lớn' },
+              timers: [{ label: 'Xào bò 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng 1 muỗng cà phê dầu ăn ở mức 8, phi thơm nửa phần tỏi băm 15 giây rồi cho thịt bò vào đảo nhanh tay 90 giây cho bò vừa tái mềm thì gắp tạm ra đĩa.`
+              ],
+              warning: 'Không xào bò chín kỹ ở bước này vì cuối cùng sẽ đảo nóng lại.'
+            },
+            {
+              id: 3, shortName: 'Xào cải, mì & bò', title: 'Xào cải ngọt, trút mì áo sốt & trộn thịt bò', durationLabel: '5 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#16A34A', tag: 'Xào áp chảo bóng' },
+              timers: [{ label: 'Xào mì cải 4p', seconds: 240 }],
+              instructions: [
+                `Thêm 1/2 muỗng cà phê dầu ăn còn lại vào chảo ở mức 7, phi nốt tỏi băm rồi xào cọng cải ngọt và hành tây (từ tổng ${formatQty(130*n)}g rau) 2 phút, tiếp tục thả lá cải ngọt vào đảo 30 giây.`,
+                `Trút mì trứng vào chảo, rưới đều bát sốt dầu hào nước tương, dùng đũa đánh tơi 90 giây rồi cho thịt bò trở lại đảo đều 30 giây, rắc phần tiêu đen xay còn lại và tắt bếp.`
+              ],
+              warning: 'Dùng nóng kèm tương ớt hoặc nước tương ớt cắt lát cực kỳ hấp dẫn.'
+            }
+          ]
+        },
+        {
+          id: 'hu-tieu-xao-hai-san-1-chao',
+          kcal: 460,
+          costVnd: 48000,
+          title: 'Hủ Tiếu Xào Tôm Mực Giá Hẹ 1 Chảo',
+          shortTitle: 'Hủ Tiếu Xào Hải Sản',
+          category: 'noodle',
+          timeMin: 16,
+          difficulty: 'Trung bình',
+          flavor: 'Sợi hủ tiếu mềm dai xém thơm mùi chảo, tôm mực giòn ngọt quyện giá hẹ thanh giòn',
+          hasSpiceControl: false,
+          image: './images/hu-tieu-xao-hai-san-1-chao.webp',
+          requiredPantry: ['noodle', 'shrimp', 'squid', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Hương vị hủ tiếu xào Sài Gòn chuẩn quán chỉ với 1 chảo bếp từ: sợi hủ tiếu dai tơi áo sốt nước tương dầu hào bóng mướt, xào lửa lớn cùng tôm sú, mực ống giòn sần sật và giá hẹ tươi mát.',
+          onePotLogic: '<strong>Trụng nhanh hủ tiếu dai 90 giây rồi xả mát áo dầu ăn chống dính</strong> → <strong>Xào lửa lớn tôm mực với tỏi 2 phút rồi gắp ra đĩa</strong> → <strong>Áp chảo sợi hủ tiếu với sốt đậm đà, trút hải sản và giá hẹ đảo nhanh</strong>.',
+          goldenTip: 'Trộn trước 1/2 phần nước sốt vào sợi hủ tiếu đã trụng ráo trước khi cho vào chảo giúp từng sợi hủ tiếu lên màu nâu bóng đều và không bị vón dính.',
+          substitutions: [
+            'Không có <strong>hủ tiếu dai khô</strong>: thay bằng bánh phở tươi sợi dày hoặc mì gạo khô ngâm mềm.',
+            'Không có <strong>mực ống</strong>: dùng toàn bộ 130g tôm tươi hoặc thay mực bằng chả cá chiên thái lát.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Hủ tiếu, Tôm mực & Giá hẹ',
+              icon: 'utensils',
+              items: [
+                { id: 'htxh_nood', name: 'Hủ tiếu dai khô (hoặc hủ tiếu tươi sợi vừa)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Sợi dai mềm, thấm sốt xào rất ngon.' },
+                { id: 'htxh_sea', name: 'Tôm tươi bóc vỏ (70g) + 60g mực ống cắt khoanh khứa nhẹ', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thấm thật khô trước khi xào để không ra nước.' },
+                { id: 'htxh_veg', name: 'Giá đỗ tươi (60g) + 30g lá hẹ cắt khúc 4cm + 1 muỗng cà phê hành phi', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Cho vào 30 giây cuối giữ nguyên độ giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Sốt xào Sài Gòn & Nước trụng',
+              icon: 'flame',
+              items: [
+                { id: 'htxh_arom', name: 'Tỏi băm (2 tép) + 2 muỗng cà phê dầu ăn', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm tỏi trước khi xào hải sản.' },
+                { id: 'htxh_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh dầu hào + 1 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo + 1/4 muỗng cà phê tiêu xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo tạo vị thanh chuẩn quán xào.' },
+                { id: 'htxh_wat', name: 'Nước lọc (dùng trụng sơ hủ tiếu)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt hủ tiếu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Trụng nhanh hủ tiếu dai tơi', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Trụng vừa mềm tới rồi xả nước mát trộn dầu' },
+            { stage: '2. Xào lửa lớn tôm & mực giòn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '200°C', tip: 'Xào nhanh 2 phút rồi gắp ra đĩa giữ độ giòn' },
+            { stage: '3. Áp chảo hủ tiếu & đảo giá hẹ', intensity: 78, color: '#16A34A', level: '7', watt: '1400W', temp: '185°C', tip: 'Áp hơi xém cạnh sợi hủ tiếu mới thơm ngon' }
+          ],
+          rescueCases: [
+            { id: 'htxh-stick', label: 'Sợi hủ tiếu bị dính chặt đáy chảo', icon: 'alert-triangle', cause: 'Hủ tiếu quá ướt hoặc chảo chống dính đã mòn.', fixes: ['Rưới thêm 20ml nước lọc và 1/2 muỗng cà phê dầu ăn quanh viền chảo, hạ mức 6 đảo nhẹ là sợi hủ tiếu tự bong tơi.'], dont: 'Không trụng hủ tiếu quá nhũn.' },
+            { id: 'htxh-watery', label: 'Giá đỗ bị xìu và ra nước nhiều', icon: 'droplets', cause: 'Cho giá đỗ vào xào quá sớm.', fixes: ['Luôn chỉ thả giá đỗ và lá hẹ vào 30 giây cuối cùng ngay trước khi tắt bếp.'], dont: 'Không đậy nắp khi xào hủ tiếu.' },
+            { id: 'htxh-bland', label: 'Sợi hủ tiếu hơi nhạt bên trong', icon: 'flame', cause: 'Chưa trộn trước một nửa nước sốt vào hủ tiếu.', fixes: ['Rưới thêm 1/2 muỗng canh nước tương pha ớt cắt lát trực tiếp lên đĩa hủ tiếu nóng.'], dont: 'Không nêm quá nhiều muối làm sợi hủ tiếu cứng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Trụng hủ tiếu', title: 'Trụng hủ tiếu vừa mềm & trộn trước nửa sốt', durationLabel: '5 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Trụng sợi dai' },
+              timers: [{ label: 'Đun & trụng 4p', seconds: 240 }],
+              instructions: [
+                `Đun sôi ${formatQty(350*n)}ml nước lọc trong chảo ở mức 8, thả ${formatQty(90*n)}g hủ tiếu vào trụng nhanh 90 giây cho vừa mềm dai, vớt ra xả nước mát để ráo rồi trộn với 1/2 muỗng cà phê dầu ăn và nửa bát sốt (khuấy sẵn từ nước tương, dầu hào, đường, giấm gạo).`,
+                `Đổ bỏ nước trụng và lau khô lòng chảo.`
+              ],
+              warning: 'Trộn trước nửa sốt giúp từng sợi hủ tiếu thấm đều màu nâu óng.'
+            },
+            {
+              id: 2, shortName: 'Xào nhanh hải sản', title: 'Phi tỏi xào lửa lớn tôm & mực săn giòn', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Xào hải sản giòn' },
+              timers: [{ label: 'Xào tôm mực 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng 1 muỗng cà phê dầu ăn ở mức 8, phi thơm nửa phần tỏi băm 15 giây rồi cho ${formatQty(130*n)}g tôm mực đã thấm khô vào đảo nhanh 2 phút đến khi tôm đỏ và mực vừa cuộn trắng thì gắp tạm ra đĩa.`
+              ],
+              warning: 'Xào lửa lớn 2 phút giúp hải sản giòn ngọt và không tiết nước.'
+            },
+            {
+              id: 3, shortName: 'Áp hủ tiếu & giá hẹ', title: 'Áp xém hủ tiếu với sốt & đảo nhanh tôm mực giá hẹ', durationLabel: '6 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#16A34A', tag: 'Áp chảo dậy mùi' },
+              timers: [{ label: 'Xào hủ tiếu 5p', seconds: 300 }],
+              instructions: [
+                `Thêm 1/2 muỗng cà phê dầu ăn còn lại vào chảo ở mức 7, phi nốt tỏi băm rồi trút hủ tiếu vào áp chảo 3 phút (để yên 30 giây mỗi lượt cho sợi hủ tiếu xém thơm mùi chảo), rưới phần sốt còn lại đánh tơi đều.`,
+                `Trút tôm mực, giá đỗ và lá hẹ vào đảo nhanh tay 45 giây cho giá hẹ vừa chín giòn, rắc tiêu xay và hành phi rồi tắt bếp.`
+              ],
+              warning: 'Dùng nóng kèm nước tương ớt cắt lát và miếng chanh tươi.'
+            }
+          ]
+        },
+        {
+          id: 'mien-ga-nam-huong-1-noi',
+          kcal: 405,
+          costVnd: 36000,
+          title: 'Miến Gà Nấm Hương Hành Phi 1 Nồi',
+          shortTitle: 'Miến Gà Nấm Hương',
+          category: 'noodle',
+          timeMin: 20,
+          difficulty: 'Dễ',
+          flavor: 'Nước dùng gà gừng trong veo thơm lừng nấm hương, sợi miến dong dai mềm không nát',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/mien-ga-nam-huong-1-noi.webp',
+          requiredPantry: ['chicken', 'mushroom', 'noodle'],
+          optionalPantry: [],
+          heroDesc: 'Tô Miến Gà thanh nhẹ ấm bụng chỉ 405 kcal trong đúng 1 nồi: luộc đùi gà cùng gừng và nấm hương để lấy nước dùng ngọt tự nhiên, sau đó thả thẳng miến dong đã ngâm mềm vào nấu 2 phút là hoàn thiện.',
+          onePotLogic: '<strong>Luộc đùi gà cùng hành tím, gừng đập dập và nấm hương 14 phút</strong> → <strong>Vớt gà ra xé miếng vừa ăn, nêm nước dùng trong ngọt</strong> → <strong>Thả miến dong ngâm mềm nấu đúng 2 phút rồi bày gà và hành phi</strong>.',
+          goldenTip: 'Ngâm miến dong khô trong nước lạnh 10 phút trước khi nấu rồi chỉ thả vào nước dùng sôi đúng 90 giây – 2 phút giúp sợi miến trong bóng, dai ngon mà không bị trương nở hút cạn nước.',
+          substitutions: [
+            'Không có <strong>đùi gà</strong>: thay bằng ức gà phi lê (giảm thời gian luộc xuống 10 phút) để giảm thêm chất béo.',
+            'Không có <strong>miến dong</strong>: thay bằng miến đậu xanh hoặc bún gạo lứt đều rất thanh nhẹ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt gà, Miến dong & Nấm hương',
+              icon: 'utensils',
+              items: [
+                { id: 'mgnh_chk', name: 'Đùi gà hoặc má đùi gà (rửa sạch để nguyên miếng luộc ngọt)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Thịt đùi mềm ngọt, cho nước dùng vàng óng.' },
+                { id: 'mgnh_mien', name: 'Miến dong khô (ngâm nước lạnh 10 phút, cắt khúc vừa ăn)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Miến dong nguyên chất dai ngon, ít trương nở.' },
+                { id: 'mgnh_mush', name: 'Nấm hương tươi (hoặc nấm hương khô ngâm nở, khứa hoa)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm đặc trưng của miến gà truyền thống.' }
+              ]
+            },
+            {
+              group: 'Gừng hành thơm & Gia vị nước dùng',
+              icon: 'flame',
+              items: [
+                { id: 'mgnh_arom', name: 'Gừng tươi đập dập (10g) + 15g hành tím đập dập + 20g hành lá và rau răm cắt nhỏ + 1 muỗng cà phê hành phi', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Rau răm và hành phi là linh hồn của bát miến gà.' },
+                { id: 'mgnh_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa để tôn vị ngọt tự nhiên của gà.' },
+                { id: 'mgnh_wat', name: 'Nước lọc', baseQty: 600, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu nước dùng trong ngọt đủ 1 tô lớn.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi hớt bọt nước gà', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Sôi bùng hớt sạch bọt rồi hạ ngay lửa nhỏ' },
+            { stage: '2. Luộc chín gà & nấm hương', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Luộc liu riu 13 phút cho thịt gà chín mọng' },
+            { stage: '3. Thả miến dong chín tới', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Chỉ nấu miến 2 phút rồi tắt bếp múc ra tô ngay' }
+          ],
+          rescueCases: [
+            { id: 'mgnh-mushy', label: 'Sợi miến bị nở trương hút hết nước', icon: 'alert-triangle', cause: 'Để miến ngâm trong nồi nóng quá 4 phút.', fixes: ['Luôn múc miến ra tô ngay sau 2 phút nấu; nếu lỡ cạn nước, châm thêm 80ml nước sôi nóng nêm 1/4 muỗng cà phê hạt nêm.'], dont: 'Không thả miến vào nồi khi chưa sẵn sàng ăn ngay.' },
+            { id: 'mgnh-pink', label: 'Thịt gà sát xương còn hơi hồng', icon: 'flame', cause: 'Miếng đùi gà to hoặc luộc chưa đủ 14 phút.', fixes: ['Xé phần thịt còn hồng thả lại vào nồi nước dùng sôi nấu thêm 2 phút cùng miến là chín hoàn toàn.'], dont: 'Không luộc gà bằng lửa mức 8–9 liên tục vì dễ nứt da mà bên trong chưa chín.' },
+            { id: 'mgnh-oily', label: 'Nước dùng có nhiều váng mỡ gà', icon: 'droplets', cause: 'Da gà có nhiều mỡ dưới da.', fixes: ['Dùng muôi hớt nhẹ lớp váng mỡ trên mặt trước khi thả miến và vắt thêm lát chanh khi ăn cho thanh.'], dont: 'Không bỏ thêm dầu ăn vào nước dùng gà.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Luộc gà & nấm', title: 'Đun sôi hớt bọt & luộc chín mềm đùi gà với nấm hương', durationLabel: '14 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Luộc ngọt nước' },
+              timers: [{ label: 'Luộc gà 14p', seconds: 840 }],
+              instructions: [
+                `Cho ${formatQty(150*n)}g đùi gà, gừng đập dập, hành tím đập dập và ${formatQty(600*n)}ml nước lọc vào nồi đun sôi ở mức 8 (khoảng 3 phút), hớt sạch bọt rồi hạ mức 4 thả ${formatQty(40*n)}g nấm hương vào đậy nắp hé luộc 11 phút.`,
+                `Nêm ${formatQty(1*n)} muỗng canh nước mắm, 1/2 muỗng cà phê muối và 1/2 muỗng cà phê hạt nêm.`
+              ],
+              warning: 'Giữ mức 4 sôi lăn tăn giúp thịt gà chín mềm ngọt và nước dùng trong veo.'
+            },
+            {
+              id: 2, shortName: 'Vớt gà xé miếng', title: 'Vớt gà để nguội bớt & xé miếng vừa ăn', durationLabel: '3 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '95°C', ledCount: 2, isOffHighlight: false, color: '#E8961E', tag: 'Giữ ấm nước dùng' },
+              timers: [{ label: 'Xé thịt gà 3p', seconds: 180 }],
+              instructions: [
+                `Vớt đùi gà ra đĩa (hạ nồi nước dùng xuống mức 2 giữ ấm), chờ 1 phút cho bớt nóng rồi dùng nĩa xé hoặc thái thịt gà thành miếng vừa ăn.`
+              ],
+              warning: 'Vớt bỏ bã gừng và hành tím đập dập trong nồi cho nước dùng gọn đẹp.'
+            },
+            {
+              id: 3, shortName: 'Nấu miến & hoàn thiện', title: 'Thả miến dong nấu 2 phút & bày gà hành phi', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Chín tới dai ngon' },
+              timers: [{ label: 'Nấu miến 2p', seconds: 120 }],
+              instructions: [
+                `Tăng bếp lên mức 6 cho nước dùng sôi lại, thả ${formatQty(60*n)}g miến dong đã ngâm mềm vào nấu đúng 2 phút cho sợi miến trong dai rồi tắt bếp trút ngay ra tô.`,
+                `Xếp thịt gà xé, nấm hương lên mặt tô, rắc hành lá rau răm, tiêu xay và hành phi vàng giòn rồi dùng nóng.`
+              ],
+              warning: 'Dùng nóng ngay để cảm nhận độ dai mềm của miến dong và nước dùng ngọt thanh.'
+            }
+          ]
+        },
+        {
+          id: 'ca-chua-nhoi-thit-sot-1-chao',
+          kcal: 325,
+          costVnd: 32000,
+          title: 'Cà Chua Nhồi Thịt Sốt Cơm Nhà 1 Chảo',
+          shortTitle: 'Cà Chua Nhồi Thịt',
+          category: 'home',
+          timeMin: 22,
+          difficulty: 'Trung bình',
+          flavor: 'Vỏ cà chua mềm mọng bọc nhân thịt nấm đậm đà, sốt cà chua đỏ sánh chan cơm cực ngon',
+          hasSpiceControl: false,
+          mealPrep: true,
+          softDigest: true,
+          image: './images/ca-chua-nhoi-thit-sot-1-chao.webp',
+          requiredPantry: ['tomato', 'pork'],
+          optionalPantry: ['mushroom'],
+          heroDesc: 'Món cơm nhà gắn liền ký ức gia đình Việt: trái cà chua chín đỏ khoét ruột nhồi đầy thịt heo bằm trộn nấm mèo, áp xém mặt thịt rồi tận dụng chính phần ruột cà chua làm sốt đỏ sánh ngay trong 1 chảo.',
+          onePotLogic: '<strong>Khoét ruột cà chua giữ lại phần thịt cà làm sốt, nhồi nhân thịt bằm nấm mèo</strong> → <strong>Áp chảo úp mặt thịt xuống trước 4 phút cho thơm định hình</strong> → <strong>Đổ ruột cà chua và nước lọc om đậy nắp 12 phút</strong>.',
+          goldenTip: 'Chọn trái cà chua tròn đều, chín đỏ nhưng cầm vẫn chắc tay và luôn úp mặt nhân thịt xuống chảo áp 3 phút trước khi om giúp nhân không bao giờ bị rơi ra ngoài.',
+          substitutions: [
+            'Không có <strong>thịt heo bằm</strong>: thay bằng thịt ức gà băm hoặc thịt bò băm trộn đậu hũ trắng bóp nhuyễn.',
+            'Không có <strong>nấm mèo (mộc nhĩ)</strong>: thay bằng nấm hương băm nhỏ hoặc miến dong ngâm mềm cắt vụn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cà chua & Nhân thịt nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'ccnt_tom', name: 'Cà chua chín đỏ tròn đều (2–3 quả, cắt chóp khoét ruột giữ lại ruột)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ruột cà chua băm nhỏ làm sốt tự nhiên không bỏ phí.' },
+                { id: 'ccnt_pork', name: 'Thịt nạc vai heo bằm (110g) + 15g nấm mèo ngâm nở băm nhỏ', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Nấm mèo tạo độ giòn sần sật bên trong nhân.' }
+              ]
+            },
+            {
+              group: 'Gia vị ướp nhân & Nấu sốt',
+              icon: 'flame',
+              items: [
+                { id: 'ccnt_arom', name: 'Hành tím băm (10g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và xào sốt.' },
+                { id: 'ccnt_seas', name: 'Nước mắm (1,5 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm đà.' },
+                { id: 'ccnt_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp om nhân thịt chín đều bên trong trái cà chua.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo mặt nhân thịt định hình', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Úp mặt nhân xuống chảo 3 phút cho vàng thơm' },
+            { stage: '2. Xào ruột cà chua tạo sốt đỏ', intensity: 56, color: '#DC2626', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào thơm ruột cà với hành tím và nước mắm' },
+            { stage: '3. Om đậy nắp chín mọng nhân', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Om 12 phút rưới sốt lên mặt cho thấm vị' }
+          ],
+          rescueCases: [
+            { id: 'ccnt-burst', label: 'Vỏ cà chua bị nứt bung khi om', icon: 'alert-triangle', cause: 'Nhồi thịt quá chặt căng hoặc om lửa quá mạnh.', fixes: ['Hạ xuống mức 3 om nhẹ nhàng; vỏ cà nứt ra càng giúp sốt chua ngọt thấm sâu vào nhân thịt, ăn chan cơm vẫn cực ngon.'], dont: 'Không ấn nhồi thịt chặt quá làm rách vỏ cà chua sống.' },
+            { id: 'ccnt-sour', label: 'Sốt cà chua bị chua gắt', icon: 'droplets', cause: 'Phần ruột hạt cà chua nhiều axit.', fixes: ['Thêm 1/2 muỗng cà phê đường và đun mở nắp thêm 2 phút cho dịu vị chua.'], dont: 'Không thêm nước mắm quá nhiều để át chua.' },
+            { id: 'ccnt-rawcore', label: 'Giữa nhân thịt bên trong chưa chín hẳn', icon: 'flame', cause: 'Trái cà chua lớn và om chưa đủ 12 phút.', fixes: ['Thêm 30ml nước lọc, đậy kín nắp om tiếp ở mức 4 thêm 4 phút rồi dùng tăm xiên kiểm tra thấy không chảy nước hồng là chín.'], dont: 'Không bỏ qua bước đậy nắp khi om.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nhồi & áp mặt thịt', title: 'Khoét cà chua, nhồi nhân & áp xém mặt thịt', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo khóa nhân' },
+              timers: [{ label: 'Áp mặt nhân 4p', seconds: 240 }],
+              instructions: [
+                `Cắt chóp ${formatQty(220*n)}g cà chua, dùng muỗng nhỏ khoét sạch ruột (giữ lại ruột băm nhỏ để làm sốt). Trộn ${formatQty(125*n)}g thịt bằm nấm mèo với nửa phần hành tím băm, 1/2 muỗng canh nước mắm, 1/2 muỗng cà phê hạt nêm và tiêu xay rồi nhồi vừa đầy vào từng quả cà chua.`,
+                `Quét ${formatQty(1*n)} muỗng cà phê dầu ăn vào chảo ở mức 6, úp mặt nhân thịt xuống trước áp chảo 4 phút cho mặt thịt xém vàng định hình.`
+              ],
+              warning: 'Nhồi nhân vừa chạm miệng quả cà chua, không nhồi căng quá dễ nứt vỏ.'
+            },
+            {
+              id: 2, shortName: 'Xào sốt ruột cà', title: 'Lật ngửa cà chua & xào ruột cà chua tạo sốt đỏ', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#DC2626', tag: 'Xào sốt đỏ sánh' },
+              timers: [{ label: 'Xào sốt cà 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 5, dựng ngửa các quả cà chua sang viền chảo, cho phần hành tím băm còn lại và toàn bộ ruột cà chua băm vào khoảng trống chảo xào 3 phút cho mềm nhuyễn.`,
+                `Nêm ${formatQty(1*n)} muỗng canh nước mắm còn lại và ${formatQty(1*n)} muỗng cà phê đường vào phần sốt.`
+              ],
+              warning: 'Dùng muôi dằm nhẹ ruột cà chua giúp sốt lên màu đỏ cam đẹp tự nhiên.'
+            },
+            {
+              id: 3, shortName: 'Om chín mọng', title: 'Đổ nước om đậy nắp 12 phút & rắc hành lá', durationLabel: '12 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Om mềm thấm sốt' },
+              timers: [{ label: 'Om cà chua 12p', seconds: 720 }],
+              instructions: [
+                `Rót ${formatQty(80*n)}ml nước lọc vào chảo, dàn đều cà chua giữa sốt, hạ mức 4 đậy nắp om 12 phút (giữa chừng múc sốt rưới lên mặt nhân thịt).`,
+                `Mở nắp, rắc hành lá cắt nhỏ và tiêu xay rồi tắt bếp dùng nóng với cơm trắng.`
+              ],
+              warning: 'Sốt cà chua thịt bằm đáy chảo chan cơm trắng nóng cực kỳ đưa cơm.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-sot-thit-bam-hanh-la',
+          kcal: 300,
+          costVnd: 28000,
+          title: 'Đậu Hũ Sốt Thịt Bằm Hành Lá 1 Chảo',
+          shortTitle: 'Đậu Hũ Sốt Thịt Bằm',
+          category: 'home',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Đậu hũ vàng mềm béo ngậy quyện sốt thịt bằm dầu hào mặn ngọt và hành lá thơm dịu',
+          hasSpiceControl: false,
+          mealPrep: true,
+          softDigest: true,
+          image: './images/dau-hu-sot-thit-bam-hanh-la.webp',
+          requiredPantry: ['tofu', 'pork'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nhà "quốc dân" không cay cực hợp gia đình có trẻ nhỏ chỉ 28k và 14 phút: đậu hũ cắt khối áp xém cạnh rồi om sánh cùng thịt heo bằm, sốt dầu hào nước mắm và ngập hành lá xanh mướt.',
+          onePotLogic: '<strong>Áp chảo đậu hũ cắt khối vàng cạnh 4 phút rồi đẩy sang góc chảo</strong> → <strong>Phi hành tím xào săn thịt bằm với dầu hào nước mắm</strong> → <strong>Đổ nước lọc pha bột năng om 5 phút cho sốt sánh bóng và rắc hành lá</strong>.',
+          goldenTip: 'Khác với Mapo Tofu cay nồng, món đậu hũ sốt thịt bằm kiểu Việt dùng hành tím phi, nước mắm và dầu hào tạo vị mặn ngọt thanh dịu — ăn với cơm nóng cực êm bụng.',
+          substitutions: [
+            'Không có <strong>đậu hũ trắng</strong>: thay bằng đậu hũ chiên sẵn (bỏ qua bước áp chảo, chỉ cần 10 phút nấu).',
+            'Không có <strong>thịt heo bằm</strong>: thay bằng thịt ức gà băm hoặc tôm tươi băm nhỏ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Thịt bằm',
+              icon: 'utensils',
+              items: [
+                { id: 'dhst_tofu', name: 'Đậu hũ trắng cứng (cắt khối vuông 2cm, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo ít dầu vẫn vàng cạnh.' },
+                { id: 'dhst_pork', name: 'Thịt nạc vai heo bằm', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt béo tự nhiên cho nước sốt.' }
+              ]
+            },
+            {
+              group: 'Sốt dầu hào hành lá & Tạo sánh',
+              icon: 'flame',
+              items: [
+                { id: 'dhst_arom', name: 'Hành tím băm (10g) + 20g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Hành lá cho vào cuối cùng để thơm xanh.' },
+                { id: 'dhst_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà mặn ngọt, không cay phù hợp cả nhà.' },
+                { id: 'dhst_wat', name: 'Nước lọc (hòa tan sẵn với 1/2 muỗng cà phê bột năng)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ sánh nhẹ bám đều quanh miếng đậu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo đậu hũ vàng cạnh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp 4 phút cho vỏ đậu săn lại không bị vỡ' },
+            { stage: '2. Xào săn thịt bằm & nêm sốt', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Dằm tơi thịt bằm cho hòa quyện đều vào sốt' },
+            { stage: '3. Om sánh đậu hũ & rắc hành', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Om 5 phút rưới nước bột năng sánh bóng' }
+          ],
+          rescueCases: [
+            { id: 'dhst-broken', label: 'Miếng đậu hũ bị vỡ nát', icon: 'alert-triangle', cause: 'Đảo mạnh bằng đũa khi om.', fixes: ['Dùng lưng muôi đẩy nhẹ hoặc lắc tròn chảo thay vì khuấy; đậu vỡ trộn cơm nóng cùng sốt thịt bằm vẫn béo mềm dễ ăn.'], dont: 'Không dùng sạn cứng đảo mạnh đậu hũ.' },
+            { id: 'dhst-thick', label: 'Sốt bị quá đặc sệt', icon: 'droplets', cause: 'Cho hơi nhiều bột năng hoặc đun cạn nước.', fixes: ['Rót thêm 30ml nước lọc nóng vào lắc đều 30 giây ở mức 3 cho sốt loãng mượt lại.'], dont: 'Không dùng quá 1/2 muỗng cà phê bột năng cho 1 khẩu phần.' },
+            { id: 'dhst-salty', label: 'Sốt thịt bằm hơi mặn', icon: 'flame', cause: 'Cả dầu hào và nước mắm đều có độ mặn.', fixes: ['Thêm 30ml nước lọc và 1/4 muỗng cà phê đường đun nhẹ 1 phút để vị dịu tròn lại.'], dont: 'Không nêm thêm muối hay hạt nêm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp vàng đậu hũ', title: 'Áp chảo sơ đậu hũ vàng cạnh chống vỡ', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo định hình' },
+              timers: [{ label: 'Áp đậu hũ 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng 1 muỗng cà phê dầu ăn trong chảo chống dính ở mức 6, xếp ${formatQty(160*n)}g đậu hũ cắt khối vào áp chảo 4 phút, trở mặt cho vàng nhẹ các cạnh rồi đẩy gọn sang một bên chảo.`
+              ],
+              warning: 'Thấm khô mặt đậu hũ để không bị bắn dầu khi áp chảo.'
+            },
+            {
+              id: 2, shortName: 'Xào thịt bằm', title: 'Phi hành tím & xào tơi thịt bằm thấm sốt', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Xào tơi thịt bằm' },
+              timers: [{ label: 'Xào thịt 3p', seconds: 180 }],
+              instructions: [
+                `Thêm 1/2 muỗng cà phê dầu ăn còn lại vào khoảng trống chảo, phi thơm hành tím băm 20 giây rồi cho ${formatQty(90*n)}g thịt bằm vào dằm tơi xào săn 2 phút.`,
+                `Nêm ${formatQty(1*n)} muỗng canh dầu hào, ${formatQty(0.5*n)} muỗng canh nước mắm và 1/2 muỗng cà phê đường đảo đều 30 giây.`
+              ],
+              warning: 'Dằm thịt thật tơi để sốt thịt bám đều quanh từng miếng đậu.'
+            },
+            {
+              id: 3, shortName: 'Om sánh & hành lá', title: 'Đổ nước bột năng om sánh 5 phút & rắc hành tiêu', durationLabel: '5 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Om sánh bóng đẹp' },
+              timers: [{ label: 'Om đậu 5p', seconds: 300 }],
+              instructions: [
+                `Khuấy đều ${formatQty(100*n)}ml nước lọc đã hòa tan 1/2 muỗng cà phê bột năng rồi rót vào chảo, hạ mức 4 om nhẹ 4–5 phút cho đậu thấm sốt và nước sốt sánh bóng.`,
+                `Rắc toàn bộ hành lá cắt nhỏ và tiêu xay, lắc nhẹ chảo 20 giây rồi tắt bếp.`
+              ],
+              warning: 'Dùng nóng chan lên cơm trắng là món ăn cực hợp cho trẻ nhỏ và người lớn tuổi.'
+            }
+          ]
+        },
+        {
+          id: 'com-chien-duong-chau-1-chao',
+          kcal: 525,
+          costVnd: 42000,
+          title: 'Cơm Chiên Dương Châu Lạp Xưởng Tôm',
+          shortTitle: 'Cơm Chiên Dương Châu',
+          category: 'rice',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm vàng ươm áo trứng tơi ráo, quyện lạp xưởng ngọt thơm, tôm giòn và đậu Hà Lan',
+          hasSpiceControl: false,
+          image: './images/com-chien-duong-chau-1-chao.webp',
+          requiredPantry: ['rice', 'egg', 'shrimp', 'sausage'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Đĩa Cơm Chiên Dương Châu chuẩn vị tiệm Hoa ngay tại nhà trong 16 phút và 1 chảo: trộn lòng đỏ trứng trực tiếp vào cơm nguội trước khi chiên giúp từng hạt cơm vàng rực tơi ráo, đầy ắp lạp xưởng, tôm tươi và rau củ.',
+          onePotLogic: '<strong>Trộn trứng gà vào cơm nguội cho áo vàng đều từng hạt</strong> → <strong>Áp thơm lạp xưởng, xào tôm và rau củ hạt lựu 4 phút rồi đẩy sang mép</strong> → <strong>Chiên cơm lửa lớn 6 phút cho săn hạt rồi trộn đều tất cả</strong>.',
+          goldenTip: 'Trộn trực tiếp 1 quả trứng đánh tan vào cơm nguội để tủ lạnh trước khi cho lên chảo là bí quyết "cơm chiên ngọc phủ vàng" giúp từng hạt cơm tơi bóng không bị vón cục.',
+          substitutions: [
+            'Không có <strong>lạp xưởng</strong>: thay bằng xúc xích cắt hạt lựu hoặc thịt xá xíu thái nhỏ.',
+            'Không có <strong>đậu Hà Lan và cà rốt</strong>: thay bằng bắp Mỹ hạt (ngô ngọt) và đậu que thái hạt lựu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm nguội, Trứng & Nhân Dương Châu',
+              icon: 'utensils',
+              items: [
+                { id: 'ccdc_rice', name: 'Cơm nguội để mát (tơi hạt, không bị nhão)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội qua đêm chiên sẽ săn tơi ngon nhất.' },
+                { id: 'ccdc_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Áo vàng từng hạt cơm tạo màu đẹp mắt.' },
+                { id: 'ccdc_top', name: 'Tôm tươi bóc vỏ cắt hạt lựu (50g) + 40g lạp xưởng cắt hạt lựu + 40g cà rốt và đậu Hà Lan hạt lựu', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Đủ màu sắc đỏ, hồng, cam, xanh chuẩn Dương Châu.' }
+              ]
+            },
+            {
+              group: 'Gia vị chiên cơm thơm tơi',
+              icon: 'flame',
+              items: [
+                { id: 'ccdc_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Lạp xưởng tiết thêm mỡ thơm khi áp chảo.' },
+                { id: 'ccdc_seas', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nước tương vào thành chảo nóng sẽ dậy mùi thơm.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào chín lạp xưởng, tôm & rau củ', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp lạp xưởng ra mỡ thơm rồi xào tôm rau củ' },
+            { stage: '2. Chiên cơm áo trứng săn hạt', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '185°C', tip: 'Đảo đều tay 6 phút cho hạt cơm nhảy lách tách' },
+            { stage: '3. Rưới nước tương & hành lá', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Rưới nước tương sát mép chảo nóng cho dậy hương' }
+          ],
+          rescueCases: [
+            { id: 'ccdc-clump', label: 'Cơm bị vón cục chưa tơi hạt', icon: 'alert-triangle', cause: 'Dùng cơm mới nấu còn nóng ẩm.', fixes: ['Dùng lưng muôi ấn dàn mỏng cơm ra khắp mặt chảo ở mức 7 để hơi nước thoát nhanh 2 phút rồi mới đảo tơi.'], dont: 'Không cho quá nhiều nước tương làm ướt cơm.' },
+            { id: 'ccdc-hardveg', label: 'Cà rốt hạt lựu vẫn còn hơi sượng cứng', icon: 'flame', cause: 'Thái hạt lựu hơi to trên 8mm.', fixes: ['Thêm 15ml nước lọc lúc xào rau củ ở bước 1 và đậy nắp 1 phút cho cà rốt chín mềm trước khi chiên cơm.'], dont: 'Không cho cà rốt sống vào đảo chung với cơm ở phút cuối.' },
+            { id: 'ccdc-oily', label: 'Cơm chiên hơi nhiều dầu mỡ', icon: 'droplets', cause: 'Lạp xưởng tiết nhiều mỡ kết hợp thêm dầu.', fixes: ['Giảm bớt 1/2 muỗng cà phê dầu ăn ở bước 2 và rắc nhiều hành lá, tiêu xay để ăn thanh miệng hơn.'], dont: 'Không đổ thêm dầu khi chảo đã có mỡ lạp xưởng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Trộn cơm & xào nhân', title: 'Trộn trứng vào cơm & xào thơm lạp xưởng, tôm, rau củ', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào chín nhân' },
+              timers: [{ label: 'Xào nhân 4p', seconds: 240 }],
+              instructions: [
+                `Đánh tan ${formatQty(1*n)} quả trứng gà với 1/4 muỗng cà phê muối rồi trộn đều vào ${formatQty(160*n)}g cơm nguội cho từng hạt cơm áo màu vàng đẹp.`,
+                `Làm nóng 1/2 muỗng cà phê dầu ăn ở mức 6, áp chảo lạp xưởng cắt hạt lựu 2 phút cho thơm rồi cho tôm hạt lựu và cà rốt đậu Hà Lan (tổng nhân ${formatQty(130*n)}g) vào đảo thêm 2 phút cho chín đều rồi trút tạm ra bát.`
+              ],
+              warning: 'Thái cà rốt hạt lựu nhỏ 5mm để chín nhanh đồng đều với tôm.'
+            },
+            {
+              id: 2, shortName: 'Chiên cơm săn hạt', title: 'Phi tỏi chiên cơm áo trứng tơi vàng rực', durationLabel: '6 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Chiên cơm tơi hạt' },
+              timers: [{ label: 'Chiên cơm 6p', seconds: 360 }],
+              instructions: [
+                `Thêm 1 muỗng cà phê dầu ăn còn lại vào chảo ở mức 7, phi thơm tỏi băm 15 giây rồi trút cơm đã trộn trứng vào đảo đều tay 6 phút cho đến khi trứng khô ráo và hạt cơm tơi săn nhảy nhẹ trên chảo.`
+              ],
+              warning: 'Đảo liên tục và dàn mỏng cơm giúp hạt cơm ráo thơm không bị ướt.'
+            },
+            {
+              id: 3, shortName: 'Trộn nhân & hoàn thiện', title: 'Trút nhân Dương Châu, rưới nước tương & hành lá', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Dậy mùi nước tương' },
+              timers: [{ label: 'Đảo hoàn thiện 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 6, trút toàn bộ lạp xưởng, tôm và rau củ trở lại chảo, nêm 1/2 muỗng cà phê hạt nêm và rưới ${formatQty(1*n)} muỗng canh nước tương dọc theo mép chảo nóng cho bốc hương thơm lừng.`,
+                `Đảo đều 2 phút, rắc hành lá cắt nhỏ và tiêu xay rồi tắt bếp dùng nóng.`
+              ],
+              warning: 'Rưới nước tương vào thành chảo nóng giúp cơm thơm mùi khói chảo chuẩn tiệm Hoa.'
+            }
+          ]
+        },
+        {
+          id: 'com-noi-suon-non-nam-dong-co',
+          kcal: 530,
+          costVnd: 48000,
+          title: 'Cơm Nồi Sườn Non Nấm Đông Cô',
+          shortTitle: 'Cơm Nồi Sườn Nấm',
+          category: 'rice',
+          timeMin: 26,
+          difficulty: 'Trung bình',
+          flavor: 'Hạt cơm dẻo thấm trọn vị ngọt sườn non và nấm đông cô, đáy nồi xém thơm hấp dẫn',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/com-noi-suon-non-nam-dong-co.webp',
+          requiredPantry: ['rice', 'ribs', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Bữa cơm trọn vẹn kiểu cơm niêu Hồng Kông làm ngay trong 1 nồi bếp từ: gạo trắng nấu trực tiếp cùng sườn non áp xém đậm sốt dầu hào, nấm đông cô mềm ngọt và cà rốt bùi bùi, mở nắp ra thơm lừng cả gian bếp.',
+          onePotLogic: '<strong>Áp xém sườn non và nấm đông cô với gừng tỏi sốt dầu hào 6 phút</strong> → <strong>Đổ gạo đã vo và nước lọc dàn đều dưới đáy nồi, đun sôi rồi hạ nhỏ lửa nấu 14 phút</strong> → <strong>Tắt bếp ủ hơi 5 phút cho hạt cơm chín tơi và rắc hành lá</strong>.',
+          goldenTip: 'Chặt sườn non khúc thật ngắn (2,5–3cm) và áp xém trước 5 phút giúp sườn chín mềm ngọt đồng thời với thời gian cơm chín chỉ trong 15 phút nấu.',
+          substitutions: [
+            'Không có <strong>sườn non heo</strong>: thay bằng thịt đùi gà chặt miếng nhỏ hoặc lạp xưởng thái lát mỏng.',
+            'Không có <strong>nấm đông cô tươi</strong>: dùng nấm đông cô khô ngâm nước ấm 15 phút rồi giữ lại nước ngâm nấm thay nước lọc nấu cơm sẽ càng thơm đậm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Gạo, Sườn non & Nấm đông cô',
+              icon: 'utensils',
+              items: [
+                { id: 'cnsn_rice', name: 'Gạo tẻ dẻo (vo sạch, ngâm 10 phút rồi để ráo)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Ngâm sơ 10 phút giúp gạo chín đều và dẻo hạt.' },
+                { id: 'cnsn_ribs', name: 'Sườn non heo (chặt khúc ngắn 2,5–3cm, rửa sạch thấm khô)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Chặt nhỏ giúp sườn nhanh mềm trong nồi cơm.' },
+                { id: 'cnsn_mush', name: 'Nấm đông cô tươi (50g thái đôi) + 30g cà rốt cắt hạt lựu to', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Tăng vị ngọt umami và màu sắc cho nồi cơm.' }
+              ]
+            },
+            {
+              group: 'Sốt ướp sườn & Nước nấu cơm',
+              icon: 'flame',
+              items: [
+                { id: 'cnsn_arom', name: 'Gừng thái sợi (5g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sợi khử mùi sườn và làm thơm cơm kiểu Hoa.' },
+                { id: 'cnsn_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu hổ phách óng ả cho sườn và hạt cơm.' },
+                { id: 'cnsn_wat', name: 'Nước lọc', baseQty: 135, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ nước chuẩn để cơm chín tơi ráo không nhão.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp xém sườn & nấm đông cô', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào săn sườn với sốt dầu hào cho thơm đậm' },
+            { stage: '2. Nấu cơm đậy kín lửa nhỏ', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Đun sôi ở mức 7 rồi hạ mức 3 nấu kín 14 phút' },
+            { stage: '3. Ủ hơi chín sâu & rắc hành', intensity: 0, color: '#16A34A', level: 'Tắt', watt: '0W', temp: 'Ủ hơi', tip: 'Giữ nắp ủ 5 phút sau khi tắt bếp để cơm dẻo tơi' }
+          ],
+          rescueCases: [
+            { id: 'cnsn-rawrice', label: 'Hạt cơm phía trên vẫn còn hơi sượng', icon: 'alert-triangle', cause: 'Nước cạn nhanh hoặc mở nắp sớm làm thoát hơi.', fixes: ['Rưới đều 30ml nước sôi nóng lên mặt cơm, đậy kín nắp bật mức 2 thêm 4 phút rồi ủ 3 phút.'], dont: 'Không mở nắp xem cơm trong 12 phút đầu.' },
+            { id: 'cnsn-burn', label: 'Đáy nồi có lớp cháy hơi dày', icon: 'flame', cause: 'Hạ lửa chậm sau khi sôi hoặc đáy nồi mỏng.', fixes: ['Nếu cháy vàng giòn nhẹ kiểu cơm niêu thì ăn rất thơm; nếu khét đen, tắt bếp xới lớp cơm trên sang bát ngay.'], dont: 'Không nấu cơm trên mức 4 sau khi đã sôi.' },
+            { id: 'cnsn-bland', label: 'Cơm hơi nhạt so với khẩu vị', icon: 'droplets', cause: 'Lượng nước tương đã thấm vào sườn.', fixes: ['Rưới thêm 1/2 muỗng canh nước tương pha 1/2 muỗng cà phê dầu mè khi xới cơm nóng là thơm ngon chuẩn vị.'], dont: 'Không cho quá nhiều dầu hào vào nước nấu cơm vì dễ bén đáy.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp săn sườn nấm', title: 'Phi gừng tỏi & áp săn sườn non nấm đông cô', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp săn thấm sốt' },
+              timers: [{ label: 'Áp sườn nấm 5p', seconds: 300 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong nồi đáy dày ở mức 6, phi thơm gừng thái sợi và tỏi băm 20 giây rồi cho ${formatQty(130*n)}g sườn non vào áp xém cạnh 3 phút.`,
+                `Cho ${formatQty(80*n)}g nấm đông cô và cà rốt vào đảo cùng ${formatQty(1*n)} muỗng canh dầu hào, ${formatQty(1*n)} muỗng canh nước tương, 1/2 muỗng cà phê đường và tiêu xay thêm 2 phút cho thấm thơm rồi gắp tạm sườn nấm ra đĩa.`
+              ],
+              warning: 'Giữ nguyên lớp sốt thơm còn bám trong đáy nồi để nấu gạo.'
+            },
+            {
+              id: 2, shortName: 'Nấu cơm & xếp sườn', title: 'Đổ gạo nước đun sôi & xếp sườn nấm lên mặt nấu 14 phút', durationLabel: '15 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#D97706', tag: 'Nấu cơm kín nắp' },
+              timers: [{ label: 'Nấu cơm sườn 14p', seconds: 840 }],
+              instructions: [
+                `Cho ${formatQty(75*n)}g gạo đã ngâm ráo và ${formatQty(135*n)}ml nước lọc vào nồi đảo đều với lớp sốt đáy nồi, xếp sườn non, nấm đông cô và cà rốt trải đều lên trên mặt gạo.`,
+                `Bật mức 7 đun sôi bùng trong 2 phút, sau đó hạ ngay xuống mức 3 đậy kín nắp nấu 12 phút cho cơm cạn nước và sườn chín mềm.`
+              ],
+              warning: 'Không mở nắp trong suốt 12 phút nấu lửa nhỏ để giữ áp suất hơi.'
+            },
+            {
+              id: 3, shortName: 'Ủ hơi & xới cơm', title: 'Tắt bếp ủ hơi 5 phút, rưới dầu mè & rắc hành lá', durationLabel: '5 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: 'Ủ hơi', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Ủ dẻo hạt cơm' },
+              timers: [],
+              instructions: [
+                `Tắt bếp, giữ nguyên nắp nồi ủ thêm 5 phút cho hạt cơm chín sâu, dẻo tơi và róc đáy nồi.`,
+                `Mở nắp, rưới 1/2 muỗng cà phê dầu mè, rắc hành lá cắt nhỏ rồi xới tơi cơm ăn nóng cùng sườn mềm và nấm ngọt.`
+              ],
+              warning: 'Có thể ăn kèm cải thìa chần hoặc dưa leo cắt lát cho đủ rau xanh.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.4.0 — SPRINT 1 ĐỢT 4 (CHỈ MỤC 160..169, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'mi-y-tom-sot-bo-toi-chanh',
+          kcal: 490,
+          costVnd: 48000,
+          title: 'Mì Ý Tôm Sốt Bơ Tỏi Chanh 1 Nồi',
+          shortTitle: 'Mì Ý Tôm Bơ Chanh',
+          category: 'pasta',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Sợi mì Ý dai bóng sốt bơ tỏi béo thơm, tôm giòn ngọt quyện hương vỏ chanh thanh mát',
+          hasSpiceControl: false,
+          image: './images/mi-y-tom-sot-bo-toi-chanh.webp',
+          requiredPantry: ['pasta', 'shrimp', 'butter'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản Shrimp Scampi chuẩn nhà hàng Ý làm trọn gói trong 1 chảo bếp từ chỉ 15 phút: nấu mì Ý trực tiếp bằng kỹ thuật ít nước để giữ tinh bột tạo sốt bơ tỏi chanh sánh mịn tự nhiên.',
+          onePotLogic: '<strong>Áp chảo tôm tươi với tỏi bơ 2 phút rồi gắp ra đĩa</strong> → <strong>Đổ nước lọc và mì Ý nấu trực tiếp trong chảo 9 phút đến khi cạn sánh</strong> → <strong>Hạ lửa đánh tan bơ lạt, nước cốt chanh và trút tôm đảo bóng</strong>.',
+          goldenTip: 'Nấu mì Ý trong chảo rộng với lượng nước vừa đủ giúp tinh bột tự nhiên từ mì hòa quyện với bơ lạt tạo thành lớp sốt nhũ hóa sánh mịn bám chặt sợi mì mà không cần kem tươi.',
+          substitutions: [
+            'Không có <strong>chanh vàng</strong>: thay bằng chanh xanh Việt Nam (chỉ bào lớp vỏ xanh mỏng bên ngoài, tránh phần cùi trắng kẻo đắng).',
+            'Không có <strong>tôm tươi</strong>: thay bằng mực ống cắt khoanh hoặc phi lê cá hồi cắt khối.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý & Tôm tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'mytb_pas', name: 'Mì Ý Spaghetti khô (chọn sợi cỡ nhỏ số 3 hoặc số 5)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu trực tiếp 1 chảo chín dẻo al dente.' },
+                { id: 'mytb_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ, rút chỉ lưng, thấm khô)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo trước rồi cho lại phút cuối giữ giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Sốt bơ tỏi chanh & Nước nấu mì',
+              icon: 'flame',
+              items: [
+                { id: 'mytb_fat', name: 'Bơ lạt (15g chia đôi) + 1 muỗng cà phê dầu ô liu + 3 tép tỏi băm + 10g ngò tây hoặc hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ô liu giúp bơ không cháy khi áp chảo.' },
+                { id: 'mytb_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị béo của bơ lạt rất thanh miệng.' },
+                { id: 'mytb_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa cạn sánh sau 9 phút nấu mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo tôm với tỏi & dầu ô liu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp tôm 2 phút vừa chuyển hồng thì gắp ra ngay' },
+            { stage: '2. Nấu mì Ý trực tiếp 1 chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều để sợi mì không dính đáy chảo' },
+            { stage: '3. Nhũ hóa bơ lạt, chanh & tôm', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Đánh tan bơ ở lửa nhỏ cho sốt bóng mượt không tách dầu' }
+          ],
+          rescueCases: [
+            { id: 'mytb-dry', label: 'Nước cạn trước khi sợi mì Ý chín mềm', icon: 'droplets', cause: 'Chảo rộng làm bay hơi nhanh hoặc lửa trên mức 6.', fixes: ['Châm thêm 60ml nước sôi nóng, hạ mức 5 đảo tiếp 2 phút đến khi sợi mì chín mềm dẻo.'], dont: 'Không châm quá nhiều nước một lúc làm loãng sốt.' },
+            { id: 'mytb-split', label: 'Sốt bơ bị tách dầu không sánh mịn', icon: 'alert-triangle', cause: 'Cho bơ lạt vào lúc chảo quá nóng ở mức 7–8.', fixes: ['Hạ xuống mức 2, thêm 20ml nước nóng và đảo nhanh tròn tay 30 giây để bơ và tinh bột mì quyện mượt lại.'], dont: 'Không đun sôi mạnh sau khi đã cho bơ và nước cốt chanh.' },
+            { id: 'mytb-sour', label: 'Mì bị hơi chua gắt mùi chanh', icon: 'flame', cause: 'Dùng chanh có độ chua cao.', fixes: ['Thêm 5g bơ lạt và 1/4 muỗng cà phê muối đảo đều ở mức 2 cho vị dịu béo hài hòa.'], dont: 'Không đun nước cốt chanh quá lâu kẻo mất hương thơm tươi.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo tôm tỏi', title: 'Áp chảo nhanh tôm tươi với dầu ô liu & tỏi', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp tôm giòn ngọt' },
+              timers: [{ label: 'Áp chảo tôm 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ô liu và nửa phần bơ lạt trong chảo rộng ở mức 6, cho nửa phần tỏi băm và ${formatQty(120*n)}g tôm (ướp nhẹ muối tiêu) vào đảo nhanh 2 phút đến khi tôm vừa chuyển đỏ hồng thì gắp tạm ra đĩa.`
+              ],
+              warning: 'Giữ nguyên dầu tỏi thơm vị tôm trong chảo để nấu mì.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì Ý 1 chảo', title: 'Nấu mì Spaghetti trực tiếp cho nước cạn sánh', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì giữ tinh bột' },
+              timers: [{ label: 'Nấu mì Ý 9p', seconds: 540 }],
+              instructions: [
+                `Đổ ${formatQty(300*n)}ml nước lọc và 1/2 muỗng cà phê muối vào chảo đun sôi, thả ${formatQty(80*n)}g mì Ý khô (có thể bẻ đôi nếu chảo nhỏ) vào nấu ở mức 5 khoảng 9 phút, thi thoảng dùng kẹp đảo tách sợi.`,
+                `Canh đến khi mì chín dai vừa tới và đáy chảo chỉ còn khoảng 3 muỗng canh nước mì sệt trắng là hoàn hảo.`
+              ],
+              warning: 'Không đổ bỏ nước mì vì tinh bột trong nước này sẽ tạo sốt sánh bóng.'
+            },
+            {
+              id: 3, shortName: 'Đánh sốt bơ chanh', title: 'Nhũ hóa bơ lạt, tỏi, chanh tươi & trút tôm hoàn thiện', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Nhũ hóa sốt bóng' },
+              timers: [{ label: 'Trộn sốt 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, cho phần bơ lạt và tỏi băm còn lại vào đảo đều 1 phút cho bơ tan quyện với nước mì thành sốt bóng mượt.`,
+                `Tắt bếp, trút tôm đã áp chảo, ${formatQty(1*n)} muỗng canh nước cốt chanh, vỏ chanh bào, tiêu đen xay và ngò tây cắt nhỏ vào trộn đều rồi dùng nóng.`
+              ],
+              warning: 'Rưới nước cốt chanh sau khi tắt bếp để giữ trọn hương thơm tươi mát.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-ca-hoi-sot-kem-cai-bo-xoi',
+          kcal: 535,
+          costVnd: 65000,
+          title: 'Mì Ý Cá Hồi Sốt Kem Cải Bó Xôi 1 Nồi',
+          shortTitle: 'Mì Ý Cá Hồi Kem',
+          category: 'pasta',
+          timeMin: 18,
+          difficulty: 'Trung bình',
+          flavor: 'Cá hồi áp chảo béo thơm quyện sốt sữa kem mịn mượt và cải bó xôi xanh mướt',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/mi-y-ca-hoi-sot-kem-cai-bo-xoi.webp',
+          requiredPantry: ['pasta', 'salmon', 'milk', 'veggies'],
+          optionalPantry: ['cheese', 'butter'],
+          heroDesc: 'Bữa tối kiểu Âu sang trọng chỉ 18 phút trong 1 chảo: phi lê cá hồi giàu Omega-3 áp chảo xém cạnh vàng ươm, dùng ngay chảo đó nấu mì Ý trong nước và sữa tươi tạo sốt kem mịn nhẹ không ngấy.',
+          onePotLogic: '<strong>Áp chảo phi lê cá hồi cắt khối vàng cạnh 4 phút rồi gắp ra</strong> → <strong>Nấu mì Ý trực tiếp với nước lọc và tỏi 9 phút</strong> → <strong>Rót sữa tươi không đường, phô mai, cải bó xôi nấu sánh 3 phút và xếp cá hồi</strong>.',
+          goldenTip: 'Thay kem béo đặc (heavy cream) bằng sữa tươi không đường nấu cùng tinh bột mì Ý và phô mai bào giúp sốt vẫn mịn béo như nhà hàng nhưng giảm tới 40% lượng chất béo bão hòa.',
+          substitutions: [
+            'Không có <strong>cải bó xôi (rau bina)</strong>: thay bằng bông cải xanh thái nhỏ hoặc đậu Hà Lan hạt.',
+            'Không có <strong>cá hồi tươi</strong>: thay bằng phi lê cá basa hoặc thịt ức gà áp chảo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý, Cá hồi & Cải bó xôi',
+              icon: 'utensils',
+              items: [
+                { id: 'mych_pas', name: 'Mì Ý sợi dẹt Fettuccine hoặc Spaghetti khô', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Sợi dẹt bám sốt kem cực kỳ ngon.' },
+                { id: 'mych_sal', name: 'Phi lê cá hồi tươi (cắt khối 3cm, thấm khô)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm và Omega-3 tốt cho não bộ.' },
+                { id: 'mych_spin', name: 'Rau cải bó xôi tươi (rửa sạch để ráo)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Cân bằng độ béo và bổ sung chất xơ.' }
+              ]
+            },
+            {
+              group: 'Sốt sữa kem phô mai & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'mych_milk', name: 'Sữa tươi không đường (hoặc pha 1/2 kem tươi)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo nền sốt kem dịu nhẹ không ngấy.' },
+                { id: 'mych_chz', name: 'Phô mai Parmesan bào (hoặc 1 lát phô mai Cheddar, 15g) + 2 tép tỏi băm + 1 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phô mai giúp sốt sánh mịn và đậm vị umami.' },
+                { id: 'mych_wat', name: 'Nước lọc', baseQty: 260, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng nấu chín mì Ý trực tiếp trong chảo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo vàng cạnh cá hồi', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp mỗi mặt 2 phút để cá hồi béo mọng không khô' },
+            { stage: '2. Nấu mì Ý chín mềm 1 chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Nấu đến khi nước còn xâm xấp mới rót sữa' },
+            { stage: '3. Nấu sốt sữa kem & cải bó xôi', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Lửa nhỏ để sữa không sôi trào hay tách nước' }
+          ],
+          rescueCases: [
+            { id: 'mych-curdle', label: 'Sốt sữa bị lợn cợn tách nước', icon: 'droplets', cause: 'Rót sữa vào khi bếp đang bật lửa quá mạnh (mức 7–8).', fixes: ['Hạ ngay xuống mức 2, thêm 20ml nước nóng và khuấy đều tay với phô mai để sốt mịn mượt trở lại.'], dont: 'Không đun sôi bùng sốt sữa phô mai.' },
+            { id: 'mych-thick', label: 'Sốt kem bị đặc quá khi nguội bớt', icon: 'alert-triangle', cause: 'Sợi mì tiếp tục hút ẩm sau khi tắt bếp.', fixes: ['Thêm 30ml sữa tươi ấm hoặc nước nóng đảo nhẹ ở mức 2 là sốt sánh mướt như mới nấu.'], dont: 'Không để mì quá khô trước khi cho phô mai.' },
+            { id: 'mych-brokenfish', label: 'Miếng cá hồi bị nát vụn trong mì', icon: 'flame', cause: 'Trộn cá hồi chung lúc đang đảo mạnh mì.', fixes: ['Chỉ xếp các khối cá hồi áp chảo lên mặt mì ở bước cuối cùng rồi rắc tiêu xay là đẹp mắt nguyên khối.'], dont: 'Không nấu cá hồi chung với nước luộc mì từ đầu.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo cá hồi', title: 'Áp chảo vàng cạnh cá hồi & gắp ra giữ mọng', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo cá hồi' },
+              timers: [{ label: 'Áp cá hồi 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ô liu ở mức 6, xếp ${formatQty(110*n)}g cá hồi cắt khối (rắc 1/4 muỗng cà phê muối và tiêu xay) vào áp chảo 2 phút mỗi mặt cho vàng thơm rồi gắp tạm ra đĩa.`
+              ],
+              warning: 'Giữ lại phần dầu cá hồi thơm béo trong chảo để nấu mì.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì Ý 1 chảo', title: 'Phi tỏi & nấu mì Ý trực tiếp trong nước lọc', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì giữ tinh bột' },
+              timers: [{ label: 'Nấu mì Ý 9p', seconds: 540 }],
+              instructions: [
+                `Hạ mức 5, phi thơm tỏi băm 20 giây rồi đổ ${formatQty(260*n)}ml nước lọc và 1/4 muỗng cà phê muối còn lại vào đun sôi.`,
+                `Thả ${formatQty(80*n)}g mì Ý vào nấu 9 phút, đảo nhẹ đều tay đến khi sợi mì chín mềm 90% và nước trong chảo cạn còn xâm xấp.`
+              ],
+              warning: 'Đảo tách sợi trong 2 phút đầu để mì không dính nhau.'
+            },
+            {
+              id: 3, shortName: 'Sốt sữa kem & rau', title: 'Rót sữa tươi, tan phô mai, thả cải bó xôi & xếp cá hồi', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Sốt kem mịn mượt' },
+              timers: [{ label: 'Sốt kem 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 3, rót ${formatQty(100*n)}ml sữa tươi không đường và cho phô mai bào vào đảo đều 2 phút đến khi sốt kem sánh mịn bám quanh sợi mì.`,
+                `Thả ${formatQty(60*n)}g cải bó xôi vào đảo 1 phút cho vừa xẹp xanh mướt, tắt bếp rồi xếp các khối cá hồi áp chảo lên trên, rắc tiêu đen xay thưởng thức nóng.`
+              ],
+              warning: 'Có thể vắt thêm lát chanh vàng nếu thích hương vị thanh nhẹ hơn.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-nam-sot-kem-tieu-den',
+          kcal: 460,
+          costVnd: 35000,
+          title: 'Mì Ý Nấm Sốt Kem Tiêu Đen 1 Nồi',
+          shortTitle: 'Mì Ý Nấm Sốt Kem',
+          category: 'pasta',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Nấm xém cạnh ngọt đậm umami quyện sốt sữa phô mai mịn béo và tiêu đen thơm nồng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/mi-y-nam-sot-kem-tieu-den.webp',
+          requiredPantry: ['pasta', 'mushroom', 'milk'],
+          optionalPantry: ['cheese', 'butter'],
+          heroDesc: 'Món mì Ý chay có sữa (Vegetarian) siêu tiết kiệm chỉ 35k và 16 phút: xào xém nấm mỡ và nấm hương cho dậy hương thịt tự nhiên rồi nấu mì trực tiếp 1 chảo với sữa tươi, bơ tỏi và tiêu đen xay thô.',
+          onePotLogic: '<strong>Xào xém vàng hỗn hợp nấm với bơ tỏi 4 phút cho dậy mùi umami</strong> → <strong>Đổ nước lọc và mì Ý nấu trực tiếp 9 phút cho cạn sánh</strong> → <strong>Rót sữa tươi, phô mai và tiêu đen đảo mịn 3 phút</strong>.',
+          goldenTip: 'Xào nấm ở mức 7 không nêm muối trước trong 3 phút đầu giúp nấm xém vàng thơm lừng như nướng thay vì chảy nước nhạt.',
+          substitutions: [
+            'Không có <strong>nấm mỡ nâu</strong>: dùng toàn bộ nấm đùi gà thái lát mỏng hoặc nấm hương tươi.',
+            'Muốn <strong>tăng thêm đạm</strong>: thêm 100g ức gà thái lát hoặc xúc xích xào chung với nấm ở bước 1.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý & Nấm tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'mynk_pas', name: 'Mì Ý Spaghetti khô', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu 1 chảo thấm trọn hương nấm.' },
+                { id: 'mynk_mush', name: 'Nấm mỡ nâu hoặc nấm hương tươi (lau sạch, thái lát dày 5mm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt đậm umami tự nhiên.' }
+              ]
+            },
+            {
+              group: 'Sốt sữa kem tiêu đen & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'mynk_milk', name: 'Sữa tươi không đường', baseQty: 110, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo sốt kem mịn nhẹ không gây ngấy.' },
+                { id: 'mynk_fat', name: 'Bơ lạt (10g) + 15g phô mai Parmesan bào + 2 tép tỏi băm + 10g ngò tây hoặc hành lá', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Bơ và phô mai kết dính sốt cực thơm.' },
+                { id: 'mynk_seas', name: 'Nước tương (1/2 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút nước tương đẩy vị ngọt nấm lên gấp đôi.' },
+                { id: 'mynk_wat', name: 'Nước lọc', baseQty: 260, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu chín mềm sợi mì Ý trong 9 phút.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào xém vàng nấm & bơ tỏi', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Xào lửa lớn cho nấm vàng xém không chảy nước' },
+            { stage: '2. Nấu mì Ý trực tiếp 1 chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Nấu 9 phút đến khi nước cạn còn xâm xấp' },
+            { stage: '3. Hòa sốt sữa phô mai & tiêu', intensity: 33, color: '#E8961E', level: '3', watt: '600W', temp: '110°C', tip: 'Đảo nhẹ ở lửa nhỏ cho sốt sánh bóng mượt' }
+          ],
+          rescueCases: [
+            { id: 'mynk-watery', label: 'Sốt sữa kem còn hơi loãng', icon: 'droplets', cause: 'Rót sữa khi nước luộc mì còn nhiều.', fixes: ['Mở nắp đun nhẹ ở mức 4 thêm 2 phút đảo đều tay, tinh bột mì và phô mai sẽ tự kéo sánh lại.'], dont: 'Không tăng lửa lên mức 8 làm tách béo sữa.' },
+            { id: 'mynk-pale', label: 'Nấm bị nhạt màu và không thơm lắm', icon: 'alert-triangle', cause: 'Xào nấm ở lửa nhỏ nên nấm bị luộc trong nước của chính nó.', fixes: ['Nhỏ thêm 1/2 muỗng cà phê nước tương và rắc thêm tiêu đen xay thô ở bước cuối để đẩy vị umami.'], dont: 'Không rửa nấm ngâm lâu trong nước trước khi xào.' },
+            { id: 'mynk-sticky', label: 'Sợi mì hơi dính đáy chảo', icon: 'flame', cause: 'Ít đảo ở phút thứ 7–8 khi nước đã rút.', fixes: ['Thêm 30ml sữa tươi nóng hoặc nước lọc, dùng sạn gỗ cạo nhẹ lớp sốt nấm thơm đáy chảo hòa vào mì.'], dont: 'Không bỏ quên chảo mì khi nước đã gần cạn.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào xém nấm', title: 'Xào lửa lớn nấm tươi với bơ tỏi & nước tương', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Xào nấm dậy vị' },
+              timers: [{ label: 'Xào nấm 4p', seconds: 240 }],
+              instructions: [
+                `Làm tan chảy ${formatQty(10*n)}g bơ lạt trong chảo ở mức 7, cho ${formatQty(120*n)}g nấm thái lát vào trải đều áp xém 3 phút cho nấm vàng cạnh thơm lừng.`,
+                `Thêm tỏi băm và ${formatQty(0.5*n)} muỗng canh nước tương đảo thơm 1 phút rồi gắp bớt 1/3 phần nấm đẹp ra đĩa để bày lên mặt sau cùng.`
+              ],
+              warning: 'Không nêm muối trước khi nấm xém vàng kẻo nấm tiết nước.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì Ý 1 chảo', title: 'Đổ nước lọc & nấu mì Ý thấm hương nấm', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì thấm nấm' },
+              timers: [{ label: 'Nấu mì 9p', seconds: 540 }],
+              instructions: [
+                `Đổ ${formatQty(260*n)}ml nước lọc và 1/2 muỗng cà phê muối vào chảo nấm đun sôi, thả ${formatQty(80*n)}g mì Ý vào nấu ở mức 5 khoảng 9 phút, đảo nhẹ đều tay đến khi mì chín mềm và nước còn xâm xấp.`
+              ],
+              warning: 'Nước nấm hòa tinh bột mì sẽ tạo nền sốt nâu kem cực kỳ thơm ngon.'
+            },
+            {
+              id: 3, shortName: 'Sốt sữa kem tiêu', title: 'Rót sữa tươi, tan phô mai & rắc tiêu đen xay thô', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sánh mịn sốt kem' },
+              timers: [{ label: 'Nấu sốt kem 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 3, rót ${formatQty(110*n)}ml sữa tươi không đường và cho phô mai Parmesan bào vào đảo đều 2–3 phút đến khi sốt mịn mượt bám đều sợi mì.`,
+                `Tắt bếp, bày phần nấm xém cạnh để dành lên trên, rắc 1/2 muỗng cà phê tiêu đen xay thô và ngò tây cắt nhỏ rồi thưởng thức nóng.`
+              ],
+              warning: 'Dùng nóng ngay khi sốt kem còn sánh mượt thơm nồng mùi tiêu.'
+            }
+          ]
+        },
+        {
+          id: 'nui-pho-mai-mac-and-cheese-1-noi',
+          kcal: 505,
+          costVnd: 38000,
+          title: 'Nui Phô Mai Mac & Cheese Xúc Xích 1 Nồi',
+          shortTitle: 'Mac & Cheese 1 Nồi',
+          category: 'pasta',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Nui ống mềm béo ngập sốt phô mai Cheddar kéo sợi quyện xúc xích áp xém thơm lừng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/nui-pho-mai-mac-and-cheese-1-noi.webp',
+          requiredPantry: ['pasta', 'cheese', 'milk', 'sausage'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Món "comfort food" gây nghiện cho cả người lớn lẫn trẻ nhỏ chỉ mất 16 phút trong đúng 1 nồi: nấu trực tiếp nui ống trong hỗn hợp nước và sữa tươi rồi đánh tan phô mai Cheddar kéo sợi không cần làm sốt Roux cầu kỳ.',
+          onePotLogic: '<strong>Áp chảo xém cạnh xúc xích cắt khoanh 3 phút rồi gắp ra</strong> → <strong>Đổ nước lọc, sữa tươi và nui ống nấu trực tiếp 9 phút đến khi sệt</strong> → <strong>Tắt bếp hạ nhiệt trộn phô mai Cheddar bào tan mịn và trút xúc xích</strong>.',
+          goldenTip: 'Luôn tắt bếp (hoặc hạ mức 1) trước khi thả phô mai Cheddar vào trộn giúp sốt phô mai mịn bóng như nhung, tuyệt đối không bị vón cục hay tách dầu.',
+          substitutions: [
+            'Không có <strong>xúc xích</strong>: thay bằng thịt xông khói (bacon), thịt nguội hoặc bông cải xanh thái nhỏ.',
+            'Không có <strong>phô mai Cheddar bào</strong>: dùng 2 lát phô mai lát Sandwich (loại ăn burger) xé nhỏ tan cực kỳ mịn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Nui ống & Xúc xích',
+              icon: 'utensils',
+              items: [
+                { id: 'mac_nui', name: 'Nui ống cong Macaroni khô', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu trực tiếp trong sữa giúp nui béo từ bên trong.' },
+                { id: 'mac_saus', name: 'Xúc xích heo hoặc gà (cắt khoanh tròn dày 5mm)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Áp xém cạnh giúp dậy mùi khói thơm.' }
+              ]
+            },
+            {
+              group: 'Sốt phô mai Cheddar & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'mac_chz', name: 'Phô mai Cheddar bào hoặc phô mai lát (xé nhỏ)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu vàng óng và vị béo mặn chuẩn Mac & Cheese.' },
+                { id: 'mac_milk', name: 'Sữa tươi không đường', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Kết hợp nước lọc để sữa không bị trào hay cháy đáy.' },
+                { id: 'mac_seas', name: 'Bơ lạt (8g) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút tiêu đen giúp món phô mai thơm không ngấy.' },
+                { id: 'mac_wat', name: 'Nước lọc', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp nui chín mềm hoàn toàn trước khi trộn phô mai.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp xém xúc xích với bơ lạt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp 3 phút cho khoanh xúc xích xém cạnh thơm' },
+            { stage: '2. Nấu nui trong nước & sữa tươi', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Khuấy đều tay kẻo sữa bén đáy nồi' },
+            { stage: '3. Tắt bếp đánh tan phô mai mịn', intensity: 0, color: '#E8961E', level: 'Tắt', watt: '0W', temp: 'Dư nhiệt', tip: 'Nhiệt dư đủ làm tan phô mai mịn mượt không tách dầu' }
+          ],
+          rescueCases: [
+            { id: 'mac-grainy', label: 'Sốt phô mai bị lợn cợn không mịn', icon: 'alert-triangle', cause: 'Bỏ phô mai vào khi nồi còn đang sôi mạnh trên bếp.', fixes: ['Tắt bếp, thêm 30ml sữa tươi ấm và khuấy tròn tay liên tục 30 giây để sốt mịn lại.'], dont: 'Không đun sôi nồi sau khi đã cho phô mai Cheddar.' },
+            { id: 'mac-scorch', label: 'Sữa hơi bén nhẹ dưới đáy nồi', icon: 'flame', cause: 'Nấu sữa ở mức lửa trên 5 và ít khuấy.', fixes: ['Hạ ngay xuống mức 3, chỉ khuấy nhẹ phần nui phía trên mà không cạo đáy, thêm 30ml nước lọc nấu tiếp.'], dont: 'Không bật mức 7–9 khi nồi có sữa tươi.' },
+            { id: 'mac-hard', label: 'Nui vẫn còn hơi dai cứng khi sữa đã sệt', icon: 'droplets', cause: 'Loại nui dày cần nhiều nước hơn.', fixes: ['Châm thêm 50ml nước nóng, hạ mức 4 đậy nắp nấu thêm 2 phút rồi mới tắt bếp trộn phô mai.'], dont: 'Không trộn phô mai khi nui chưa chín mềm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp xém xúc xích', title: 'Áp chảo xém cạnh xúc xích với bơ lạt', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp thơm xúc xích' },
+              timers: [{ label: 'Áp xúc xích 3p', seconds: 180 }],
+              instructions: [
+                `Làm tan chảy ${formatQty(8*n)}g bơ lạt trong nồi đáy dày ở mức 6, cho ${formatQty(70*n)}g xúc xích cắt khoanh vào đảo áp xém vàng hai mặt trong 3 phút rồi gắp tạm ra bát.`
+              ],
+              warning: 'Giữ lại phần bơ thơm mùi xúc xích trong nồi để nấu nui.'
+            },
+            {
+              id: 2, shortName: 'Nấu nui với sữa', title: 'Nấu nui ống trong hỗn hợp nước & sữa tươi', durationLabel: '10 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Nấu nui sệt kem' },
+              timers: [{ label: 'Nấu nui 9p', seconds: 540 }],
+              instructions: [
+                `Đổ ${formatQty(160*n)}ml nước lọc, ${formatQty(140*n)}ml sữa tươi không đường và 1/4 muỗng cà phê muối vào nồi, bật mức 6 đun vừa sủi tăm thì thả ${formatQty(80*n)}g nui ống vào.`,
+                `Hạ ngay xuống mức 4, nấu mở nắp khoảng 9 phút (khuấy đều mỗi 2 phút để không bén đáy) cho đến khi nui chín mềm và phần sữa rút sệt sánh.`
+              ],
+              warning: 'Luôn giữ mức 4 sôi lăn tăn nhẹ để sữa không bị trào.'
+            },
+            {
+              id: 3, shortName: 'Trộn phô mai mịn', title: 'Tắt bếp trộn phô mai kéo sợi & xếp xúc xích', durationLabel: '3 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: 'Dư nhiệt', ledCount: 0, isOffHighlight: true, color: '#E8961E', tag: 'Tan phô mai mịn' },
+              timers: [],
+              instructions: [
+                `Tắt bếp hoàn toàn, thả ${formatQty(40*n)}g phô mai Cheddar xé nhỏ vào nồi nui đang nóng, khuấy đều tay 1 phút cho phô mai tan chảy hoàn toàn thành lớp sốt vàng óng mịn mượt.`,
+                `Trút xúc xích áp chảo lên trên, rắc tiêu đen xay và hành lá cắt nhỏ rồi dùng nóng ngay.`
+              ],
+              warning: 'Mac & Cheese ngon nhất khi ăn nóng ngay lúc phô mai còn kéo sợi.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-ga-sot-pesto-hung-que',
+          kcal: 505,
+          costVnd: 44000,
+          title: 'Mì Ý Ức Gà Sốt Húng Quế Tỏi 1 Nồi',
+          shortTitle: 'Mì Ý Gà Húng Quế',
+          category: 'pasta',
+          timeMin: 17,
+          difficulty: 'Dễ',
+          flavor: 'Ức gà áp chảo vàng mềm quyện sợi mì thơm nức mùi húng quế tươi, tỏi và dầu ô liu',
+          hasSpiceControl: false,
+          image: './images/mi-y-ga-sot-pesto-hung-que.webp',
+          requiredPantry: ['pasta', 'chicken', 'tomato'],
+          optionalPantry: ['cheese'],
+          heroDesc: 'Phiên bản Pesto kiểu Việt cực dễ tìm nguyên liệu ở mọi khu chợ: dùng lá húng quế tươi băm nhuyễn trộn dầu ô liu, tỏi và đậu phộng/hạt điều thay hạt thông đắt đỏ, trộn nóng với mì Ý và ức gà áp chảo trong 1 chảo.',
+          onePotLogic: '<strong>Áp chảo ức gà vàng 2 mặt 5 phút rồi gắp ra thái lát</strong> → <strong>Nấu mì Ý trực tiếp trong chảo 9 phút kèm cà chua bi phút cuối</strong> → <strong>Tắt bếp trộn sốt húng quế dầu ô liu giữ trọn màu xanh ngọc</strong>.',
+          goldenTip: 'Luôn trộn sốt húng quế (Pesto) sau khi đã tắt bếp hoàn toàn để nhiệt độ cao không làm lá húng quế bị thâm đen và mất mùi tinh dầu thơm mát.',
+          substitutions: [
+            'Có sẵn <strong>sốt Pesto đóng hũ</strong>: thay phần húng quế tỏi dầu ô liu bằng 1,5 muỗng canh sốt Pesto đóng hũ.',
+            'Không có <strong>hạt điều rang</strong>: thay bằng đậu phộng rang giã mịn cũng cực kỳ bùi béo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý, Ức gà & Cà chua bi',
+              icon: 'utensils',
+              items: [
+                { id: 'mygp_pas', name: 'Mì Ý Spaghetti khô', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Chừa lại 3 muỗng canh nước luộc mì để trộn sốt mướt.' },
+                { id: 'mygp_chk', name: 'Ức gà phi lê (đập nhẹ dày đều 1,5cm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo vàng 2 mặt rồi thái lát xéo.' },
+                { id: 'mygp_tom', name: 'Cà chua bi (bổ đôi)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt tươi và điểm màu đỏ đẹp mắt.' }
+              ]
+            },
+            {
+              group: 'Sốt húng quế tỏi tự làm & Nước nấu mì',
+              icon: 'flame',
+              items: [
+                { id: 'mygp_bas', name: 'Lá húng quế tươi băm thật nhuyễn (20g) + 10g hạt điều hoặc đậu phộng rang giã mịn + 2 tép tỏi băm nhỏ', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Băm nhuyễn trộn dầu thành sốt Pesto thơm lừng.' },
+                { id: 'mygp_oil', name: 'Dầu ô liu (2,5 muỗng cà phê) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước cốt chanh', baseQty: 15, unit: 'ml', badge: 'Bắt buộc', note: 'Chanh giúp giữ lá húng quế xanh tươi không thâm.' },
+                { id: 'mygp_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mì Ý trực tiếp trong chảo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo vàng mọng ức gà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp mỗi mặt 2,5 phút rồi cho gà nghỉ trước khi thái' },
+            { stage: '2. Nấu mì Ý & làm ấm cà chua bi', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Giữ lại ít nước tinh bột mì giúp sốt Pesto bám đều' },
+            { stage: '3. Tắt bếp trộn sốt húng quế xanh', intensity: 0, color: '#16A34A', level: 'Tắt', watt: '0W', temp: 'Nghỉ', tip: 'Trộn ngoài lửa để giữ màu xanh tươi và hương thơm' }
+          ],
+          rescueCases: [
+            { id: 'mygp-dark', label: 'Lá húng quế bị hơi thâm màu', icon: 'alert-triangle', cause: 'Bật bếp nấu trực tiếp sốt húng quế ở nhiệt độ cao.', fixes: ['Vắt thêm vài giọt nước cốt chanh và rắc vài lá húng quế tươi nguyên lá lên mặt đĩa cho đẹp mắt.'], dont: 'Không đun sôi sốt húng quế trên bếp.' },
+            { id: 'mygp-dry', label: 'Sợi mì trộn sốt hơi khô khó bám', icon: 'droplets', cause: 'Nấu cạn sạch nước mì trước khi trộn.', fixes: ['Rưới thêm 2–3 muỗng canh nước nóng và 1/2 muỗng cà phê dầu ô liu đảo đều để sốt loãng mướt phủ kín sợi mì.'], dont: 'Không nấu cạn kiệt nước trước khi tắt bếp.' },
+            { id: 'mygp-garlicky', label: 'Vị tỏi sống trong sốt hơi hăng', icon: 'flame', cause: 'Tỏi băm sống có vị cay nồng.', fixes: ['Phi sơ tỏi băm 10 giây trên hơi nóng chảo trước khi trộn vào lá húng quế để tỏi dịu thơm hơn.'], dont: 'Không cho quá 2 tép tỏi cho 1 khẩu phần.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp gà & trộn sốt', title: 'Áp chảo ức gà vàng mọng & chuẩn bị sốt húng quế', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo ức gà' },
+              timers: [{ label: 'Áp chảo gà 5p', seconds: 300 }],
+              instructions: [
+                `Làm nóng 1 muỗng cà phê dầu ô liu (trích từ tổng ${formatQty(2.5*n)} muỗng cà phê) ở mức 6, áp chảo ${formatQty(120*n)}g ức gà (rắc 1/4 muỗng cà phê muối và tiêu xay) mỗi mặt 2,5 phút cho vàng thơm rồi gắp ra thớt nghỉ 2 phút trước khi thái lát.`,
+                `Trong lúc chờ, trộn đều trong bát lá húng quế băm nhuyễn, hạt điều giã mịn, tỏi băm, 1,5 muỗng cà phê dầu ô liu còn lại và 1/2 muỗng cà phê nước cốt chanh thành sốt Pesto xanh mướt.`
+              ],
+              warning: 'Băm lá húng quế càng nhuyễn sốt càng thơm và bám đều sợi mì.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì & cà chua', title: 'Nấu mì Ý trực tiếp 1 chảo & thả cà chua bi', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì 1 chảo' },
+              timers: [{ label: 'Nấu mì Ý 9p', seconds: 540 }],
+              instructions: [
+                `Đổ ${formatQty(300*n)}ml nước lọc và 1/4 muỗng cà phê muối còn lại vào chảo đun sôi, thả ${formatQty(80*n)}g mì Ý vào nấu ở mức 5 khoảng 8 phút.`,
+                `Thả ${formatQty(60*n)}g cà chua bi bổ đôi vào đảo nhẹ thêm 1 phút cho cà chua vừa nóng mềm và đáy chảo còn lại khoảng 3 muỗng canh nước mì sánh.`
+              ],
+              warning: 'Giữ lại phần nước tinh bột mì để hòa quyện với sốt Pesto.'
+            },
+            {
+              id: 3, shortName: 'Trộn Pesto & gà', title: 'Tắt bếp trộn sốt húng quế xanh & xếp lát ức gà', durationLabel: '3 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: 'Nghỉ', ledCount: 0, isOffHighlight: true, color: '#16A34A', tag: 'Trộn sốt giữ xanh' },
+              timers: [],
+              instructions: [
+                `Tắt bếp, đổ toàn bộ bát sốt húng quế tỏi vào chảo mì đang nóng, đảo nhanh tay cho sốt hòa quyện với nước tinh bột mì phủ xanh mượt từng sợi mì.`,
+                `Xếp các lát ức gà áp chảo lên trên, rắc thêm tiêu đen xay và thưởng thức nóng.`
+              ],
+              warning: 'Nếu có sẵn phô mai Parmesan bào, rắc thêm lên mặt sẽ càng béo thơm.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-ca-ngu-ca-chua-o-liu',
+          kcal: 455,
+          costVnd: 36000,
+          title: 'Mì Ý Cá Ngừ Cà Chua Tỏi Ớt 1 Nồi',
+          shortTitle: 'Mì Ý Cá Ngừ Cà Chua',
+          category: 'pasta',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Sốt cà chua tỏi ớt chua ngọt đậm vị quyện cá ngừ mềm thơm chuẩn phong cách Địa Trung Hải',
+          hasSpiceControl: true,
+          image: './images/mi-y-ca-ngu-ca-chua-o-liu.webp',
+          requiredPantry: ['pasta', 'tuna', 'tomato'],
+          optionalPantry: [],
+          heroDesc: 'Món mì Ý "cứu cánh" siêu tốc từ tủ đồ khô chỉ 36k và 14 phút: kết hợp cá ngừ đóng hộp giàu đạm với cà chua tươi, tỏi lát và ớt khô nấu chung 1 chảo cho bữa tối gọn nhẹ mà đủ chất.',
+          onePotLogic: '<strong>Phi thơm tỏi thái lát với dầu ô liu và xào mềm cà chua tạo sốt đỏ</strong> → <strong>Đổ nước lọc và mì Ý nấu trực tiếp 9 phút thấm đẫm sốt cà</strong> → <strong>Thả cá ngừ hộp đảo nhẹ 1 phút cuối giữ nguyên miếng thịt cá</strong>.',
+          goldenTip: 'Thả cá ngừ hộp đã chắt ráo nước vào ở 1 phút cuối cùng và chỉ đảo nhẹ tay giúp miếng thịt cá ngừ còn nguyên thớ đẹp mắt, không bị vụn nát.',
+          substitutions: [
+            'Không có <strong>cá ngừ ngâm dầu/nước</strong>: thay bằng cá mòi sốt cà chua đóng hộp hoặc thịt bằm xào.',
+            'Không có <strong>dầu ô liu</strong>: tận dụng ngay 1,5 muỗng cà phê dầu trong hộp cá ngừ ngâm dầu để phi tỏi cực kỳ thơm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý, Cá ngừ & Cà chua',
+              icon: 'utensils',
+              items: [
+                { id: 'mycn_pas', name: 'Mì Ý Spaghetti khô', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu trực tiếp trong sốt cà chua thấm vị sâu.' },
+                { id: 'mycn_tuna', name: 'Cá ngừ đóng hộp (ngâm nước hoặc dầu, chắt ráo)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Nguồn đạm tiện lợi trữ sẵn trong tủ bếp.' },
+                { id: 'mycn_tom', name: 'Cà chua chín đỏ (bỏ hạt, băm nhỏ hạt lựu)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nền sốt đỏ tự nhiên giàu lycopene.' }
+              ]
+            },
+            {
+              group: 'Tỏi ớt Địa Trung Hải & Nước nấu mì',
+              icon: 'flame',
+              items: [
+                { id: 'mycn_arom', name: 'Tỏi thái lát mỏng (3 tép) + 1,5 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê ớt khô mảnh + 10g ngò tây hoặc hành lá', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm ngọt hơn tỏi băm.' },
+                { id: 'mycn_seas', name: 'Muối (1/2 muỗng cà phê) + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút đường giúp cân bằng vị chua cà chua.' },
+                { id: 'mycn_wat', name: 'Nước lọc', baseQty: 290, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu chín sợi mì Ý thấm đỏ sốt cà.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi tỏi lát & xào sốt cà chua', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào cà chua mềm nhuyễn trước khi đổ nước' },
+            { stage: '2. Nấu mì Ý thấm sốt cà chua', intensity: 56, color: '#DC2626', level: '5', watt: '1000W', temp: '150°C', tip: 'Nấu 9 phút đến khi sốt cà rút sánh đỏ bóng' },
+            { stage: '3. Thả cá ngừ đảo nhẹ giữ thớ', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Đảo nhẹ 1 phút cho cá nóng đều không nát' }
+          ],
+          rescueCases: [
+            { id: 'mycn-sour', label: 'Sốt cà chua bị chua gắt', icon: 'droplets', cause: 'Cà chua chưa chín kỹ.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu ô liu đảo đều 1 phút cho vị sốt tròn mượt.'], dont: 'Không thêm giấm hay chanh vào món này.' },
+            { id: 'mycn-spicy', label: 'Mì bị quá cay cho trẻ nhỏ', icon: 'flame', cause: 'Cho nhiều ớt khô mảnh từ bước phi tỏi.', fixes: ['Gắp bớt ớt khô và thêm 20ml nước nóng + 1/2 muỗng cà phê dầu ô liu đảo nhẹ làm dịu độ cay.'], dont: 'Không thêm muối để chữa cay.' },
+            { id: 'mycn-dry', label: 'Sốt cạn quá khô trước khi mì chín', icon: 'alert-triangle', cause: 'Nấu lửa quá lớn làm bay hơi nhanh.', fixes: ['Châm thêm 50ml nước sôi nóng, hạ mức 5 nấu tiếp 2 phút cho sợi mì chín mềm dẻo.'], dont: 'Không nấu ở mức 8–9.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Bỏ hoàn toàn ớt khô mảnh, chỉ phi thơm tỏi lát vàng dịu để trẻ nhỏ và người không ăn cay dùng thoải mái.'
+              : spice === 'hot'
+                ? `Cho ${formatQty(1*n)} muỗng cà phê ớt khô mảnh (hoặc 1 trái ớt đỏ băm) vào phi cùng tỏi lát cho sốt cà chua cay nồng bùng vị.`
+                : `Cho ${formatQty(0.5*n)} muỗng cà phê ớt khô mảnh vào đảo cùng tỏi lát tạo độ cay ấm nhẹ kiểu Ý.`;
+            return [
+              {
+                id: 1, shortName: 'Xào sốt cà chua', title: 'Phi thơm tỏi lát & xào nhuyễn sốt cà chua', durationLabel: '3 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào nền sốt đỏ' },
+                timers: [{ label: 'Xào cà chua 3p', seconds: 180 }],
+                instructions: [
+                  `Làm nóng 1,5 muỗng cà phê dầu ô liu ở mức 6, phi thơm tỏi thái lát 20 giây rồi cho ${formatQty(140*n)}g cà chua băm nhỏ, 1/2 muỗng cà phê muối và 1/2 muỗng cà phê đường vào xào dằm 2,5 phút cho mềm nhuyễn. ${spiceLine}`
+                ],
+                warning: 'Xào kỹ cà chua với dầu ô liu giúp sốt đỏ đẹp và ngọt tự nhiên.'
+              },
+              {
+                id: 2, shortName: 'Nấu mì thấm sốt', title: 'Đổ nước lọc & nấu mì Ý chín mềm thấm sốt cà', durationLabel: '9 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#DC2626', tag: 'Nấu mì 1 chảo' },
+                timers: [{ label: 'Nấu mì Ý 9p', seconds: 540 }],
+                instructions: [
+                  `Đổ ${formatQty(290*n)}ml nước lọc vào chảo sốt cà đun sôi, thả ${formatQty(80*n)}g mì Ý khô vào nấu ở mức 5 khoảng 9 phút, đảo nhẹ đều tay đến khi mì chín dai và sốt cà rút sánh đỏ bóng.`
+                ],
+                warning: 'Đảo đều để sợi mì thấm đẫm màu đỏ cà chua từ trong ra ngoài.'
+              },
+              {
+                id: 3, shortName: 'Trộn cá ngừ hộp', title: 'Thả cá ngừ chắt ráo đảo nhẹ & rắc rau thơm', durationLabel: '2 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#D97706', tag: 'Giữ nguyên thớ cá' },
+                timers: [{ label: 'Đảo cá ngừ 1p', seconds: 60 }],
+                instructions: [
+                  `Hạ mức 3, thả ${formatQty(90*n)}g cá ngừ đóng hộp đã chắt ráo vào đảo nhẹ tay 1 phút cho cá nóng đều và quyện sốt cà mà không bị nát vụn.`,
+                  `Tắt bếp, rắc tiêu đen xay và ngò tây cắt nhỏ rồi dùng nóng.`
+                ],
+                warning: 'Thưởng thức nóng ngay để cảm nhận hương tỏi lát và cà chua tươi.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'ga-sot-bo-toi-mat-ong-han-quoc',
+          kcal: 360,
+          costVnd: 38000,
+          title: 'Gà Áp Chảo Sốt Bơ Tỏi Mật Ong Kiểu Hàn',
+          shortTitle: 'Gà Bơ Tỏi Mật Ong',
+          category: 'fusion',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Thịt đùi gà giòn cạnh mọng nước áo sốt bơ tỏi mật ong mặn ngọt óng ả chuẩn vị Hàn',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/ga-sot-bo-toi-mat-ong-han-quoc.webp',
+          requiredPantry: ['chicken', 'butter'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản "Honey Butter Chicken" làm tại nhà không cần chiên ngập dầu: đùi gà lọc xương áp chảo giòn da ngay trong 1 chảo bếp từ rồi áo lớp sốt bơ lạt, tỏi phi, nước tương và mật ong bóng đẹp cực ghiền.',
+          onePotLogic: '<strong>Áp chảo đùi gà cắt miếng mặt da xuống trước 8 phút cho vàng giòn</strong> → <strong>Hạ lửa nhỏ cho bơ lạt và tỏi băm vào phi thơm ngay trong chảo</strong> → <strong>Rưới nước tương mật ong rim sánh 3 phút và rắc mè rang</strong>.',
+          goldenTip: 'Áo lớp mỏng 1/2 muỗng cà phê bột bắp lên miếng đùi gà trước khi áp chảo giúp lớp vỏ ngoài giòn rụm và giữ nước sốt bơ mật ong bám cực chặt.',
+          substitutions: [
+            'Không có <strong>mật ong</strong>: thay bằng 1 muỗng canh đường nâu hoặc đường trắng pha thêm 1/2 muỗng cà phê nước lọc.',
+            'Không có <strong>đùi gà lọc xương</strong>: thay bằng cánh gà giữa hoặc ức gà cắt khối vuông 3cm (giảm thời gian áp chảo xuống 5 phút).'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt đùi gà áp chảo',
+              icon: 'utensils',
+              items: [
+                { id: 'gbth_chk', name: 'Thịt đùi gà lọc xương còn da (cắt miếng 3cm, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Mặt da áp chảo sẽ giòn rụm không cần nhiều dầu.' },
+                { id: 'gbth_coat', name: 'Bột bắp (1/2 muỗng cà phê áo mặt gà) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 1 muỗng cà phê dầu ăn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Giúp lớp vỏ vàng giòn và bám sốt bóng.' }
+              ]
+            },
+            {
+              group: 'Sốt bơ tỏi mật ong kiểu Hàn',
+              icon: 'flame',
+              items: [
+                { id: 'gbth_but', name: 'Bơ lạt (12g) + 3 tép tỏi băm nhỏ + 1/2 muỗng cà phê mè trắng rang + 15g hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi băm phi trong bơ lạt dậy mùi thơm lừng.' },
+                { id: 'gbth_sauce', name: 'Mật ong nguyên chất (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị mật ong thanh không gắt.' },
+                { id: 'gbth_wat', name: 'Nước lọc', baseQty: 25, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt mật ong không cháy khi rim sệt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo mặt da gà vàng giòn', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Ép nhẹ mặt da xuống 5 phút cho giòn rụm' },
+            { stage: '2. Trở mặt áp chín sâu bên trong', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo 3 phút cho gà chín mọng cả 2 mặt' },
+            { stage: '3. Rim sốt bơ tỏi mật ong bóng', intensity: 33, color: '#B45309', level: '3', watt: '600W', temp: '110°C', tip: 'Hạ mức 3 để mật ong và bơ không cháy đắng' }
+          ],
+          rescueCases: [
+            { id: 'gbth-burnt', label: 'Sốt mật ong bị sẫm màu nhanh', icon: 'flame', cause: 'Rưới mật ong khi chảo còn đang quá nóng ở mức 7–8.', fixes: ['Tắt bếp ngay, thêm 15ml nước lọc ấm láng đều chảo rồi đảo nhanh để tách lớp sốt bóng ra khỏi đáy.'], dont: 'Không rim mật ong ở mức trên 4.' },
+            { id: 'gbth-soggy', label: 'Da gà chưa được giòn lắm', icon: 'alert-triangle', cause: 'Chưa thấm khô gà trước khi áo bột bắp.', fixes: ['Áp mặt da gà thêm 2 phút không đậy nắp ở mức 6 trước khi cho bơ tỏi mật ong vào.'], dont: 'Không đậy nắp khi đang áp chảo mặt da gà.' },
+            { id: 'gbth-sweet', label: 'Vị sốt hơi ngọt so với khẩu vị cơm Việt', icon: 'droplets', cause: 'Mật ong kết hợp độ ngọt sẵn của nước tương.', fixes: ['Thêm 1/2 muỗng cà phê nước tương và 1/4 muỗng cà phê giấm gạo đảo 20 giây để cân vị mặn ngọt hài hòa.'], dont: 'Không bỏ thêm đường khi đã dùng mật ong.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp giòn mặt da gà', title: 'Áo bột bắp & áp chảo mặt da đùi gà vàng giòn', durationLabel: '6 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo giòn da' },
+              timers: [{ label: 'Áp mặt da 5p', seconds: 300 }],
+              instructions: [
+                `Trộn ${formatQty(160*n)}g đùi gà cắt miếng với 1/4 muỗng cà phê muối, 1/4 muỗng cà phê tiêu xay và 1/2 muỗng cà phê bột bắp.`,
+                `Quét ${formatQty(1*n)} muỗng cà phê dầu ăn vào chảo ở mức 6, xếp gà úp mặt da xuống trước áp chảo yên 5 phút cho lớp da vàng giòn rụm.`
+              ],
+              warning: 'Không đảo gà liên tục trong 4 phút đầu để da gà đạt độ giòn tối đa.'
+            },
+            {
+              id: 2, shortName: 'Áp chín mặt dưới', title: 'Lật gà áp chín mọng & chắt bớt mỡ thừa', durationLabel: '5 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Chín mọng bên trong' },
+              timers: [{ label: 'Áp mặt dưới 4p', seconds: 240 }],
+              instructions: [
+                `Hạ mức 5, lật từng miếng gà áp tiếp mặt còn lại 4 phút đến khi thịt gà chín mọng hoàn toàn, dùng khăn giấy thấm bớt mỡ gà thừa trong chảo (nếu nhiều).`
+              ],
+              warning: 'Chắt bớt mỡ thừa giúp sốt bơ tỏi mật ong bám chặt vào miếng gà.'
+            },
+            {
+              id: 3, shortName: 'Áo sốt bơ mật ong', title: 'Phi bơ tỏi, rưới mật ong nước tương & rắc mè rang', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#B45309', tag: 'Áo sốt óng ả' },
+              timers: [{ label: 'Rim sốt bơ 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, gạt gà sang mép chảo, thả ${formatQty(12*n)}g bơ lạt và tỏi băm vào phi thơm 30 giây.`,
+                `Rưới hỗn hợp ${formatQty(1*n)} muỗng canh mật ong, ${formatQty(1*n)} muỗng canh nước tương, 1/2 muỗng cà phê giấm gạo và ${formatQty(25*n)}ml nước lọc, đảo đều 2 phút cho sốt keo bóng bám quanh gà rồi tắt bếp rắc mè trắng rang và hành lá.`
+              ],
+              warning: 'Dùng nóng với cơm trắng và kim chi hoặc dưa leo cắt lát cực kỳ bắt vị.'
+            }
+          ]
+        },
+        {
+          id: 'bo-xao-tieu-den-kieu-hong-kong',
+          kcal: 305,
+          costVnd: 52000,
+          title: 'Bò Xào Sốt Tiêu Đen Kiểu Hồng Kông 1 Chảo',
+          shortTitle: 'Bò Sốt Tiêu Đen HK',
+          category: 'fusion',
+          timeMin: 15,
+          difficulty: 'Trung bình',
+          flavor: 'Thịt bò mềm mượt như nhung quyện sốt tiêu đen xay thô bóng đậm và hành tây ớt chuông giòn ngọt',
+          hasSpiceControl: true,
+          image: './images/bo-xao-tieu-den-kieu-hong-kong.webp',
+          requiredPantry: ['meat', 'veggies'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Hương vị nhà hàng Quảng Đông ngay tại bếp nhà trong 15 phút: kỹ thuật ướp mềm bò bằng bột bắp kết hợp sốt tiêu đen xay thô sánh bóng, xào lửa lớn 1 chảo cùng hành tây và ớt chuông rực rỡ.',
+          onePotLogic: '<strong>Ướp bò với bột bắp và nước tương để mềm mượt chuẩn tiệm Hoa</strong> → <strong>Xào nhanh thịt bò lửa lớn 90 giây rồi gắp ra đĩa</strong> → <strong>Xào hành tây ớt chuông, đun sánh sốt tiêu đen rồi trút bò đảo đều</strong>.',
+          goldenTip: 'Dùng hạt tiêu đen đập dập thô thay vì tiêu xay mịn giúp món ăn thơm nồng nàn chuẩn vị Hồng Kông mà không bị cay gắt cổ họng.',
+          substitutions: [
+            'Không có <strong>ớt chuông xanh/đỏ</strong>: thay bằng bông cải xanh hoặc cần tây cắt khúc.',
+            'Không có <strong>thịt bò thăn</strong>: thay bằng thịt đùi gà thái lát hoặc đậu hũ chiên giòn cắt khối.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bò & Rau củ giòn',
+              icon: 'utensils',
+              items: [
+                { id: 'bxtd_beef', name: 'Thịt bò thăn hoặc vai mềm (thái lát bản to ngang thớ)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Ướp bột bắp giúp thịt mềm mọng chuẩn vị Hoa.' },
+                { id: 'bxtd_veg', name: 'Hành tây cắt múi cau (50g) + 60g ớt chuông đỏ xanh cắt vuông + 15g đầu hành lá cắt khúc', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị tiêu đen.' }
+              ]
+            },
+            {
+              group: 'Sốt tiêu đen Hồng Kông & Tạo sánh',
+              icon: 'flame',
+              items: [
+                { id: 'bxtd_arom', name: 'Tỏi băm (2 tép) + 1,5 muỗng cà phê dầu ăn + 1 muỗng cà phê bột bắp (chia đôi ướp bò và làm sánh sốt)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Giúp sốt đen sánh bóng bám chặt vào lát bò.' },
+                { id: 'bxtd_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê tiêu đen đập dập thô + 1/2 muỗng cà phê dầu mè', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ vàng tạo sốt tiêu đen đậm đà.' },
+                { id: 'bxtd_wat', name: 'Nước lọc', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: 'Hòa tan sốt tiêu đen và nửa phần bột bắp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào lửa lớn thịt bò chín tái', intensity: 89, color: '#DC2626', level: '8', watt: '1600W', temp: '200°C', tip: 'Xào nhanh 90 giây rồi gắp ra ngay giữ bò mềm' },
+            { stage: '2. Xào thơm rau củ & sốt tiêu đen', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đun sôi nhẹ cho sốt tiêu đen sánh bóng' },
+            { stage: '3. Trộn thịt bò áo sốt & dầu mè', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều 45 giây rồi tắt bếp ngay' }
+          ],
+          rescueCases: [
+            { id: 'bxtd-thick', label: 'Sốt tiêu đen bị đặc vón cục', icon: 'droplets', cause: 'Chưa khuấy tan bột bắp trước khi rót vào chảo nóng.', fixes: ['Thêm 30ml nước lọc nóng, hạ mức 4 khuấy đều tay 30 giây cho sốt tan sánh mượt.'], dont: 'Không rắc bột bắp khô trực tiếp vào chảo đang sôi.' },
+            { id: 'bxtd-spicy', label: 'Món bị quá nồng cay mùi tiêu', icon: 'flame', cause: 'Cho nhiều tiêu đen xay mịn.', fixes: ['Thêm 20ml nước lọc, 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu mè đảo đều cho vị dịu êm lại.'], dont: 'Không thêm nước tương để chữa cay.' },
+            { id: 'bxtd-tough', label: 'Thịt bò bị hơi dai', icon: 'alert-triangle', cause: 'Xào bò quá lâu hoặc thái dọc thớ.', fixes: ['Luôn thái ngang thớ và chỉ xào bò 90 giây ở mức 8 rồi gắp ra đĩa trước khi nấu sốt.'], dont: 'Không để thịt bò sôi lâu trong sốt quá 2 phút.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? 'Chỉ dùng 1/2 muỗng cà phê tiêu đen đập dập để lấy hương thơm dịu ấm, không cay nồng.'
+              : spice === 'hot'
+                ? `Dùng ${formatQty(1.5*n)} muỗng cà phê tiêu đen đập dập thô rang thơm 15 giây cùng tỏi cho vị cay nồng bùng vị Hồng Kông.`
+                : `Dùng ${formatQty(1*n)} muỗng cà phê tiêu đen đập dập thô tạo độ cay thơm chuẩn nhà hàng.`;
+            return [
+              {
+                id: 1, shortName: 'Ướp & xào tái bò', title: 'Ướp bò bột bắp & xào lửa lớn 90 giây', durationLabel: '5 phút',
+                heat: { level: 'Mức 8', watt: '1600W', temp: '200°C', ledCount: 8, isOffHighlight: false, color: '#DC2626', tag: 'Xào bò lửa lớn' },
+                timers: [{ label: 'Xào bò 2p', seconds: 120 }],
+                instructions: [
+                  `Ướp ${formatQty(140*n)}g thịt bò thái lát với 1/2 muỗng canh nước tương (trích từ tổng ${formatQty(1*n)} muỗng canh), 1/2 muỗng cà phê bột bắp và 1/2 muỗng cà phê dầu ăn trong 2 phút.`,
+                  `Làm nóng 1/2 muỗng cà phê dầu ăn trong chảo ở mức 8, trải đều thịt bò đảo nhanh tay đúng 90 giây cho bò vừa tái mềm thì gắp tạm ra đĩa.`
+                ],
+                warning: 'Khuấy sẵn bát sốt gồm dầu hào, phần nước tương còn lại, đường, 1/2 muỗng cà phê bột bắp và 60ml nước lọc.'
+              },
+              {
+                id: 2, shortName: 'Xào rau & sốt tiêu', title: 'Phi tỏi xào hành tây ớt chuông & đun sánh sốt tiêu đen', durationLabel: '6 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Nấu sốt sánh bóng' },
+                timers: [{ label: 'Xào rau & sốt 5p', seconds: 300 }],
+                instructions: [
+                  `Hạ mức 6, thêm 1/2 muỗng cà phê dầu ăn còn lại, phi thơm tỏi băm 15 giây rồi cho hành tây và ớt chuông (từ tổng ${formatQty(125*n)}g rau củ) vào đảo 2 phút cho vừa chín giòn. ${spiceLine}`,
+                  `Khuấy đều bát sốt tiêu đen rồi rót vào chảo, đảo đều 2 phút đến khi sốt sôi nhẹ chuyển sang trạng thái sánh bóng nâu đậm.`
+                ],
+                warning: 'Giữ hành tây và ớt chuông còn độ giòn ngọt.'
+              },
+              {
+                id: 3, shortName: 'Trộn bò hoàn thiện', title: 'Trút thịt bò & đầu hành lá đảo nhanh với dầu mè', durationLabel: '3 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Áo sốt mượt bò' },
+                timers: [{ label: 'Đảo bò sốt 1p', seconds: 60 }],
+                instructions: [
+                  `Hạ mức 5, trút toàn bộ thịt bò đã xào tái và đầu hành lá vào chảo đảo nhanh tay 45–60 giây cho sốt tiêu đen bóng mượt phủ đều từng lát thịt.`,
+                  `Tắt bếp, rưới 1/2 muỗng cà phê dầu mè thơm rồi dùng nóng với cơm trắng hoặc bánh mì.`
+                ],
+                warning: 'Không đun bò lâu quá 1 phút ở bước cuối để giữ trọn độ mềm mọng.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'tom-sot-thai-chua-cay-1-chao',
+          kcal: 260,
+          costVnd: 48000,
+          title: 'Tôm Rim Sốt Tomyum Chua Cay 1 Chảo',
+          shortTitle: 'Tôm Sốt Tomyum Thái',
+          category: 'fusion',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Tôm tươi giòn ngọt thấm đẫm sốt Tomyum chua cay thơm nức sả, lá chanh và nấm',
+          hasSpiceControl: true,
+          image: './images/tom-sot-thai-chua-cay-1-chao.webp',
+          requiredPantry: ['shrimp', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Mang trọn hương vị đường phố Bangkok vào 1 chiếc chảo bếp từ chỉ trong 14 phút: tôm sú áp săn rồi rim trong sốt Tomyum đỏ cam sánh thơm cùng nấm mỡ, sả thái lát, lá chanh và nước cốt chanh tươi.',
+          onePotLogic: '<strong>Áp chảo sơ tôm tươi 2 phút cho vỏ đỏ thơm rồi gắp ra</strong> → <strong>Phi thơm sả lát, tỏi và xào nấm với sốt Tomyum nước mắm đường</strong> → <strong>Thả tôm và lá chanh vào rim sánh 3 phút rồi vắt chanh tươi</strong>.',
+          goldenTip: 'Vắt nước cốt chanh tươi ở bước cuối sau khi đã tắt bếp giúp giữ trọn vị chua thanh và mùi tinh dầu chanh tươi đặc trưng của ẩm thực Thái mà không bị đắng.',
+          substitutions: [
+            'Không có <strong>sốt Tomyum đóng lọ</strong>: thay bằng 1 muỗng cà phê sa tế tôm + 1/2 muỗng canh tương ớt + 1/2 muỗng canh nước cốt chanh + thêm 1 nhánh sả băm.',
+            'Không có <strong>tôm tươi</strong>: thay bằng mực ống cắt khoanh hoặc phi lê cá basa áp chảo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Tôm tươi, Nấm & Thảo mộc Thái',
+              icon: 'utensils',
+              items: [
+                { id: 'tstc_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ chừa đuôi, rút chỉ lưng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Chừa đuôi giúp món rim trông hấp dẫn hơn.' },
+                { id: 'tstc_mush', name: 'Nấm mỡ hoặc nấm rơm (bổ đôi)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Hút trọn vị chua cay của sốt Tomyum.' },
+                { id: 'tstc_herb', name: 'Sả cây thái lát xéo mỏng (15g) + 4 lá chanh vò nhẹ + 2 tép tỏi băm + 10g ngò rí + 1 trái ớt đỏ', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Lá chanh và sả tạo mùi thơm Thái chuẩn vị.' }
+              ]
+            },
+            {
+              group: 'Sốt Tomyum chua cay & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'tstc_oil', name: 'Dầu ăn (1,5 muỗng cà phê)', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo tôm và phi sả tỏi.' },
+                { id: 'tstc_sauce', name: 'Sốt Tomyum Thái (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1/2 muỗng canh nước cốt chanh tươi', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng 4 vị chua – cay – mặn – ngọt.' },
+                { id: 'tstc_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp rim tôm và nấm thấm sốt đỏ sánh.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp săn tôm đỏ hồng', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '185°C', tip: 'Áp nhanh 2 phút rồi gắp ra giữ tôm giòn' },
+            { stage: '2. Phi sả tỏi, xào nấm & sốt Thái', intensity: 56, color: '#DC2626', level: '5', watt: '1000W', temp: '150°C', tip: 'Nấu sôi sốt Tomyum thơm dậy mùi sả lá chanh' },
+            { stage: '3. Rim tôm sánh sốt & vắt chanh', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Tắt bếp mới vắt nước cốt chanh tươi cho thanh' }
+          ],
+          rescueCases: [
+            { id: 'tstc-spicy', label: 'Sốt Tomyum quá cay gắt', icon: 'flame', cause: 'Loại sốt Tomyum nhập khẩu có độ cay cao.', fixes: ['Thêm 30ml nước lọc (hoặc 2 muỗng canh sữa tươi không đường kiểu Tomyum béo) và 1/2 muỗng cà phê đường đảo nhẹ 1 phút.'], dont: 'Không thêm nước mắm để chữa cay.' },
+            { id: 'tstc-sour', label: 'Sốt hơi chua quá vị', icon: 'droplets', cause: 'Sốt Tomyum đã có vị me chua sẵn cộng thêm nhiều chanh.', fixes: ['Nêm thử trước khi vắt chanh; nếu lỡ chua, thêm 1/2 muỗng cà phê đường cân lại ngay.'], dont: 'Không vắt chanh trước khi nếm thử độ chua của sốt.' },
+            { id: 'tstc-salty', label: 'Sốt rim cạn bị hơi mặn', icon: 'alert-triangle', cause: 'Rim quá khô làm cô đặc nước mắm và sốt Tomyum.', fixes: ['Thêm 40ml nước lọc nóng lắc đều chảo 30 giây thành sốt sệt chan cơm trắng cực ngon.'], dont: 'Không nêm thêm muối khi đã có sốt Tomyum và nước mắm.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceLine = spice === 'mild'
+              ? `Giảm còn ${formatQty(0.5*n)} muỗng canh sốt Tomyum, bỏ hoàn toàn ớt tươi và thêm 1/2 muỗng cà phê đường để vị chua ngọt thơm sả rất dịu.`
+              : spice === 'hot'
+                ? `Dùng ${formatQty(1.5*n)} muỗng canh sốt Tomyum kèm ${formatQty(1.5*n)} trái ớt đỏ đập dập cho sốt đỏ cam cay bùng chuẩn vị Bangkok.`
+                : `Dùng ${formatQty(1*n)} muỗng canh sốt Tomyum kèm ${formatQty(1*n)} trái ớt đỏ thái lát tạo độ cay chua hài hòa.`;
+            return [
+              {
+                id: 1, shortName: 'Áp săn tôm tươi', title: 'Áp chảo nhanh tôm đỏ hồng & gắp ra giữ giòn', durationLabel: '3 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Áp tôm giòn ngọt' },
+                timers: [{ label: 'Áp chảo tôm 2p', seconds: 120 }],
+                instructions: [
+                  `Làm nóng 1 muỗng cà phê dầu ăn (trích từ tổng ${formatQty(8*n)}ml) ở mức 7, cho ${formatQty(140*n)}g tôm đã thấm khô vào áp chảo 2 phút cho tôm vừa chuyển đỏ hồng thì gắp tạm ra đĩa.`
+                ],
+                warning: 'Không áp tôm quá chín vì bước cuối sẽ rim thêm trong sốt Tomyum.'
+              },
+              {
+                id: 2, shortName: 'Xào nấm & sốt Thái', title: 'Phi sả tỏi, xào nấm & đun sôi sốt Tomyum', durationLabel: '6 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#DC2626', tag: 'Dậy hương Tomyum' },
+                timers: [{ label: 'Nấu sốt & nấm 5p', seconds: 300 }],
+                instructions: [
+                  `Hạ mức 5, thêm phần dầu ăn còn lại, phi thơm sả thái lát và tỏi băm 30 giây rồi cho ${formatQty(80*n)}g nấm bổ đôi vào đảo 2 phút. ${spiceLine}`,
+                  `Rót ${formatQty(80*n)}ml nước lọc, ${formatQty(0.5*n)} muỗng canh nước mắm và ${formatQty(1*n)} muỗng cà phê đường vào đun sôi 2 phút cho nấm thấm vị sốt đỏ cam.`
+                ],
+                warning: 'Sả thái lát xéo mỏng sẽ tiết tinh dầu thơm nhanh hơn.'
+              },
+              {
+                id: 3, shortName: 'Rim tôm & vắt chanh', title: 'Thả tôm và lá chanh rim sánh & vắt chanh tươi', durationLabel: '4 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim sánh bóng' },
+                timers: [{ label: 'Rim tôm 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ mức 4, trút tôm đã áp chảo và lá chanh vò nhẹ vào rim 2–3 phút cho sốt sánh lại bám đều quanh thân tôm.`,
+                  `Tắt bếp, vắt ${formatQty(0.5*n)} muỗng canh nước cốt chanh tươi, đảo nhẹ rồi rắc ngò rí lên trên dùng nóng với cơm trắng.`
+                ],
+                warning: 'Luôn vắt nước cốt chanh sau khi tắt bếp để sốt không bị đắng.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'thit-heo-xao-gung-shogayaki-nhat',
+          kcal: 320,
+          costVnd: 36000,
+          title: 'Thịt Heo Xào Gừng Shogayaki Kiểu Nhật',
+          shortTitle: 'Heo Xào Gừng Nhật',
+          category: 'fusion',
+          timeMin: 13,
+          difficulty: 'Dễ',
+          flavor: 'Thịt heo thái mỏng mềm ngọt thấm sốt gừng mài nước tương thơm dịu, ăn cùng bắp cải giòn mát',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/thit-heo-xao-gung-shogayaki-nhat.webp',
+          requiredPantry: ['pork', 'cabbage'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nhà nổi tiếng bậc nhất Nhật Bản (Buta Shogayaki) làm siêu gọn trong 13 phút và 1 chảo: thịt nạc vai thái mỏng áp nhanh rồi áo lớp sốt gừng tươi mài nhuyễn, nước tương và hành tây ngọt lịm, ăn kèm bắp cải thái sợi thanh mát.',
+          onePotLogic: '<strong>Ướp nhanh thịt heo thái mỏng với gừng mài và bột bắp</strong> → <strong>Áp chảo thịt heo và hành tây lửa lớn 5 phút</strong> → <strong>Rưới sốt gừng nước tương rim bóng 3 phút rồi bày cạnh bắp cải sợi</strong>.',
+          goldenTip: 'Mài nhuyễn gừng tươi (hoặc băm thật nhỏ) trộn trực tiếp vào nước sốt thay vì thái lát giúp tinh dầu gừng hòa quyện hoàn toàn vào từng thớ thịt heo mà không bị xơ.',
+          substitutions: [
+            'Có sẵn <strong>rượu nấu ăn Mirin Nhật</strong>: dùng 1 muỗng canh Mirin thay cho phần đường và nước lọc giúp sốt bóng ngọt chuẩn Nhật hơn.',
+            'Không có <strong>thịt nạc vai heo thái mỏng</strong>: thay bằng ba chỉ bò Mỹ hoặc thịt ức gà thái lát mỏng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt heo, Hành tây & Bắp cải kèm',
+              icon: 'utensils',
+              items: [
+                { id: 'shog_pork', name: 'Thịt nạc vai heo (thái lát thật mỏng 2–3mm bản rộng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp thịt chín nhanh và mềm ngọt.' },
+                { id: 'shog_veg', name: 'Hành tây thái múi cau mỏng (50g) + 60g bắp cải trắng thái sợi thật mỏng ăn kèm', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải sống thái sợi giúp cân bằng vị sốt cực kỳ thanh mát.' }
+              ]
+            },
+            {
+              group: 'Sốt gừng Shogayaki kiểu Nhật',
+              icon: 'flame',
+              items: [
+                { id: 'shog_ging', name: 'Gừng tươi mài nhuyễn hoặc băm siêu nhỏ (15g) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp + 1/2 muỗng cà phê mè trắng rang', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp sốt bám bóng quanh từng lát thịt.' },
+                { id: 'shog_sauce', name: 'Nước tương (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo vị mặn ngọt thanh tao chuẩn vị Nhật.' },
+                { id: 'shog_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp hòa tan sốt gừng mài thấm đều thịt.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào mềm ngọt hành tây', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào hành tây vừa trong rồi gạt sang góc chảo' },
+            { stage: '2. Áp săn thịt heo thái mỏng', intensity: 78, color: '#DC2626', level: '7', watt: '1400W', temp: '185°C', tip: 'Trải mỏng lát thịt áp nhanh 3 phút không chảy nước' },
+            { stage: '3. Rim sốt gừng nước tương bóng', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Rim 3 phút cho sốt sánh óng bám đều thịt và hành' }
+          ],
+          rescueCases: [
+            { id: 'shog-tough', label: 'Thịt heo bị hơi khô cứng', icon: 'alert-triangle', cause: 'Áp chảo quá lâu trên 7 phút.', fixes: ['Thêm 20ml nước lọc, hạ mức 3 đậy nắp 1 phút để thịt hút lại độ ẩm rồi tắt bếp ăn ngay cùng bắp cải sợi.'], dont: 'Không dùng thịt nạc thăn khô cắt dày cho món này.' },
+            { id: 'shog-spicy', label: 'Mùi gừng hơi cay nồng', icon: 'flame', cause: 'Dùng nhiều gừng già.', fixes: ['Thêm 1/2 muỗng cà phê đường và đảo thêm 1 phút trên chảo cho tinh dầu gừng dịu ngọt lại.'], dont: 'Không ăn sống phần gừng băm chưa nấu sôi cùng sốt.' },
+            { id: 'shog-salty', label: 'Sốt nước tương bị hơi mặn', icon: 'droplets', cause: 'Rim cạn quá khô.', fixes: ['Thêm 25ml nước lọc ấm và gắp ăn kèm nhiều bắp cải thái sợi tươi sẽ vừa miệng ngay.'], dont: 'Không nêm thêm muối khi đã có 1,5 muỗng canh nước tương.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Pha sốt & xào hành', title: 'Pha sốt gừng mài & xào thơm hành tây', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào ngọt hành tây' },
+              timers: [{ label: 'Xào hành tây 2p', seconds: 120 }],
+              instructions: [
+                `Khuấy đều trong bát gừng tươi mài nhuyễn, ${formatQty(1.5*n)} muỗng canh nước tương, ${formatQty(1.5*n)} muỗng cà phê đường, 1/2 muỗng cà phê giấm gạo và ${formatQty(30*n)}ml nước lọc. Áo nhẹ 1/2 muỗng cà phê bột bắp lên ${formatQty(140*n)}g thịt heo thái mỏng.`,
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, xào hành tây múi cau (50g/khẩu phần) 2 phút cho vừa trong ngọt rồi gạt sang góc chảo.`
+              ],
+              warning: 'Thái sợi thật mỏng bắp cải trắng và ngâm nước lạnh 3 phút rồi vớt ráo để ăn kèm thật giòn.'
+            },
+            {
+              id: 2, shortName: 'Áp săn thịt heo', title: 'Áp chảo nhanh thịt heo thái mỏng vàng cạnh', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#DC2626', tag: 'Áp săn lửa lớn' },
+              timers: [{ label: 'Áp thịt heo 3p', seconds: 180 }],
+              instructions: [
+                `Tăng lên mức 7, trải đều từng lát thịt heo vào lòng chảo áp nhanh 3 phút, trở mặt cho thịt vừa chín săn và xém cạnh nhẹ.`
+              ],
+              warning: 'Áp nhanh lửa lớn giúp lát thịt heo mềm ngọt và không ra nước.'
+            },
+            {
+              id: 3, shortName: 'Rim sốt gừng Nhật', title: 'Rưới sốt gừng nước tương rim sánh & bày bắp cải', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Rim sánh bóng' },
+              timers: [{ label: 'Rim sốt gừng 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 4, đảo chung hành tây với thịt rồi rưới đều bát sốt gừng mài vào chảo, rim mở nắp 2–3 phút đến khi sốt sôi sánh bóng bám mượt quanh từng lát thịt.`,
+                `Tắt bếp, rắc mè trắng rang và bày thịt heo sốt gừng nóng cạnh phần bắp cải thái sợi giòn mát để dùng cùng cơm trắng.`
+              ],
+              warning: 'Chấm bắp cải thái sợi vào phần sốt gừng đáy chảo ăn cực kỳ ngon miệng.'
+            }
+          ]
+        },
+        // ====================================================================
+        // V12.4.1 — SPRINT 2 ĐỢT 4 (CHỈ MỤC 170..179, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'nui-xao-bo-ca-chua-1-chao',
+          kcal: 520,
+          costVnd: 46000,
+          title: 'Nui Xào Bò Cà Chua Phô Mai 1 Chảo',
+          shortTitle: 'Nui Xào Bò Phô Mai',
+          category: 'pasta',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Nui ống mềm dai thấm sốt cà chua đậm đà, thịt bò xào chín tới và phô mai kéo sợi béo thơm',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/nui-xao-bo-ca-chua-1-chao.webp',
+          requiredPantry: ['pasta', 'meat', 'tomato'],
+          optionalPantry: ['cheese'],
+          heroDesc: 'Món nui xào bò kiểu quán Âu–Việt nấu gọn trong 1 chảo bếp từ 16 phút: luộc nui trực tiếp cùng nước sốt cà chua sánh mịn, áp chảo thịt bò mềm mọng và phủ phô mai Mozzarella tan chảy.',
+          onePotLogic: '<strong>Áp chảo thịt bò lát mỏng lửa lớn 2 phút rồi gắp ra đĩa</strong> → <strong>Xào cà chua, hành tây và nấu nui ống trực tiếp 10 phút đến khi cạn sánh</strong> → <strong>Trút thịt bò, phủ phô mai đậy nắp 2 phút cho tan kéo sợi</strong>.',
+          goldenTip: 'Áp chảo thịt bò thật nhanh trên chảo nóng ở mức 7 rồi gắp ra trước khi nấu nui giúp bò giữ độ mềm ngọt, không bao giờ bị dai khô.',
+          substitutions: [
+            'Không có <strong>phô mai Mozzarella</strong>: thay bằng 1 lát phô mai Cheddar hoặc bỏ qua nếu thích kiểu nui xào bò truyền thống.',
+            'Không có <strong>thịt bò lát</strong>: thay bằng thịt bò bằm hoặc xúc xích cắt khoanh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Nui ống & Thịt bò',
+              icon: 'utensils',
+              items: [
+                { id: 'nxbc_pas', name: 'Nui ống khô (loại nhỏ chín nhanh 8–10 phút)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu trực tiếp trong sốt cà chua rất thấm vị.' },
+                { id: 'nxbc_bef', name: 'Thịt thăn bò hoặc bắp bò thái lát mỏng', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Ướp nhanh dầu hào và tỏi trước khi áp chảo.' },
+                { id: 'nxbc_chs', name: 'Phô mai Mozzarella bào sợi', baseQty: 30, unit: 'g', badge: 'Tùy chọn', note: 'Tạo lớp mặt béo ngậy kéo sợi hấp dẫn.' }
+              ]
+            },
+            {
+              group: 'Sốt cà chua & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'nxbc_tom', name: 'Cà chua chín bằm nhỏ (1 quả 100g) + 40g hành tây thái múi cau + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 155, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tươi tạo vị chua ngọt thanh tự nhiên.' },
+                { id: 'nxbc_sau', name: 'Tương cà (1,5 muỗng canh) + 1 muỗng canh dầu hào + 1/2 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị đậm đà kiểu Việt–Âu.' },
+                { id: 'nxbc_wat', name: 'Nước lọc', baseQty: 280, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu nui chín dẻo và còn sốt sánh bám đều.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo thịt bò lửa lớn', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '190°C', tip: 'Xào nhanh 2 phút bò vừa tái thì gắp ra ngay' },
+            { stage: '2. Nấu nui trực tiếp cùng sốt cà chua', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều mỗi 3 phút để nui không bám đáy chảo' },
+            { stage: '3. Trộn bò & làm tan phô mai', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Đậy nắp 2 phút ở lửa nhỏ cho phô mai chảy đều' }
+          ],
+          rescueCases: [
+            { id: 'nxbc-dry', label: 'Nước cạn nhưng nui còn hơi sượng lõi', icon: 'droplets', cause: 'Loại nui dày hoặc mở nắp làm bay hơi nhanh.', fixes: ['Châm thêm 60ml nước nóng, đậy nắp nấu thêm 2 phút ở mức 4 đến khi nui mềm dẻo.'], dont: 'Không tăng lên mức 8 vì sốt cà chua dễ cháy khét đáy chảo.' },
+            { id: 'nxbc-sour', label: 'Sốt cà chua bị chua gắt', icon: 'alert-triangle', cause: 'Cà chua chưa chín kỹ hoặc thiếu đường cân bằng.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh dầu hào đảo đều 1 phút.'], dont: 'Không thêm nước lã làm loãng độ sánh của sốt.' },
+            { id: 'nxbc-tough', label: 'Thịt bò bị ra nước khi áp chảo', icon: 'flame', cause: 'Chảo chưa đủ nóng hoặc bỏ quá nhiều bò một lúc.', fixes: ['Giữ mức 7 trải mỏng bò khắp mặt chảo trong 90 giây đầu không đảo liên tục.'], dont: 'Không xào thịt bò quá 3 phút ở bước 1.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo thịt bò', title: 'Áp chảo nhanh thịt bò lửa lớn giữ mềm mọng', durationLabel: '3 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo nhanh' },
+              timers: [{ label: 'Áp chảo bò 2p', seconds: 120 }],
+              instructions: [
+                `Trộn ${formatQty(100*n)}g thịt bò với nửa phần dầu hào và tiêu đen xay. Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 7, phi thơm nửa phần tỏi băm rồi cho bò vào đảo nhanh 2 phút vừa tái hồng thì gắp ra đĩa.`
+              ],
+              warning: 'Gắp bò ra ngay khi còn hơi hồng để bước cuối trộn lại vừa chín tới.'
+            },
+            {
+              id: 2, shortName: 'Nấu nui sốt cà', title: 'Xào sốt cà chua và nấu nui ống trực tiếp 1 chảo', durationLabel: '10 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu nui thấm sốt' },
+              timers: [{ label: 'Nấu nui 10p', seconds: 600 }],
+              instructions: [
+                `Dùng luôn chảo đó hạ mức 5, xào phần tỏi băm còn lại, hành tây và cà chua bằm 2 phút cùng tương cà, phần dầu hào còn lại, nước tương và đường.`,
+                `Đổ ${formatQty(280*n)}ml nước lọc và ${formatQty(80*n)}g nui khô vào đảo đều, đậy hé nắp nấu khoảng 8 phút đến khi nui chín mềm dẻo và sốt sánh đỏ ôm quanh từng ống nui.`
+              ],
+              warning: 'Đảo nhẹ tay mỗi 3 phút để tinh bột nui không dính đáy chảo.'
+            },
+            {
+              id: 3, shortName: 'Phủ phô mai', title: 'Trút thịt bò, phủ phô mai kéo sợi & hoàn thiện', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Tan chảy phô mai' },
+              timers: [{ label: 'Ủ phô mai 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, trút thịt bò cùng nước thịt tiết ra vào đảo đều 1 phút, rắc ${formatQty(30*n)}g phô mai Mozzarella lên mặt rồi đậy nắp 2 phút cho phô mai tan chảy.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dùng nóng ngay tại chảo.`
+              ],
+              warning: 'Đậy nắp kín ở mức 3 giúp phô mai tan mềm mà không cháy đáy nui.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-muc-sot-tieu-chanh-bo-toi',
+          kcal: 480,
+          costVnd: 52000,
+          title: 'Mì Ý Mực Tươi Sốt Bơ Tỏi Tiêu Chanh',
+          shortTitle: 'Mì Ý Mực Tiêu Chanh',
+          category: 'pasta',
+          timeMin: 15,
+          difficulty: 'Dễ',
+          flavor: 'Mực tươi giòn sần sật quyện sợi mì Ý bóng bơ tỏi, thơm nồng tiêu đen xay và vỏ chanh tươi',
+          hasSpiceControl: true,
+          image: './images/mi-y-muc-sot-tieu-chanh-bo-toi.webp',
+          requiredPantry: ['pasta', 'squid', 'butter'],
+          optionalPantry: [],
+          heroDesc: 'Biến tấu hải sản Địa Trung Hải cực gọn trong 1 chảo 15 phút: mực ống cắt khoanh áp chảo giữ độ giòn ngọt, kết hợp sợi Spaghetti nấu 1 chảo nhũ hóa sốt bơ tỏi tiêu chanh thơm nức.',
+          onePotLogic: '<strong>Áp chảo mực tươi lửa lớn 90 giây rồi gắp ra đĩa</strong> → <strong>Nấu mì Spaghetti trực tiếp trong chảo 9 phút giữ tinh bột sánh</strong> → <strong>Nhũ hóa bơ lạt, nước cốt chanh, tiêu ớt và trút mực đảo bóng</strong>.',
+          goldenTip: 'Thấm thật khô khoanh mực bằng khăn giấy trước khi áp chảo ở mức 7 giúp mực săn giòn thơm mùi chảo cháy cạnh thay vì ra nước luộc.',
+          substitutions: [
+            'Không có <strong>mực ống tươi</strong>: thay bằng bạch tuộc baby hoặc tôm sú bóc vỏ.',
+            'Không có <strong>ngò tây</strong>: thay bằng lá húng quế hoặc hành lá cắt nhỏ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý & Mực tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'mymt_pas', name: 'Mì Ý Spaghetti khô (cỡ sợi nhỏ số 3 hoặc số 5)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Chín dẻo al dente sau 9 phút nấu trực tiếp.' },
+                { id: 'mymt_sqd', name: 'Mực ống tươi (làm sạch, cắt khoanh dày 1cm, thấm khô)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Cắt khoanh đều tay để mực chín cùng lúc.' }
+              ]
+            },
+            {
+              group: 'Sốt bơ tỏi tiêu chanh & Nước nấu',
+              icon: 'flame',
+              items: [
+                { id: 'mymt_fat', name: 'Bơ lạt (15g) + 1 muỗng cà phê dầu ô liu + 3 tép tỏi thái lát mỏng + 10g ngò tây cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm mà không bị đắng.' },
+                { id: 'mymt_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê ớt khô vảy', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh lượng tiêu và ớt vảy theo độ cay mong muốn.' },
+                { id: 'mymt_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa đủ cạn sánh sau 9 phút nấu mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo mực tươi lửa lớn', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '190°C', tip: 'Đảo nhanh 90 giây mực vừa săn trắng thì gắp ra ngay' },
+            { stage: '2. Nấu mì Ý trực tiếp 1 chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Giữ nước sôi lăn tăn đều để sợi mì tiết tinh bột sánh' },
+            { stage: '3. Nhũ hóa bơ tỏi tiêu chanh & mực', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Đảo tròn tay ở lửa nhỏ cho sốt bám bóng sợi mì' }
+          ],
+          rescueCases: [
+            { id: 'mymt-rubbery', label: 'Mực bị dai cứng sau khi đảo lại', icon: 'flame', cause: 'Để mực trên chảo nóng quá 3 phút ở bước 1 hoặc đun lâu ở bước 3.', fixes: ['Bước cuối chỉ trút mực vào đảo nhanh 30 giây ngay khi tắt bếp để giữ trọn độ giòn.'], dont: 'Không luộc mực chung với mì suốt 9 phút.' },
+            { id: 'mymt-dry', label: 'Sốt bị khô rít không bóng mượt', icon: 'droplets', cause: 'Nước nấu mì cạn sạch trước khi cho bơ.', fixes: ['Thêm 30ml nước nóng vào chảo cùng bơ lạt và đảo nhanh tay ở mức 2 để tạo nhũ tương sánh.'], dont: 'Không đổ thêm dầu ăn sống làm món bị ngấy.' },
+            { id: 'mymt-spicy', label: 'Mì bị cay nồng quá mức', icon: 'alert-triangle', cause: 'Cho nhiều ớt vảy và tiêu đen khi đảo nóng.', fixes: ['Thêm 5g bơ lạt và 1 muỗng cà phê nước cốt chanh để làm dịu vị cay tức thì.'], dont: 'Không cho ớt vảy vào lúc chảo đang bốc khói ở mức 7.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ qua ớt khô vảy, chỉ dùng 1/4 muỗng cà phê tiêu đen xay thơm dịu (rất hợp cho bé).'
+              : spice === 'hot'
+              ? `Dùng đủ ${formatQty(1*n)} muỗng cà phê tiêu đen xay đập dập kết hợp ${formatQty(1*n)} muỗng cà phê ớt khô vảy cay nồng bùng vị.`
+              : `Dùng ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay và ${formatQty(0.5*n)} muỗng cà phê ớt khô vảy cay thơm vừa miệng.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo mực', title: 'Áp chảo mực tươi nhanh tay giữ độ giòn ngọt', durationLabel: '3 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Săn giòn mực' },
+                timers: [{ label: 'Áp chảo mực 1p30', seconds: 90 }],
+                instructions: [
+                  `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ô liu ở mức 7, cho ${formatQty(130*n)}g mực khoanh thấm khô vào áp chảo nhanh 90 giây đến khi mực vừa săn trắng đục thì gắp ra đĩa.`
+                ],
+                warning: 'Mực chín rất nhanh, không đảo quá 2 phút kẻo mực bị dai.'
+              },
+              {
+                id: 2, shortName: 'Nấu mì 1 chảo', title: 'Nấu mì Ý trực tiếp trong nước cốt mực thơm ngọt', durationLabel: '9 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì cạn sánh' },
+                timers: [{ label: 'Nấu mì Ý 9p', seconds: 540 }],
+                instructions: [
+                  `Hạ mức 5, cho nửa phần bơ lạt và tỏi thái lát vào đảo thơm 30 giây, sau đó đổ ${formatQty(300*n)}ml nước lọc và 1/2 muỗng cà phê muối đun sôi.`,
+                  `Thả ${formatQty(80*n)}g mì Ý vào nấu 9 phút, đảo đều tay đến khi sợi mì chín dai và đáy chảo còn lớp nước mì sệt trắng.`
+                ],
+                warning: 'Giữ lại khoảng 3 muỗng canh nước mì ở đáy chảo để đánh sốt.'
+              },
+              {
+                id: 3, shortName: 'Đánh sốt tiêu chanh', title: 'Nhũ hóa bơ lạt, tiêu chanh & trút mực hoàn thiện', durationLabel: '3 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Bóng sốt tiêu chanh' },
+                timers: [{ label: 'Đảo sốt 2p', seconds: 120 }],
+                instructions: [
+                  `Hạ xuống mức 3, cho phần bơ lạt còn lại vào đảo tròn tay 1 phút cho sốt sánh mượt. ${spiceNote}`,
+                  `Tắt bếp, trút mực đã áp chảo, ${formatQty(1*n)} muỗng canh nước cốt chanh, vỏ chanh bào và ngò tây cắt nhỏ vào đảo đều 30 giây rồi thưởng thức ngay.`
+                ],
+                warning: 'Tắt bếp trước khi vắt chanh để không làm đắng tinh dầu vỏ chanh.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'nui-sot-kem-bi-do-thit-bam',
+          kcal: 495,
+          costVnd: 36000,
+          title: 'Nui Sốt Kem Bí Đỏ Thịt Bằm 1 Nồi',
+          shortTitle: 'Nui Kem Bí Đỏ',
+          category: 'pasta',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Sốt bí đỏ sữa tươi vàng ươm ngọt béo tự nhiên, thịt bằm thơm mềm và nui ống dịu bụng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/nui-sot-kem-bi-do-thit-bam.webp',
+          requiredPantry: ['pasta', 'pumpkin', 'pork', 'milk'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Món nui 1 nồi siêu mềm dịu cho cả bé nhỏ lẫn người lớn bận rộn: bí đỏ cắt hạt lựu nấu mềm rồi dầm nhuyễn ngay trong nồi cùng sữa tươi tạo lớp sốt vàng óng ngọt thanh mà không cần máy xay.',
+          onePotLogic: '<strong>Xào thơm thịt heo bằm và tỏi với bơ lạt 3 phút</strong> → <strong>Đổ nước lọc nấu bí đỏ hạt lựu và nui ống chung 11 phút</strong> → <strong>Dầm nhuyễn bí đỏ, thêm sữa tươi khuấy sánh mượt 3 phút</strong>.',
+          goldenTip: 'Cắt bí đỏ thành hạt lựu nhỏ 1cm giúp bí chín nhừ cùng lúc với nui ống, chỉ cần dùng muôi gỗ ép nhẹ vào thành nồi là tan thành sốt kem mịn mượt.',
+          substitutions: [
+            'Không có <strong>sữa tươi không đường</strong>: thay bằng sữa hạt không đường hoặc 40ml kem tươi pha loãng với nước.',
+            'Không có <strong>thịt heo bằm</strong>: thay bằng ức gà bằm nhuyễn hoặc tôm bằm cho vị ngọt thanh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Nui, Bí đỏ & Thịt bằm',
+              icon: 'utensils',
+              items: [
+                { id: 'nskb_pas', name: 'Nui ống nhỏ hoặc nui sao khô', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Loại nui nhỏ chín mềm đều, dễ ăn cho cả gia đình.' },
+                { id: 'nskb_pum', name: 'Bí đỏ gọt vỏ cắt hạt lựu nhỏ 1cm', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Cắt nhỏ giúp tự tan thành sốt sánh không cần máy xay.' },
+                { id: 'nskb_prk', name: 'Thịt heo nạc vai bằm nhuyễn', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nạc vai có vân mỡ nhẹ giúp thịt mềm không khô.' }
+              ]
+            },
+            {
+              group: 'Sốt sữa bơ & Gia vị dịu',
+              icon: 'flame',
+              items: [
+                { id: 'nskb_mlk', name: 'Sữa tươi không đường', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo mịn thanh nhẹ thay thế kem tươi đặc.' },
+                { id: 'nskb_wat', name: 'Nước lọc', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mềm bí đỏ và nui ống trong 1 nồi.' },
+                { id: 'nskb_sea', name: 'Bơ lạt (10g) + 2 tép tỏi băm + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu đen xay + 5g ngò rí cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ, giữ trọn vị ngọt tự nhiên của bí đỏ.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm thịt bằm với bơ tỏi', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Dầm tơi thịt bằm ngay khi vào chảo để không vón cục' },
+            { stage: '2. Nấu chín mềm bí đỏ & nui ống', intensity: 44, color: '#EA580C', level: '4', watt: '800W', temp: '130°C', tip: 'Đậy hé nắp để bí chín nhừ nhanh cùng nui' },
+            { stage: '3. Dầm bí & khuấy sốt sữa tươi', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Giữ lửa thật nhỏ khi cho sữa tươi để sốt mịn không lợn cợn' }
+          ],
+          rescueCases: [
+            { id: 'nskb-thick', label: 'Sốt bí đỏ quá đặc quánh khó đảo', icon: 'droplets', cause: 'Bí đỏ dẻo nhiều tinh bột hút nước nhanh.', fixes: ['Châm thêm 40ml sữa tươi hoặc nước ấm, khuấy đều ở mức 2 đến khi sốt sánh chảy mịn.'], dont: 'Không để lửa lớn khi sốt đã đặc vì dễ bén cháy đáy nồi.' },
+            { id: 'nskb-chunk', label: 'Bí đỏ chưa tan mịn thành sốt', icon: 'alert-triangle', cause: 'Cắt miếng bí hơi to hoặc nấu chưa đủ mềm.', fixes: ['Dùng muôi ép mạnh miếng bí vào thành nồi thêm 1 phút sau khi đổ sữa ấm.'], dont: 'Không tắt bếp khi bí đỏ còn sượng cứng.' },
+            { id: 'nskb-bland', label: 'Vị sốt hơi ngọt nhạt', icon: 'flame', cause: 'Bí đỏ già có độ ngọt tự nhiên cao.', fixes: ['Nêm thêm 1/4 muỗng cà phê muối và rắc tiêu đen xay để dậy vị mặn béo cân bằng.'], dont: 'Không cho thêm nước mắm làm át hương thơm bơ sữa.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thịt bằm', title: 'Xào tơi thịt heo bằm với bơ lạt và tỏi thơm', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào thịt tơi thơm' },
+              timers: [{ label: 'Xào thịt bằm 3p', seconds: 180 }],
+              instructions: [
+                `Làm tan ${formatQty(10*n)}g bơ lạt ở mức 5, phi thơm tỏi băm rồi cho ${formatQty(80*n)}g thịt heo bằm vào đảo tơi 3 phút cùng hạt nêm cho thịt săn thơm.`
+              ],
+              warning: 'Dùng đũa đánh tơi thịt ngay từ đầu để thịt phân bố đều trong sốt.'
+            },
+            {
+              id: 2, shortName: 'Nấu bí & nui', title: 'Nấu nhừ bí đỏ hạt lựu cùng nui ống trong 1 nồi', durationLabel: '11 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#EA580C', tag: 'Ninh mềm bí đỏ' },
+              timers: [{ label: 'Nấu bí và nui 11p', seconds: 660 }],
+              instructions: [
+                `Cho ${formatQty(120*n)}g bí đỏ cắt hạt lựu, ${formatQty(75*n)}g nui khô, ${formatQty(250*n)}ml nước lọc và 1/2 muỗng cà phê muối vào nồi, khuấy đều và đậy hé nắp nấu ở mức 4 khoảng 11 phút.`,
+                `Kiểm tra thấy bí đỏ chín mềm nhừ và nui nở dẻo, nước còn xâm xấp đáy nồi là đạt.`
+              ],
+              warning: 'Thỉnh thoảng khuấy đáy nồi để nui không dính.'
+            },
+            {
+              id: 3, shortName: 'Đánh sốt sữa', title: 'Dầm nhuyễn bí đỏ với sữa tươi tạo sốt kem vàng óng', durationLabel: '4 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Sốt kem mịn mượt' },
+              timers: [{ label: 'Khuấy sốt sữa 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 2, dùng muôi gỗ dầm nhẹ các miếng bí đỏ vào thành nồi cho nhuyễn mịn, rồi rót từ từ ${formatQty(120*n)}ml sữa tươi không đường vào khuấy đều 3 phút đến khi sốt sánh mượt ôm đều nui.`,
+                `Tắt bếp, rắc tiêu đen xay và ngò rí cắt nhỏ rồi múc ra tô dùng ấm.`
+              ],
+              warning: 'Không đun sôi bùng sau khi cho sữa tươi để sốt giữ độ mịn béo.'
+            }
+          ]
+        },
+        {
+          id: 'ga-xao-cay-pho-mai-dakgalbi-1-chao',
+          kcal: 435,
+          costVnd: 48000,
+          title: 'Gà Xào Cay Phô Mai Dakgalbi Kiểu Hàn',
+          shortTitle: 'Gà Xào Cay Phô Mai',
+          category: 'fusion',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Má đùi gà mọng nước áo sốt tương ớt Hàn cay ngọt, bắp cải giòn và phô mai tan béo lôi cuốn',
+          hasSpiceControl: true,
+          image: './images/ga-xao-cay-pho-mai-dakgalbi-1-chao.webp',
+          requiredPantry: ['chicken', 'cabbage', 'cheese'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản gà xào bắp cải phô mai Dakgalbi trứ danh của Hàn Quốc nấu trọn vẹn trên 1 chảo phẳng bếp từ chỉ 18 phút: gà chín mềm đậm sốt đỏ bóng, bên cạnh là lớp phô mai Mozzarella sôi lăn tăn béo ngậy.',
+          onePotLogic: '<strong>Áp chảo má đùi gà ướp sốt Gochujang 6 phút cho chín săn</strong> → <strong>Xào bắp cải và hành tây chung chảo 7 phút thấm sốt</strong> → <strong>Gạt gà sang nửa chảo, trải phô mai Mozzarella đậy nắp 3 phút tan chảy</strong>.',
+          goldenTip: 'Dùng thịt má đùi gà rút xương cắt miếng 3cm giúp thịt mềm mọng và không bị bở khô khi xào sốt cay cùng bắp cải.',
+          substitutions: [
+            'Không có <strong>tương ớt Hàn Gochujang</strong>: thay bằng 1 muỗng canh tương ớt thường trộn với 1 muỗng cà phê tương cà và 1/2 muỗng cà phê ớt bột.',
+            'Không có <strong>bắp cải trắng</strong>: thay bằng cải thảo hoặc thêm khoai lang cắt lát mỏng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt gà, Bắp cải & Phô mai',
+              icon: 'utensils',
+              items: [
+                { id: 'gxdk_chk', name: 'Thịt má đùi gà rút xương cắt miếng vuông 3cm', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Thịt má đùi mọng nước, xào sốt rất đậm vị.' },
+                { id: 'gxdk_cab', name: 'Bắp cải trắng cắt miếng vuông (100g) + 40g hành tây thái múi cau', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải tiết vị ngọt dịu làm cân bằng sốt cay.' },
+                { id: 'gxdk_chs', name: 'Phô mai Mozzarella bào sợi', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Đặt riêng một góc chảo để chấm gà kéo sợi cực ngon.' }
+              ]
+            },
+            {
+              group: 'Sốt Dakgalbi kiểu Hàn',
+              icon: 'flame',
+              items: [
+                { id: 'gxdk_sau', name: 'Tương ớt Hàn Gochujang (1,5 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê ớt bột Hàn', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ bóng đẹp và hương thơm đặc trưng.' },
+                { id: 'gxdk_aro', name: 'Tỏi băm (2 tép) + 5g gừng băm + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và tỏi khử mùi gà, tăng hương vị chuẩn quán Hàn.' },
+                { id: 'gxdk_wat', name: 'Nước lọc', baseQty: 50, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt dễ hòa tan và không cháy đường khi xào.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo gà ướp sốt Gochujang', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Trải đều miếng gà cho săn mặt trước khi đảo' },
+            { stage: '2. Xào bắp cải & hành tây thấm sốt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đậy nắp 3 phút cho bắp cải chín mềm ngọt' },
+            { stage: '3. Đun tan chảy phô mai Mozzarella', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Lửa nhỏ liu riu để phô mai chảy dẻo không cháy cạnh' }
+          ],
+          rescueCases: [
+            { id: 'gxdk-burn', label: 'Sốt Gochujang dễ sém đáy chảo', icon: 'flame', cause: 'Tương ớt Hàn chứa nhiều mạch nha và đường.', fixes: ['Hạ xuống mức 4, châm thêm 30ml nước lọc và cạo nhẹ lớp sốt bám đáy hòa lại.'], dont: 'Không xào sốt Gochujang ở mức 8–9 quá 1 phút.' },
+            { id: 'gxdk-watery', label: 'Bắp cải ra nhiều nước làm loãng sốt', icon: 'droplets', cause: 'Rửa bắp cải chưa để ráo hoặc đậy nắp quá lâu.', fixes: ['Mở nắp tăng lên mức 6 đảo 2 phút cho nước bốc hơi đến khi sốt sệt bóng rồi mới cho phô mai.'], dont: 'Không đổ thêm nước lọc khi bắp cải đang tiết nước.' },
+            { id: 'gxdk-hardcheese', label: 'Phô mai nhanh cứng lại khi ăn', icon: 'alert-triangle', cause: 'Tắt bếp sớm khiến chảo nguội nhanh.', fixes: ['Đặt chảo lên bếp từ giữ ấm mức 1 trong 1 phút trước khi dọn hoặc chấm gà ngay khi còn nóng.'], dont: 'Không để phô mai đun sôi lâu ở mức cao làm tách dầu.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Giảm còn ${formatQty(0.5*n)} muỗng canh Gochujang và bỏ ớt bột Hàn, tăng thêm 1/2 muỗng canh nước tương cho vị ngọt thơm dịu cay.`
+              : spice === 'hot'
+              ? `Dùng ${formatQty(2*n)} muỗng canh Gochujang kết hợp ${formatQty(1*n)} muỗng cà phê ớt bột Hàn cay bùng vị chuẩn quán Seoul.`
+              : `Dùng ${formatQty(1.5*n)} muỗng canh Gochujang và ${formatQty(0.5*n)} muỗng cà phê ớt bột Hàn cay ngọt cân bằng.`;
+            return [
+              {
+                id: 1, shortName: 'Trộn sốt & áp gà', title: 'Ướp nhanh sốt Dakgalbi và áp chảo thịt gà săn thơm', durationLabel: '7 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp gà thấm sốt' },
+                timers: [{ label: 'Áp chảo gà 6p', seconds: 360 }],
+                instructions: [
+                  `Khuấy đều sốt gồm nước tương, đường, dầu mè, tỏi băm, gừng băm và ${formatQty(50*n)}ml nước lọc. ${spiceNote}`,
+                  `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, cho ${formatQty(150*n)}g má đùi gà cùng nửa phần sốt vào đảo đều 6 phút cho gà chín săn và lên màu đỏ bóng.`
+                ],
+                warning: 'Đảo đều tay để đường trong sốt Gochujang không bị sém.'
+              },
+              {
+                id: 2, shortName: 'Xào bắp cải', title: 'Xào bắp cải & hành tây quyện sốt cay ngọt', durationLabel: '7 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào rau thấm sốt' },
+                timers: [{ label: 'Xào bắp cải 6p', seconds: 360 }],
+                instructions: [
+                  `Hạ mức 5, cho bắp cải, hành tây và phần sốt còn lại vào chảo, đảo đều 2 phút rồi đậy nắp 3 phút cho rau chín mềm thấm vị.`,
+                  `Mở nắp đảo thêm 1 phút để nước sốt sánh sệt bám chặt miếng gà và rau.`
+                ],
+                warning: 'Nếu sốt đặc quá nhanh, châm thêm 2 muỗng canh nước lọc.'
+              },
+              {
+                id: 3, shortName: 'Ủ phô mai kéo sợi', title: 'Đun tan chảy phô mai Mozzarella bên cạnh gà cay', durationLabel: '4 phút',
+                heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Phô mai tan chảy' },
+                timers: [{ label: 'Đun phô mai 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ bếp xuống mức 2, gạt toàn bộ gà và bắp cải sang một nửa chảo, đổ ${formatQty(45*n)}g phô mai Mozzarella vào nửa chảo trống rồi đậy nắp 3 phút đến khi phô mai tan chảy sôi lăn tăn.`,
+                  `Tắt bếp, rắc hành lá cắt nhỏ và mè rang lên phần gà rồi thưởng thức nóng.`
+                ],
+                warning: 'Dọn trực tiếp trên chảo để phô mai giữ độ dẻo kéo sợi lâu nhất.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'ca-hoi-sot-teriyaki-bong-cai-nhat',
+          kcal: 390,
+          costVnd: 68000,
+          title: 'Cá Hồi Áp Chảo Sốt Teriyaki Bông Cải',
+          shortTitle: 'Cá Hồi Teriyaki',
+          category: 'fusion',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Cá hồi da giòn thịt mềm béo, áo sốt Teriyaki mặn ngọt bóng bẩy kèm bông cải xanh giòn tươi',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/ca-hoi-sot-teriyaki-bong-cai-nhat.webp',
+          requiredPantry: ['salmon', 'broccoli'],
+          optionalPantry: [],
+          heroDesc: 'Món cá hồi kiểu Nhật giàu Omega-3 chuẩn cơm hộp văn phòng làm cực nhanh trong 1 chảo 14 phút: áp chảo cá hồi giòn da, hấp-áp bông cải xanh ngay bên cạnh và rưới sốt Teriyaki sánh bóng.',
+          onePotLogic: '<strong>Áp chảo cá hồi mặt da trước 5 phút cho giòn vàng</strong> → <strong>Lật cá và cho bông cải xanh vào hấp-áp chung chảo 4 phút</strong> → <strong>Rưới sốt Teriyaki rim lửa nhỏ 3 phút đến khi sánh bóng</strong>.',
+          goldenTip: 'Thấm thật khô miếng phi lê cá hồi và đặt mặt da xuống chảo trước ở mức 6 giúp lớp da giòn rụm, không dính chảo và tiết bớt mỡ tự nhiên.',
+          substitutions: [
+            'Không có <strong>bông cải xanh</strong>: thay bằng măng tây, đậu cô ve hoặc cải thìa chẻ đôi.',
+            'Không có <strong>cá hồi phi lê</strong>: thay bằng phi lê cá thu Nhật (cá saba) hoặc ức gà áp chảo.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá hồi & Bông cải xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'chts_sal', name: 'Phi lê cá hồi tươi có da (thấm khô bằng khăn giấy)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Chọn miếng dày 2–2,5cm để bên trong mềm mọng.' },
+                { id: 'chts_bro', name: 'Bông cải xanh tách nhánh vừa ăn', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Hấp-áp chung chảo giữ màu xanh tươi giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Sốt Teriyaki chuẩn Nhật',
+              icon: 'flame',
+              items: [
+                { id: 'chts_sau', name: 'Nước tương Nhật (1,5 muỗng canh) + 1 muỗng cà phê đường + 1 muỗng cà phê mật ong + 1 muỗng cà phê giấm gạo + 1/2 muỗng cà phê dầu ăn', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, tự sánh bóng khi rim.' },
+                { id: 'chts_aro', name: 'Gừng tươi bào nhỏ (5g) + 1 tép tỏi băm + 1 muỗng cà phê mè trắng rang + 5g hành lá cắt nhỏ + 1/4 muỗng cà phê tiêu đen xay', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Gừng tươi giúp cá hồi thơm dịu, không tanh.' },
+                { id: 'chts_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng hòa sốt Teriyaki và tạo hơi chín bông cải.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo cá hồi giòn mặt da', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Ép nhẹ miếng cá 20 giây đầu để mặt da phẳng giòn đều' },
+            { stage: '2. Hấp-áp bông cải xanh chung chảo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đậy nắp 3 phút cho bông cải chín tới vẫn xanh mướt' },
+            { stage: '3. Rim sốt Teriyaki sánh bóng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Rưới liên tục sốt lên mặt cá cho thấm đều bóng đẹp' }
+          ],
+          rescueCases: [
+            { id: 'chts-stick', label: 'Da cá hồi bị dính nhẹ đáy chảo', icon: 'alert-triangle', cause: 'Lật cá quá sớm khi da chưa se giòn.', fixes: ['Chờ thêm 45 giây đến khi viền da vàng giòn tự tách khỏi mặt chảo rồi mới lật nhẹ bằng xẻng mỏng.'], dont: 'Không dùng đũa cạy mạnh làm nát thớ cá hồi.' },
+            { id: 'chts-salty', label: 'Sốt Teriyaki bị mặn gắt khi cạn', icon: 'droplets', cause: 'Đun sốt quá cạn ở lửa cao.', fixes: ['Thêm 2 muỗng canh nước lọc và 1/2 muỗng cà phê mật ong đảo đều 30 giây ở mức 2.'], dont: 'Không rim sốt Teriyaki ở mức 7–8 vì mật ong dễ cháy đắng.' },
+            { id: 'chts-raw', label: 'Lõi cá dày còn hơi sống', icon: 'flame', cause: 'Miếng phi lê dày trên 3cm.', fixes: ['Đậy nắp giữ mức 3 thêm 2 phút sau khi rưới sốt để hơi nóng làm chín đều lõi cá.'], dont: 'Không áp chảo lửa lớn quá lâu làm khô mặt ngoài.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo cá hồi', title: 'Áp chảo phi lê cá hồi mặt da trước cho giòn vàng', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Giòn da cá hồi' },
+              timers: [{ label: 'Áp mặt da 4p', seconds: 240 }],
+              instructions: [
+                `Khuấy tan sốt Teriyaki gồm nước tương, đường, mật ong, giấm gạo, gừng bào, tỏi băm và nửa phần nước lọc. Rắc tiêu đen xay lên ${formatQty(140*n)}g cá hồi đã thấm khô.`,
+                `Phết ${formatQty(0.5*n)} muỗng cà phê dầu ăn lên chảo nóng mức 6, đặt mặt da cá xuống áp 4 phút không di chuyển cho da vàng giòn rồi nhẹ nhàng lật mặt.`
+              ],
+              warning: 'Giữ nguyên miếng cá trong 4 phút đầu để lớp da giòn rụm đẹp mắt.'
+            },
+            {
+              id: 2, shortName: 'Hấp-áp bông cải', title: 'Cho bông cải xanh vào hấp-áp chín giòn cùng chảo', durationLabel: '5 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xanh giòn rau' },
+              timers: [{ label: 'Hấp bông cải 3p', seconds: 180 }],
+              instructions: [
+                `Hạ mức 5, xếp ${formatQty(120*n)}g bông cải xanh vào khoảng trống bên cạnh cá hồi, rưới phần nước lọc còn lại vào góc chảo rồi đậy nắp 3 phút để hơi nước làm chín bông cải xanh mướt.`
+              ],
+              warning: 'Không đậy nắp quá 4 phút để bông cải giữ độ giòn và không ngả vàng.'
+            },
+            {
+              id: 3, shortName: 'Rim sốt Teriyaki', title: 'Rưới sốt Teriyaki rim bóng & rắc mè rang', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Áo sốt bóng mượt' },
+              timers: [{ label: 'Rim sốt 3p', seconds: 180 }],
+              instructions: [
+                `Mở nắp hạ mức 3, rưới toàn bộ bát sốt Teriyaki vào chảo rim 3 phút, dùng muỗng múc sốt rưới liên tục lên mặt cá hồi và bông cải cho đến khi sốt sánh bóng.`,
+                `Tắt bếp, rắc mè trắng rang và hành lá cắt nhỏ rồi dọn ăn cùng cơm trắng nóng.`
+              ],
+              warning: 'Rim lửa nhỏ mức 3 để mật ong trong sốt lên màu cánh gián đẹp mà không đắng.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-mapo-thit-bam-tu-xuyen',
+          kcal: 330,
+          costVnd: 34000,
+          title: 'Đậu Hũ Tứ Xuyên Mapo Thịt Bằm 1 Chảo',
+          shortTitle: 'Đậu Hũ Mapo',
+          category: 'fusion',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Đậu hũ non mềm mượt tan trong miệng, quyện thịt bằm xào thơm và sốt cay tê sánh bóng hao cơm',
+          hasSpiceControl: true,
+          softDigest: false,
+          image: './images/dau-hu-mapo-thit-bam-tu-xuyen.webp',
+          requiredPantry: ['tofu', 'pork'],
+          optionalPantry: [],
+          heroDesc: 'Món đậu hũ Mapo trứ danh Tứ Xuyên làm cực gọn trong 1 chảo 14 phút, chi phí chỉ 34.000đ: đậu hũ cắt khối vuông vức không nát, thấm đẫm nước sốt cay thơm sóng sánh cực kỳ bắt cơm.',
+          onePotLogic: '<strong>Xào săn thịt heo bằm với gừng tỏi và sốt cay 4 phút</strong> → <strong>Đổ nước dùng và thả nhẹ đậu hũ non om thấm vị 6 phút</strong> → <strong>Rưới nước bột năng tạo độ sánh bóng và dầu mè thơm</strong>.',
+          goldenTip: 'Khi đảo đậu hũ non trong chảo, không dùng đũa khuấy mạnh mà dùng lưng muôi đẩy nhẹ từ thành chảo vào giữa để từng miếng đậu giữ nguyên khối vuông đẹp mắt.',
+          substitutions: [
+            'Không có <strong>tương ớt sa tế / đậu bản</strong>: thay bằng 1 muỗng canh tương ớt trộn với 1 muỗng cà phê dầu điều và 1/2 muỗng cà phê tiêu xay.',
+            'Không có <strong>đậu hũ non</strong>: thay bằng đậu hũ trắng mềm cắt khối vuông 2cm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Thịt heo bằm',
+              icon: 'utensils',
+              items: [
+                { id: 'dhmp_tof', name: 'Đậu hũ non hoặc đậu hũ trắng mềm cắt khối vuông 2cm', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Tráng nhẹ qua nước ấm cho sạch mùi và ít vỡ.' },
+                { id: 'dhmp_prk', name: 'Thịt heo nạc vai bằm nhuyễn', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Xào săn thơm làm nền ngọt thịt cho nước sốt.' }
+              ]
+            },
+            {
+              group: 'Sốt Mapo cay tê & Tạo sánh',
+              icon: 'flame',
+              items: [
+                { id: 'dhmp_sau', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh sa tế ớt hoặc tương đậu bản + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê đường + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Linh hồn tạo sắc đỏ bóng và vị cay nồng đặc trưng.' },
+                { id: 'dhmp_aro', name: 'Tỏi băm (2 tép) + 5g gừng băm + 15g hành lá cắt nhỏ + 1/2 muỗng cà phê tiêu đen xay', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu xay tăng hương cay tê nhẹ rất đưa cơm.' },
+                { id: 'dhmp_str', name: 'Bột năng hoặc bột bắp (1 muỗng cà phê hòa tan với 20ml nước lọc)', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Giúp nước sốt ôm mượt lấy từng miếng đậu hũ.' },
+                { id: 'dhmp_wat', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước vừa ngập nửa miếng đậu khi om.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm thịt bằm & sốt cay', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào thịt thật tơi và lên màu đỏ thơm trước khi châm nước' },
+            { stage: '2. Om đậu hũ thấm vị sốt Mapo', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Chỉ lắc nhẹ chảo hoặc đẩy lưng muôi để đậu không vỡ' },
+            { stage: '3. Xuống bột năng tạo sánh bóng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Rưới bột năng chia 2 lần cho sốt sánh trong đẹp mắt' }
+          ],
+          rescueCases: [
+            { id: 'dhmp-broken', label: 'Đậu hũ non bị vỡ vụn trong chảo', icon: 'alert-triangle', cause: 'Đảo bằng đũa quá mạnh tay hoặc đun sôi bùng ở mức 7–8.', fixes: ['Hạ mức 3, chỉ lắc nhẹ cán chảo và rưới nước bột năng tạo sốt sánh phủ đều.'], dont: 'Không khuấy tròn mạnh sau khi đã thả đậu hũ non.' },
+            { id: 'dhmp-lump', label: 'Bột năng bị vón cục khi rưới vào sốt', icon: 'droplets', cause: 'Chưa khuấy tan bột trước khi đổ hoặc đổ quá nhanh 1 chỗ.', fixes: ['Khuấy lại chén bột ngay trước khi rưới thành dòng mỏng quanh chảo ở mức 3.'], dont: 'Không rắc bột năng khô trực tiếp vào chảo nóng.' },
+            { id: 'dhmp-spicy', label: 'Nước sốt hơi cay gắt với trẻ nhỏ', icon: 'flame', cause: 'Dùng loại sa tế quá cay.', fixes: ['Thêm 30ml nước lọc và 1/2 muỗng cà phê đường om thêm 1 phút để vị cay dịu lại.'], dont: 'Không cho thêm dầu mè quá nhiều làm át vị.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Chỉ dùng ${formatQty(0.25*n)} muỗng canh sa tế lấy màu nhẹ (hoặc thay bằng dầu điều) và 1/4 muỗng cà phê tiêu đen xay, vị thơm béo dịu nhẹ.`
+              : spice === 'hot'
+              ? `Dùng ${formatQty(1.5*n)} muỗng canh sa tế ớt (hoặc tương đậu bản) kèm ${formatQty(1*n)} muỗng cà phê tiêu đen xay cay tê bùng vị chuẩn Tứ Xuyên.`
+              : `Dùng ${formatQty(1*n)} muỗng canh sa tế ớt và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay thơm vừa ăn.`;
+            return [
+              {
+                id: 1, shortName: 'Xào thịt sốt cay', title: 'Xào săn thịt heo bằm với gừng tỏi và sốt cay đỏ', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào thịt dậy mùi' },
+                timers: [{ label: 'Xào thịt bằm 4p', seconds: 240 }],
+                instructions: [
+                  `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm tỏi băm và gừng băm 30 giây, cho ${formatQty(90*n)}g thịt heo bằm vào đảo tơi 3 phút cho săn vàng.`,
+                  `${spiceNote} Đảo đều cùng nước tương, dầu hào và đường 30 giây cho dậy màu đỏ đẹp.`
+                ],
+                warning: 'Xào thịt thật tơi giúp sốt đậm vị thịt ngọt tự nhiên.'
+              },
+              {
+                id: 2, shortName: 'Om đậu hũ non', title: 'Om nhẹ nhàng đậu hũ cắt khối cho thấm sốt', durationLabel: '6 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Om mềm nguyên khối' },
+                timers: [{ label: 'Om đậu hũ 6p', seconds: 360 }],
+                instructions: [
+                  `Đổ ${formatQty(140*n)}ml nước lọc vào chảo đun sôi nhẹ ở mức 4, sau đó thả nhẹ nhàng ${formatQty(200*n)}g đậu hũ cắt khối vào om 6 phút.`,
+                  `Thi thoảng lắc nhẹ cán chảo hoặc dùng lưng muôi đẩy nhẹ cho đậu thấm đều sốt mà không vỡ.`
+                ],
+                warning: 'Giữ lửa mức 4 sôi lăn tăn để đậu hũ nở xốp và ngấm vị bên trong.'
+              },
+              {
+                id: 3, shortName: 'Tạo sánh bóng', title: 'Rưới nước bột năng, dầu mè & hành lá hoàn thiện', durationLabel: '4 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Sốt sánh bóng' },
+                timers: [{ label: 'Đun sánh sốt 2p', seconds: 120 }],
+                instructions: [
+                  `Hạ bếp xuống mức 3, khuấy đều chén bột năng hòa nước lọc rồi rưới từ từ quanh chảo, đẩy nhẹ lưng muôi 2 phút đến khi nước sốt sánh trong ôm bóng quanh đậu hũ.`,
+                  `Tắt bếp, rưới ${formatQty(0.5*n)} muỗng cà phê dầu mè, rắc hành lá cắt nhỏ và tiêu đen xay rồi ăn nóng cùng cơm trắng.`
+                ],
+                warning: 'Dùng nóng ngay để cảm nhận độ mềm mượt tan chảy của đậu hũ.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'bo-luc-lac-bo-toi-kieu-au',
+          kcal: 415,
+          costVnd: 58000,
+          title: 'Bò Lúc Lắc Bơ Tỏi Khoai Tây 1 Chảo',
+          shortTitle: 'Bò Lúc Lắc Bơ Tỏi',
+          category: 'fusion',
+          timeMin: 16,
+          difficulty: 'Trung bình',
+          flavor: 'Thịt bò cắt khối mềm mọng áo sốt bơ tỏi bóng thơm, khoai tây áp chảo vàng cạnh và ớt chuông giòn ngọt',
+          hasSpiceControl: false,
+          image: './images/bo-luc-lac-bo-toi-kieu-au.webp',
+          requiredPantry: ['meat', 'butter'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Món bò lúc lắc kiểu nhà hàng làm trọn gói chỉ trong 1 chảo bếp từ 16 phút: áp chảo khoai tây hạt lựu vàng giòn trước, tiếp đến áp chảo bò khối lửa lớn giữ nước ngọt rồi xóc đều với bơ tỏi thơm nức.',
+          onePotLogic: '<strong>Áp chảo khoai tây cắt khối vàng giòn 8 phút rồi đẩy gọn hoặc gắp ra</strong> → <strong>Áp chảo thịt bò khối lửa lớn mức 8 trong 3 phút cho xém cạnh mềm trong</strong> → <strong>Xóc nhanh hành tây, ớt chuông, khoai tây và bơ lạt 3 phút</strong>.',
+          goldenTip: 'Thịt bò lúc lắc phải cắt khối vuông 2cm và áp chảo ở mức 8 trên chảo thật nóng trong đúng 2–3 phút để bên ngoài cháy cạnh thơm lừng mà bên trong vẫn hồng mọng.',
+          substitutions: [
+            'Không có <strong>khoai tây tươi</strong>: thay bằng khoai lang cắt khối hoặc dùng kèm bánh mì nướng giòn.',
+            'Không có <strong>ớt chuông đỏ</strong>: thay bằng cà chua bi bổ đôi hoặc đậu cô ve cắt khúc.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt bò khối & Rau củ ăn kèm',
+              icon: 'utensils',
+              items: [
+                { id: 'bllb_bef', name: 'Thịt thăn bò hoặc vai bò mềm cắt khối vuông 2cm (thấm khô)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô mặt thịt giúp bò xém cạnh đẹp không ra nước.' },
+                { id: 'bllb_pot', name: 'Khoai tây gọt vỏ cắt khối vuông 1,5cm (rửa sạch tinh bột, thấm khô)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Cắt nhỏ 1,5cm giúp khoai chín bở vàng cạnh chỉ trong 8 phút.' },
+                { id: 'bllb_veg', name: 'Ớt chuông đỏ cắt miếng vuông (50g) + 40g hành tây cắt múi cau', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu sắc rực rỡ và độ giòn ngọt cân bằng vị béo.' }
+              ]
+            },
+            {
+              group: 'Sốt ướp bò & Bơ tỏi xóc chảo',
+              icon: 'flame',
+              items: [
+                { id: 'bllb_sau', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt bò đậm vị bóng mượt kiểu bò lúc lắc.' },
+                { id: 'bllb_but', name: 'Bơ lạt (15g) + 3 tép tỏi băm + 1/2 muỗng cà phê nước cốt chanh tươi + 5g ngò rí', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Cho bơ lạt phút cuối giúp thơm lừng không bị cháy.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo khoai tây vàng cạnh', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Đậy nắp 3 phút đầu cho khoai chín bở bên trong rồi mở nắp cho vàng cạnh' },
+            { stage: '2. Áp chảo thịt bò khối lửa lớn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Để yên 1 phút đầu cho xém cạnh rồi mới xóc đều' },
+            { stage: '3. Xóc bơ tỏi, rau củ & khoai tây', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Đảo nhanh 2 phút giữ ớt chuông và hành tây giòn ngọt' }
+          ],
+          rescueCases: [
+            { id: 'bllb-watery', label: 'Thịt bò bị ra nước khi áp chảo', icon: 'droplets', cause: 'Chảo chưa đủ nóng hoặc ướp quá nhiều muối sớm.', fixes: ['Tăng mức 8 trải thưa miếng bò khắp chảo, không đậy nắp để nước bốc hơi nhanh.'], dont: 'Không đổ cả đĩa nước ướp thừa vào chảo cùng lúc.' },
+            { id: 'bllb-hardpot', label: 'Khoai tây bên ngoài vàng nhưng lõi còn cứng', icon: 'flame', cause: 'Cắt miếng khoai to hơn 2cm hoặc áp lửa quá cao.', fixes: ['Hạ mức 5, vẩy 2 muỗng canh nước lọc vào chảo đậy nắp 2 phút để hơi nóng làm khoai chín bở.'], dont: 'Không chiên khoai ở mức 8–9 khi lõi chưa chín.' },
+            { id: 'bllb-burnbut', label: 'Bơ tỏi bị sậm màu nhanh', icon: 'alert-triangle', cause: 'Cho bơ lạt vào khi chảo vẫn đang ở mức 8.', fixes: ['Hạ bếp về mức 4 trong 15 giây trước khi thả bơ lạt và tỏi băm vào xóc.'], dont: 'Không dùng bơ lạt để áp chảo thịt bò từ đầu.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo khoai tây', title: 'Áp chảo khoai tây cắt khối chín bở vàng giòn', durationLabel: '8 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Vàng giòn khoai tây' },
+              timers: [{ label: 'Áp chảo khoai 8p', seconds: 480 }],
+              instructions: [
+                `Ướp ${formatQty(140*n)}g thịt bò khối với dầu hào, nước tương, đường, tiêu đen xay và 1/2 muỗng canh dầu ăn trong lúc làm khoai.`,
+                `Làm nóng 1/2 muỗng canh dầu ăn còn lại ở mức 6, cho ${formatQty(100*n)}g khoai tây cắt khối vào áp chảo 8 phút (đậy nắp 3 phút đầu cho chín bở, sau đó mở nắp đảo đều đến khi vàng giòn các cạnh) rồi gắp tạm ra đĩa.`
+              ],
+              warning: 'Thấm khô khoai tây trước khi cho vào chảo để không bắn dầu.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo bò lửa lớn', title: 'Áp chảo nhanh thịt bò khối xém cạnh mềm mọng', durationLabel: '4 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Áp bò xém cạnh' },
+              timers: [{ label: 'Áp chảo bò 3p', seconds: 180 }],
+              instructions: [
+                `Tăng bếp lên mức 8 cho chảo thật nóng, trải đều thịt bò đã ướp vào chảo để yên 60 giây cho xém cạnh thơm rồi xóc đảo nhanh thêm 2 phút cho bò chín tái vừa tới.`
+              ],
+              warning: 'Không xào thịt bò quá 3 phút để giữ độ mềm ngọt tự nhiên.'
+            },
+            {
+              id: 3, shortName: 'Xóc bơ tỏi & rau', title: 'Xóc đều bơ tỏi, ớt chuông, hành tây & khoai tây', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Thơm lừng bơ tỏi' },
+              timers: [{ label: 'Xóc bơ tỏi 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 4, thả ${formatQty(15*n)}g bơ lạt và tỏi băm vào đảo 30 giây cho dậy mùi thơm, tiếp theo cho ớt chuông đỏ, hành tây và khoai tây áp chảo vào xóc nhanh 2 phút cho rau vừa giòn bóng sốt.`,
+                `Tắt bếp, vắt ${formatQty(0.5*n)} muỗng cà phê nước cốt chanh, rắc tiêu đen và ngò rí rồi thưởng thức nóng.`
+              ],
+              warning: 'Giữ hành tây và ớt chuông hơi giòn sần sật món sẽ ngon hơn hẳn.'
+            }
+          ]
+        },
+        {
+          id: 'muc-xao-hanh-tay-sa-te-10-phut',
+          kcal: 250,
+          costVnd: 46000,
+          title: 'Mực Xào Hành Tây Sa Tế 10 Phút',
+          shortTitle: 'Mực Xào Sa Tế 10p',
+          category: 'express',
+          timeMin: 10,
+          difficulty: 'Dễ',
+          flavor: 'Mực tươi giòn sần sật áo sốt sa tế sả ớt đỏ bóng, hành tây ngọt giòn cực kỳ đưa cơm',
+          hasSpiceControl: true,
+          image: './images/muc-xao-hanh-tay-sa-te-10-phut.webp',
+          requiredPantry: ['squid'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Món mặn siêu tốc 10 phút giàu đạm ít tinh bột (Low-Carb chỉ 10g carb): xào lửa lớn trên bếp từ giúp mực săn giòn không tanh, quyện hương sả tỏi sa tế cay thơm ăn cùng cơm nóng hết sạch nồi.',
+          onePotLogic: '<strong>Phi thơm tỏi, hành tím và sa tế lửa vừa 2 phút</strong> → <strong>Xào mực tươi lửa lớn mức 8 trong 3 phút cho săn giòn</strong> → <strong>Đảo nhanh hành tây và hành lá 2 phút giữ độ giòn ngọt</strong>.',
+          goldenTip: 'Khứa vảy rồng nhẹ trên thân mực hoặc cắt khoanh dày 1cm rồi thấm thật khô trước khi xào lửa lớn mức 8 giúp mực không bị ra nước và bám sốt sa tế rất đẹp.',
+          substitutions: [
+            'Không có <strong>mực ống tươi</strong>: thay bằng bạch tuộc cắt khúc hoặc tôm sú bóc vỏ.',
+            'Không có <strong>sa tế sả ớt</strong>: thay bằng 1 muỗng cà phê ớt băm phi thơm với 1 muỗng canh sả băm và 1 muỗng cà phê dầu điều.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mực tươi & Hành tây',
+              icon: 'utensils',
+              items: [
+                { id: 'mxst_sqd', name: 'Mực ống tươi làm sạch, cắt khoanh dày 1cm (thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Mực thấm khô xào lửa lớn sẽ rất giòn ngọt.' },
+                { id: 'mxst_oni', name: 'Hành tây cắt múi cau (60g) + 15g hành lá cắt khúc 4cm', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Cho hành tây sau cùng để giữ độ giòn thanh.' }
+              ]
+            },
+            {
+              group: 'Sốt sa tế sả ớt đậm đà',
+              icon: 'flame',
+              items: [
+                { id: 'mxst_sau', name: 'Sa tế sả ớt (1 muỗng canh) + 1 muỗng canh dầu hào + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1 muỗng cà phê dầu ăn', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bám đỏ đẹp và thơm nồng mùi sả.' },
+                { id: 'mxst_aro', name: 'Tỏi băm (2 tép) + 1 củ hành tím băm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi tanh hải sản triệt để.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi thơm tỏi hành & sa tế', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Phi vừa dậy mùi thơm để sa tế không bị cháy đen' },
+            { stage: '2. Xào mực lửa lớn săn giòn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Đảo nhanh tay đúng 3 phút để mực giòn sần sật' },
+            { stage: '3. Đảo hành tây & hành lá', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo 2 phút hành tây vừa trong cạnh là tắt bếp ngay' }
+          ],
+          rescueCases: [
+            { id: 'mxst-watery', label: 'Chảo mực bị ra nhiều nước lõng bõng', icon: 'droplets', cause: 'Mực chưa thấm khô hoặc xào ở lửa nhỏ mức 4–5.', fixes: ['Tăng ngay lên mức 8 mở nắp đảo nhanh 90 giây cho nước cạn bớt rồi trút hành tây vào.'], dont: 'Không đậy nắp khi xào mực.' },
+            { id: 'mxst-spicy', label: 'Sa tế quá cay so với khẩu vị', icon: 'flame', cause: 'Dùng sa tế ớt hiểm độ cay cao.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh dầu hào đảo đều để làm dịu vị cay.'], dont: 'Không đổ nước lọc làm trôi lớp sốt bóng.' },
+            { id: 'mxst-soggy', label: 'Hành tây bị mềm nhũn kém giòn', icon: 'alert-triangle', cause: 'Cho hành tây vào xào quá sớm trước khi mực săn.', fixes: ['Luôn chỉ cho hành tây vào ở 2 phút cuối khi mực đã gần chín.'], dont: 'Không để món trên chảo nóng quá lâu sau khi tắt bếp.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Giảm còn ${formatQty(1*n)} muỗng cà phê sa tế (ưu tiên phần dầu màu và sả, bỏ bớt hạt ớt) cho vị thơm cay rất nhẹ.`
+              : spice === 'hot'
+              ? `Dùng ${formatQty(1.5*n)} muỗng canh sa tế sả ớt cùng ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay nồng đã miệng.`
+              : `Dùng ${formatQty(1*n)} muỗng canh sa tế sả ớt và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay thơm cân bằng.`;
+            return [
+              {
+                id: 1, shortName: 'Phi thơm sa tế', title: 'Phi thơm hành tỏi và đánh dậy mùi sa tế sả ớt', durationLabel: '2 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm gia vị' },
+                timers: [{ label: 'Phi tỏi sa tế 2p', seconds: 120 }],
+                instructions: [
+                  `Khuấy sẵn chén gia vị gồm dầu hào, nước mắm và đường. Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm tỏi băm và hành tím băm 1 phút.`,
+                  `${spiceNote} Đảo đều 30 giây cho dậy mùi sả ớt thơm nức.`
+                ],
+                warning: 'Giữ mức 5 khi phi sa tế để màu đỏ đẹp không bị sậm đen.'
+              },
+              {
+                id: 2, shortName: 'Xào mực lửa lớn', title: 'Xào nhanh mực tươi lửa lớn giữ trọn độ giòn', durationLabel: '4 phút',
+                heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Xào mực lửa lớn' },
+                timers: [{ label: 'Xào mực 3p', seconds: 180 }],
+                instructions: [
+                  `Tăng bếp lên mức 8, cho ${formatQty(160*n)}g mực đã thấm khô và chén gia vị vào đảo liên tục 3 phút đến khi khoanh mực săn trắng và áo đều màu đỏ bóng.`
+                ],
+                warning: 'Mở nắp hoàn toàn và xào nhanh tay để mực không bị ra nước.'
+              },
+              {
+                id: 3, shortName: 'Đảo hành tây', title: 'Xào nhanh hành tây, hành lá & tiêu đen hoàn thiện', durationLabel: '3 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Giòn ngọt hành tây' },
+                timers: [{ label: 'Đảo hành tây 2p', seconds: 120 }],
+                instructions: [
+                  `Hạ về mức 6, cho ${formatQty(60*n)}g hành tây cắt múi cau vào đảo đều 2 phút cho hành vừa chín tái giòn ngọt.`,
+                  `Tắt bếp, thả hành lá cắt khúc và tiêu đen xay vào đảo thêm vài vòng rồi trút ngay ra đĩa dùng nóng.`
+                ],
+                warning: 'Trút ra đĩa ngay khi tắt bếp để mực không chín quá do nhiệt dư.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'trung-hap-thit-bam-nam-1-noi',
+          kcal: 285,
+          costVnd: 28000,
+          title: 'Trứng Hấp Thịt Bằm Nấm Hương 12 Phút',
+          shortTitle: 'Trứng Hấp Thịt Nấm',
+          category: 'express',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Trứng hấp mịn mượt như đậu hũ non, phủ thịt bằm xào nấm hương đậm vị nước tương dầu mè',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/trung-hap-thit-bam-nam-1-noi.webp',
+          requiredPantry: ['egg', 'pork', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nhà cực tiết kiệm (chỉ 28.000đ) và siêu mềm dịu cho bé nhỏ hoặc ngày mệt mỏi: hấp tô trứng mịn không rỗ trong 8 phút rồi xào nhanh nhân thịt bằm nấm hương rưới lên mặt ngay trong cùng 1 nồi.',
+          onePotLogic: '<strong>Hấp cách thủy tô trứng đánh với nước ấm lửa nhỏ 8 phút cho mịn mượt</strong> → <strong>Đổ bỏ nước hấp, dùng luôn nồi đó xào nhanh thịt bằm nấm hương 3 phút</strong> → <strong>Rưới nhân thịt nấm nóng lên mặt trứng hấp</strong>.',
+          goldenTip: 'Tỷ lệ vàng 1 phần trứng : 1,2 phần nước ấm, hớt sạch bọt và hấp lửa nhỏ mức 3–4 (không để nước sôi bùng) giúp mặt trứng phẳng mịn như pudding, tuyệt đối không bị rỗ.',
+          substitutions: [
+            'Không có <strong>nấm hương tươi</strong>: thay bằng nấm đùi gà cắt hạt lựu hoặc mộc nhĩ ngâm nở băm nhỏ.',
+            'Không có <strong>thịt heo bằm</strong>: thay bằng tôm tươi băm nhuyễn hoặc ức gà bằm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Trứng hấp mịn',
+              icon: 'utensils',
+              items: [
+                { id: 'thtn_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan nhẹ tay theo một chiều để ít bọt khí.' },
+                { id: 'thtn_wat', name: 'Nước lọc ấm (120ml pha trứng kèm 250ml đổ đáy nồi hấp)', baseQty: 370, unit: 'ml', badge: 'Bắt buộc', note: 'Pha nước ấm giúp trứng hấp chín mịn mượt.' }
+              ]
+            },
+            {
+              group: 'Nhân thịt bằm nấm hương',
+              icon: 'flame',
+              items: [
+                { id: 'thtn_prk', name: 'Thịt heo nạc vai bằm nhuyễn', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Xào thơm làm lớp topping đậm đà trên mặt trứng.' },
+                { id: 'thtn_msh', name: 'Nấm hương tươi cắt lát mỏng hoặc hạt lựu', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm dịu và vị ngọt umami tự nhiên.' },
+                { id: 'thtn_sea', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Muối nêm nhẹ vào trứng, nước tương và dầu hào xào nhân.' },
+                { id: 'thtn_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tăng hương thơm hấp dẫn khi rưới nóng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi nước & hấp trứng lửa nhỏ', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Giữ lửa nhỏ mức 3 và đậy nắp có lót khăn hoặc hé nhẹ để mặt trứng mịn' },
+            { stage: '2. Xào nhân thịt bằm nấm hương', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào nhanh 3 phút thịt nấm săn thơm bóng sốt' },
+            { stage: '3. Rưới nhân nóng & hoàn thiện', intensity: 0, color: '#475569', level: 'Tắt', watt: '0W', temp: '0°C', tip: 'Rưới dầu mè và hành lá ngay trước khi dọn ăn' }
+          ],
+          rescueCases: [
+            { id: 'thtn-holes', label: 'Mặt trứng bị rỗ tổ ong', icon: 'alert-triangle', cause: 'Hấp lửa quá to làm nước sôi bùng hoặc không hớt bọt.', fixes: ['Lần sau chỉ giữ mức 3 và dùng muỗng hớt sạch bọt khí trên mặt tô trứng trước khi đặt vào nồi.'], dont: 'Không hấp trứng ở mức 7–8.' },
+            { id: 'thtn-watery', label: 'Lõi giữa tô trứng còn hơi lỏng', icon: 'flame', cause: 'Tô sứ quá dày hoặc tô sâu lòng.', fixes: ['Đậy nắp hấp thêm 2 phút ở mức 3 đến khi nghiêng nhẹ tô thấy mặt trứng rung núng nính không chảy nước.'], dont: 'Không dùng tô quá sâu vì nhiệt khó vào tâm.' },
+            { id: 'thtn-salty', label: 'Nhân thịt bằm hơi đậm vị', icon: 'droplets', cause: 'Dầu hào và nước tương cô đặc nhanh.', fixes: ['Thêm 2 muỗng canh nước lọc vào chảo nhân đảo đều 30 giây trước khi rưới lên trứng.'], dont: 'Không nêm quá nhiều muối vào phần trứng nền.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Hấp trứng mịn', title: 'Đánh trứng với nước ấm và hấp lửa nhỏ 8 phút', durationLabel: '8 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Hấp mịn không rỗ' },
+              timers: [{ label: 'Hấp trứng 8p', seconds: 480 }],
+              instructions: [
+                `Đánh tan ${formatQty(2*n)} quả trứng gà với ${formatQty(120*n)}ml nước lọc ấm và 1/4 muỗng cà phê muối, hớt sạch bọt khí rồi rót vào tô nông lòng.`,
+                `Đổ 250ml nước lọc vào nồi đun sôi, đặt tô trứng vào (có thể lót đĩa nhỏ hoặc vòng kê), hạ ngay xuống mức 3, đậy nắp hé nhẹ hấp 8 phút đến khi trứng đông mịn núng nính thì nhấc tô trứng ra.`
+              ],
+              warning: 'Giữ mức 3 sôi lăn tăn nhẹ là bí quyết giúp mặt trứng phẳng mịn như lụa.'
+            },
+            {
+              id: 2, shortName: 'Xào thịt nấm', title: 'Xào nhanh thịt heo bằm & nấm hương ngay trong nồi', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào nhân đậm vị' },
+              timers: [{ label: 'Xào nhân 3p', seconds: 180 }],
+              instructions: [
+                `Đổ bỏ nước hấp, lau nhanh lòng nồi cho khô rồi làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím băm 30 giây.`,
+                `Cho ${formatQty(70*n)}g thịt heo bằm và ${formatQty(40*n)}g nấm hương vào đảo đều 2 phút cùng nước tương, dầu hào và 2 muỗng canh nước lọc cho nhân săn thơm bóng sốt.`
+              ],
+              warning: 'Không cần rửa nồi giữa 2 bước, chỉ cần tráng khô nhanh.'
+            },
+            {
+              id: 3, shortName: 'Rưới nhân nóng', title: 'Rưới nhân thịt nấm, dầu mè & hành lá lên trứng hấp', durationLabel: '1 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: '0°C', ledCount: 0, isOffHighlight: true, color: '#475569', tag: 'Hoàn thiện' },
+              timers: [],
+              instructions: [
+                `Tắt bếp, múc toàn bộ nhân thịt bằm nấm hương nóng rưới đều lên mặt tô trứng hấp.`,
+                `Rưới ${formatQty(0.5*n)} muỗng cà phê dầu mè, rắc hành lá cắt nhỏ và tiêu đen xay rồi dùng nóng cùng cơm trắng.`
+              ],
+              warning: 'Dùng muỗng múc xuyên từ lớp nhân xuống lớp trứng mịn để trọn vị ngon.'
+            }
+          ]
+        },
+        {
+          id: 'com-tron-bo-xao-kim-chi-10-phut',
+          kcal: 465,
+          costVnd: 45000,
+          title: 'Cơm Trộn Bò Xào Kim Chi Rong Biển 10 Phút',
+          shortTitle: 'Cơm Trộn Bò Kim Chi',
+          category: 'express',
+          timeMin: 10,
+          difficulty: 'Dễ',
+          flavor: 'Thịt bò xào mềm thơm quyện kim chi chua cay giòn sật, trứng ốp lòng đào và rong biển bùi thơm',
+          hasSpiceControl: true,
+          image: './images/com-tron-bo-xao-kim-chi-10-phut.webp',
+          requiredPantry: ['rice', 'meat', 'kimchi', 'seaweed'],
+          optionalPantry: ['egg'],
+          heroDesc: 'Tô cơm trộn kiểu Hàn siêu tốc chỉ 10 phút tận dụng cơm nguội hoặc cơm nóng sẵn có: xào nhanh thịt bò cùng kim chi thơm lừng rồi ốp thêm quả trứng lòng đào ngay trong 1 chảo.',
+          onePotLogic: '<strong>Ốp la trứng lòng đào nhanh 2 phút rồi đặt lên bát cơm nóng</strong> → <strong>Xào kim chi cắt nhỏ 2 phút dậy mùi thơm</strong> → <strong>Xào thịt bò lửa lớn chung chảo 3 phút rồi xếp lên cơm kèm rong biển</strong>.',
+          goldenTip: 'Vắt nhẹ bớt nước chua trong kim chi trước khi xào giúp kim chi săn giòn đậm vị, không làm nhão chảo thịt bò và không át mất vị ngọt của thịt.',
+          substitutions: [
+            'Không có <strong>thịt bò thái lát</strong>: thay bằng thịt ba chỉ heo thái mỏng hoặc cá ngừ đóng hộp.',
+            'Không có <strong>rong biển vụn ăn liền</strong>: thay bằng lá rong biển cuộn cơm cắt sợi nhỏ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm nóng, Thịt bò & Topping',
+              icon: 'utensils',
+              items: [
+                { id: 'ctbk_ric', name: 'Cơm trắng nấu sẵn (cơm nóng hoặc cơm nguội quay ấm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Dùng cơm nóng giúp trộn trứng lòng đào cực quyện.' },
+                { id: 'ctbk_bef', name: 'Thịt bò thái lát mỏng', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn 2 phút giữ độ mềm ngọt.' },
+                { id: 'ctbk_kim', name: 'Kim chi cải thảo cắt nhỏ (vắt nhẹ bớt nước)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Vị chua cay giòn giúp bữa ăn cực bắt miệng.' },
+                { id: 'ctbk_egg', name: 'Trứng gà tươi (1 quả) + 5g rong biển vụn ăn liền', baseQty: 60, unit: 'g', badge: 'Tùy chọn', note: 'Lòng đào tan chảy hòa cùng sốt kim chi siêu béo.' }
+              ]
+            },
+            {
+              group: 'Gia vị xào kiểu Hàn',
+              icon: 'flame',
+              items: [
+                { id: 'ctbk_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh tương ớt Hàn Gochujang + 1/2 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua của kim chi rất hài hòa.' },
+                { id: 'ctbk_aro', name: 'Tỏi băm (2 tép) + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang + 1/4 muỗng cà phê tiêu đen xay', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tăng hương thơm chuẩn tô Bibimbap nhanh.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Ốp la trứng lòng đào', intensity: 44, color: '#D97706', level: '4', watt: '800W', temp: '130°C', tip: 'Ốp lửa vừa 2 phút cho lòng trắng chín, lòng đỏ dẻo' },
+            { stage: '2. Xào thơm kim chi & thịt bò lửa lớn', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '190°C', tip: 'Xào bò đúng 2 phút vừa chín tới để không dai' },
+            { stage: '3. Xếp tô & trộn dầu mè rong biển', intensity: 0, color: '#475569', level: 'Tắt', watt: '0W', temp: '0°C', tip: 'Rưới dầu mè và rắc mè rang ngay khi trộn cơm' }
+          ],
+          rescueCases: [
+            { id: 'ctbk-sour', label: 'Kim chi quá chua gắt', icon: 'alert-triangle', cause: 'Kim chi muối lâu ngày lên men sâu.', fixes: ['Thêm 1/2 muỗng cà phê đường khi xào kim chi để dịu độ chua và dậy vị ngọt hậu.'], dont: 'Không đổ thêm nước cốt kim chi vào chảo.' },
+            { id: 'ctbk-dry', label: 'Trộn cơm bị hơi khô', icon: 'droplets', cause: 'Cơm nguội khô hoặc trứng bị chín kỹ mất lòng đào.', fixes: ['Rưới thêm 1 muỗng canh nước sốt kim chi trong chảo và 1/2 muỗng cà phê dầu mè rồi trộn đều.'], dont: 'Không thêm nước lọc làm nhạt cơm.' },
+            { id: 'ctbk-tough', label: 'Thịt bò bị dai cứng', icon: 'flame', cause: 'Xào chung với kim chi quá lâu trên 4 phút.', fixes: ['Luôn xào kim chi thơm trước 2 phút rồi mới cho thịt bò vào đảo nhanh 2 phút cuối.'], dont: 'Không cho thịt bò vào từ đầu cùng kim chi.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Bỏ tương ớt Gochujang, vắt kỹ nước kim chi và thêm 1/2 muỗng cà phê đường để vị chua ngọt dịu nhẹ.`
+              : spice === 'hot'
+              ? `Tăng lên ${formatQty(1*n)} muỗng canh tương ớt Gochujang kèm 1 muỗng canh nước cốt kim chi cay nồng bùng vị.`
+              : `Dùng ${formatQty(0.5*n)} muỗng canh tương ớt Gochujang cho vị cay thơm vừa miệng.`;
+            return [
+              {
+                id: 1, shortName: 'Ốp trứng lòng đào', title: 'Ốp la nhanh trứng lòng đào trên chảo chống dính', durationLabel: '3 phút',
+                heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Trứng lòng đào' },
+                timers: [{ label: 'Ốp trứng 2p', seconds: 120 }],
+                instructions: [
+                  `Xới ${formatQty(180*n)}g cơm trắng nóng ra tô. Làm nóng nửa phần dầu ăn ở mức 4, đập ${formatQty(1*n)} quả trứng gà vào ốp 2 phút cho lòng trắng chín se, lòng đỏ còn dẻo mịn rồi nhẹ nhàng trượt lên mặt tô cơm.`
+                ],
+                warning: 'Ốp trứng trước khi xào kim chi giúp lòng trứng trắng đẹp, không dính màu đỏ.'
+              },
+              {
+                id: 2, shortName: 'Xào kim chi & bò', title: 'Xào thơm kim chi rồi đảo nhanh thịt bò lửa lớn', durationLabel: '5 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Xào bò mềm ngọt' },
+                timers: [{ label: 'Xào kim chi & bò 4p', seconds: 240 }],
+                instructions: [
+                  `Dùng luôn chảo đó thêm phần dầu ăn còn lại, tăng lên mức 7 phi thơm tỏi băm 20 giây rồi cho ${formatQty(75*n)}g kim chi cắt nhỏ và đường vào xào săn thơm 2 phút. ${spiceNote}`,
+                  `Cho ${formatQty(95*n)}g thịt bò lát mỏng, nước tương và tiêu đen xay vào đảo nhanh tay đúng 2 phút cho thịt bò vừa chín mềm thấm vị.`
+                ],
+                warning: 'Đảo lửa lớn nhanh tay để thịt bò mềm ngọt không ra nước.'
+              },
+              {
+                id: 3, shortName: 'Xếp tô & trộn', title: 'Xếp bò kim chi lên cơm, rưới dầu mè & rắc rong biển', durationLabel: '2 phút',
+                heat: { level: 'Tắt bếp', watt: '0W', temp: '0°C', ledCount: 0, isOffHighlight: true, color: '#475569', tag: 'Trộn thưởng thức' },
+                timers: [],
+                instructions: [
+                  `Tắt bếp, gắp thịt bò và kim chi xào xếp gọn lên tô cơm cạnh trứng lòng đào.`,
+                  `Rưới ${formatQty(1*n)} muỗng cà phê dầu mè, rắc rong biển vụn, hành lá cắt nhỏ và mè rang rồi trộn đều thưởng thức ngay.`
+                ],
+                warning: 'Dằm vỡ lòng đào khi trộn để từng hạt cơm áo lớp sốt béo thơm.'
+              }
+            ];
+          }
+        },
+        // ====================================================================
+        // V13.0.0 — SPRINT 1 ĐỢT 5 (CHỈ MỤC 180..189, NỐI ĐUÔI APPEND-ONLY)
+        // ====================================================================
+        {
+          id: 'banh-mi-chao-bo-trung-pate',
+          kcal: 470,
+          costVnd: 44000,
+          title: 'Bánh Mì Chảo Bò Áp Chảo Trứng Ốp La',
+          shortTitle: 'Bánh Mì Chảo Bò',
+          category: 'breakfast',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Thịt bò áp chảo mềm ngọt, trứng ốp lòng đào, pate béo thơm quyện sốt cà chua chấm bánh mì giòn',
+          hasSpiceControl: false,
+          image: './images/banh-mi-chao-bo-trung-pate.webp',
+          requiredPantry: ['meat', 'egg', 'tomato'],
+          optionalPantry: ['butter'],
+          heroDesc: 'Bữa sáng kiểu quán Hà Nội–Sài Gòn làm trọn gói trong 1 chảo bếp từ chỉ 12 phút: đun sốt cà chua hành tây sánh đỏ, áp chảo thịt bò mềm cùng pate và trứng ốp la lòng đào chấm bánh mì nóng giòn.',
+          onePotLogic: '<strong>Nấu sốt cà chua hành tây sánh đậm 4 phút</strong> → <strong>Gạt sốt sang một bên, áp chảo thịt bò và pate 3 phút</strong> → <strong>Đập trứng gà vào góc chảo ốp lòng đào 3 phút rồi rắc ngò tiêu</strong>.',
+          goldenTip: 'Đập trứng vào góc chảo ở mức 3 và đậy nắp đúng 2 phút giúp lòng trắng chín trắng tinh mà lòng đỏ vẫn dẻo mịn để chấm bánh mì.',
+          substitutions: [
+            'Không có <strong>pate gan</strong>: thay bằng 1 cây xúc xích cắt khoanh hoặc 2 lát chả lụa.',
+            'Không có <strong>bánh mì ổ</strong>: thay bằng 2 lát bánh mì gối áp chảo giòn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bò, Trứng, Pate & Bánh mì',
+              icon: 'utensils',
+              items: [
+                { id: 'bmcb_bef', name: 'Thịt bò thái lát mỏng (ướp nhẹ dầu hào và tiêu)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Thái ngang thớ để áp chảo nhanh mềm ngọt.' },
+                { id: 'bmcb_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Ốp lòng đào chấm sốt cà chua cực béo.' },
+                { id: 'bmcb_pat', name: 'Pate gan hộp (30g) + 1 ổ bánh mì giòn ăn kèm (80g)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Áp nóng pate trực tiếp trong chảo dậy mùi thơm.' }
+              ]
+            },
+            {
+              group: 'Sốt cà chua chấm bánh mì',
+              icon: 'flame',
+              items: [
+                { id: 'bmcb_tom', name: 'Cà chua chín bằm nhỏ (80g) + 30g hành tây thái múi cau + 2 tép tỏi băm + 10g ngò rí và hành lá', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Sốt cà chua tươi sánh quyện rất vừa miệng.' },
+                { id: 'bmcb_sau', name: 'Tương cà (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 10g bơ lạt', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bơ lạt tạo hương thơm đặc trưng của bánh mì chảo.' },
+                { id: 'bmcb_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt có độ sánh vừa để chấm hết ổ bánh mì.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào sốt cà chua hành tây', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo cho cà chua chín nhuyễn ra màu đỏ đẹp' },
+            { stage: '2. Áp chảo bò & pate nóng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp bò nhanh 2 phút giữ độ mềm không dai' },
+            { stage: '3. Ốp trứng lòng đào hoàn thiện', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Đậy nắp 2 phút để lòng trắng chín đều' }
+          ],
+          rescueCases: [
+            { id: 'bmcb-dry', label: 'Sốt cà chua cạn đặc quá nhanh', icon: 'droplets', cause: 'Để mức 7 quá lâu khi áp bò.', fixes: ['Châm thêm 30ml nước nóng vào phần sốt đảo nhẹ ở mức 3 để sốt sánh mượt lại.'], dont: 'Không đổ nước lạnh trực tiếp lên trứng đang ốp.' },
+            { id: 'bmcb-stick', label: 'Lòng trắng trứng dính đáy chảo', icon: 'alert-triangle', cause: 'Góc chảo hết bơ/dầu khi đập trứng.', fixes: ['Thả 3g bơ lạt vào góc chảo trống trước khi đập trứng ở mức 3.'], dont: 'Không cố cạy trứng khi lòng trắng chưa định hình.' },
+            { id: 'bmcb-sour', label: 'Sốt cà chua hơi chua', icon: 'flame', cause: 'Cà chua chưa chín đỏ hẳn.', fixes: ['Thêm 1/2 muỗng cà phê đường và đảo đều 30 giây cho dịu vị.'], dont: 'Không thêm nhiều nước tương làm mặn sốt.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nấu sốt cà chua', title: 'Xào thơm tỏi bơ và nấu sốt cà chua sánh đậm', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Sốt cà chua sánh' },
+              timers: [{ label: 'Nấu sốt cà 4p', seconds: 240 }],
+              instructions: [
+                `Làm tan nửa phần bơ lạt ở mức 5, phi thơm tỏi băm rồi cho cà chua bằm, hành tây, tương cà, nước tương, đường và ${formatQty(80*n)}ml nước lọc vào đun sôi 4 phút cho sốt sánh đỏ.`
+              ],
+              warning: 'Dầm nhẹ cà chua bằng muôi cho sốt mịn đều đẹp mắt.'
+            },
+            {
+              id: 2, shortName: 'Áp bò & pate', title: 'Gạt sốt sang bên, áp chảo thịt bò và làm nóng pate', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp bò mềm ngọt' },
+              timers: [{ label: 'Áp bò & pate 3p', seconds: 180 }],
+              instructions: [
+                `Gạt sốt cà chua sang một nửa chảo, tăng mức 6 thả phần bơ lạt còn lại, cho ${formatQty(80*n)}g thịt bò (đã trộn dầu hào) và ${formatQty(30*n)}g pate vào áp nóng 3 phút đến khi bò chín tái thơm lừng.`
+              ],
+              warning: 'Không áp bò quá 3 phút để thịt giữ độ mềm mọng.'
+            },
+            {
+              id: 3, shortName: 'Ốp trứng hoàn thiện', title: 'Ốp trứng lòng đào ngay trong chảo & thưởng thức nóng', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Ốp trứng lòng đào' },
+              timers: [{ label: 'Ốp trứng 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, tạo khoảng trống góc chảo rồi đập ${formatQty(1*n)} quả trứng gà vào, đậy nắp 3 phút đến khi lòng trắng chín đều, lòng đỏ còn dẻo.`,
+                `Tắt bếp, rắc tiêu đen xay, hành lá và ngò rí lên mặt chảo rồi dọn ăn nóng kèm bánh mì giòn.`
+              ],
+              warning: 'Đặt chảo lên đế lót gỗ ăn trực tiếp để giữ nóng lâu nhất.'
+            }
+          ]
+        },
+        {
+          id: 'chao-yen-mach-tom-bi-do-10-phut',
+          kcal: 330,
+          costVnd: 35000,
+          title: 'Cháo Yến Mạch Tôm Bí Đỏ 10 Phút',
+          shortTitle: 'Cháo Yến Mạch Tôm',
+          category: 'breakfast',
+          timeMin: 10,
+          difficulty: 'Dễ',
+          flavor: 'Cháo yến mạch sánh vàng ngọt bùi vị bí đỏ, tôm tươi áp chảo giòn ngọt rất ấm bụng buổi sáng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/chao-yen-mach-tom-bi-do-10-phut.webp',
+          requiredPantry: ['oats', 'shrimp', 'pumpkin'],
+          optionalPantry: [],
+          heroDesc: 'Bữa sáng mềm dịu, giàu chất xơ và đạm sạch chỉ mất đúng 10 phút: bào mỏng bí đỏ nấu nhừ cùng yến mạch cán dẹt thành tô cháo vàng óng, phủ tôm tươi xào hành thơm ngọt.',
+          onePotLogic: '<strong>Xào nhanh tôm tươi với hành tím 2 phút rồi gắp ra bát</strong> → <strong>Đun sôi nước lọc nấu bí đỏ thái lát mỏng 4 phút rồi dầm nhuyễn</strong> → <strong>Cho yến mạch cán dẹt khuấy sánh 3 phút và xếp tôm lên mặt</strong>.',
+          goldenTip: 'Thái bí đỏ lát thật mỏng 2mm giúp bí chín nhừ chỉ sau 4 phút đun sôi, dầm nhẹ bằng muôi là hòa tan vàng ươm vào cháo yến mạch.',
+          substitutions: [
+            'Không có <strong>tôm tươi</strong>: thay bằng thịt ức gà bằm hoặc trứng gà đánh tan khuấy vào phút cuối.',
+            'Không có <strong>bí đỏ</strong>: thay bằng cà rốt bào sợi nhỏ hoặc khoai lang thái lát mỏng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Yến mạch, Tôm & Bí đỏ',
+              icon: 'utensils',
+              items: [
+                { id: 'cymt_oat', name: 'Yến mạch cán dẹt (rolled oats)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Nấu nhanh 3 phút đạt độ sánh dẻo mịn rất ngon.' },
+                { id: 'cymt_shr', name: 'Tôm tươi bóc vỏ, rút chỉ lưng (để nguyên con hoặc cắt đôi)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Xào riêng bước đầu để giữ độ giòn ngọt và màu hồng đẹp.' },
+                { id: 'cymt_pum', name: 'Bí đỏ gọt vỏ thái lát thật mỏng 2mm', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp chín nhừ siêu nhanh trong 4 phút.' }
+              ]
+            },
+            {
+              group: 'Nước nấu & Gia vị dịu',
+              icon: 'flame',
+              items: [
+                { id: 'cymt_wat', name: 'Nước lọc', baseQty: 380, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa sánh mịn cho 45g yến mạch và bí đỏ.' },
+                { id: 'cymt_sea', name: 'Nước mắm (1 muỗng cà phê) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, dậy vị ngọt tự nhiên của tôm và bí.' },
+                { id: 'cymt_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm ấm áp cho bữa sáng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm tôm tươi', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào nhanh 90 giây tôm vừa hồng thì gắp ra ngay' },
+            { stage: '2. Nấu nhừ bí đỏ thái mỏng', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đậy nắp 4 phút cho bí mềm rục dễ dầm nhuyễn' },
+            { stage: '3. Khuấy cháo yến mạch sánh mịn', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Khuấy đều tay 3 phút tránh yến mạch lắng đáy nồi' }
+          ],
+          rescueCases: [
+            { id: 'cymt-thick', label: 'Cháo yến mạch đặc quá sau khi tắt bếp', icon: 'droplets', cause: 'Yến mạch tiếp tục hút nước khi nguội dần.', fixes: ['Châm thêm 50ml nước nóng khuấy đều tay là cháo lỏng sánh lại ngay.'], dont: 'Không để cháo cạn quá khô trước khi tắt bếp.' },
+            { id: 'cymt-bland', label: 'Cháo hơi nhạt mùi tôm', icon: 'flame', cause: 'Thiếu nước mắm hoặc chưa tận dụng nước cốt tôm xào.', fixes: ['Nêm thêm 1/2 muỗng cà phê nước mắm ngon và rưới dầu mè khi múc ra tô.'], dont: 'Không cho đường vào cháo mặn bí đỏ vì bí đã ngọt sẵn.' },
+            { id: 'cymt-lump', label: 'Bí đỏ chưa tan nhuyễn hẳn', icon: 'alert-triangle', cause: 'Thái lát bí hơi dày.', fixes: ['Dùng lưng muôi ấn nhẹ bí vào thành nồi thêm 30 giây trước khi cho yến mạch.'], dont: 'Không đổ yến mạch vào khi bí đỏ còn cứng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào tôm thơm', title: 'Xào nhanh tôm tươi với hành tím giữ độ giòn ngọt', durationLabel: '2 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào tôm giòn ngọt' },
+              timers: [{ label: 'Xào tôm 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(0.5*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím băm rồi cho ${formatQty(90*n)}g tôm vào đảo nhanh 90 giây với nửa phần nước mắm cho tôm vừa săn hồng thì gắp ra bát.`
+              ],
+              warning: 'Giữ nguyên đáy nồi thơm vị tôm để nấu bí đỏ.'
+            },
+            {
+              id: 2, shortName: 'Nấu nhừ bí đỏ', title: 'Đun sôi và dầm nhuyễn bí đỏ thái lát mỏng', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mềm bí đỏ' },
+              timers: [{ label: 'Nấu bí đỏ 4p', seconds: 240 }],
+              instructions: [
+                `Đổ ${formatQty(380*n)}ml nước lọc và ${formatQty(80*n)}g bí đỏ thái lát mỏng vào nồi, đậy nắp nấu ở mức 5 khoảng 4 phút đến khi bí chín nhừ rồi dùng muôi dầm nhẹ cho bí tan vàng vào nước.`
+              ],
+              warning: 'Đậy nắp giúp bí đỏ nhanh mềm và tiết kiệm thời gian buổi sáng.'
+            },
+            {
+              id: 3, shortName: 'Khuấy cháo yến mạch', title: 'Nấu sánh yến mạch, nêm gia vị & xếp tôm lên mặt', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Cháo sánh mượt' },
+              timers: [{ label: 'Nấu yến mạch 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, đổ ${formatQty(45*n)}g yến mạch cán dẹt vào khuấy đều 3 phút đến khi cháo sánh mượt, nêm hạt nêm và phần nước mắm còn lại.`,
+                `Tắt bếp, múc cháo ra tô, xếp tôm lên trên, rưới ${formatQty(0.5*n)} muỗng cà phê dầu mè, rắc hành lá và tiêu đen xay rồi dùng nóng.`
+              ],
+              warning: 'Khuấy đều đáy nồi để cháo yến mạch không bị bén.'
+            }
+          ]
+        },
+        {
+          id: 'trung-chien-rau-cu-pho-mai-1-chao',
+          kcal: 340,
+          costVnd: 30000,
+          title: 'Trứng Chiên Rau Củ Phô Mai Kiểu Ý (Frittata)',
+          shortTitle: 'Trứng Frittata 1 Chảo',
+          category: 'breakfast',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Trứng chiên phồng xốp thơm bơ, ngọt tươi vị cà chua bi, nấm mỡ, rau bina và phô mai béo ngậy',
+          hasSpiceControl: false,
+          image: './images/trung-chien-rau-cu-pho-mai-1-chao.webp',
+          requiredPantry: ['egg', 'tomato', 'mushroom', 'cheese'],
+          optionalPantry: ['veggies', 'milk'],
+          heroDesc: 'Bữa sáng Low-Carb (chỉ 12g tinh bột) giàu đạm kiểu Ý không cần lò nướng: xào thơm nấm và rau bina trên chảo chống dính, đổ hỗn hợp trứng sữa phô mai rồi đậy nắp ủ lửa nhỏ 6 phút cho chín phồng vàng ươm.',
+          onePotLogic: '<strong>Xào săn nấm và cải bó xôi với dầu ô liu 3 phút</strong> → <strong>Đổ hỗn hợp trứng đánh sữa tươi, xếp cà chua bi và rắc phô mai</strong> → <strong>Đậy nắp ủ lửa nhỏ mức 2 đúng 6 phút cho mặt trứng chín phồng không cần lật</strong>.',
+          goldenTip: 'Khuấy thêm 2 muỗng canh sữa tươi không đường vào trứng và ủ kín nắp ở mức 2 giúp bánh trứng Frittata nở xốp mềm ẩm và chín đều tận mặt trên mà không cần lật chảo.',
+          substitutions: [
+            'Không có <strong>cải bó xôi (rau bina)</strong>: thay bằng bông cải xanh cắt nhỏ hoặc hành tây và ớt chuông.',
+            'Không có <strong>nấm mỡ</strong>: thay bằng nấm đùi gà cắt lát hoặc 1 cây xúc xích cắt mỏng.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Trứng gà, Sữa & Phô mai',
+              icon: 'utensils',
+              items: [
+                { id: 'tcrc_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan đều với sữa tươi cho kết cấu bông mềm.' },
+                { id: 'tcrc_mlk', name: 'Sữa tươi không đường', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp trứng không bị khô cứng khi ủ trên chảo.' },
+                { id: 'tcrc_chs', name: 'Phô mai Mozzarella hoặc Cheddar bào sợi', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo lớp mặt béo thơm vàng ruộm hấp dẫn.' }
+              ]
+            },
+            {
+              group: 'Rau củ tươi & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'tcrc_veg', name: 'Nấm mỡ cắt lát (50g) + 40g cà chua bi bổ đôi + 40g cải bó xôi cắt khúc', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Xào ráo nước nấm trước để trứng chiên không bị ướt.' },
+                { id: 'tcrc_sea', name: 'Dầu ô liu hoặc dầu ăn (1 muỗng canh) + 1 tép tỏi băm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 5g lá húng quế hoặc hành lá', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Gia vị tối giản tôn lên vị ngọt tự nhiên của trứng và rau.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm nấm & cải bó xôi', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào nấm ráo hẳn nước trước khi đổ trứng' },
+            { stage: '2. Đổ trứng, xếp cà chua & phô mai', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Đảo nhẹ 15 giây đầu rồi dàn phẳng mặt chảo' },
+            { stage: '3. Đậy nắp ủ chín phồng Frittata', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Giữ lửa nhỏ mức 2 đúng 6 phút để đáy vàng đẹp không cháy' }
+          ],
+          rescueCases: [
+            { id: 'tcrc-wet', label: 'Mặt trên trứng còn hơi ướt khi đáy đã vàng', icon: 'flame', cause: 'Nắp chảo không kín hoặc chảo quá nhỏ khiến lớp trứng dày.', fixes: ['Tắt bếp nhưng vẫn giữ kín nắp thêm 2 phút cho hơi nóng làm chín se hoàn toàn mặt trên.'], dont: 'Không tăng lên mức 6–7 làm cháy khét đáy trứng.' },
+            { id: 'tcrc-watery', label: 'Đáy chảo tiết nước từ nấm và cà chua', icon: 'droplets', cause: 'Xào nấm chưa đủ ráo ở bước 1.', fixes: ['Luôn xếp mặt cắt cà chua bi hướng lên trên và xào nấm khô ráo trước khi đổ trứng.'], dont: 'Không cho cà chua bi vào xào nát cùng nấm.' },
+            { id: 'tcrc-stick', label: 'Bánh trứng hơi bám mép chảo', icon: 'alert-triangle', cause: 'Ít dầu ở viền chảo.', fixes: ['Dùng xẻng silicon lách nhẹ vòng quanh mép chảo rồi trượt nguyên bánh trứng ra đĩa.'], dont: 'Không dùng muỗng kim loại cạo chảo chống dính.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào nấm & rau', title: 'Xào ráo nấm mỡ và cải bó xôi với tỏi thơm', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào rau ráo nước' },
+              timers: [{ label: 'Xào nấm rau 3p', seconds: 180 }],
+              instructions: [
+                `Đánh tan ${formatQty(2*n)} quả trứng gà với ${formatQty(30*n)}ml sữa tươi, muối và tiêu đen xay.`,
+                `Làm nóng ${formatQty(1*n)} muỗng canh dầu ô liu ở mức 6, phi thơm tỏi băm rồi cho nấm mỡ vào xào 2 phút cho ráo nước, tiếp tục thả cải bó xôi đảo nhanh 1 phút cho vừa xẹp.`
+              ],
+              warning: 'Dàn đều nấm và rau khắp đáy chảo để mỗi miếng cắt đều có rau.'
+            },
+            {
+              id: 2, shortName: 'Đổ trứng & phô mai', title: 'Rót hỗn hợp trứng sữa, xếp cà chua bi & rắc phô mai', durationLabel: '3 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#D97706', tag: 'Định hình trứng' },
+              timers: [{ label: 'Se đáy trứng 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, rót đều hỗn hợp trứng sữa lên khắp chảo rau củ, chờ 1 phút cho viền trứng se nhẹ.`,
+                `Xếp cà chua bi bổ đôi (mặt cắt hướng lên trên) và rắc đều ${formatQty(25*n)}g phô mai bào sợi lên khắp mặt trứng.`
+              ],
+              warning: 'Hạ lửa trước khi rót trứng để đáy trứng mịn không bị rỗ cháy.'
+            },
+            {
+              id: 3, shortName: 'Ủ chín phồng', title: 'Đậy nắp ủ lửa nhỏ 6 phút cho trứng chín phồng vàng ươm', durationLabel: '6 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Ủ phồng Frittata' },
+              timers: [{ label: 'Ủ trứng 6p', seconds: 360 }],
+              instructions: [
+                `Hạ xuống mức 2, đậy kín nắp chảo ủ đúng 6 phút đến khi mặt trứng đông phồng, phô mai tan chảy vàng nhẹ.`,
+                `Tắt bếp, rắc lá húng quế hoặc hành lá và tiêu đen xay, trượt ra đĩa cắt miếng tam giác dùng nóng.`
+              ],
+              warning: 'Không mở nắp liên tục trong 6 phút ủ để giữ hơi nóng chín đều mặt trên.'
+            }
+          ]
+        },
+        {
+          id: 'hoanh-thanh-nau-thit-bam-cai-ngot',
+          kcal: 385,
+          costVnd: 32000,
+          title: 'Hoành Thánh Nấu Thịt Bằm Cải Ngọt 12 Phút',
+          shortTitle: 'Hoành Thánh Nấu 12p',
+          category: 'breakfast',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Nước dùng trong ngọt thanh vị thịt bằm hành phi, viên hoành thánh mềm dai cùng cải ngọt xanh giòn',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/hoanh-thanh-nau-thit-bam-cai-ngot.webp',
+          requiredPantry: ['pork', 'veggies', 'noodle'],
+          optionalPantry: [],
+          heroDesc: 'Tô súp hoành thánh buổi sáng nóng hổi, nhẹ bụng làm cực nhanh trong 1 nồi chỉ 12 phút: tận dụng hoành thánh tươi hoặc cấp đông nấu trực tiếp cùng nước dùng thịt bằm cải ngọt thanh trong.',
+          onePotLogic: '<strong>Xào thơm hành tím và thịt heo bằm 2 phút làm nền nước dùng ngọt</strong> → <strong>Đổ nước lọc đun sôi và luộc trực tiếp hoành thánh 6 phút</strong> → <strong>Thả cải ngọt trụng nhanh 2 phút, nêm dầu mè và tiêu thơm</strong>.',
+          goldenTip: 'Thả hoành thánh khi nước đang sôi lăn tăn ở mức 5 (không sôi sùng sục) và khuấy nhẹ đáy nồi 1 vòng giúp vỏ hoành thánh chín trong mềm mà không bị rách nhân.',
+          substitutions: [
+            'Không có <strong>hoành thánh nhân thịt</strong>: thay bằng sủi cảo tươi hoặc há cảo cấp đông.',
+            'Không có <strong>cải ngọt</strong>: thay bằng cải thìa hoặc xà lách búp cắt khúc.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Hoành thánh, Thịt bằm & Cải ngọt',
+              icon: 'utensils',
+              items: [
+                { id: 'htnc_won', name: 'Hoành thánh nhân thịt tươi hoặc cấp đông (8 viên)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Thả trực tiếp không cần rã đông lâu.' },
+                { id: 'htnc_prk', name: 'Thịt heo nạc vai bằm nhuyễn', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Xào sơ tạo vị ngọt đậm cho nước dùng chỉ trong 2 phút.' },
+                { id: 'htnc_veg', name: 'Cải ngọt rửa sạch cắt khúc 5cm', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Thả phút cuối giữ độ xanh giòn ngọt.' }
+              ]
+            },
+            {
+              group: 'Nước dùng trong & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'htnc_wat', name: 'Nước lọc', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước dùng vừa đủ ngập tô hoành thánh nóng.' },
+                { id: 'htnc_sea', name: 'Nước mắm (1 muỗng cà phê) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị nước dùng trong thanh chuẩn hàng dimsum.' },
+                { id: 'htnc_aro', name: 'Hành tím thái lát (1 củ) + 15g hành lá và ngò rí cắt nhỏ + 1/4 muỗng cà phê tiêu đen xay', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím phi nhẹ làm nước súp thơm nức mũi.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Phi hành tím & xào thịt bằm', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đánh tơi thịt bằm cho ngọt nước và trong súp' },
+            { stage: '2. Nấu chín hoành thánh', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Giữ sôi lăn tăn đều 6 phút để vỏ hoành thánh không rách' },
+            { stage: '3. Trụng cải ngọt & hoàn thiện', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Cải vừa chuyển xanh đậm là tắt bếp ngay' }
+          ],
+          rescueCases: [
+            { id: 'htnc-torn', label: 'Vỏ hoành thánh bị rách dính đáy nồi', icon: 'alert-triangle', cause: 'Nước chưa sôi đã thả hoặc không khuấy nhẹ lúc mới thả.', fixes: ['Chờ nước sôi đều ở mức 5 mới thả từng viên và đẩy nhẹ đáy nồi sau 10 giây.'], dont: 'Không đun sôi bùng ở mức 8–9 khi nấu hoành thánh.' },
+            { id: 'htnc-cloudy', label: 'Nước dùng hơi đục do bột áo vỏ hoành thánh', icon: 'droplets', cause: 'Lớp bột khô bám ngoài vỏ hoành thánh.', fixes: ['Giũ nhẹ bột khô bám ngoài viên hoành thánh trước khi thả và vớt bọt nhẹ sau 2 phút.'], dont: 'Không rửa viên hoành thánh tươi dưới vòi nước làm dính bết.' },
+            { id: 'htnc-bland', label: 'Nước dùng hơi nhạt', icon: 'flame', cause: 'Đong nhiều nước hơn chuẩn.', fixes: ['Nêm thêm 1/2 muỗng cà phê nước mắm và 1/2 muỗng cà phê dầu mè khuấy đều trước khi tắt bếp.'], dont: 'Không đun quá lâu làm vỏ hoành thánh bị nhũn.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thịt lấy nước', title: 'Phi thơm hành tím và xào tơi thịt heo bằm', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Tạo nền nước ngọt' },
+              timers: [{ label: 'Xào thịt bằm 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(0.5*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím thái lát 30 giây rồi cho ${formatQty(50*n)}g thịt heo bằm vào đảo tơi 2 phút cùng nửa phần hạt nêm cho thịt săn thơm.`
+              ],
+              warning: 'Xào săn thịt trước giúp nước dùng thơm ngọt mà không có mùi hôi.'
+            },
+            {
+              id: 2, shortName: 'Nấu hoành thánh', title: 'Đun sôi nước dùng và nấu chín mềm hoành thánh', durationLabel: '6 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu hoành thánh' },
+              timers: [{ label: 'Nấu hoành thánh 6p', seconds: 360 }],
+              instructions: [
+                `Đổ ${formatQty(450*n)}ml nước lọc vào nồi đun sôi, hạ mức 5 rồi thả nhẹ ${formatQty(120*n)}g hoành thánh vào nấu 6 phút (đẩy nhẹ đáy nồi lúc mới thả để không dính).`,
+                `Nêm nước mắm, phần hạt nêm còn lại, muối và đường rồi hớt nhẹ bọt cho nước dùng trong veo.`
+              ],
+              warning: 'Khi viên hoành thánh nổi đều lên mặt nước và vỏ hơi trong là đã chín.'
+            },
+            {
+              id: 3, shortName: 'Thả cải & dầu mè', title: 'Trụng nhanh cải ngọt xanh giòn & hoàn thiện tô súp', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Cải ngọt xanh giòn' },
+              timers: [{ label: 'Trụng cải 2p', seconds: 120 }],
+              instructions: [
+                `Thả ${formatQty(80*n)}g cải ngọt vào nồi nấu nhanh 2 phút ở mức 4 cho rau vừa chín xanh giòn.`,
+                `Tắt bếp, rưới ${formatQty(0.5*n)} muỗng cà phê dầu mè, rắc hành lá, ngò rí và tiêu đen xay rồi múc ra tô dùng nóng.`
+              ],
+              warning: 'Dùng nóng ngay để vỏ hoành thánh giữ độ mềm dai hấp dẫn.'
+            }
+          ]
+        },
+        {
+          id: 'banh-mi-nuong-bo-sua-trung-kieu-phap',
+          kcal: 395,
+          costVnd: 24000,
+          title: 'Bánh Mì Nướng Bơ Sữa Trứng Kiểu Pháp (French Toast)',
+          shortTitle: 'Bánh Mì French Toast',
+          category: 'breakfast',
+          timeMin: 10,
+          difficulty: 'Dễ',
+          flavor: 'Bánh mì gối vàng giòn bên ngoài, mềm ẩm thơm ngậy vị bơ trứng sữa, ngọt thanh chuối và mật ong',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/banh-mi-nuong-bo-sua-trung-kieu-phap.webp',
+          requiredPantry: ['egg', 'milk', 'butter'],
+          optionalPantry: [],
+          heroDesc: 'Bữa sáng chuẩn quán cà phê kiểu Pháp siêu tiết kiệm (chỉ 24.000đ) làm xong trong 10 phút trên 1 chảo chống dính: bánh mì gối thấm hỗn hợp trứng sữa áp chảo bơ lạt vàng ruộm, ăn kèm chuối tươi và mật ong.',
+          onePotLogic: '<strong>Đánh tan trứng, sữa tươi và đường trong đĩa sâu lòng 2 phút</strong> → <strong>Nhúng nhanh từng lát bánh mì gối 15 giây mỗi mặt</strong> → <strong>Áp chảo với bơ lạt ở lửa vừa nhỏ 3 phút mỗi mặt rồi xếp chuối rưới mật ong</strong>.',
+          goldenTip: 'Chỉ nhúng mỗi mặt lát bánh mì 10–15 giây trong hỗn hợp trứng sữa để bánh thấm ẩm bên trong mà không bị nhũn rã khi áp chảo.',
+          substitutions: [
+            'Không có <strong>chuối chín</strong>: thay bằng dâu tây cắt lát, táo áp chảo hoặc chỉ rưới mật ong.',
+            'Không có <strong>mật ong</strong>: thay bằng 1 muỗng cà phê sữa đặc hoặc đường bột rắc nhẹ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bánh mì & Hỗn hợp trứng sữa',
+              icon: 'utensils',
+              items: [
+                { id: 'bmfp_brd', name: 'Bánh mì gối lát dày (2 lát, chọn bánh để 1 ngày càng ngon)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Bánh mì lát dày tạo lớp ruột mềm mịn như bánh flan.' },
+                { id: 'bmfp_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo màu vàng ươm và độ béo thơm cho bánh.' },
+                { id: 'bmfp_mlk', name: 'Sữa tươi không đường', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp bánh mì mềm ẩm mịn mượt bên trong.' }
+              ]
+            },
+            {
+              group: 'Bơ áp chảo & Topping ngọt dịu',
+              icon: 'flame',
+              items: [
+                { id: 'bmfp_but', name: 'Bơ lạt (10g) + 1 muỗng cà phê đường + 1/8 muỗng cà phê muối', baseQty: 16, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm dậy vị béo thơm của bơ và trứng.' },
+                { id: 'bmfp_top', name: 'Chuối chín cắt khoanh (60g) + 1 muỗng cà phê mật ong', baseQty: 65, unit: 'g', badge: 'Tùy chọn', note: 'Tăng năng lượng tự nhiên cho buổi sáng năng động.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Làm tan bơ lạt trên chảo nóng dịu', intensity: 33, color: '#D97706', level: '3', watt: '600W', temp: '110°C', tip: 'Không để bơ bốc khói đen trước khi đặt bánh' },
+            { stage: '2. Áp chảo mặt thứ nhất vàng ruộm', intensity: 44, color: '#EA580C', level: '4', watt: '800W', temp: '130°C', tip: 'Áp yên 3 phút cho mặt bánh lên màu nâu vàng đẹp' },
+            { stage: '3. Lật áp mặt thứ hai & xếp chuối', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Lật nhẹ tay áp tiếp 3 phút đến khi ruột bánh phồng chín' }
+          ],
+          rescueCases: [
+            { id: 'bmfp-soggy', label: 'Ruột bánh bị ướt nhão chưa chín trứng', icon: 'droplets', cause: 'Ngâm bánh quá lâu trong sữa hoặc áp chảo ở mức 7 khiến ngoài cháy trong sống.', fixes: ['Hạ xuống mức 2, đậy nắp chảo 90 giây để hơi nóng làm chín hẳn phần trứng sữa bên trong.'], dont: 'Không áp chảo bánh mì trứng sữa ở mức 7–8.' },
+            { id: 'bmfp-burn', label: 'Bơ lạt cháy nhanh chuyển màu nâu đen', icon: 'flame', cause: 'Chảo quá nóng trước khi thả bơ.', fixes: ['Lau sạch chảo bằng khăn giấy, hạ mức 3 rồi mới thả bơ lạt vào láng đều.'], dont: 'Không đun nóng chảo trống quá 1 phút ở mức cao.' },
+            { id: 'bmfp-bland', label: 'Bánh hơi nhạt vị ngọt', icon: 'alert-triangle', cause: 'Dùng sữa không đường và ít đường khi đánh trứng.', fixes: ['Rưới thêm 1 muỗng cà phê mật ong ấm lên mặt bánh và lát chuối khi dọn ăn.'], dont: 'Không cho quá nhiều đường vào hỗn hợp trứng vì dễ cháy chảo.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nhúng trứng sữa', title: 'Đánh tan hỗn hợp trứng sữa và nhúng nhanh bánh mì', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: '0°C', ledCount: 0, isOffHighlight: true, color: '#475569', tag: 'Chuẩn bị 2 phút' },
+              timers: [],
+              instructions: [
+                `Đánh tan ${formatQty(1*n)} quả trứng gà với ${formatQty(60*n)}ml sữa tươi không đường, đường và 1/8 muỗng cà phê muối trong đĩa sâu lòng.`,
+                `Nhúng từng lát bánh mì gối (${formatQty(75*n)}g) khoảng 15 giây mỗi mặt cho thấm đều trứng sữa.`
+              ],
+              warning: 'Không ngâm bánh quá 30 giây để lát bánh không bị rã khi nhấc lên.'
+            },
+            {
+              id: 2, shortName: 'Áp chảo mặt 1', title: 'Áp chảo bánh mì với bơ lạt cho vàng giòn mặt đầu', durationLabel: '4 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#EA580C', tag: 'Áp bơ vàng thơm' },
+              timers: [{ label: 'Áp mặt 1 (3p)', seconds: 180 }],
+              instructions: [
+                `Làm tan nửa phần bơ lạt (${formatQty(5*n)}g) trên chảo chống dính ở mức 4, đặt lát bánh mì đã nhúng trứng sữa vào áp yên 3 phút đến khi mặt dưới vàng nâu thơm lừng.`
+              ],
+              warning: 'Giữ lửa mức 4 giúp bánh vàng đều mà không cháy đường.'
+            },
+            {
+              id: 3, shortName: 'Lật áp mặt 2', title: 'Lật mặt áp chảo chín phồng, xếp chuối & rưới mật ong', durationLabel: '4 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Chín phồng mềm ẩm' },
+              timers: [{ label: 'Áp mặt 2 (3p)', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, thả phần bơ lạt còn lại vào chảo rồi lật mặt bánh mì áp tiếp 3 phút đến khi hai mặt vàng đều và ruột bánh phồng mềm.`,
+                `Tắt bếp, xếp chuối cắt khoanh lên mặt bánh và rưới ${formatQty(1*n)} muỗng cà phê mật ong thưởng thức nóng.`
+              ],
+              warning: 'Dùng ngay khi bánh còn nóng để cảm nhận lớp vỏ bơ giòn nhẹ.'
+            }
+          ]
+        },
+        {
+          id: 'mien-nau-ga-xe-nam-huong-sang',
+          kcal: 355,
+          costVnd: 34000,
+          title: 'Miến Nấu Gà Xé Nấm Hương 12 Phút',
+          shortTitle: 'Miến Gà Xé 12 Phút',
+          category: 'breakfast',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Nước dùng gà nấm hương trong ngọt dịu mùi gừng, sợi miến dong dai mướt và ức gà mềm thơm',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/mien-nau-ga-xe-nam-huong-sang.webp',
+          requiredPantry: ['chicken', 'mushroom', 'noodle'],
+          optionalPantry: [],
+          heroDesc: 'Tô miến gà nấm hương chuẩn vị Hà Nội nấu gọn trong 1 nồi chỉ 12 phút: luộc chín mềm ức gà lát mỏng cùng gừng và nấm hương lấy ngay nước dùng ngọt thanh rồi thả miến dong trụng 2 phút.',
+          onePotLogic: '<strong>Luộc ức gà thái lát mỏng cùng gừng và nấm hương 7 phút tạo nước dùng ngọt</strong> → <strong>Nêm gia vị trong thanh và vớt bọt sạch</strong> → <strong>Thả miến dong đã ngâm mềm nấu đúng 2 phút cho dai mướt không bở</strong>.',
+          goldenTip: 'Ngâm miến dong trong nước ấm 5 phút trước khi thả vào nồi giúp miến chín đều chỉ sau 2 phút mà không làm đục hay đặc nước dùng.',
+          substitutions: [
+            'Không có <strong>ức gà</strong>: thay bằng thịt má đùi gà lọc xương thái lát mỏng cho vị béo mềm hơn.',
+            'Không có <strong>nấm hương tươi</strong>: thay bằng 4 tai nấm hương khô ngâm nở thái lát.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Miến dong, Thịt gà & Nấm hương',
+              icon: 'utensils',
+              items: [
+                { id: 'mngx_ver', name: 'Miến dong khô (ngâm nước ấm 5 phút rồi cắt khúc vừa ăn)', baseQty: 55, unit: 'g', badge: 'Bắt buộc', note: 'Miến dong nguyên chất dai ngon, không bị trương nát.' },
+                { id: 'mngx_chk', name: 'Ức gà phi lê thái lát mỏng hoặc xé sợi sẵn sau khi luộc', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Thái lát mỏng 0,5cm giúp gà chín mềm ngọt nước chỉ trong 6 phút.' },
+                { id: 'mngx_msh', name: 'Nấm hương tươi cắt lát mỏng', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tỏa hương thơm đặc trưng cho tô miến gà buổi sáng.' }
+              ]
+            },
+            {
+              group: 'Nước dùng gừng & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'mngx_wat', name: 'Nước lọc', baseQty: 480, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa đủ 1 tô miến gà đầy đặn nóng hổi.' },
+                { id: 'mngx_sea', name: 'Nước mắm (1 muỗng cà phê) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giữ nước dùng trong veo, vị mặn ngọt thanh nhẹ.' },
+                { id: 'mngx_aro', name: 'Gừng tươi đập dập (5g) + 1 củ hành tím đập dập + 15g hành lá và ngò rí cắt nhỏ + 1/2 muỗng cà phê nước cốt chanh', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và hành tím làm nước dùng thơm nồng ấm bụng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào sơ nấm hương & hành tím', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo nấm 1 phút với dầu ăn giúp nấm dậy mùi thơm gấp đôi' },
+            { stage: '2. Nấu nước dùng gà gừng ngọt thanh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Hớt sạch bọt để nước dùng trong vắt đẹp mắt' },
+            { stage: '3. Nấu miến dong chín dai 2 phút', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Thả miến sôi lại đúng 2 phút là tắt bếp múc ngay' }
+          ],
+          rescueCases: [
+            { id: 'mngx-soggy', label: 'Sợi miến nở đặc hút hết nước dùng', icon: 'droplets', cause: 'Để miến ngâm trong nồi nóng quá 4 phút sau khi chín.', fixes: ['Châm thêm 80ml nước sôi nóng, nêm thêm 1/2 muỗng cà phê nước mắm và múc ngay ra tô.'], dont: 'Không nấu miến sớm trước giờ ăn.' },
+            { id: 'mngx-dry', label: 'Thịt ức gà hơi khô xác', icon: 'flame', cause: 'Luộc sôi mạnh quá 10 phút.', fixes: ['Chỉ nấu ức gà thái lát 6 phút ở mức 5 rồi thả miến ngay, thịt sẽ giữ độ mềm mọng.'], dont: 'Không đun ức gà sôi bùng quá lâu.' },
+            { id: 'mngx-bland', label: 'Nước dùng hơi nhạt mùi gà', icon: 'alert-triangle', cause: 'Ức gà nạc ít mỡ.', fixes: ['Xào thơm hành tím cùng nấm hương trước khi đổ nước và thêm 1/2 muỗng cà phê nước mắm ngon cuối bước 2.'], dont: 'Không cho quá nhiều muối làm gắt vị nước dùng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thơm nấm hương', title: 'Đảo thơm hành tím, gừng và nấm hương tươi', durationLabel: '2 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Dậy mùi nấm gừng' },
+              timers: [{ label: 'Xào nấm 2p', seconds: 120 }],
+              instructions: [
+                `Làm nóng ${formatQty(0.5*n)} muỗng cà phê dầu ăn ở mức 5, cho hành tím đập dập, gừng đập dập và ${formatQty(45*n)}g nấm hương vào đảo thơm 2 phút.`
+              ],
+              warning: 'Đảo sơ nấm hương giúp nước dùng có hương thơm đậm như hầm xương.'
+            },
+            {
+              id: 2, shortName: 'Nấu nước dùng gà', title: 'Đun sôi nước dùng và nấu chín mềm thịt gà', durationLabel: '7 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Nước dùng trong ngọt' },
+              timers: [{ label: 'Nấu gà 6p', seconds: 360 }],
+              instructions: [
+                `Đổ ${formatQty(480*n)}ml nước lọc vào nồi đun sôi, thả ${formatQty(100*n)}g ức gà thái lát mỏng vào nấu ở mức 5–6 khoảng 6 phút, vớt sạch bọt cho nước dùng trong.`,
+                `Nêm nước mắm, hạt nêm và muối cho vừa miệng (có thể gắp gà ra xé sợi nhỏ hoặc để nguyên lát mỏng).`
+              ],
+              warning: 'Hớt bọt ngay khi nước vừa sôi giúp nước miến trong đẹp.'
+            },
+            {
+              id: 3, shortName: 'Nấu miến hoàn thiện', title: 'Thả miến dong nấu 2 phút & rắc hành ngò tiêu', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Miến dai mướt' },
+              timers: [{ label: 'Nấu miến 2p', seconds: 120 }],
+              instructions: [
+                `Hạ mức 4, thả ${formatQty(55*n)}g miến dong đã ngâm mềm vào nồi nấu đúng 2 phút đến khi sợi miến trong bóng và dai mềm.`,
+                `Tắt bếp, múc ra tô, rắc hành lá, ngò rí, tiêu đen xay và vắt thêm ${formatQty(0.5*n)} muỗng cà phê nước cốt chanh khi ăn nóng.`
+              ],
+              warning: 'Ăn nóng ngay sau khi nấu để sợi miến không hút cạn nước.'
+            }
+          ]
+        },
+        {
+          id: 'mi-y-sot-ca-chua-nam-bam-chay',
+          kcal: 415,
+          costVnd: 30000,
+          title: 'Mì Ý Sốt Cà Chua Nấm Bằm Chay 1 Nồi',
+          shortTitle: 'Mì Ý Nấm Bằm Chay',
+          category: 'vegan',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Sốt cà chua nấm bằm sánh đỏ đậm vị umami thuần chay, sợi mì Ý dai bóng thơm dầu ô liu và húng quế',
+          hasSpiceControl: false,
+          image: './images/mi-y-sot-ca-chua-nam-bam-chay.webp',
+          requiredPantry: ['pasta', 'tomato', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Phiên bản Bolognese thuần chay 100% nấu gọn trong 1 chảo chỉ 16 phút (30.000đ): băm nhỏ nấm mỡ và nấm hương xào săn với dầu ô liu tạo kết cấu như thịt bằm, nấu trực tiếp cùng mì Ý trong sốt cà chua sánh mịn.',
+          onePotLogic: '<strong>Xào săn nấm bằm và hành tây với dầu ô liu 4 phút cho dậy vị umami</strong> → <strong>Đổ cà chua, tương cà, nước lọc và mì Ý nấu trực tiếp 10 phút đến khi cạn sánh</strong> → <strong>Tắt bếp rưới dầu ô liu và lá húng quế tươi</strong>.',
+          goldenTip: 'Xào nấm bằm ở mức 6 cho cạn sạch nước nấm và hơi xém cạnh trước khi đổ cà chua giúp vị ngọt tự nhiên của nấm đậm đà như sốt Bolognese truyền thống.',
+          substitutions: [
+            'Không có <strong>nấm mỡ nâu</strong>: thay bằng nấm đùi gà băm nhỏ hoặc đậu hũ trắng bóp vụn áp chảo khô.',
+            'Không có <strong>lá húng quế Tây</strong>: thay bằng húng quế Việt Nam thái sợi rất thơm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì Ý & Nấm bằm thuần chay',
+              icon: 'utensils',
+              items: [
+                { id: 'mych_pas', name: 'Mì Ý Spaghetti khô (chọn loại không trứng thuần chay)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Nấu trực tiếp trong sốt cà chua giúp sợi mì đậm vị.' },
+                { id: 'mych_msh', name: 'Nấm mỡ nâu hoặc nấm hương tươi băm nhỏ', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ dai ngọt và sắc nâu đẹp giống nhân bằm.' }
+              ]
+            },
+            {
+              group: 'Sốt cà chua & Gia vị chay',
+              icon: 'flame',
+              items: [
+                { id: 'mych_tom', name: 'Cà chua chín bằm nhuyễn (120g) + 40g hành tây băm nhỏ + 2 tép tỏi băm + 10g lá húng quế tươi', baseQty: 175, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua chín kỹ giúp sốt đỏ bóng tự nhiên.' },
+                { id: 'mych_sau', name: 'Tương cà (1,5 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng canh dầu ô liu + 1 muỗng cà phê đường + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp tăng độ sâu vị umami thuần chay.' },
+                { id: 'mych_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ nấu chín mềm mì Spaghetti trong 1 chảo.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào săn nấm bằm & hành tây', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào ráo nước nấm để dậy hương thơm đậm đà' },
+            { stage: '2. Nấu mì Ý trực tiếp trong sốt cà', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo tách sợi mỗi 3 phút để mì chín đều không dính đáy' },
+            { stage: '3. Đánh bóng sốt với dầu ô liu & húng quế', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Trộn dầu ô liu và lá húng quế phút cuối cho thơm tươi' }
+          ],
+          rescueCases: [
+            { id: 'mych-dry', label: 'Sốt cạn trước khi sợi mì mềm', icon: 'droplets', cause: 'Lửa lớn làm bay hơi nhanh.', fixes: ['Châm thêm 60ml nước nóng, hạ mức 4 đảo tiếp 2 phút cho mì chín mềm dẻo.'], dont: 'Không để đáy chảo khô cháy sốt cà chua.' },
+            { id: 'mych-sour', label: 'Sốt cà chua hơi chua gắt', icon: 'alert-triangle', cause: 'Cà chua chưa chín ngọt.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1 muỗng cà phê dầu ô liu đảo đều 1 phút ở mức 3.'], dont: 'Không thêm nước lã làm loãng vị sốt.' },
+            { id: 'mych-bland', label: 'Vị sốt chay hơi nhạt chưa sâu', icon: 'flame', cause: 'Nấm chưa xào đủ săn ở bước 1.', fixes: ['Nêm thêm 1/2 muỗng canh nước tương và rắc tiêu đen xay để dậy vị đậm đà.'], dont: 'Không dùng hạt nêm mặn nguồn gốc động vật.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào săn nấm bằm', title: 'Xào ráo nấm bằm và hành tây dậy vị umami', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào nấm săn thơm' },
+              timers: [{ label: 'Xào nấm bằm 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng nửa phần dầu ô liu ở mức 6, phi thơm tỏi băm và hành tây 1 phút rồi cho ${formatQty(110*n)}g nấm bằm cùng nửa phần nước tương vào xào săn 3 phút đến khi nấm ráo nước và thơm đậm.`
+              ],
+              warning: 'Nấm xào thật săn sẽ giúp sốt mì chay có chiều sâu vị như sốt thịt.'
+            },
+            {
+              id: 2, shortName: 'Nấu mì sốt cà', title: 'Nấu trực tiếp mì Ý trong sốt cà chua nấm 1 chảo', durationLabel: '10 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu mì thấm sốt' },
+              timers: [{ label: 'Nấu mì Ý 10p', seconds: 600 }],
+              instructions: [
+                `Hạ mức 5, cho cà chua bằm, tương cà, phần nước tương còn lại, đường, muối và ${formatQty(300*n)}ml nước lọc vào khuấy đều đun sôi.`,
+                `Thả ${formatQty(80*n)}g mì Ý khô vào nấu 10 phút, đảo đều tay mỗi 3 phút đến khi sợi mì chín dai và sốt cà chua nấm sánh đỏ ôm chặt sợi mì.`
+              ],
+              warning: 'Có thể bẻ đôi sợi mì nếu dùng chảo đường kính dưới 24cm.'
+            },
+            {
+              id: 3, shortName: 'Trộn dầu ô liu', title: 'Rưới dầu ô liu, tiêu đen & lá húng quế hoàn thiện', durationLabel: '2 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Sốt bóng thơm mát' },
+              timers: [{ label: 'Đảo bóng sốt 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 2, rưới phần dầu ô liu còn lại vào đảo tròn tay 1 phút cho sốt bóng mượt.`,
+                `Tắt bếp, trộn lá húng quế tươi và tiêu đen xay rồi dọn dùng nóng.`
+              ],
+              warning: 'Cho lá húng quế sau khi tắt bếp để giữ màu xanh tươi và hương thơm.'
+            }
+          ]
+        },
+        {
+          id: 'dau-hu-rim-sa-ot-chay-1-chao',
+          kcal: 275,
+          costVnd: 22000,
+          title: 'Đậu Hũ Rim Sả Ớt Chay 1 Chảo',
+          shortTitle: 'Đậu Hũ Rim Sả Ớt',
+          category: 'vegan',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Đậu hũ áp chảo xém vàng giòn cạnh, áo sốt nước tương sả ớt thơm nức, mặn ngọt cay dịu cực hao cơm',
+          hasSpiceControl: true,
+          image: './images/dau-hu-rim-sa-ot-chay-1-chao.webp',
+          requiredPantry: ['tofu'],
+          optionalPantry: [],
+          heroDesc: 'Món mặn thuần chay siêu tiết kiệm (chỉ 22.000đ) và Low-Carb (16g carb), nấu trọn trong 1 chảo 12 phút: áp chảo đậu hũ ít dầu cho vàng cạnh rồi rim ngay cùng sả băm, tỏi ớt và nước tương sánh bóng.',
+          onePotLogic: '<strong>Áp chảo đậu hũ cắt khối vuông với ít dầu 6 phút cho vàng giòn các mặt</strong> → <strong>Đẩy đậu sang bên, phi thơm sả băm và tỏi ớt 2 phút</strong> → <strong>Rưới sốt nước tương đường rim lửa nhỏ 3 phút cho thấm đậm</strong>.',
+          goldenTip: 'Thấm thật khô miếng đậu hũ trắng bằng khăn giấy trước khi áp chảo ở mức 6 giúp đậu vàng giòn đều mà chỉ tốn 1 muỗng canh dầu ăn và không hề bắn dầu.',
+          substitutions: [
+            'Không có <strong>đậu hũ trắng tươi</strong>: thay bằng đậu hũ chiên sẵn cắt khối (giảm bước áp chảo xuống 2 phút).',
+            'Không có <strong>tương ớt</strong>: thay bằng ớt tươi băm nhỏ và thêm 1/2 muỗng cà phê đường.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Đậu hũ & Sả ớt thơm',
+              icon: 'utensils',
+              items: [
+                { id: 'dhrs_tof', name: 'Đậu hũ trắng chắc cắt khối vuông 2,5cm (thấm khô)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo ít dầu vẫn vàng giòn.' },
+                { id: 'dhrs_lem', name: 'Sả băm nhuyễn (20g) + 2 tép tỏi băm + 1 quả ớt đỏ cắt lát + 10g hành lá cắt nhỏ', baseQty: 38, unit: 'g', badge: 'Bắt buộc', note: 'Sả băm tạo mùi thơm nức đặc trưng của món rim.' }
+              ]
+            },
+            {
+              group: 'Sốt rim thuần chay',
+              icon: 'flame',
+              items: [
+                { id: 'dhrs_sau', name: 'Nước tương (2 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng canh tương ớt + 1 muỗng canh dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, lên màu cánh gián đẹp.' },
+                { id: 'dhrs_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Hòa tan nước tương để sốt thấm sâu vào lõi đậu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo đậu hũ vàng giòn cạnh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chờ mặt dưới vàng hẳn 3 phút rồi mới lật để đậu không nát' },
+            { stage: '2. Phi thơm sả băm & tỏi ớt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Phi sả vừa vàng thơm để không bị đắng' },
+            { stage: '3. Rim sốt nước tương sánh bóng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Rim lửa nhỏ 3 phút đến khi sốt áo bóng quanh miếng đậu' }
+          ],
+          rescueCases: [
+            { id: 'dhrs-stick', label: 'Đậu hũ dính nhẹ khi áp chảo', icon: 'alert-triangle', cause: 'Lật quá sớm khi vỏ đậu chưa se vàng.', fixes: ['Để yên thêm 60 giây ở mức 6 cho mặt đậu se giòn sẽ tự tách khỏi chảo.'], dont: 'Không cạy mạnh khi mặt đậu còn ướt mềm.' },
+            { id: 'dhrs-salty', label: 'Sốt rim cạn bị mặn gắt', icon: 'droplets', cause: 'Đun cạn quá nhanh ở mức lửa cao.', fixes: ['Thêm 2 muỗng canh nước lọc và 1/2 muỗng cà phê đường đảo nhẹ 30 giây ở mức 3.'], dont: 'Không rim nước tương ở mức 7–8.' },
+            { id: 'dhrs-burn', label: 'Sả băm bị sậm màu hơi đắng', icon: 'flame', cause: 'Phi sả quá lâu trước khi đổ sốt.', fixes: ['Hạ mức 5 khi phi sả và rưới ngay bát nước tương pha nước lọc sau 90 giây.'], dont: 'Không phi sả chung lúc áp chảo đậu từ đầu.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Bỏ ớt tươi và tương ớt, chỉ phi thơm ${formatQty(20*n)}g sả băm với tỏi cho vị thơm dịu không cay.`
+              : spice === 'hot'
+              ? `Phi thơm ${formatQty(20*n)}g sả băm cùng toàn bộ ớt cắt lát và tăng lên ${formatQty(1*n)} muỗng canh tương ớt cay nồng bắt cơm.`
+              : `Phi thơm ${formatQty(20*n)}g sả băm cùng nửa phần ớt cắt lát và ${formatQty(0.5*n)} muỗng canh tương ớt cay thơm vừa miệng.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo đậu hũ', title: 'Áp chảo ít dầu cho khối đậu hũ vàng giòn hai mặt', durationLabel: '6 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Vàng giòn vỏ đậu' },
+                timers: [{ label: 'Áp chảo đậu 6p', seconds: 360 }],
+                instructions: [
+                  `Khuấy tan bát sốt gồm nước tương, đường và ${formatQty(40*n)}ml nước lọc. Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, xếp ${formatQty(220*n)}g đậu hũ thấm khô vào áp chảo 3 phút mỗi mặt đến khi vàng giòn các cạnh.`
+                ],
+                warning: 'Xếp thưa các khối đậu để hơi nước thoát nhanh, vỏ giòn đẹp.'
+              },
+              {
+                id: 2, shortName: 'Phi thơm sả ớt', title: 'Gạt đậu sang bên, phi thơm sả băm và tỏi ớt', durationLabel: '2 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi sả thơm nức' },
+                timers: [{ label: 'Phi sả ớt 2p', seconds: 120 }],
+                instructions: [
+                  `Hạ mức 5, gạt đậu hũ sang một bên chảo, cho tỏi băm vào phi thơm. ${spiceNote}`
+                ],
+                warning: 'Đảo đều tay để sả vàng thơm đều không bị cháy cạnh.'
+              },
+              {
+                id: 3, shortName: 'Rim sốt thấm đậm', title: 'Rưới sốt nước tương rim sánh bóng quanh từng khối đậu', durationLabel: '4 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Rim sánh thấm vị' },
+                timers: [{ label: 'Rim đậu hũ 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ xuống mức 3, rưới bát sốt nước tương vào chảo đảo nhẹ đều tay 3 phút đến khi sốt cạn sánh, bám sả ớt vàng bóng quanh từng miếng đậu hũ.`,
+                  `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dọn ăn cùng cơm trắng nóng.`
+                ],
+                warning: 'Đảo nhẹ tay để khối đậu giữ nguyên góc cạnh đẹp mắt.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'sup-bi-do-sua-hat-nam-chay',
+          kcal: 280,
+          costVnd: 28000,
+          title: 'Súp Bí Đỏ Sữa Hạt Nấm Áp Chảo Chay',
+          shortTitle: 'Súp Bí Đỏ Chay',
+          category: 'vegan',
+          timeMin: 16,
+          difficulty: 'Dễ',
+          flavor: 'Súp bí đỏ sữa hạt sánh mịn ngọt thanh, béo bùi tự nhiên kèm nấm mỡ áp chảo thơm lừng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/sup-bi-do-sua-hat-nam-chay.webp',
+          requiredPantry: ['pumpkin', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Tô súp thuần chay kiểu Âu siêu mịn dịu bụng không cần máy xay sinh tố: cắt bí đỏ thật nhỏ nấu nhừ rồi dầm mịn ngay trong nồi cùng sữa hạt không đường, phủ nấm mỡ áp chảo vàng thơm.',
+          onePotLogic: '<strong>Áp chảo nấm mỡ cắt lát với dầu ô liu 3 phút rồi gắp ra đĩa</strong> → <strong>Xào thơm hành tây tỏi và nấu nhừ bí đỏ thái nhỏ 9 phút</strong> → <strong>Dầm nhuyễn bí, rót sữa hạt không đường khuấy sánh 3 phút và xếp nấm lên mặt</strong>.',
+          goldenTip: 'Thái bí đỏ lát mỏng 3mm giúp bí chín nhừ hoàn toàn sau 8 phút, chỉ cần dùng muôi gỗ hoặc phới lồng đánh mạnh tay 30 giây là súp sánh mịn mượt không cần máy xay.',
+          substitutions: [
+            'Không có <strong>sữa hạt không đường (hạnh nhân/óc chó)</strong>: thay bằng sữa đậu nành không đường hoặc 50ml nước cốt dừa pha loãng.',
+            'Không có <strong>nấm mỡ nâu</strong>: thay bằng nấm đùi gà cắt lát hoặc hạt bí rang bùi.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bí đỏ, Nấm & Sữa hạt thuần chay',
+              icon: 'utensils',
+              items: [
+                { id: 'sbds_pum', name: 'Bí đỏ gọt vỏ thái lát thật mỏng 3mm', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Bí đỏ dẻo tạo độ sánh ngọt tự nhiên không cần bột.' },
+                { id: 'sbds_msh', name: 'Nấm mỡ nâu cắt lát dày 5mm', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo vàng cạnh làm topping tăng độ dai thơm.' },
+                { id: 'sbds_mlk', name: 'Sữa đậu nành hoặc sữa hạt không đường', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo mịn thanh nhẹ 100% thực vật.' }
+              ]
+            },
+            {
+              group: 'Nước nấu & Gia vị chay',
+              icon: 'flame',
+              items: [
+                { id: 'sbds_wat', name: 'Nước lọc', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mềm nhừ bí đỏ nhanh trong 8 phút.' },
+                { id: 'sbds_sea', name: 'Dầu ô liu (1 muỗng canh) + 30g hành tây băm nhỏ + 2 tép tỏi băm + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu đen xay', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây xào ngọt giúp súp bí đỏ thơm chuẩn nhà hàng.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo nấm mỡ vàng cạnh', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Trải đều lát nấm 2 phút cho vàng thơm rồi gắp ra' },
+            { stage: '2. Nấu nhừ bí đỏ thái mỏng', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đậy kín nắp 8 phút cho bí chín rục dễ dầm mịn' },
+            { stage: '3. Khuấy sánh với sữa hạt', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Đun liu riu mức 2 để sữa hạt mịn mượt không tách nước' }
+          ],
+          rescueCases: [
+            { id: 'sbds-thick', label: 'Súp quá đặc quánh', icon: 'droplets', cause: 'Bí đỏ già nhiều bột hoặc nấu cạn nước.', fixes: ['Châm thêm 50ml sữa hạt hoặc nước ấm khuấy đều tay ở mức 2 đến khi đạt độ sánh vừa ý.'], dont: 'Không đun sôi mạnh khi súp đã sánh đặc vì dễ bắn bỏng.' },
+            { id: 'sbds-chunky', label: 'Bí đỏ vẫn còn miếng nhỏ chưa mịn hết', icon: 'alert-triangle', cause: 'Thái lát bí hơi dày.', fixes: ['Đậy nắp nấu thêm 2 phút rồi dùng phới lồng đánh tròn tay 30 giây là súp mịn mượt ngay.'], dont: 'Không đổ sữa hạt vào trước khi bí đã được dầm nhuyễn.' },
+            { id: 'sbds-bland', label: 'Súp hơi nhạt vị', icon: 'flame', cause: 'Bí đỏ ít ngọt hoặc chưa đủ muối cân bằng.', fixes: ['Nêm thêm 1/4 muỗng cà phê muối, rắc tiêu đen xay và rưới 1/2 muỗng cà phê dầu ô liu lên mặt.'], dont: 'Không cho thêm đường làm mất vị béo thanh.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo nấm mỡ', title: 'Áp chảo vàng thơm nấm mỡ làm topping giòn ngọt', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp nấm vàng thơm' },
+              timers: [{ label: 'Áp chảo nấm 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng nửa phần dầu ô liu ở mức 6, xếp ${formatQty(60*n)}g nấm mỡ cắt lát vào áp chảo 3 phút cho vàng xém hai mặt, rắc nhẹ muối tiêu rồi gắp ra đĩa.`
+              ],
+              warning: 'Không đảo quá nhiều trong 90 giây đầu để mặt nấm lên màu nâu đẹp.'
+            },
+            {
+              id: 2, shortName: 'Nấu nhừ bí đỏ', title: 'Xào thơm hành tỏi và ninh nhừ bí đỏ thái mỏng', durationLabel: '9 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Ninh nhừ bí đỏ' },
+              timers: [{ label: 'Ninh bí đỏ 8p', seconds: 480 }],
+              instructions: [
+                `Hạ mức 5, cho phần dầu ô liu còn lại vào xào thơm hành tây và tỏi băm 1 phút, sau đó cho ${formatQty(220*n)}g bí đỏ thái lát mỏng, muối, hạt nêm chay và ${formatQty(200*n)}ml nước lọc vào đậy kín nắp nấu 8 phút đến khi bí chín nhừ.`
+              ],
+              warning: 'Cắt bí càng mỏng thì thời gian ninh càng nhanh và súp càng mịn.'
+            },
+            {
+              id: 3, shortName: 'Dầm mịn & sữa hạt', title: 'Dầm nhuyễn bí đỏ, khuấy sữa hạt & xếp nấm hoàn thiện', durationLabel: '4 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Súp sánh mịn mượt' },
+              timers: [{ label: 'Khuấy sữa hạt 3p', seconds: 180 }],
+              instructions: [
+                `Hạ bếp xuống mức 2, dùng muôi gỗ hoặc phới lồng dầm đánh nhuyễn bí đỏ rồi rót từ từ ${formatQty(140*n)}ml sữa hạt không đường vào khuấy đều 3 phút cho súp nóng sánh mượt.`,
+                `Tắt bếp, múc súp ra tô, xếp nấm mỡ áp chảo lên giữa và rắc tiêu đen xay thưởng thức ấm.`
+              ],
+              warning: 'Không đun sôi bùng sau khi cho sữa hạt để giữ độ béo mịn.'
+            }
+          ]
+        },
+        {
+          id: 'com-chien-kim-chi-dau-hu-chay',
+          kcal: 420,
+          costVnd: 26000,
+          title: 'Cơm Chiên Kim Chi Đậu Hũ Rong Biển Chay',
+          shortTitle: 'Cơm Kim Chi Chay',
+          category: 'vegan',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm tơi săn thấm vị kim chi chay chua cay, đậu hũ áp chảo bùi giòn quyện dầu mè rong biển',
+          hasSpiceControl: true,
+          image: './images/com-chien-kim-chi-dau-hu-chay.webp',
+          requiredPantry: ['rice', 'kimchi', 'tofu', 'seaweed'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm chiên Hàn Quốc thuần chay siêu nhanh chỉ 12 phút (26.000đ): áp chảo đậu hũ hạt lựu vàng giòn rồi chiên săn cơm nguội cùng kim chi chay chua cay, rưới dầu mè và phủ rong biển vụn thơm bùi.',
+          onePotLogic: '<strong>Áp chảo đậu hũ cắt hạt lựu 4 phút cho vàng giòn rồi gạt sang bên</strong> → <strong>Xào thơm kim chi chay với tỏi và sốt 2 phút</strong> → <strong>Chiên săn cơm nguội lửa lớn 4 phút rồi trộn đậu hũ, dầu mè và rong biển</strong>.',
+          goldenTip: 'Dùng cơm nguội để tủ lạnh qua đêm và vắt nhẹ nước kim chi trước khi chiên giúp từng hạt cơm tơi ráo, săn bóng màu cam đỏ đẹp mắt mà không bị nhão.',
+          substitutions: [
+            'Không có <strong>kim chi chay</strong>: thay bằng dưa cải muối chua vắt ráo bằm nhỏ trộn thêm 1 muỗng cà phê tương ớt Hàn.',
+            'Không có <strong>rong biển vụn ăn liền</strong>: thay bằng lá rong biển cuộn cơm cắt sợi mảnh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm nguội, Đậu hũ & Kim chi chay',
+              icon: 'utensils',
+              items: [
+                { id: 'cckc_ric', name: 'Cơm trắng nguội (đánh tơi hạt trước khi chiên)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội giúp hạt cơm săn giòn không dính chảo.' },
+                { id: 'cckc_tof', name: 'Đậu hũ trắng chắc cắt hạt lựu 1,5cm (thấm khô)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Bổ sung đạm thực vật bùi giòn cho đĩa cơm.' },
+                { id: 'cckc_kim', name: 'Kim chi chay cắt nhỏ (vắt nhẹ bớt nước chua)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Chọn loại kim chi chay không mắm tép.' }
+              ]
+            },
+            {
+              group: 'Gia vị chiên & Topping rong biển',
+              icon: 'flame',
+              items: [
+                { id: 'cckc_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh tương ớt Hàn Gochujang + 1/2 muỗng cà phê đường + 1 muỗng canh dầu ăn + 1 muỗng cà phê dầu mè', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ cam bắt mắt và hương thơm đặc trưng.' },
+                { id: 'cckc_top', name: 'Tỏi băm (2 tép) + 5g rong biển vụn ăn liền + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Rắc lên mặt sau khi tắt bếp giữ độ giòn của rong biển.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo đậu hũ hạt lựu vàng giòn', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp đậu vàng đều các mặt giúp miếng đậu bùi thơm không vỡ' },
+            { stage: '2. Xào thơm kim chi chay & gia vị', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào kim chi săn thơm trước khi cho cơm giúp cơm tơi ráo' },
+            { stage: '3. Chiên săn cơm nguội lửa lớn', intensity: 78, color: '#16A34A', level: '7', watt: '1400W', temp: '190°C', tip: 'Ép nhẹ cơm sát mặt chảo 1 phút cuối để tạo lớp cháy cạnh thơm' }
+          ],
+          rescueCases: [
+            { id: 'cckc-mushy', label: 'Cơm chiên bị ướt nhão bết cục', icon: 'droplets', cause: 'Cơm mới nấu còn ướt hoặc chưa vắt bớt nước kim chi.', fixes: ['Tăng lên mức 7 dàn mỏng cơm khắp mặt chảo, đảo đều mở nắp thêm 2 phút cho bay bớt hơi ẩm.'], dont: 'Không đậy nắp khi chiên cơm.' },
+            { id: 'cckc-sour', label: 'Cơm chiên hơi chua gắt', icon: 'alert-triangle', cause: 'Kim chi lên men lâu ngày.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng cà phê dầu mè đảo đều 30 giây cho vị dịu hài hòa.'], dont: 'Không đổ thêm nước cốt kim chi vào chảo.' },
+            { id: 'cckc-stick', label: 'Cơm hơi bám đáy chảo', icon: 'flame', cause: 'Tương ớt Gochujang nhiều đường dễ dính.', fixes: ['Hòa tương ớt với nước tương trước khi rưới và đảo đều tay trên chảo chống dính.'], dont: 'Không để yên cơm ở mức 8 quá 2 phút.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? `Bỏ tương ớt Gochujang, vắt ráo nước kim chi và thêm 1/2 muỗng cà phê đường cho vị chua ngọt dịu nhẹ.`
+              : spice === 'hot'
+              ? `Tăng lên ${formatQty(1*n)} muỗng canh tương ớt Gochujang kèm 1 muỗng canh nước cốt kim chi chay cay nồng đã miệng.`
+              : `Dùng ${formatQty(0.5*n)} muỗng canh tương ớt Gochujang cho vị cay thơm vừa miệng.`;
+            return [
+              {
+                id: 1, shortName: 'Áp chảo đậu hũ', title: 'Áp chảo đậu hũ cắt hạt lựu vàng giòn các mặt', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Đậu hũ vàng giòn' },
+                timers: [{ label: 'Áp chảo đậu 4p', seconds: 240 }],
+                instructions: [
+                  `Làm nóng nửa phần dầu ăn ở mức 6, cho ${formatQty(100*n)}g đậu hũ cắt hạt lựu thấm khô vào áp chảo 4 phút đến khi vàng giòn các mặt rồi gạt gọn sang một bên chảo.`
+                ],
+                warning: 'Áp giòn đậu trước giúp đậu không bị vỡ vụn khi đảo cùng cơm.'
+              },
+              {
+                id: 2, shortName: 'Xào kim chi chay', title: 'Phi thơm tỏi và xào săn kim chi chay đậm vị', durationLabel: '3 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào kim chi thơm' },
+                timers: [{ label: 'Xào kim chi 2p', seconds: 120 }],
+                instructions: [
+                  `Thêm phần dầu ăn còn lại vào bên trống chảo, hạ mức 5 phi thơm tỏi băm 20 giây rồi cho ${formatQty(80*n)}g kim chi chay và đường vào xào săn 2 phút. ${spiceNote}`
+                ],
+                warning: 'Xào kỹ kim chi giúp giảm độ chua gắt và dậy mùi thơm đặc trưng.'
+              },
+              {
+                id: 3, shortName: 'Chiên săn cơm', title: 'Chiên tơi cơm nguội, rưới dầu mè & rắc rong biển', durationLabel: '5 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#16A34A', tag: 'Cơm tơi săn bóng' },
+                timers: [{ label: 'Chiên cơm 4p', seconds: 240 }],
+                instructions: [
+                  `Tăng bếp lên mức 7, đổ ${formatQty(180*n)}g cơm nguội và nước tương vào đảo đều cùng kim chi và đậu hũ 4 phút đến khi hạt cơm tơi ráo, săn bóng màu cam đỏ.`,
+                  `Tắt bếp, rưới ${formatQty(1*n)} muỗng cà phê dầu mè đảo nhanh tay, rắc rong biển vụn, hành lá cắt nhỏ và mè rang rồi thưởng thức nóng.`
+                ],
+                warning: 'Rắc rong biển sau khi tắt bếp để giữ trọn độ giòn bùi.'
+              }
+            ];
+          }
+        },
+        // ====================================================================
+        // V13.0.1 — SPRINT 2 ĐỢT 5 (CHỈ MỤC 190..199 — CÁN ĐÍCH 200 MÓN)
+        // ====================================================================
+        {
+          id: 'com-chien-ca-man-ga-xe-1-chao',
+          kcal: 495,
+          costVnd: 42000,
+          title: 'Cơm Chiên Cá Mặn Gà Xé 1 Chảo',
+          shortTitle: 'Cơm Chiên Cá Mặn',
+          category: 'rice',
+          timeMin: 14,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm tơi săn vàng trứng thơm nức mùi cá mặn áp chảo, thịt gà mềm ngọt và cọng cải giòn sật',
+          hasSpiceControl: false,
+          image: './images/com-chien-ca-man-ga-xe-1-chao.webp',
+          requiredPantry: ['rice', 'chicken', 'egg', 'fish'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Món cơm chiên Quảng Đông trứ danh làm cực gọn trong 1 chảo bếp từ 14 phút: áp chảo khô cá mặn thơm lừng rồi chiên săn cơm nguội áo trứng cùng ức gà thái hạt lựu và cọng cải rổ giòn ngọt.',
+          onePotLogic: '<strong>Áp chảo thơm khô cá mặn cắt nhỏ và ức gà hạt lựu 4 phút</strong> → <strong>Đẩy sang bên, đánh tan trứng gà rồi đổ cơm nguội chiên tơi lửa lớn 6 phút</strong> → <strong>Thêm cọng cải cắt nhỏ, nước tương và tiêu đen đảo nhanh 2 phút</strong>.',
+          goldenTip: 'Ngâm lát khô cá mặn trong nước ấm 5 phút rồi thấm khô trước khi chiên giúp giảm độ mặn gắt mà vẫn giữ nguyên hương thơm đậm đà đặc trưng.',
+          substitutions: [
+            'Không có <strong>khô cá thu mặn</strong>: thay bằng khô cá sặc hoặc 1 muỗng canh ruốc tép khô rang thơm.',
+            'Không có <strong>cải rổ (cải làn)</strong>: thay bằng cọng cải ngọt hoặc đậu que cắt hạt lựu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm nguội, Thịt gà & Cá mặn',
+              icon: 'utensils',
+              items: [
+                { id: 'cccm_ric', name: 'Cơm trắng nguội (đánh tơi hạt trước khi chiên)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội để mát giúp hạt cơm săn rời chuẩn nhà hàng.' },
+                { id: 'cccm_chk', name: 'Ức gà hoặc má đùi gà thái hạt lựu hoặc xé sợi nhỏ', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Chín nhanh và hòa quyện cùng từng muỗng cơm.' },
+                { id: 'cccm_fsh', name: 'Khô cá thu mặn (ngâm nước ấm 5 phút, thấm khô, cắt hạt lựu nhỏ)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm đặc trưng, chỉ cần 20g đã đủ dậy mùi.' },
+                { id: 'cccm_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Áo vàng đều quanh từng hạt cơm.' }
+              ]
+            },
+            {
+              group: 'Rau giòn & Gia vị chiên',
+              icon: 'flame',
+              items: [
+                { id: 'cccm_veg', name: 'Cọng cải ngọt hoặc cải rổ cắt khoanh nhỏ (40g) + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 55, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị mặn thơm của cá.' },
+                { id: 'cccm_sau', name: 'Nước tương (1 muỗng cà phê) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nhẹ nước tương vì khô cá đã có sẵn vị mặn.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo khô cá mặn & thịt gà', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chiên cá mặn vàng thơm dậy mùi trước khi cho gà vào' },
+            { stage: '2. Đảo trứng & chiên tơi cơm nguội', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '190°C', tip: 'Đảo đều tay lửa lớn cho hạt cơm săn nảy trên chảo' },
+            { stage: '3. Đảo cọng cải & rưới nước tương', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Rưới nước tương dọc thành chảo để dậy mùi thơm cháy cạnh' }
+          ],
+          rescueCases: [
+            { id: 'cccm-salty', label: 'Cơm bị hơi mặn do khô cá mặn gắt', icon: 'alert-triangle', cause: 'Chưa ngâm nước ấm nhả bớt muối trước khi chiên.', fixes: ['Thêm 50g cơm nguội và 1/2 muỗng cà phê đường đảo đều 1 phút để vị hài hòa lại.'], dont: 'Không nêm thêm muối hoặc nước mắm trước khi nếm thử.' },
+            { id: 'cccm-wet', label: 'Hạt cơm hơi dính ẩm không tơi rời', icon: 'droplets', cause: 'Cơm còn nóng ẩm hoặc lửa quá nhỏ.', fixes: ['Tăng lên mức 7 dàn mỏng cơm khắp đáy chảo và đảo mở nắp thêm 2 phút.'], dont: 'Không đậy nắp khi chiên cơm.' },
+            { id: 'cccm-fishy', label: 'Mùi cá mặn hơi nồng', icon: 'flame', cause: 'Chưa chiên vàng cạnh cá và thiếu tiêu tỏi.', fixes: ['Rắc thêm 1/2 muỗng cà phê tiêu đen xay và hành lá đảo nhanh ở mức 6.'], dont: 'Không bỏ qua tỏi băm và tiêu xay.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Chiên cá & gà', title: 'Áp chảo thơm khô cá mặn và xào chín thịt gà', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Dậy mùi cá mặn' },
+              timers: [{ label: 'Chiên cá & gà 4p', seconds: 240 }],
+              instructions: [
+                `Làm nóng nửa phần dầu ăn ở mức 6, cho ${formatQty(20*n)}g khô cá mặn cắt nhỏ vào đảo vàng thơm 2 phút cùng tỏi băm, sau đó cho ${formatQty(80*n)}g thịt gà vào xào săn chín 2 phút rồi gạt sang một bên chảo.`
+              ],
+              warning: 'Chiên khô cá vàng giòn giúp món cơm dậy mùi thơm chuẩn tiệm Hoa.'
+            },
+            {
+              id: 2, shortName: 'Chiên tơi cơm trứng', title: 'Đánh trứng và chiên săn tơi từng hạt cơm nguội', durationLabel: '7 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Hạt cơm săn tơi' },
+              timers: [{ label: 'Chiên cơm 6p', seconds: 360 }],
+              instructions: [
+                `Thêm phần dầu ăn còn lại vào bên trống chảo, đập ${formatQty(1*n)} quả trứng gà đảo nhanh 20 giây cho vừa se rồi đổ ${formatQty(180*n)}g cơm nguội vào đảo liên tục ở mức 7 khoảng 6 phút cùng cá mặn và gà đến khi hạt cơm tơi khô.`
+              ],
+              warning: 'Đảo đều tay liên tục ở mức 7 để trứng bám đều từng hạt cơm.'
+            },
+            {
+              id: 3, shortName: 'Đảo cải & hoàn thiện', title: 'Thêm cọng cải giòn, nước tương và tiêu đen', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Thơm cháy cạnh' },
+              timers: [{ label: 'Đảo cải 2p', seconds: 120 }],
+              instructions: [
+                `Cho cọng cải cắt nhỏ và đường vào đảo nhanh 2 phút ở mức 6, rưới ${formatQty(1*n)} muỗng cà phê nước tương dọc theo thành chảo cho dậy mùi thơm.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay đảo đều rồi múc ra đĩa dùng nóng.`
+              ],
+              warning: 'Chỉ đảo cọng cải 2 phút để giữ độ giòn xanh đẹp mắt.'
+            }
+          ]
+        },
+        {
+          id: 'com-noi-tom-bi-do-nam-huong',
+          kcal: 460,
+          costVnd: 44000,
+          title: 'Cơm Nấu Nồi Tôm Bí Đỏ Nấm Hương',
+          shortTitle: 'Cơm Nồi Tôm Bí Đỏ',
+          category: 'rice',
+          timeMin: 24,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm dẻo thơm vị nước tương nấm hương, bí đỏ bùi ngọt hòa cùng tôm tươi giòn mọng',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/com-noi-tom-bi-do-nam-huong.webp',
+          requiredPantry: ['rice', 'shrimp', 'pumpkin', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món cơm nấu trọn gói 1 nồi kiểu cơm niêu Nhật–Việt cực mềm ngọt cho cả nhà: vo gạo nấu trực tiếp cùng bí đỏ hạt lựu và nấm hương, đặt tôm tươi lên mặt 5 phút cuối để tôm chín giòn ngọt mà không khô.',
+          onePotLogic: '<strong>Xào sơ nấm hương, bí đỏ và gạo vo sạch 3 phút</strong> → <strong>Đổ nước lọc nêm nước tương nấu sôi rồi hạ lửa nhỏ đậy kín nắp 13 phút</strong> → <strong>Xếp tôm tươi lên mặt cơm đậy nắp hấp chín 5 phút và ủ ráo</strong>.',
+          goldenTip: 'Đặt tôm tươi lên mặt cơm ở 5 phút cuối khi cơm đã gần cạn nước giúp hơi cơm làm chín tôm vừa tới, ngọt giòn tự nhiên và nhuộm hương thơm xuống hạt cơm.',
+          substitutions: [
+            'Không có <strong>tôm tươi</strong>: thay bằng phi lê cá hồi cắt khối hoặc thịt ức gà cắt hạt lựu.',
+            'Không có <strong>bí đỏ</strong>: thay bằng khoai lang mật cắt hạt lựu 1,5cm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Gạo, Tôm tươi, Bí đỏ & Nấm',
+              icon: 'utensils',
+              items: [
+                { id: 'cntb_ric', name: 'Gạo tẻ thơm (vo sạch, để ráo nước 5 phút)', baseQty: 85, unit: 'g', badge: 'Bắt buộc', note: 'Gạo dẻo vừa giúp hạt cơm bóng tơi không nhão.' },
+                { id: 'cntb_shr', name: 'Tôm tươi bóc vỏ, rút chỉ lưng (ướp nhẹ tiêu)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Hấp trên mặt cơm 5 phút cuối giữ trọn vị ngọt.' },
+                { id: 'cntb_pum', name: 'Bí đỏ gọt vỏ cắt khối vuông 1,5cm (80g) + 40g nấm hương tươi cắt lát', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Bí đỏ chín bùi tạo màu vàng đẹp và vị ngọt thanh.' }
+              ]
+            },
+            {
+              group: 'Nước nấu cơm & Gia vị',
+              icon: 'flame',
+              items: [
+                { id: 'cntb_wat', name: 'Nước lọc', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa đủ nấu 85g gạo dẻo mềm không nát.' },
+                { id: 'cntb_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa cùng nước nấu cơm cho hạt cơm đậm vị đều.' },
+                { id: 'cntb_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm hành tím bước đầu giúp nồi cơm thơm nức.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm nấm hương, bí đỏ & gạo', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều gạo 1 phút giúp hạt cơm chín bóng rời' },
+            { stage: '2. Nấu cơm chín mềm lửa nhỏ', intensity: 22, color: '#EA580C', level: '2', watt: '400W', temp: '90°C', tip: 'Đun sôi ở mức 6 rồi hạ ngay mức 2 đậy kín nắp 13 phút' },
+            { stage: '3. Hấp tôm trên mặt cơm & ủ ráo', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Xếp tôm nhanh tay rồi đậy nắp ngay giữ hơi nóng' }
+          ],
+          rescueCases: [
+            { id: 'cntb-hard', label: 'Hạt cơm hơi sượng ở lớp trên cùng', icon: 'droplets', cause: 'Nắp nồi không kín hơi hoặc ít nước.', fixes: ['Rưới thêm 30ml nước sôi đều quanh mặt cơm, đậy kín nắp ủ ở mức 1 thêm 4 phút.'], dont: 'Không mở nắp xem liên tục trong 13 phút nấu chính.' },
+            { id: 'cntb-wet', label: 'Cơm hơi nhão do bí đỏ tiết nước', icon: 'flame', cause: 'Gạo mới hút ít nước hơn chuẩn.', fixes: ['Mở nắp giữ mức 2 khoảng 2 phút để hơi nước thừa bốc bớt rồi tắt bếp xới nhẹ.'], dont: 'Không dùng quá 160ml nước cho 85g gạo.' },
+            { id: 'cntb-scorch', label: 'Đáy nồi có mùi hơi khét nhẹ', icon: 'alert-triangle', cause: 'Quên hạ từ mức 6 xuống mức 2 sau khi sôi.', fixes: ['Tắt bếp ngay, xới phần cơm bên trên ra tô, không cạo lớp cháy sát đáy.'], dont: 'Không nấu cơm ở mức 4–5 suốt quá trình.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào gạo & nấm bí', title: 'Phi hành tím, xào sơ nấm hương, bí đỏ và gạo thơm', durationLabel: '4 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Áo dầu hạt gạo' },
+              timers: [{ label: 'Xào gạo nấm 3p', seconds: 180 }],
+              instructions: [
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm hành tím băm 30 giây rồi cho nấm hương, bí đỏ cắt khối và ${formatQty(85*n)}g gạo vo sạch vào đảo đều 2 phút.`
+              ],
+              warning: 'Đảo gạo cùng nấm giúp hạt gạo săn bóng và thơm hơn.'
+            },
+            {
+              id: 2, shortName: 'Nấu cơm 1 nồi', title: 'Đun sôi và hạ lửa nhỏ nấu cơm chín dẻo 14 phút', durationLabel: '14 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#EA580C', tag: 'Nấu cơm lửa nhỏ' },
+              timers: [{ label: 'Nấu cơm 13p', seconds: 780 }],
+              instructions: [
+                `Đổ ${formatQty(150*n)}ml nước lọc hòa tan nước tương và dầu hào vào nồi, đun sôi nhanh ở mức 6 (1 phút) rồi lập tức hạ xuống mức 2, đậy kín nắp nấu 13 phút.`
+              ],
+              warning: 'Hạ ngay xuống mức 2 khi vừa sôi để đáy nồi không bị cháy khét.'
+            },
+            {
+              id: 3, shortName: 'Hấp tôm & xới cơm', title: 'Xếp tôm tươi lên mặt hấp chín 5 phút & hoàn thiện', durationLabel: '6 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Hấp tôm ngọt giòn' },
+              timers: [{ label: 'Hấp tôm trên cơm 5p', seconds: 300 }],
+              instructions: [
+                `Mở nắp nhanh tay xếp ${formatQty(100*n)}g tôm tươi lên mặt cơm, đậy kín nắp hấp tiếp 5 phút ở mức 2 cho tôm chín đỏ hồng.`,
+                `Tắt bếp, rưới ${formatQty(0.5*n)} muỗng cà phê dầu mè, rắc hành lá và tiêu đen xay, xới nhẹ tay rồi dọn dùng nóng.`
+              ],
+              warning: 'Ủ thêm 1 phút sau khi tắt bếp giúp hạt cơm ráo tơi hoàn hảo.'
+            }
+          ]
+        },
+        {
+          id: 'com-chien-trung-cua-thanh-cua-1-chao',
+          kcal: 450,
+          costVnd: 35000,
+          title: 'Cơm Chiên Trứng Thanh Cua Đậu Hà Lan',
+          shortTitle: 'Cơm Chiên Thanh Cua',
+          category: 'rice',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Hạt cơm vàng ươm áo trứng thơm bơ nhẹ, thanh cua xé sợi ngọt mềm kèm đậu Hà Lan và bắp ngọt',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/com-chien-trung-cua-thanh-cua-1-chao.webp',
+          requiredPantry: ['rice', 'egg'],
+          optionalPantry: ['butter', 'veggies'],
+          heroDesc: 'Đĩa cơm chiên sắc màu cực chiều lòng bé nhỏ và cả nhà, làm xong chỉ 12 phút trong 1 chảo với chi phí 35.000đ: thanh cua xé sợi ngọt dịu, hạt đậu Hà Lan xanh mướt và cơm vàng óng tơi rời.',
+          onePotLogic: '<strong>Trộn lòng đỏ trứng vào cơm nguội trước cho hạt cơm vàng đều</strong> → <strong>Áp nhanh thanh cua xé sợi với đậu Hà Lan và bắp ngọt 3 phút</strong> → <strong>Chiên tơi cơm trộn trứng 6 phút rồi đảo đều cùng bơ lạt và hành lá</strong>.',
+          goldenTip: 'Trộn trước 1 quả trứng đánh tan vào bát cơm nguội trước khi đổ vào chảo giúp từng hạt cơm phủ áo trứng vàng rực đều tăm tắp, không bị vón cục.',
+          substitutions: [
+            'Không có <strong>thanh cua (surimi)</strong>: thay bằng chả cá Nhật cắt lát hoặc tôm luộc cắt nhỏ.',
+            'Không có <strong>đậu Hà Lan & bắp Mỹ</strong>: thay bằng cà rốt cắt hạt lựu luộc sơ.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cơm nguội, Trứng & Thanh cua',
+              icon: 'utensils',
+              items: [
+                { id: 'cctc_ric', name: 'Cơm trắng nguội (đánh tơi hạt)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Trộn sẵn với trứng đánh tan trước khi chiên.' },
+                { id: 'cctc_crb', name: 'Thanh cua Nhật (surimi) xé sợi hoặc cắt khúc 2cm', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Chín sẵn nên chỉ cần đảo nhanh cho thơm ngọt.' },
+                { id: 'cctc_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Áo vàng ươm đẹp mắt và tăng đạm cho món cơm.' }
+              ]
+            },
+            {
+              group: 'Rau củ hạt & Gia vị dịu',
+              icon: 'flame',
+              items: [
+                { id: 'cctc_veg', name: 'Đậu Hà Lan và hạt bắp Mỹ ngọt (đã chần chín sẵn hoặc đóng hộp để ráo)', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Tạo sắc xanh vàng bắt mắt và vị ngọt tự nhiên.' },
+                { id: 'cctc_sea', name: 'Dầu ăn (1 muỗng cà phê) + 5g bơ lạt + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu đen xay + 1 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Nêm dịu ngọt thanh, rất hợp khẩu vị trẻ em.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Xào thơm thanh cua, đậu & bắp', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Xào nhanh 2 phút rồi gạt sang bên chảo' },
+            { stage: '2. Chiên tơi cơm trộn trứng', intensity: 78, color: '#EA580C', level: '7', watt: '1400W', temp: '190°C', tip: 'Đảo đều tay 6 phút cho từng hạt cơm khô ráo nhảy tanh tách' },
+            { stage: '3. Trộn bơ lạt & hành lá hoàn thiện', intensity: 44, color: '#16A34A', level: '4', watt: '800W', temp: '130°C', tip: 'Thả bơ lạt phút cuối giúp cơm thơm ngậy không cháy' }
+          ],
+          rescueCases: [
+            { id: 'cctc-clump', label: 'Cơm trộn trứng bị ướt dính chảo', icon: 'droplets', cause: 'Chảo chưa đủ nóng hoặc cơm còn ướt.', fixes: ['Giữ mức 7 dùng muôi dẹt dàn mỏng cơm ra khắp chảo 40 giây không đảo rồi mới xới tơi.'], dont: 'Không đổ thêm nước tương khi cơm đang còn ướt.' },
+            { id: 'cctc-bland', label: 'Cơm hơi nhạt với người lớn', icon: 'flame', cause: 'Nêm dịu cho trẻ nhỏ.', fixes: ['Rưới thêm 1/2 muỗng canh nước tương dọc thành chảo và rắc thêm tiêu đen xay.'], dont: 'Không nêm quá nhiều muối làm át vị ngọt thanh cua.' },
+            { id: 'cctc-mush', label: 'Thanh cua bị nát vụn khi đảo mạnh', icon: 'alert-triangle', cause: 'Đảo chung thanh cua từ đầu quá lâu.', fixes: ['Luôn gạt thanh cua ra góc chảo hoặc gắp ra đĩa trước khi chiên cơm, chỉ trộn lại 1 phút cuối.'], dont: 'Không ép mạnh muôi lên sợi thanh cua.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào thanh cua rau', title: 'Trộn cơm với trứng và xào nhanh thanh cua, đậu, bắp', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Săn ngọt nhân' },
+              timers: [{ label: 'Xào nhân 2p', seconds: 120 }],
+              instructions: [
+                `Đánh tan ${formatQty(1*n)} quả trứng gà rồi trộn đều vào bát ${formatQty(180*n)}g cơm nguội.`,
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm tỏi băm rồi cho ${formatQty(70*n)}g thanh cua, đậu Hà Lan và bắp Mỹ vào đảo nhanh 2 phút rồi gắp tạm ra đĩa.`
+              ],
+              warning: 'Gắp nhân ra đĩa giúp thanh cua giữ nguyên sợi đẹp mắt.'
+            },
+            {
+              id: 2, shortName: 'Chiên cơm vàng tơi', title: 'Chiên tơi cơm trộn trứng trên lửa lớn đến khi săn hạt', durationLabel: '6 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Cơm vàng tơi rời' },
+              timers: [{ label: 'Chiên cơm 6p', seconds: 360 }],
+              instructions: [
+                `Tăng bếp lên mức 7, đổ bát cơm trộn trứng vào chảo đảo liên tục 6 phút cho đến khi hạt cơm tách rời, khô ráo và ánh vàng đẹp mắt.`,
+                `Nêm hạt nêm và ${formatQty(1*n)} muỗng cà phê nước tương đảo đều.`
+              ],
+              warning: 'Dùng chảo chống dính rộng để cơm mau tơi mà không cần nhiều dầu.'
+            },
+            {
+              id: 3, shortName: 'Trộn bơ & nhân', title: 'Trút thanh cua, đậu bắp, bơ lạt & hành lá hoàn thiện', durationLabel: '3 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#16A34A', tag: 'Thơm béo bơ lạt' },
+              timers: [{ label: 'Trộn hoàn thiện 2p', seconds: 120 }],
+              instructions: [
+                `Hạ xuống mức 4, thả ${formatQty(5*n)}g bơ lạt và trút toàn bộ thanh cua, đậu Hà Lan, bắp Mỹ vào đảo nhẹ tay 2 phút cho thơm quyện.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dọn dùng nóng.`
+              ],
+              warning: 'Đảo nhẹ tay bước cuối để sợi thanh cua không bị nát.'
+            }
+          ]
+        },
+        {
+          id: 'uc-ga-xao-nam-bap-cai-tim-clean',
+          kcal: 295,
+          costVnd: 35000,
+          title: 'Ức Gà Xào Nấm Bắp Cải Ít Dầu',
+          shortTitle: 'Ức Gà Xào Bắp Cải',
+          category: 'eatclean',
+          timeMin: 13,
+          difficulty: 'Dễ',
+          flavor: 'Ức gà mềm mọng không khô, bắp cải giòn ngọt và nấm hương thơm dịu trong sốt nước tương ít dầu',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/uc-ga-xao-nam-bap-cai-tim-clean.webp',
+          requiredPantry: ['chicken', 'cabbage', 'mushroom'],
+          optionalPantry: [],
+          heroDesc: 'Món Eat Clean chuẩn Meal Prep giàu đạm (34g protein) và Low-Carb (16g carb) chỉ 295 kcal, 35.000đ: dùng kỹ thuật xào hơi nước với đúng 1 muỗng cà phê dầu ô liu giúp ức gà mềm ẩm và bắp cải giữ trọn độ giòn ngọt.',
+          onePotLogic: '<strong>Áp chảo ức gà thái lát mỏng với 1 muỗng cà phê dầu ô liu 4 phút</strong> → <strong>Cho nấm hương và bắp cải vào xào nhanh cùng 30ml nước lọc 5 phút</strong> → <strong>Nêm nước tương, dầu hào ít muối và tiêu đen đảo bóng 2 phút</strong>.',
+          goldenTip: 'Ướp ức gà thái lát mỏng 0,5cm với 1 muỗng cà phê nước tương và 1/2 muỗng cà phê bột bắp (hoặc bột năng) trước khi xào giúp miếng ức gà mềm mướt mọng nước dù dùng rất ít dầu.',
+          substitutions: [
+            'Không có <strong>bắp cải trắng</strong>: thay bằng bắp cải tím, cải thảo hoặc bông cải xanh.',
+            'Không có <strong>nấm hương tươi</strong>: thay bằng nấm đùi gà thái lát mỏng hoặc nấm linh chi nâu.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Ức gà, Bắp cải & Nấm hương',
+              icon: 'utensils',
+              items: [
+                { id: 'ugbc_chk', name: 'Ức gà phi lê thái lát mỏng 0,5cm (ướp 1/2 muỗng cà phê bột năng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp chín nhanh trong 4 phút không bị khô.' },
+                { id: 'ugbc_cab', name: 'Bắp cải trắng rửa sạch cắt miếng vuông vừa ăn', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Giàu chất xơ, tạo độ giòn ngọt giúp no lâu.' },
+                { id: 'ugbc_msh', name: 'Nấm hương tươi cắt lát mỏng', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Tăng hương vị umami tự nhiên cho món ít gia vị.' }
+              ]
+            },
+            {
+              group: 'Gia vị Eat Clean ít dầu',
+              icon: 'flame',
+              items: [
+                { id: 'ugbc_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê bột năng', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ít dầu, ít đường, giữ trọn dưỡng chất.' },
+                { id: 'ugbc_aro', name: 'Tỏi băm (2 tép) + 5g gừng thái sợi + 10g hành lá cắt nhỏ', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và tỏi giúp ức gà thơm nồng không ngán.' },
+                { id: 'ugbc_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo hơi xào chín bắp cải thay cho dầu mỡ.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo nhanh ức gà thái lát', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Trải đều lát gà 3 phút cho săn mặt giữ nước ngọt bên trong' },
+            { stage: '2. Xào hơi nước nấm & bắp cải', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Châm 40ml nước lọc đậy nắp 2 phút cho bắp cải chín giòn' },
+            { stage: '3. Đảo đều sốt tiêu đen hoàn thiện', intensity: 56, color: '#16A34A', level: '5', watt: '1000W', temp: '150°C', tip: 'Mở nắp đảo 2 phút cho sốt áo mỏng quanh gà và rau' }
+          ],
+          rescueCases: [
+            { id: 'ugbc-dry', label: 'Chảo ít dầu bị khô dính đáy', icon: 'droplets', cause: 'Để lửa cao quá 4 phút mà chưa châm nước.', fixes: ['Châm thêm 2 muỗng canh nước lọc vào đáy chảo để hơi nước làm bong lớp bám thơm ngon.'], dont: 'Không đổ thêm nhiều dầu ăn phá vỡ mục tiêu Eat Clean.' },
+            { id: 'ugbc-soggy', label: 'Bắp cải bị mềm nhũn mất độ giòn', icon: 'flame', cause: 'Đậy nắp quá 4 phút.', fixes: ['Chỉ đậy nắp đúng 2 phút ở bước 2 rồi mở nắp đảo nhanh cho ráo.'], dont: 'Không nấu bắp cải chung từ bước 1.' },
+            { id: 'ugbc-bland', label: 'Món hơi nhạt vị', icon: 'alert-triangle', cause: 'Bắp cải nhiều nước làm loãng gia vị.', fixes: ['Nêm thêm 1/2 muỗng cà phê nước tương và rắc thêm tiêu đen xay khi tắt bếp.'], dont: 'Không thêm đường trắng.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo ức gà', title: 'Ướp bột năng và áp chảo nhanh ức gà ít dầu', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Gà mềm mọng' },
+              timers: [{ label: 'Áp chảo gà 4p', seconds: 240 }],
+              instructions: [
+                `Trộn ${formatQty(140*n)}g ức gà thái lát với nửa phần nước tương và 1/2 muỗng cà phê bột năng. Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ô liu ở mức 6, phi thơm tỏi và gừng sợi rồi áp chảo gà 3–4 phút cho vừa chín săn.`
+              ],
+              warning: 'Lớp áo bột năng mỏng giúp ức gà cực kỳ mềm mướt.'
+            },
+            {
+              id: 2, shortName: 'Xào nấm & bắp cải', title: 'Xào hơi nước nấm hương và bắp cải giữ độ giòn ngọt', durationLabel: '6 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào hơi ít dầu' },
+              timers: [{ label: 'Xào rau nấm 5p', seconds: 300 }],
+              instructions: [
+                `Hạ mức 5, cho ${formatQty(50*n)}g nấm hương và ${formatQty(140*n)}g bắp cải vào đảo đều cùng ${formatQty(40*n)}ml nước lọc, đậy nắp 2 phút rồi mở nắp đảo tiếp 3 phút cho rau vừa chín giòn.`
+              ],
+              warning: 'Xào bằng hơi nước giúp giảm tới 70% lượng dầu mỡ thừa.'
+            },
+            {
+              id: 3, shortName: 'Nêm sốt tiêu đen', title: 'Đảo đều nước tương, dầu hào, hành lá & tiêu đen', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#16A34A', tag: 'Đậm vị thanh nhẹ' },
+              timers: [{ label: 'Đảo sốt 2p', seconds: 120 }],
+              instructions: [
+                `Rưới phần nước tương còn lại và dầu hào vào đảo nhanh 2 phút cho sốt áo đều bóng mượt.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dùng nóng hoặc chia hộp Meal Prep.`
+              ],
+              warning: 'Để nguội bớt trước khi đậy nắp hộp Meal Prep để rau giữ màu đẹp.'
+            }
+          ]
+        },
+        {
+          id: 'tom-hap-bi-ngoi-toi-chanh-clean',
+          kcal: 220,
+          costVnd: 46000,
+          title: 'Tôm Hấp Bí Ngòi Tỏi Chanh 1 Nồi',
+          shortTitle: 'Tôm Hấp Bí Ngòi',
+          category: 'eatclean',
+          timeMin: 12,
+          difficulty: 'Dễ',
+          flavor: 'Tôm tươi hấp chín giòn ngọt quyện bí ngòi xanh mướt, thơm dịu mùi tỏi băm dầu ô liu và chanh tươi',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/tom-hap-bi-ngoi-toi-chanh-clean.webp',
+          requiredPantry: ['shrimp', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Bữa tối Eat Clean siêu nhẹ bụng chỉ 220 kcal nhưng giàu tới 29g đạm sạch (Low-Carb 11g carb): xếp bí ngòi cắt khoanh lót dưới đĩa, đặt tôm tươi ướp tỏi chanh lên trên rồi hấp cách thủy đúng 7 phút trong 1 nồi.',
+          onePotLogic: '<strong>Ướp nhanh tôm tươi và bí ngòi cắt khoanh với dầu ô liu, tỏi, muối tiêu 3 phút</strong> → <strong>Đun sôi nước đáy nồi, đặt đĩa tôm bí ngòi hấp kín nắp 7 phút</strong> → <strong>Vắt nước cốt chanh tươi và rắc ngò rí thưởng thức nóng</strong>.',
+          goldenTip: 'Xếp lớp bí ngòi xanh bên dưới và trải tôm tươi lên trên giúp nước ngọt từ tôm khi hấp chảy thẳng xuống thấm đẫm từng lát bí ngòi.',
+          substitutions: [
+            'Không có <strong>bí ngòi xanh</strong>: thay bằng bầu non cắt lát, mướp hương hoặc bông cải xanh.',
+            'Không có <strong>tôm sú tươi</strong>: thay bằng phi lê cá basa hoặc mực ống cắt khoanh.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Tôm tươi & Bí ngòi xanh',
+              icon: 'utensils',
+              items: [
+                { id: 'thbn_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ, rút chỉ lưng, chừa đuôi)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Hấp cách thủy giữ trọn độ giòn ngọt và 0 dầu cháy.' },
+                { id: 'thbn_zuc', name: 'Bí ngòi xanh rửa sạch cắt khoanh dày 0,8cm', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Cắt dày 0,8cm để khi hấp chín vẫn giòn mọng không nhũn.' }
+              ]
+            },
+            {
+              group: 'Sốt tỏi chanh & Nước hấp',
+              icon: 'flame',
+              items: [
+                { id: 'thbn_sau', name: 'Dầu ô liu (1 muỗng cà phê) + 2 tép tỏi băm + 1 muỗng cà phê nước cốt chanh tươi (kèm 2 lát chanh mỏng) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 5g ngò rí', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm Địa Trung Hải cực thanh nhẹ.' },
+                { id: 'thbn_wat', name: 'Nước lọc (đổ đáy nồi hấp)', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ tạo hơi sôi mạnh trong 7 phút hấp.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Đun sôi mạnh nước đáy nồi hấp', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Chỉ đặt đĩa tôm vào khi nước đã sôi bốc hơi mạnh' },
+            { stage: '2. Hấp kín nắp tôm & bí ngòi', intensity: 56, color: '#16A34A', level: '5', watt: '1000W', temp: '150°C', tip: 'Hấp đúng 7 phút để tôm giòn và bí ngòi còn màu xanh tươi' },
+            { stage: '3. Rưới chanh tươi & ngò rí', intensity: 0, color: '#475569', level: 'Tắt', watt: '0W', temp: '0°C', tip: 'Vắt chanh sau khi nhấc đĩa ra để giữ vị thanh không đắng' }
+          ],
+          rescueCases: [
+            { id: 'thbn-over', label: 'Tôm bị co nhỏ hơi dai', icon: 'flame', cause: 'Hấp quá 10 phút.', fixes: ['Luôn hẹn giờ đúng 7 phút ở mức 5 sau khi nước đã sôi, tôm sẽ giòn mọng hoàn hảo.'], dont: 'Không hấp từ lúc nước còn lạnh.' },
+            { id: 'thbn-bitter', label: 'Đĩa hấp có vị hơi đắng nhẹ', icon: 'alert-triangle', cause: 'Để lát chanh nguyên hạt hấp quá lâu.', fixes: ['Bỏ sạch hạt chanh trước khi đặt lát chanh lên mặt và chỉ vắt nước cốt sau khi hấp xong.'], dont: 'Không dùng chanh có vỏ quá dày để hấp lâu.' },
+            { id: 'thbn-bland', label: 'Bí ngòi hơi nhạt', icon: 'droplets', cause: 'Bí ngòi tiết nhiều nước ngọt khi hấp.', fixes: ['Rắc nhẹ thêm 1/4 muỗng cà phê muối tiêu chanh hoặc chấm cùng nước tương ớt gừng.'], dont: 'Không đổ bỏ phần nước ngọt tôm bí dưới đáy đĩa.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xếp đĩa & đun nước', title: 'Ướp nhanh tôm bí ngòi và đun sôi nước đáy nồi', durationLabel: '3 phút',
+              heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Đun sôi tạo hơi' },
+              timers: [{ label: 'Đun sôi nước 3p', seconds: 180 }],
+              instructions: [
+                `Xếp ${formatQty(160*n)}g bí ngòi cắt khoanh đều xuống đĩa chịu nhiệt, đặt ${formatQty(140*n)}g tôm tươi lên trên. Rưới dầu ô liu, tỏi băm, muối, tiêu đen xay và đặt 2 lát chanh mỏng lên mặt.`,
+                `Đổ 300ml nước lọc vào nồi cùng xửng hấp, đun sôi mạnh ở mức 8 khoảng 3 phút.`
+              ],
+              warning: 'Nước phải sôi bốc hơi mạnh trước khi đặt đĩa tôm vào.'
+            },
+            {
+              id: 2, shortName: 'Hấp tôm bí ngòi', title: 'Hấp kín nắp đúng 7 phút cho tôm giòn bí xanh mướt', durationLabel: '7 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#16A34A', tag: 'Hấp giữ ngọt' },
+              timers: [{ label: 'Hấp tôm bí 7p', seconds: 420 }],
+              instructions: [
+                `Đặt đĩa tôm bí ngòi lên xửng, hạ bếp xuống mức 5 và đậy kín nắp hấp đúng 7 phút cho đến khi tôm cong hồng tươi và bí ngòi chín mềm giòn.`
+              ],
+              warning: 'Không mở nắp giữa chừng để giữ ổn định nhiệt hơi nước.'
+            },
+            {
+              id: 3, shortName: 'Rưới chanh & ngò', title: 'Nhấc đĩa ra, rưới nước cốt chanh tươi & thưởng thức', durationLabel: '2 phút',
+              heat: { level: 'Tắt bếp', watt: '0W', temp: '0°C', ledCount: 0, isOffHighlight: true, color: '#475569', tag: 'Thưởng thức nóng' },
+              timers: [],
+              instructions: [
+                `Tắt bếp, cẩn thận nhấc đĩa tôm hấp ra khỏi nồi, rưới ${formatQty(1*n)} muỗng cà phê nước cốt chanh tươi và rắc ngò rí cắt nhỏ lên mặt rồi dùng nóng.`
+              ],
+              warning: 'Phần nước ngọt tôm bí dưới đáy đĩa rất ngon, có thể chan kèm cơm gạo lứt.'
+            }
+          ]
+        },
+        {
+          id: 'ba-chi-rim-tom-man-ngot-1-chao',
+          kcal: 430,
+          costVnd: 48000,
+          title: 'Ba Chỉ Rim Tôm Mặn Ngọt Cơm Nhà',
+          shortTitle: 'Ba Chỉ Rim Tôm',
+          category: 'home',
+          timeMin: 18,
+          difficulty: 'Dễ',
+          flavor: 'Thịt ba chỉ xém cạnh béo ngậy, tôm tươi giòn vỏ áo nước sốt mắm đường cánh gián cực kỳ hao cơm',
+          hasSpiceControl: false,
+          mealPrep: true,
+          image: './images/ba-chi-rim-tom-man-ngot-1-chao.webp',
+          requiredPantry: ['pork', 'shrimp'],
+          optionalPantry: [],
+          heroDesc: 'Món mặn quốc dân của mâm cơm gia đình Việt nấu gọn 1 chảo chỉ 18 phút (Low-Carb 14g carb): thắng mỡ trực tiếp từ thịt ba chỉ để rim tôm, không cần thêm dầu ăn mà vẫn bóng bẩy màu cánh gián đẹp mắt.',
+          onePotLogic: '<strong>Áp chảo thịt ba chỉ cắt mỏng 7 phút cho vàng cạnh tiết mỡ</strong> → <strong>Gạn bớt mỡ thừa, phi hành tỏi và đảo tôm tươi săn đỏ 3 phút</strong> → <strong>Rưới nước mắm đường rim lửa nhỏ 6 phút đến khi sệt bóng</strong>.',
+          goldenTip: 'Chắt bớt phần mỡ thừa sau khi áp chảo ba chỉ (chỉ giữ lại khoảng 1 muỗng cà phê mỡ) giúp đĩa tôm rim thịt bóng mượt thơm ngậy mà không hề bị ngán.',
+          substitutions: [
+            'Không có <strong>thịt ba chỉ</strong>: thay bằng thịt nạc dăm (nạc vai có xen vân mỡ) thái mỏng.',
+            'Không có <strong>tôm sú cỡ vừa</strong>: thay bằng tôm đất nguyên vỏ cắt râu rim cực giòn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Thịt ba chỉ & Tôm tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'bcrt_prk', name: 'Thịt ba chỉ heo thái lát vừa ăn dày 0,5cm', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo tự tiết mỡ thơm mà không cần thêm dầu ăn.' },
+                { id: 'bcrt_shr', name: 'Tôm tươi cắt râu, rút chỉ lưng (để nguyên vỏ mỏng hoặc bóc vỏ)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Rim cùng thịt ba chỉ cho vị ngọt đậm hài hòa.' }
+              ]
+            },
+            {
+              group: 'Sốt mắm đường cánh gián',
+              icon: 'flame',
+              items: [
+                { id: 'bcrt_sau', name: 'Nước mắm ngon (1,5 muỗng canh) + 1 muỗng canh đường + 1/2 muỗng cà phê nước màu dừa (hoặc dầu điều) + 1/2 muỗng cà phê tiêu đen xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ vàng mặn ngọt chuẩn cơm nhà Việt.' },
+                { id: 'bcrt_aro', name: 'Hành tím băm (2 củ) + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm bằng chính mỡ ba chỉ cực dậy mùi.' },
+                { id: 'bcrt_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp thịt ba chỉ mềm và sốt keo sánh đều.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Áp chảo ba chỉ vàng cạnh tiết mỡ', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp cho hai mặt thịt xém vàng nhẹ rồi chắt bớt mỡ thừa' },
+            { stage: '2. Xào săn tôm tươi với hành tỏi', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo tôm 3 phút chuyển đỏ cam dậy mùi thơm' },
+            { stage: '3. Rim mắm đường sánh bóng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Rim lửa nhỏ 6 phút đảo đều cho sốt keo bóng cánh gián' }
+          ],
+          rescueCases: [
+            { id: 'bcrt-greasy', label: 'Đĩa thịt rim bị nhiều mỡ gây ngán', icon: 'droplets', cause: 'Ba chỉ nhiều mỡ mà quên gạn bớt sau bước 1.', fixes: ['Nghiêng chảo dùng muỗng múc bớt mỡ lỏng ra chén trước khi cho hành tỏi và tôm vào.'], dont: 'Không đổ thêm dầu ăn ở bước 1.' },
+            { id: 'bcrt-hard', label: 'Nước đường rim bị keo cứng đáy chảo', icon: 'flame', cause: 'Rim ở lửa mức 6–7 làm đường cạn quá nhanh.', fixes: ['Hạ mức 2, thêm 2 muỗng canh nước lọc khuấy tan lớp sốt keo rồi tắt bếp ngay.'], dont: 'Không rim quá cạn khô không còn sốt.' },
+            { id: 'bcrt-salty', label: 'Món rim hơi mặn', icon: 'alert-triangle', cause: 'Dùng nước mắm độ đạm cao.', fixes: ['Thêm 1/2 muỗng cà phê đường và 2 muỗng canh nước lọc rim thêm 1 phút cho dịu lại.'], dont: 'Không nêm thêm muối hoặc hạt nêm.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Áp chảo ba chỉ', title: 'Áp chảo thịt ba chỉ vàng cạnh tiết mỡ thơm', durationLabel: '7 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Vàng cạnh ba chỉ' },
+              timers: [{ label: 'Áp ba chỉ 7p', seconds: 420 }],
+              instructions: [
+                `Khuấy tan chén sốt gồm nước mắm, đường, nước màu dừa và ${formatQty(40*n)}ml nước lọc.`,
+                `Cho ${formatQty(100*n)}g thịt ba chỉ vào chảo khô ở mức 6 áp đều 7 phút cho thịt xém vàng hai mặt và tiết mỡ, sau đó chắt bớt mỡ thừa chỉ chừa lại khoảng 1 muỗng cà phê mỡ trong chảo.`
+              ],
+              warning: 'Áp chảo không cần thêm dầu giúp thịt giòn cạnh và không bắn.'
+            },
+            {
+              id: 2, shortName: 'Đảo săn tôm tươi', title: 'Phi hành tỏi và đảo tôm tươi chuyển màu đỏ cam', durationLabel: '4 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Săn đỏ tôm tươi' },
+              timers: [{ label: 'Xào tôm 3p', seconds: 180 }],
+              instructions: [
+                `Cho hành tím băm và tỏi băm vào phi thơm 30 giây cùng thịt ba chỉ, sau đó cho ${formatQty(100*n)}g tôm tươi vào đảo đều 3 phút đến khi tôm săn đỏ.`
+              ],
+              warning: 'Đảo đều tay để tôm áo mùi hành tỏi phi thơm nức.'
+            },
+            {
+              id: 3, shortName: 'Rim mắm đường', title: 'Rim lửa nhỏ đến khi sốt keo bóng cánh gián', durationLabel: '7 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Sốt cánh gián bóng' },
+              timers: [{ label: 'Rim mặn ngọt 6p', seconds: 360 }],
+              instructions: [
+                `Hạ bếp xuống mức 3, rưới chén sốt mắm đường vào chảo rim mở nắp 6 phút, đảo đều mỗi 2 phút đến khi sốt cạn sánh keo bóng bám chặt miếng ba chỉ và tôm.`,
+                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dọn ăn nóng với cơm trắng.`
+              ],
+              warning: 'Giữ lại một ít nước sốt sánh dưới đáy chảo để chan cơm rất ngon.'
+            }
+          ]
+        },
+        {
+          id: 'ca-nuc-kho-ca-chua-ot-hiem-1-noi',
+          kcal: 315,
+          costVnd: 34000,
+          title: 'Cá Nục Kho Cà Chua Ớt Hiểm 1 Nồi',
+          shortTitle: 'Cá Nục Kho Ớt Hiểm',
+          category: 'home',
+          timeMin: 26,
+          difficulty: 'Dễ',
+          flavor: 'Cá nục chắc thịt thấm đẫm sốt cà chua chua ngọt mặn đậm, thơm nồng hành tỏi tiêu và ớt hiểm',
+          hasSpiceControl: true,
+          mealPrep: true,
+          image: './images/ca-nuc-kho-ca-chua-ot-hiem-1-noi.webp',
+          requiredPantry: ['fish', 'tomato'],
+          optionalPantry: [],
+          heroDesc: 'Món cá kho cơm nhà cực tiết kiệm (34.000đ) và hợp Meal Prep để ăn 2 bữa: chiên sơ cá nục cho chắc thịt không tanh ngay trong nồi, rồi kho liu riu cùng cà chua tươi chín mọng đến khi sốt sánh đỏ rực.',
+          onePotLogic: '<strong>Chiên áp chảo cá nục sơ 6 phút cho vàng da chắc thịt rồi gạt sang bên</strong> → <strong>Xào nhuyễn cà chua với hành tỏi và gia vị 4 phút</strong> → <strong>Đổ nước lọc kho liu riu mức 3 trong 14 phút cho cá thấm đậm sốt đỏ</strong>.',
+          goldenTip: 'Chiên áp chảo cá nục vàng nhẹ hai mặt trước khi đổ sốt cà chua giúp thịt cá săn chắc, khử hoàn toàn mùi tanh biển và không bị nát khi kho.',
+          substitutions: [
+            'Không có <strong>cá nục tươi</strong>: thay bằng cá saba (cá thu Nhật) cắt khúc hoặc cá bạc má.',
+            'Không có <strong>cà chua tươi</strong>: thay bằng 3 muỗng canh sốt cà chua đóng hộp pha thêm nước lọc.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Cá nục & Cà chua tươi',
+              icon: 'utensils',
+              items: [
+                { id: 'cnkc_fsh', name: 'Cá nục tươi làm sạch, bỏ ruột, khứa nhẹ thân (thấm thật khô)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo không bắn dầu và cá chắc thịt.' },
+                { id: 'cnkc_tom', name: 'Cà chua chín đỏ bằm nhỏ hoặc cắt múi cau', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nước sốt đỏ bóng vị chua thanh dịu mùi cá biển.' }
+              ]
+            },
+            {
+              group: 'Gia vị kho đậm đà & Nước kho',
+              icon: 'flame',
+              items: [
+                { id: 'cnkc_sau', name: 'Nước mắm ngon (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1 muỗng canh dầu ăn + 1/2 muỗng cà phê tiêu đen xay', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị mặn ngọt hài hòa cực bắt cơm trắng.' },
+                { id: 'cnkc_aro', name: 'Hành tím băm (2 củ) + 2 tép tỏi băm + 1 quả ớt hiểm đỏ + 15g hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Ớt hiểm nguyên quả thơm cay giúp khử tanh rất tốt.' },
+                { id: 'cnkc_wat', name: 'Nước lọc', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập xâm xấp thân cá trong 14 phút kho.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chiên sơ cá nục vàng hai mặt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chiên mỗi mặt 3 phút đến khi da cá vàng se mới lật' },
+            { stage: '2. Xào nhuyễn cà chua tạo sốt đỏ', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Dầm mềm cà chua cho ra màu đỏ đẹp trước khi châm nước' },
+            { stage: '3. Kho cá liu riu thấm sốt', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Kho đậy hé nắp 14 phút, rưới sốt lên mặt cá giữa chừng' }
+          ],
+          rescueCases: [
+            { id: 'cnkc-broken', label: 'Thân cá bị dính hoặc tróc da khi chiên', icon: 'alert-triangle', cause: 'Cá chưa thấm khô hoặc lật khi da chưa vàng.', fixes: ['Rắc chút muối lên đáy chảo nóng trước khi chiên và đợi đủ 3 phút mỗi mặt rồi mới lật nhẹ.'], dont: 'Không lật cá nhiều lần trong khi kho.' },
+            { id: 'cnkc-sour', label: 'Nước kho bị chua gắt mùi cà chua', icon: 'flame', cause: 'Cà chua chưa chín kỹ hoặc thiếu đường.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh nước mắm kho thêm 2 phút cho vị tròn đậm.'], dont: 'Không thêm giấm hoặc chanh vào cá kho cà chua.' },
+            { id: 'cnkc-dry', label: 'Nước sốt cạn nhanh trước khi cá thấm', icon: 'droplets', cause: 'Kho lửa mức 5–6 quá cao.', fixes: ['Châm thêm 50ml nước nóng và hạ ngay xuống mức 2–3 để kho tiếp.'], dont: 'Không châm nước lạnh vào nồi cá đang kho nóng kẻo bị tanh.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ ớt hiểm, chỉ rắc 1/4 muỗng cà phê tiêu đen xay cho vị thơm dịu hợp cả trẻ nhỏ.'
+              : spice === 'hot'
+              ? `Cắt lát ${formatQty(1.5*n)} quả ớt hiểm đỏ cho vào kho cùng cá và rắc ${formatQty(1*n)} muỗng cà phê tiêu đen xay cay nồng ấm bụng.`
+              : `Thả nguyên ${formatQty(1*n)} quả ớt hiểm đỏ và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cho thơm cay dịu nhẹ.`;
+            return [
+              {
+                id: 1, shortName: 'Chiên sơ cá nục', title: 'Áp chảo vàng hai mặt cá nục cho chắc thịt không tanh', durationLabel: '6 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Săn chắc thịt cá' },
+                timers: [{ label: 'Chiên sơ cá 6p', seconds: 360 }],
+                instructions: [
+                  `Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, xếp ${formatQty(180*n)}g cá nục thấm khô vào chiên sơ 3 phút mỗi mặt cho vàng da rồi gắp tạm ra đĩa hoặc gạt gọn sang bên.`
+                ],
+                warning: 'Thấm thật khô thân cá bằng khăn giấy trước khi thả vào dầu.'
+              },
+              {
+                id: 2, shortName: 'Xào sốt cà chua', title: 'Phi hành tỏi và xào nhuyễn cà chua chín đỏ', durationLabel: '5 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Sốt cà chua đỏ' },
+                timers: [{ label: 'Xào cà chua 4p', seconds: 240 }],
+                instructions: [
+                  `Hạ mức 5, phi thơm hành tím và tỏi băm 30 giây trong dầu còn lại, sau đó cho ${formatQty(130*n)}g cà chua vào đảo dầm nhuyễn 4 phút cùng nước mắm, đường và hạt nêm đến khi lên sốt đỏ sánh.`
+                ],
+                warning: 'Xào cà chua thật nhuyễn giúp nước kho sánh đẹp mà không cần bột.'
+              },
+              {
+                id: 3, shortName: 'Kho liu riu 14p', title: 'Kho liu riu cá nục thấm đẫm sốt cà chua ớt hiểm', durationLabel: '15 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Kho thấm đậm đà' },
+                timers: [{ label: 'Kho cá 14p', seconds: 840 }],
+                instructions: [
+                  `Đổ ${formatQty(120*n)}ml nước lọc vào nồi đun sôi, xếp cá nục lại vào nồi, hạ xuống mức 3. ${spiceNote}`,
+                  `Đậy hé nắp kho liu riu 14 phút (giữa chừng múc sốt rưới lên mặt cá) đến khi sốt sánh đỏ quyện đều. Tắt bếp, rắc hành lá cắt nhỏ rồi dùng nóng cùng cơm trắng.`
+                ],
+                warning: 'Cá nục kho cà chua để qua bữa hâm lại càng thấm ngon đậm đà.'
+              }
+            ];
+          }
+        },
+        {
+          id: 'che-bi-do-dau-xanh-cot-dua-1-noi',
+          kcal: 290,
+          costVnd: 20000,
+          title: 'Chè Bí Đỏ Đậu Xanh Nước Cốt Dừa 1 Nồi',
+          shortTitle: 'Chè Bí Đỏ Đậu Xanh',
+          category: 'dessert',
+          timeMin: 22,
+          difficulty: 'Dễ',
+          flavor: 'Bí đỏ dẻo ngọt bùi, đậu xanh cà vỏ nở tơi mềm quyện nước cốt dừa béo thơm hương lá dứa',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/che-bi-do-dau-xanh-cot-dua-1-noi.webp',
+          requiredPantry: ['pumpkin'],
+          optionalPantry: [],
+          heroDesc: 'Chén chè tráng miệng truyền thống siêu bổ dưỡng, mềm dịu và tiết kiệm (20.000đ) nấu trọn trong 1 nồi chỉ 22 phút: đậu xanh cà vỏ nấu nhanh nhừ cùng bí đỏ cắt khối, rưới nước cốt dừa béo thơm và mè rang.',
+          onePotLogic: '<strong>Nấu mềm đậu xanh cà vỏ đã ngâm cùng lá dứa 10 phút</strong> → <strong>Thả bí đỏ cắt khối nấu chín bở và nêm đường phèn 8 phút</strong> → <strong>Hạ lửa nhỏ rưới nước cốt dừa khuấy nhẹ 2 phút cho sánh thơm</strong>.',
+          goldenTip: 'Ngâm đậu xanh cà vỏ trong nước ấm 20 phút trước khi nấu và cho bí đỏ vào sau khi đậu đã nở mềm giúp bí giữ nguyên khối vuông đẹp mắt mà không bị nát bấy.',
+          substitutions: [
+            'Không có <strong>đường phèn</strong>: thay bằng đường cát vàng hoặc đường thốt nốt cho màu hổ phách thơm dịu.',
+            'Không có <strong>lá dứa tươi</strong>: bỏ qua hoặc thêm 1/4 muỗng cà phê tinh chất vani sau khi tắt bếp.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Bí đỏ & Đậu xanh cà vỏ',
+              icon: 'utensils',
+              items: [
+                { id: 'cbdx_pum', name: 'Bí đỏ dẻo gọt vỏ cắt khối vuông 2cm', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Chọn bí đỏ hồ lô hoặc bí già vỏ sậm sẽ dẻo ngọt hơn.' },
+                { id: 'cbdx_mng', name: 'Đậu xanh cà vỏ (vo sạch, ngâm nước ấm 20 phút)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Ngâm nước ấm giúp đậu chín nở nhanh chỉ trong 10 phút.' }
+              ]
+            },
+            {
+              group: 'Nước cốt dừa, Đường & Mè rang',
+              icon: 'flame',
+              items: [
+                { id: 'cbdx_coc', name: 'Nước cốt dừa đóng lon', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm sánh mịn cho bát chè.' },
+                { id: 'cbdx_sug', name: 'Đường phèn hoặc đường vàng (25g) + 1/8 muỗng cà phê muối + 10g lá dứa rửa sạch bó gọn + 1 muỗng cà phê mè trắng rang', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm vị ngọt đường và cốt dừa đậm đà sâu hơn.' },
+                { id: 'cbdx_wat', name: 'Nước lọc', baseQty: 360, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước vừa sánh đẹp sau 20 phút nấu.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Nấu nở đậu xanh với lá dứa', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Hớt sạch bọt đậu xanh để chè trong và thơm thanh' },
+            { stage: '2. Nấu chín dẻo bí đỏ & đường phèn', intensity: 44, color: '#EA580C', level: '4', watt: '800W', temp: '130°C', tip: 'Nấu liu riu mức 4 để khối bí chín dẻo không bị nát vụn' },
+            { stage: '3. Hòa nước cốt dừa béo thơm', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Không đun sôi bùng sau khi đổ cốt dừa để tránh tách dầu' }
+          ],
+          rescueCases: [
+            { id: 'cbdx-thick', label: 'Chè bị đặc quánh sau khi nguội', icon: 'droplets', cause: 'Tinh bột đậu xanh và bí đỏ nở đặc thêm khi nguội.', fixes: ['Châm thêm 50ml nước sôi nóng hoặc 2 muỗng canh nước cốt dừa khuấy nhẹ trên bếp mức 2.'], dont: 'Không khuấy quá mạnh làm nát miếng bí đỏ.' },
+            { id: 'cbdx-hard', label: 'Đậu xanh còn hơi sượng hạt', icon: 'flame', cause: 'Chưa ngâm đậu hoặc cho đường vào quá sớm.', fixes: ['Luôn nấu đậu xanh mềm nở hoàn toàn trước khi cho đường phèn vào.'], dont: 'Không đổ đường ngay từ phút đầu tiên.' },
+            { id: 'cbdx-split', label: 'Nước cốt dừa hơi tách dầu lợn cợn', icon: 'alert-triangle', cause: 'Đun sôi mạnh sau khi rót cốt dừa.', fixes: ['Hạ mức 2 trước khi rót cốt dừa và chỉ đun ấm lăn tăn đúng 1–2 phút rồi tắt bếp.'], dont: 'Không để sôi bùng ở mức 6–7 khi đã có cốt dừa.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nấu đậu xanh', title: 'Nấu nở mềm đậu xanh cà vỏ với lá dứa thơm', durationLabel: '10 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Ninh mềm đậu xanh' },
+              timers: [{ label: 'Nấu đậu xanh 10p', seconds: 600 }],
+              instructions: [
+                `Cho ${formatQty(40*n)}g đậu xanh cà vỏ đã ngâm, bó lá dứa và ${formatQty(360*n)}ml nước lọc vào nồi đun sôi, hớt sạch bọt rồi hạ mức 5 đậy hé nắp nấu 10 phút cho hạt đậu nở mềm.`
+              ],
+              warning: 'Vớt bỏ bọt đậu xanh giúp chè không bị hăng và thơm trong.'
+            },
+            {
+              id: 2, shortName: 'Nấu bí đỏ & đường', title: 'Thả bí đỏ nấu chín dẻo và nêm đường phèn muối', durationLabel: '9 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#EA580C', tag: 'Bí dẻo nguyên khối' },
+              timers: [{ label: 'Nấu bí đỏ 8p', seconds: 480 }],
+              instructions: [
+                `Vớt bỏ bó lá dứa, thả ${formatQty(120*n)}g bí đỏ cắt khối vào nồi nấu ở mức 4 khoảng 7 phút cho bí chín mềm dẻo.`,
+                `Thêm ${formatQty(25*n)}g đường phèn và 1/8 muỗng cà phê muối khuấy nhẹ 2 phút cho đường tan thấm đều.`
+              ],
+              warning: 'Khuấy thật nhẹ tay từ đáy nồi để các khối bí đỏ đẹp nguyên vẹn.'
+            },
+            {
+              id: 3, shortName: 'Rưới nước cốt dừa', title: 'Hòa nước cốt dừa béo thơm & rắc mè rang', durationLabel: '3 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Cốt dừa sánh mịn' },
+              timers: [{ label: 'Đun cốt dừa 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp xuống mức 2, rót ${formatQty(30*n)}ml nước cốt dừa vào nồi khuấy nhẹ 2 phút cho chè dậy mùi béo thơm rồi tắt bếp (chừa lại ${formatQty(15*n)}ml cốt dừa rưới lên mặt chén).`,
+                `Múc chè ra chén, rưới phần cốt dừa còn lại và rắc mè trắng rang, dùng ấm hoặc mát đều ngon.`
+              ],
+              warning: 'Không đun sôi bùng nước cốt dừa để giữ trọn độ béo mịn.'
+            }
+          ]
+        },
+        {
+          id: 'che-khoai-mon-nep-cam-cot-dua',
+          kcal: 310,
+          costVnd: 22000,
+          title: 'Chè Khoai Môn Sáp Nước Cốt Dừa Lá Dứa',
+          shortTitle: 'Chè Khoai Môn Nếp',
+          category: 'dessert',
+          timeMin: 22,
+          difficulty: 'Dễ',
+          flavor: 'Khoai môn sáp dẻo bùi thơm lừng quyện hạt nếp mềm sánh, nước cốt dừa béo ngậy và hương lá dứa',
+          hasSpiceControl: false,
+          softDigest: true,
+          image: './images/che-khoai-mon-nep-cam-cot-dua.webp',
+          requiredPantry: ['rice'],
+          optionalPantry: [],
+          heroDesc: 'Chén chè khoai môn dẻo quánh kiểu miền Tây làm siêu gọn trong 1 nồi 22 phút (22.000đ): nấu gạo nếp sánh tự nhiên cùng khoai môn sáp cắt khối vuông, không cần bột năng mà vẫn sánh mượt béo thơm.',
+          onePotLogic: '<strong>Nấu nở mềm gạo nếp trắng cùng bó lá dứa 10 phút</strong> → <strong>Thả khoai môn sáp cắt khối nấu chín bở và nêm đường muối 8 phút</strong> → <strong>Hạ lửa nhỏ rưới nước cốt dừa sánh béo 2 phút</strong>.',
+          goldenTip: 'Nấu gạo nếp thật nhừ trước khi thả khoai môn giúp nhựa nếp tự tạo độ sánh mịn cho chè mà không cần pha bột năng, đồng thời miếng khoai môn giữ nguyên khối bùi dẻo.',
+          substitutions: [
+            'Không có <strong>gạo nếp trắng</strong>: thay bằng gạo nếp cẩm (ngâm nước ấm 1 giờ trước) hoặc 1 muỗng canh bột báng.',
+            'Không có <strong>khoai môn sáp</strong>: thay bằng khoai lang tím cắt khối vuông 2cm.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Khoai môn sáp & Gạo nếp',
+              icon: 'utensils',
+              items: [
+                { id: 'ckmn_tar', name: 'Khoai môn sáp gọt vỏ cắt khối vuông 1,8cm (rửa qua nước muối loãng)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Khoai môn sáp bùi dẻo và thơm đậm hơn khoai nước.' },
+                { id: 'ckmn_ric', name: 'Gạo nếp trắng (vo sạch, ngâm nước ấm 15 phút)', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ sánh dẻo thơm tự nhiên cho nồi chè.' }
+              ]
+            },
+            {
+              group: 'Nước cốt dừa, Đường & Lá dứa',
+              icon: 'flame',
+              items: [
+                { id: 'ckmn_coc', name: 'Nước cốt dừa đóng lon', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo lớp kem dừa béo ngậy phủ mặt chè.' },
+                { id: 'ckmn_sug', name: 'Đường cát trắng hoặc đường phèn (25g) + 1/8 muỗng cà phê muối + 10g lá dứa rửa sạch bó gọn', baseQty: 36, unit: 'g', badge: 'Bắt buộc', note: 'Muối làm dịu ngọt gắt và tôn vị béo khoai môn.' },
+                { id: 'ckmn_wat', name: 'Nước lọc', baseQty: 380, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ nấu gạo nếp nở sánh và khoai môn chín bở.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Nấu nở sánh gạo nếp & lá dứa', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Khuấy đáy nồi mỗi 3 phút để gạo nếp không dính đáy' },
+            { stage: '2. Nấu bở khoai môn & nêm đường', intensity: 44, color: '#EA580C', level: '4', watt: '800W', temp: '130°C', tip: 'Nấu nhẹ lửa mức 4 cho miếng khoai chín bở không nát' },
+            { stage: '3. Rưới nước cốt dừa béo mịn', intensity: 22, color: '#16A34A', level: '2', watt: '400W', temp: '90°C', tip: 'Đun liu riu 2 phút rồi tắt bếp giữ độ béo mượt' }
+          ],
+          rescueCases: [
+            { id: 'ckmn-stick', label: 'Gạo nếp dễ dính đáy nồi khi sánh lại', icon: 'flame', cause: 'Để lửa mức 6–7 không khuấy đều.', fixes: ['Hạ ngay xuống mức 3–4, châm thêm 40ml nước nóng và khuấy nhẹ đáy nồi mỗi 2 phút.'], dont: 'Không để nồi chè nếp sôi mạnh không canh.' },
+            { id: 'ckmn-itch', label: 'Lo lắng khoai môn tươi gây ngứa tay khi gọt', icon: 'alert-triangle', cause: 'Nhựa khoai môn tiếp xúc nước khi gọt.', fixes: ['Để khoai khô ráo khi gọt vỏ hoặc đeo găng tay mỏng, sau đó rửa nhanh qua nước muối loãng.'], dont: 'Không ăn khoai môn khi lõi còn sượng chưa chín bở.' },
+            { id: 'ckmn-thick', label: 'Chè đặc quá sau khi nguội', icon: 'droplets', cause: 'Nhựa gạo nếp và khoai môn đặc thêm khi để nguội.', fixes: ['Khuấy thêm 3 muỗng canh nước ấm hoặc nước cốt dừa trước khi múc ăn.'], dont: 'Không thêm nước lạnh chưa đun sôi vào chè.' }
+          ],
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Nấu sánh gạo nếp', title: 'Nấu nở mềm gạo nếp cùng bó lá dứa thơm', durationLabel: '10 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Nấu nếp nở sánh' },
+              timers: [{ label: 'Nấu gạo nếp 10p', seconds: 600 }],
+              instructions: [
+                `Cho ${formatQty(35*n)}g gạo nếp đã ngâm, bó lá dứa và ${formatQty(380*n)}ml nước lọc vào nồi đun sôi, hạ mức 5 khuấy nhẹ thi thoảng nấu 10 phút cho hạt nếp nở mềm và nước hơi sánh.`
+              ],
+              warning: 'Thỉnh thoảng khuấy sát đáy nồi để hạt nếp không bám dính.'
+            },
+            {
+              id: 2, shortName: 'Nấu khoai môn', title: 'Thả khoai môn sáp nấu chín bở và nêm đường muối', durationLabel: '9 phút',
+              heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#EA580C', tag: 'Khoai môn chín bở' },
+              timers: [{ label: 'Nấu khoai môn 8p', seconds: 480 }],
+              instructions: [
+                `Vớt bỏ lá dứa, thả ${formatQty(120*n)}g khoai môn cắt khối vào nồi nấu ở mức 4 khoảng 7 phút đến khi xăm đũa thấy khoai chín bở mềm.`,
+                `Cho ${formatQty(25*n)}g đường và 1/8 muỗng cà phê muối vào đảo thật nhẹ tay 2 phút cho đường tan đều.`
+              ],
+              warning: 'Không khuấy mạnh tay sau khi khoai đã bở để giữ khối vuông đẹp.'
+            },
+            {
+              id: 3, shortName: 'Rưới nước cốt dừa', title: 'Hòa nước cốt dừa béo thơm & thưởng thức ấm', durationLabel: '3 phút',
+              heat: { level: 'Mức 2', watt: '400W', temp: '90°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Béo thơm cốt dừa' },
+              timers: [{ label: 'Đun cốt dừa 2p', seconds: 120 }],
+              instructions: [
+                `Hạ xuống mức 2, rót ${formatQty(30*n)}ml nước cốt dừa vào nồi khuấy nhẹ 2 phút rồi tắt bếp.`,
+                `Múc chè ra chén, rưới ${formatQty(15*n)}ml nước cốt dừa còn lại lên mặt và thưởng thức nóng ấm hoặc thêm đá lạnh.`
+              ],
+              warning: 'Chè khoai môn ăn lúc còn ấm nóng sẽ dậy mùi khoai và lá dứa thơm nhất.'
+            }
+          ]
+        },
+        {
+          id: 'mi-xao-bo-cai-ngot-10-phut',
+          kcal: 470,
+          costVnd: 42000,
+          title: 'Mì Xào Bò Cải Ngọt Tỏi Tiêu 10 Phút',
+          shortTitle: 'Mì Xào Bò 10 Phút',
+          category: 'express',
+          timeMin: 10,
+          difficulty: 'Dễ',
+          flavor: 'Sợi mì trứng dai bóng sốt dầu hào tỏi phi, thịt bò xào mềm ngọt và cải ngọt xanh giòn cực đã miệng',
+          hasSpiceControl: true,
+          image: './images/mi-xao-bo-cai-ngot-10-phut.webp',
+          requiredPantry: ['noodle', 'meat', 'veggies'],
+          optionalPantry: [],
+          heroDesc: 'Món mì xào bò kiểu quán đêm làm siêu tốc trọn gói 1 chảo chỉ đúng 10 phút: chần nhanh mì trứng trong chảo, đổ bỏ nước rồi áp chảo thịt bò lửa lớn, xào cải ngọt xanh giòn và đảo bóng sốt dầu hào tỏi tiêu.',
+          onePotLogic: '<strong>Chần nhanh mì trứng 2 phút trong chảo rồi đổ ráo nước</strong> → <strong>Áp chảo thịt bò lát mỏng lửa lớn 2 phút rồi gắp ra đĩa</strong> → <strong>Xào cải ngọt, trút mì cùng sốt dầu hào và đảo thịt bò 3 phút</strong>.',
+          goldenTip: 'Chần mì trứng vừa chín tới 80% (khoảng 90 giây trong nước sôi) rồi để ráo giúp khi xào lửa lớn sợi mì dai bóng, thấm sốt mà không bao giờ bị bở nát.',
+          substitutions: [
+            'Không có <strong>mì trứng khô</strong>: thay bằng 1 gói mì ăn liền (bỏ gói gia vị, chỉ trụng 60 giây).',
+            'Không có <strong>cải ngọt</strong>: thay bằng cải thìa chẻ đôi hoặc rau muống cọng giòn.'
+          ],
+          ingredientGroups: [
+            {
+              group: 'Mì trứng, Thịt bò & Cải ngọt',
+              icon: 'utensils',
+              items: [
+                { id: 'mxbc_nod', name: 'Mì trứng khô (1 vắt cỡ vừa)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Chần sơ 90 giây giữ sợi dai tơi khi xào.' },
+                { id: 'mxbc_bef', name: 'Thịt bò thái lát mỏng (ướp nhẹ dầu hào và tiêu)', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn 2 phút giữ độ mềm ngọt không dai.' },
+                { id: 'mxbc_veg', name: 'Cải ngọt rửa sạch cắt khúc 5cm', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cọng và lá để xào chín đều giòn xanh.' }
+              ]
+            },
+            {
+              group: 'Sốt xào tỏi tiêu & Nước chần',
+              icon: 'flame',
+              items: [
+                { id: 'mxbc_sau', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1 muỗng canh dầu ăn + 1/2 muỗng cà phê tương ớt + 1/2 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bóng đậm vị chuẩn hàng mì xào bò.' },
+                { id: 'mxbc_aro', name: 'Tỏi băm (3 tép) + 10g hành lá cắt khúc', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi vàng thơm làm linh hồn cho đĩa mì xào.' },
+                { id: 'mxbc_wat', name: 'Nước lọc (dùng chần mì trứng)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Chần nhanh rồi đổ bỏ trước khi xào.' }
+              ]
+            }
+          ],
+          inductionRows: [
+            { stage: '1. Chần nhanh mì trứng 90 giây', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '190°C', tip: 'Trụng vừa tơi sợi rồi đổ ráo nước ngay để mì không nát' },
+            { stage: '2. Áp chảo thịt bò lửa lớn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Đảo nhanh đúng 90 giây bò vừa tái hồng thì gắp ra' },
+            { stage: '3. Xào cải ngọt, mì & trút bò', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo đều tay 3 phút cho sợi mì săn bóng và cải xanh giòn' }
+          ],
+          rescueCases: [
+            { id: 'mxbc-mushy', label: 'Sợi mì xào bị dính bết thành cục', icon: 'droplets', cause: 'Chần mì quá lâu hoặc chưa trộn chút dầu sau khi ráo.', fixes: ['Sau khi chần ráo nước, trộn 1/2 muỗng cà phê dầu ăn vào mì trước khi cho vào chảo xào.'], dont: 'Không luộc mì trứng quá 2 phút.' },
+            { id: 'mxbc-tough', label: 'Thịt bò bị dai khô', icon: 'flame', cause: 'Xào chung thịt bò từ đầu cùng rau và mì quá lâu.', fixes: ['Luôn áp chảo bò riêng ở mức 8 đúng 90 giây rồi chỉ trút lại đảo 30 giây cuối.'], dont: 'Không xào thịt bò ở lửa nhỏ mức 4–5.' },
+            { id: 'mxbc-salty', label: 'Sợi mì bị thấm sốt không đều chỗ mặn chỗ nhạt', icon: 'alert-triangle', cause: 'Đổ trực tiếp dầu hào đặc lên mì.', fixes: ['Khuấy tan dầu hào, nước tương, đường và tương ớt với 1 muỗng canh nước lọc trước khi rưới đều quanh chảo.'], dont: 'Không rót dầu hào đặc trực tiếp vào một điểm.' }
+          ],
+          buildSteps: (n, spice) => {
+            const spiceNote = spice === 'mild'
+              ? 'Bỏ tương ớt, chỉ rắc 1/4 muỗng cà phê tiêu đen xay cho vị mặn ngọt dịu nhẹ.'
+              : spice === 'hot'
+              ? `Tăng lên ${formatQty(1*n)} muỗng canh tương ớt trộn cùng sốt và rắc ${formatQty(1*n)} muỗng cà phê tiêu đen xay cay nồng đã miệng.`
+              : `Trộn ${formatQty(0.5*n)} muỗng cà phê tương ớt vào sốt và rắc ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay thơm vừa ăn.`;
+            return [
+              {
+                id: 1, shortName: 'Chần sơ mì trứng', title: 'Chần nhanh mì trứng 90 giây trong chảo rồi để ráo', durationLabel: '3 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Trụng mì dai tơi' },
+                timers: [{ label: 'Chần mì 1p30', seconds: 90 }],
+                instructions: [
+                  `Đun sôi 350ml nước lọc trong chảo ở mức 7, thả ${formatQty(70*n)}g mì trứng vào chần đúng 90 giây cho vừa tơi sợi rồi đổ ra rổ cho ráo nước (trộn nhẹ 1/2 muỗng cà phê dầu ăn cho tơi).`,
+                  `Khuấy sẵn chén sốt gồm nước tương, nửa phần dầu hào, đường và 1 muỗng canh nước lọc. ${spiceNote}`
+                ],
+                warning: 'Chỉ chần mì chín 80% để khi xào sợi mì dai bóng không bở.'
+              },
+              {
+                id: 2, shortName: 'Áp chảo thịt bò', title: 'Áp chảo nhanh thịt bò lửa lớn giữ mềm ngọt', durationLabel: '3 phút',
+                heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Áp bò lửa lớn' },
+                timers: [{ label: 'Áp chảo bò 1p30', seconds: 90 }],
+                instructions: [
+                  `Lau khô chảo, làm nóng nửa phần dầu ăn ở mức 8, phi thơm nửa phần tỏi băm rồi cho ${formatQty(95*n)}g thịt bò (đã ướp phần dầu hào còn lại) vào đảo nhanh đúng 90 giây vừa tái hồng thì gắp ra đĩa.`
+                ],
+                warning: 'Chảo thật nóng ở mức 8 giúp thịt bò mềm mọng không ra nước.'
+              },
+              {
+                id: 3, shortName: 'Xào cải, mì & bò', title: 'Xào giòn cải ngọt, đảo mì thấm sốt & trút thịt bò', durationLabel: '4 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Mì bóng cải giòn' },
+                timers: [{ label: 'Xào hoàn thiện 3p', seconds: 180 }],
+                instructions: [
+                  `Hạ về mức 6, thêm phần dầu ăn còn lại phi thơm tỏi băm, cho ${formatQty(100*n)}g cải ngọt vào xào nhanh 1 phút cho xanh giòn, tiếp theo trút mì trứng và rưới chén sốt đảo đều 2 phút.`,
+                  `Trút thịt bò đã áp chảo cùng hành lá cắt khúc vào đảo nhanh 30 giây, tắt bếp rắc tiêu đen xay rồi dọn dùng nóng.`
+                ],
+                warning: 'Đảo bằng đũa tơi tay để sợi mì bám đều sốt nâu bóng đẹp mắt.'
+              }
+            ];
+          }
         }
       ];
 
@@ -6950,7 +15572,7 @@
             heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm không cháy' },
             timers: [{ label: 'Phi thơm sa tế 1p', seconds: 60 }],
             instructions: [
-              `Làm nóng 1 thìa dầu ăn ở Mức 4, phi thơm tỏi băm 30 giây cho vừa dậy mùi rồi trút chén sốt sa tế vào đảo nhẹ 30 giây cho lên màu đỏ bóng.`
+              `Làm nóng 1 muỗng dầu ăn ở Mức 4, phi thơm tỏi băm 30 giây cho vừa dậy mùi rồi trút chén sốt sa tế vào đảo nhẹ 30 giây cho lên màu đỏ bóng.`
             ],
             warning: 'Luôn phi tỏi và sa tế ở Mức 4 để không bị cháy khét đắng trước khi xào lửa lớn.'
           },
@@ -6971,7 +15593,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Xào săn không ra nước' },
             timers: [{ label: 'Xào hải sản 3p', seconds: 180 }],
             instructions: [
-              `Phi thơm tỏi băm với 1 thìa dầu ăn, cho ${formatQty(140 * n)}g tôm mực ráo nước vào xào nhanh tay 2–3 phút với chút tiêu muối cho vừa săn rồi múc riêng ra chén.`
+              `Phi thơm tỏi băm với 1 muỗng dầu ăn, cho ${formatQty(140 * n)}g tôm mực ráo nước vào xào nhanh tay 2–3 phút với chút tiêu muối cho vừa săn rồi múc riêng ra chén.`
             ],
             warning: 'Thấm khô hải sản trước khi xào để không tiết nước làm nhão cơm.'
           },
@@ -7002,7 +15624,7 @@
             heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn khóa nước thịt' },
             timers: [{ label: 'Xào săn bò 5p', seconds: 300 }],
             instructions: [
-              `Phi thơm hành tỏi, sả đập dập và 1 cánh hoa hồi với 1 thìa dầu ăn. Trút ${formatQty(200 * n)}g thịt bò đã ướp gia vị bò kho và tương cà vào đảo săn 4–5 phút.`
+              `Phi thơm hành tỏi, sả đập dập và 1 cánh hoa hồi với 1 muỗng dầu ăn. Trút ${formatQty(200 * n)}g thịt bò đã ướp gia vị bò kho và tương cà vào đảo săn 4–5 phút.`
             ],
             warning: 'Cắt bò miếng vuông nhỏ 2cm (chọn nạm hoặc dẻ sườn) để hầm nhanh mềm trên nồi thường.'
           },
@@ -7021,7 +15643,7 @@
             timers: [{ label: 'Nấu cà rốt 8p', seconds: 480 }],
             instructions: [
               `Thả ${formatQty(100 * n)}g cà rốt cắt khúc vào nấu thêm 8 phút cho vừa chín bùi.`,
-              `Hòa 1 thìa cà phê bột năng với 2 thìa nước lạnh rót từ từ vào khuấy đều 1 phút cho nước sốt sánh bóng rồi tắt bếp, rắc ngò gai ăn kèm bánh mì.`
+              `Hòa 1 muỗng cà phê bột năng với 2 muỗng nước lạnh rót từ từ vào khuấy đều 1 phút cho nước sốt sánh bóng rồi tắt bếp, rắc ngò gai ăn kèm bánh mì.`
             ],
             warning: 'Khuấy đều tay khi rót bột năng để sốt mịn bóng không bị vón cục.'
           }
@@ -7052,7 +15674,7 @@
             timers: [{ label: 'Nấu rau củ 7p', seconds: 420 }],
             instructions: [
               `Thả cà rốt/khoai tây vào nấu thêm 7 phút cho chín mềm, nêm lại muối tiêu vừa ăn.`,
-              `Hòa 1 thìa bột năng với nước rót vào khuấy 1 phút cho sốt sánh đỏ đậm đà, tắt bếp rắc rau mùi.`
+              `Hòa 1 muỗng bột năng với nước rót vào khuấy 1 phút cho sốt sánh đỏ đậm đà, tắt bếp rắc rau mùi.`
             ],
             warning: 'Không nấu khoai tây quá lâu kẻo bở nát làm đục màu sốt vang.'
           }
@@ -7093,7 +15715,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm dậy mùi sả' },
             timers: [{ label: 'Phi sả sa tế 4p', seconds: 240 }],
             instructions: [
-              `Làm nóng 1 thìa dầu điều ở Mức 5, phi thơm sả đập dập, sả băm và hành tím 2 phút rồi cho sa tế cùng ${formatQty(150 * n)}g thịt bò/giò vào đảo săn 2 phút.`
+              `Làm nóng 1 muỗng dầu điều ở Mức 5, phi thơm sả đập dập, sả băm và hành tím 2 phút rồi cho sa tế cùng ${formatQty(150 * n)}g thịt bò/giò vào đảo săn 2 phút.`
             ],
             warning: 'Không phi dầu điều ở lửa quá to kẻo sậm màu và mất mùi thơm.'
           },
@@ -7155,7 +15777,7 @@
             heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Phi tỏi vàng giòn' },
             timers: [{ label: 'Phi tỏi & xào 4p', seconds: 240 }],
             instructions: [
-              `Phi thơm tỏi băm với 1,5 thìa dầu ăn ở Mức 4 đến khi vừa vàng nhạt, vớt riêng 2/3 lượng tỏi phi.`,
+              `Phi thơm tỏi băm với 1,5 muỗng dầu ăn ở Mức 4 đến khi vừa vàng nhạt, vớt riêng 2/3 lượng tỏi phi.`,
               `Cho thịt bằm và tôm khô ngâm mềm vào đảo săn 2 phút với chút nước tương và tiêu.`
             ],
             warning: 'Vớt tỏi phi ngay khi vừa vàng rơm để không bị cháy đắng.'
@@ -7246,7 +15868,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Thắng màu & săn thịt' },
             timers: [{ label: 'Áp chảo ba chỉ 4p', seconds: 240 }],
             instructions: [
-              `Thắng 1 thìa đường với chút dầu ở Mức 5 đến khi ngả màu cánh gián thì cho thịt ba chỉ và hành tím vào đảo xém cạnh 3 phút.`
+              `Thắng 1 muỗng đường với chút dầu ở Mức 5 đến khi ngả màu cánh gián thì cho thịt ba chỉ và hành tím vào đảo xém cạnh 3 phút.`
             ],
             warning: 'Xếp lớp ba chỉ xuống dưới đáy nồi giúp lót cá chống sát đáy rất hiệu quả.'
           },
@@ -7267,7 +15889,7 @@
               `Mở nắp hạ Mức 2 rưới nhẹ nước kho lên mặt cá khoảng 4 phút cho sốt keo sánh lại.`,
               `Rắc nhiều tiêu đen xay, hành lá và vài lát ớt rồi tắt bếp.`
             ],
-            warning: 'Rưới thêm 1 thìa mỡ hành hoặc dầu ăn lúc gần tắt bếp giúp cá bóng mướt hấp dẫn.'
+            warning: 'Rưới thêm 1 muỗng mỡ hành hoặc dầu ăn lúc gần tắt bếp giúp cá bóng mướt hấp dẫn.'
           }
         ],
         'ga-nau-tieu-xanh-banh-mi-1-noi': (n) => [
@@ -7276,7 +15898,7 @@
             heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Vàng da thơm tiêu' },
             timers: [{ label: 'Áp chảo gà 5p', seconds: 300 }],
             instructions: [
-              `Làm nóng 1 thìa dầu ở Mức 6, áp chảo ${formatQty(220 * n)}g đùi gà đã ướp cho vàng xém 2 mặt (4 phút), thêm tỏi và 1/2 nhánh tiêu xanh đập dập đảo thơm 1 phút.`
+              `Làm nóng 1 muỗng dầu ở Mức 6, áp chảo ${formatQty(220 * n)}g đùi gà đã ướp cho vàng xém 2 mặt (4 phút), thêm tỏi và 1/2 nhánh tiêu xanh đập dập đảo thơm 1 phút.`
             ],
             warning: 'Áp chảo vàng da giúp thịt gà săn chắc, không bị bở khi hầm.'
           },
@@ -7295,7 +15917,7 @@
             timers: [{ label: 'Nấu khoai tây 8p', seconds: 480 }],
             instructions: [
               `Thả khoai tây, cà rốt và phần tiêu xanh còn lại vào nấu 8 phút ở Mức 4.`,
-              `Hòa 1 thìa bột năng rót vào khuấy 1 phút cho nước sánh nhẹ chấm bánh mì, nêm vừa ăn rồi tắt bếp.`
+              `Hòa 1 muỗng bột năng rót vào khuấy 1 phút cho nước sánh nhẹ chấm bánh mì, nêm vừa ăn rồi tắt bếp.`
             ],
             warning: 'Không đập nát toàn bộ tiêu xanh để giữ vị cay thơm dịu không quá nồng.'
           }
@@ -7365,7 +15987,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Khử tanh dậy mùi mè' },
             timers: [{ label: 'Xào tôm 2p', seconds: 120 }],
             instructions: [
-              `Phi thơm tỏi băm với 1 thìa dầu mè ở Mức 5, cho ${formatQty(100 * n)}g tôm tươi và rong biển đã ngâm nở vào đảo đều 2 phút với chút nước tương.`
+              `Phi thơm tỏi băm với 1 muỗng dầu mè ở Mức 5, cho ${formatQty(100 * n)}g tôm tươi và rong biển đã ngâm nở vào đảo đều 2 phút với chút nước tương.`
             ],
             warning: 'Xào sơ rong biển với dầu mè giúp canh thơm béo và hoàn toàn không bị tanh.'
           },
@@ -7394,7 +16016,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Dậy mùi nấm & mè' },
             timers: [{ label: 'Xào nấm 2p', seconds: 120 }],
             instructions: [
-              `Phi thơm hành boa-rô với 1 thìa dầu mè ở Mức 5, cho nấm và rong biển ngâm nở vào đảo đều 2 phút với 1/2 thìa hạt nêm chay.`
+              `Phi thơm hành boa-rô với 1 muỗng dầu mè ở Mức 5, cho nấm và rong biển ngâm nở vào đảo đều 2 phút với 1/2 muỗng hạt nêm chay.`
             ],
             warning: 'Đảo nấm nhanh tay cho dậy mùi thơm trước khi châm nước.'
           },
@@ -7452,7 +16074,7 @@
             heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào săn khóa ngọt' },
             timers: [{ label: 'Xào gà rau củ 4p', seconds: 240 }],
             instructions: [
-              `Làm nóng 1 thìa dầu ở Mức 6, xào hành tây múi cau 1 phút cho trong rồi cho ${formatQty(180 * n)}g thịt gà, khoai tây và cà rốt vào đảo săn 3 phút.`
+              `Làm nóng 1 muỗng dầu ở Mức 6, xào hành tây múi cau 1 phút cho trong rồi cho ${formatQty(180 * n)}g thịt gà, khoai tây và cà rốt vào đảo săn 3 phút.`
             ],
             warning: 'Cắt khoai tây và cà rốt kích thước đều nhau để chín cùng lúc.'
           },
@@ -7481,7 +16103,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Chín thơm không tanh' },
             timers: [{ label: 'Áp chảo cá 3p', seconds: 180 }],
             instructions: [
-              `Làm nóng 1/2 thìa dầu ô liu với 1 lát gừng ở Mức 5, áp chảo ${formatQty(100 * n)}g cá hồi 3 phút cho chín thơm rồi gắp ra dĩa dằm tơi, kiểm tra kỹ xương dăm.`
+              `Làm nóng 1/2 muỗng dầu ô liu với 1 lát gừng ở Mức 5, áp chảo ${formatQty(100 * n)}g cá hồi 3 phút cho chín thơm rồi gắp ra dĩa dằm tơi, kiểm tra kỹ xương dăm.`
             ],
             warning: 'Vớt bỏ lát gừng trước khi nấu cháo để vị cháo dịu nhẹ.'
           },
@@ -7500,7 +16122,7 @@
             timers: [{ label: 'Chín rau 2p', seconds: 120 }],
             instructions: [
               `Hạ Mức 2, cho cải bó xôi băm nhỏ và cá hồi dằm vào khuấy đều 2 phút cho rau vừa chín xanh, nêm nhạt vừa ăn.`,
-              `Tắt bếp, rưới 1 thìa dầu ô liu nguyên chất trộn đều múc nóng.`
+              `Tắt bếp, rưới 1 muỗng dầu ô liu nguyên chất trộn đều múc nóng.`
             ],
             warning: 'Chỉ rưới dầu ô liu sau khi tắt bếp để giữ trọn dưỡng chất Omega-3.'
           }
@@ -7708,7 +16330,7 @@
             timers: [{ label: 'Ủ hoa nhài 2p', seconds: 120 }],
             instructions: [
               `Tắt bếp thả hoa nhài khô/tươi vào ủ 2 phút cho nước đường dậy hương thanh tao.`,
-              `Dùng thìa dẹt hớt từng lát tào phớ mỏng vào chén, chan nước đường gừng hoa nhài (ăn nóng hoặc thêm đá đều tuyệt ngon).`
+              `Dùng muỗng dẹt hớt từng lát tào phớ mỏng vào chén, chan nước đường gừng hoa nhài (ăn nóng hoặc thêm đá đều tuyệt ngon).`
             ],
             warning: 'Chỉ thả hoa nhài khi đã tắt bếp để hoa không bị nồng đắng.'
           }
@@ -7719,7 +16341,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Lên màu & săn thịt' },
             timers: [{ label: 'Đảo săn ba chỉ 4p', seconds: 240 }],
             instructions: [
-              `Thắng 1 thìa cà phê đường với chút dầu ăn ở Mức 5 đến màu cánh gián, cho hành tỏi và ${formatQty(180 * n)}g thịt ba chỉ vào đảo săn 4 phút cho xém cạnh.`
+              `Thắng 1 muỗng cà phê đường với chút dầu ăn ở Mức 5 đến màu cánh gián, cho hành tỏi và ${formatQty(180 * n)}g thịt ba chỉ vào đảo săn 4 phút cho xém cạnh.`
             ],
             warning: 'Đảo săn thịt trước giúp miếng mỡ trong bóng và không bị ngấy.'
           },
@@ -7748,7 +16370,7 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Lên màu đỏ đẹp' },
             timers: [{ label: 'Xào cà chua 3p', seconds: 180 }],
             instructions: [
-              `Phi thơm hành tím với 1 thìa dầu ở Mức 5, xào cà chua bổ múi cau cùng gạch cua 3 phút cho lên màu đỏ cam đẹp mắt rồi múc riêng ra chén.`
+              `Phi thơm hành tím với 1 muỗng dầu ở Mức 5, xào cà chua bổ múi cau cùng gạch cua 3 phút cho lên màu đỏ cam đẹp mắt rồi múc riêng ra chén.`
             ],
             warning: 'Xào cà chua trước giúp nước bún riêu lên màu đỏ tự nhiên cực hấp dẫn.'
           },
@@ -7821,87 +16443,87 @@
       const V9_BESPOKE_RESCUE = {
         'bo-kho-banh-mi-1-noi': [
           { id: 'bk-tough', label: 'Thịt bò kho còn dai, chưa mềm', icon: 'flame', cause: 'Miếng bò cắt quá dày hoặc thời gian hầm dưới 30 phút.', fixes: ['Châm thêm 100ml nước sôi (hoặc nước dừa), đậy kín nắp hạ <strong>Mức 3 (600W)</strong> hầm thêm 15–20 phút.'], dont: 'Không tăng lửa lớn ép cạn nước khi thịt còn dai.' },
-          { id: 'bk-thin', label: 'Nước bò kho bị loãng, kém bóng', icon: 'droplets', cause: 'Cho nhiều nước hoặc chưa tạo độ sánh.', fixes: ['Hòa 1 thìa cà phê bột năng với 2 thìa nước lạnh rót từ từ vào nồi đang sôi nhẹ ở Mức 4, khuấy đều 1 phút.'], dont: 'Không đổ bột năng khô trực tiếp vào nồi nóng kẻo vón cục.' }
+          { id: 'bk-thin', label: 'Nước bò kho bị loãng, kém bóng', icon: 'droplets', cause: 'Cho nhiều nước hoặc chưa tạo độ sánh.', fixes: ['Hòa 1 muỗng cà phê bột năng với 2 muỗng nước lạnh rót từ từ vào nồi đang sôi nhẹ ở Mức 4, khuấy đều 1 phút.'], dont: 'Không đổ bột năng khô trực tiếp vào nồi nóng kẻo vón cục.' }
         ],
         'bo-sot-vang-ruou-do-1-noi': [
-          { id: 'bsv-alcohol', label: 'Sốt còn mùi cồn hăng của rượu vang', icon: 'wind', cause: 'Đậy nắp ngay sau khi rót rượu khiến cồn chưa kịp bay hơi.', fixes: ['Mở nắp đun ở Mức 5 khoảng 3–4 phút cho cồn bay hết, thêm 1/2 thìa đường phèn hoặc 1 thìa tương cà để dịu vị.'], dont: 'Không đổ thêm rượu vang sống vào bước cuối.' },
-          { id: 'bsv-sour', label: 'Sốt hơi chua gắt do rượu & cà chua', icon: 'sparkles', cause: 'Vang đỏ chua kết hợp cà chua nhiều axit.', fixes: ['Thêm 1/2 thìa bơ lạt và 1/2 thìa cà phê đường nâu đảo tan ở Mức 3 để sốt tròn vị béo dịu.'], dont: 'Không dùng quá nhiều đường làm mất vị vang.' }
+          { id: 'bsv-alcohol', label: 'Sốt còn mùi cồn hăng của rượu vang', icon: 'wind', cause: 'Đậy nắp ngay sau khi rót rượu khiến cồn chưa kịp bay hơi.', fixes: ['Mở nắp đun ở Mức 5 khoảng 3–4 phút cho cồn bay hết, thêm 1/2 muỗng đường phèn hoặc 1 muỗng tương cà để dịu vị.'], dont: 'Không đổ thêm rượu vang sống vào bước cuối.' },
+          { id: 'bsv-sour', label: 'Sốt hơi chua gắt do rượu & cà chua', icon: 'sparkles', cause: 'Vang đỏ chua kết hợp cà chua nhiều axit.', fixes: ['Thêm 1/2 muỗng bơ lạt và 1/2 muỗng cà phê đường nâu đảo tan ở Mức 3 để sốt tròn vị béo dịu.'], dont: 'Không dùng quá nhiều đường làm mất vị vang.' }
         ],
         'vit-om-sau-khoai-mon-1-noi': [
-          { id: 'vos-sour', label: 'Nước om bị quá chua do dầm nhiều sấu', icon: 'droplets', cause: 'Dầm quá nhiều quả sấu cùng lúc.', fixes: ['Vớt bỏ xác sấu, châm thêm 100ml nước dừa tươi (hoặc nước sôi) + 1/2 thìa đường phèn đun sôi nhẹ 2 phút.'], dont: 'Không thêm nhiều muối để át chua.' },
+          { id: 'vos-sour', label: 'Nước om bị quá chua do dầm nhiều sấu', icon: 'droplets', cause: 'Dầm quá nhiều quả sấu cùng lúc.', fixes: ['Vớt bỏ xác sấu, châm thêm 100ml nước dừa tươi (hoặc nước sôi) + 1/2 muỗng đường phèn đun sôi nhẹ 2 phút.'], dont: 'Không thêm nhiều muối để át chua.' },
           { id: 'vos-mushy', label: 'Khoai môn bị bở nát làm đục nước', icon: 'flame', cause: 'Khuấy mạnh tay hoặc cho khoai vào quá sớm.', fixes: ['Hạ ngay Mức 2, không khuấy nữa — phần tinh bột khoai sẽ tự tạo độ sánh bùi rất ngon khi ăn kèm bún.'], dont: 'Không dùng vá đảo mạnh từ đáy nồi.' }
         ],
         'ca-kho-to-ba-chi-1-noi': [
           { id: 'ckt-broken', label: 'Khứa cá bị nát khi kho', icon: 'alert-triangle', cause: 'Trở mặt cá nhiều lần hoặc đun sôi quá mạnh.', fixes: ['Không lật cá nữa; chỉ nghiêng nồi dùng muôi múc nước kho rưới đều lên mặt cá ở Mức 2 (450W).'], dont: 'Không dùng đũa gắp lật cá đang mềm nóng.' },
-          { id: 'ckt-salty', label: 'Nước cá kho bị mặn gắt', icon: 'droplets', cause: 'Kho cạn nước quá nhanh làm muối cô đặc.', fixes: ['Châm thêm 60–80ml nước dừa tươi (hoặc nước nóng + 1/2 thìa đường) đun liu riu 2 phút rồi tắt bếp.'], dont: 'Không đổ nước lạnh vào nồi cá kho đang sôi kẻo cá bị tanh.' }
+          { id: 'ckt-salty', label: 'Nước cá kho bị mặn gắt', icon: 'droplets', cause: 'Kho cạn nước quá nhanh làm muối cô đặc.', fixes: ['Châm thêm 60–80ml nước dừa tươi (hoặc nước nóng + 1/2 muỗng đường) đun liu riu 2 phút rồi tắt bếp.'], dont: 'Không đổ nước lạnh vào nồi cá kho đang sôi kẻo cá bị tanh.' }
         ],
         'thit-kho-trung-cut': [
-          { id: 'tktc-pale', label: 'Màu thịt kho bị nhạt, kém bóng', icon: 'sparkles', cause: 'Thắng đường chưa tới màu cánh gián.', fixes: ['Thêm 1/2 thìa nước màu dừa (hoặc 1 thìa hắc xì dầu) + mở nắp đun Mức 3 khoảng 3 phút cho sốt sánh bóng.'], dont: 'Không thắng đường cháy đen đổ vào làm đắng cả nồi.' },
+          { id: 'tktc-pale', label: 'Màu thịt kho bị nhạt, kém bóng', icon: 'sparkles', cause: 'Thắng đường chưa tới màu cánh gián.', fixes: ['Thêm 1/2 muỗng nước màu dừa (hoặc 1 muỗng hắc xì dầu) + mở nắp đun Mức 3 khoảng 3 phút cho sốt sánh bóng.'], dont: 'Không thắng đường cháy đen đổ vào làm đắng cả nồi.' },
           { id: 'tktc-egg', label: 'Trứng cút bị dai cứng vỏ', icon: 'flame', cause: 'Thả trứng cút vào kho từ đầu quá lâu.', fixes: ['Vớt trứng ra trước nếu thịt cần kho thêm, chỉ cho trứng vào lại 3 phút cuối cho nóng thấm.'], dont: 'Không đun trứng cút lửa lớn quá 10 phút.' }
         ],
         'thit-rang-chay-canh': [
-          { id: 'trcc-hard', label: 'Thịt rang bị khô cứng', icon: 'wind', cause: 'Rang lửa quá cao làm kiệt sạch nước thịt trước khi nêm.', fixes: ['Thêm 2–3 thìa nước nóng + 1 thìa nước mắm đường, đậy nắp om nhanh 2 phút ở Mức 3 cho thịt mềm bóng lại.'], dont: 'Không rang tiếp trên chảo khô nóng.' },
-          { id: 'trcc-burn', label: 'Đường mắm bị cháy khét đen chảo', icon: 'flame', cause: 'Đổ hỗn hợp mắm đường khi chảo đang ở Mức 7–8.', fixes: ['Tắt bếp ngay, gắp thịt sang chén khác, bỏ phần sốt cháy đáy rồi pha nhanh 1 thìa mắm đường đảo lại ở Mức 3.'], dont: 'Không đảo tiếp phần đường đã khét đắng.' }
+          { id: 'trcc-hard', label: 'Thịt rang bị khô cứng', icon: 'wind', cause: 'Rang lửa quá cao làm kiệt sạch nước thịt trước khi nêm.', fixes: ['Thêm 2–3 muỗng nước nóng + 1 muỗng nước mắm đường, đậy nắp om nhanh 2 phút ở Mức 3 cho thịt mềm bóng lại.'], dont: 'Không rang tiếp trên chảo khô nóng.' },
+          { id: 'trcc-burn', label: 'Đường mắm bị cháy khét đen chảo', icon: 'flame', cause: 'Đổ hỗn hợp mắm đường khi chảo đang ở Mức 7–8.', fixes: ['Tắt bếp ngay, gắp thịt sang chén khác, bỏ phần sốt cháy đáy rồi pha nhanh 1 muỗng mắm đường đảo lại ở Mức 3.'], dont: 'Không đảo tiếp phần đường đã khét đắng.' }
         ],
         'suon-non-rim-chua-ngot': [
           { id: 'sn-tough', label: 'Sườn non còn dai chưa róc xương', icon: 'flame', cause: 'Chưa ninh sơ sườn đủ thời gian trước khi rim sốt.', fixes: ['Châm 80ml nước sôi, đậy nắp hạ Mức 3 om thêm 12 phút rồi mở nắp rim kẹo lại.'], dont: 'Không cố rim khô khi thịt sườn còn dai.' },
-          { id: 'sn-sour', label: 'Sốt rim quá chua hoặc quá ngọt', icon: 'droplets', cause: 'Tỷ lệ giấm/chanh và đường chưa cân bằng.', fixes: ['Quá chua: thêm 1/2 thìa đường + 1/2 thìa tương cà. Quá ngọt: vắt thêm 1/2 thìa nước cốt chanh/giấm và chút nước mắm.'], dont: 'Không nêm giấm khi tắt bếp hoàn toàn sẽ còn mùi hăng.' }
+          { id: 'sn-sour', label: 'Sốt rim quá chua hoặc quá ngọt', icon: 'droplets', cause: 'Tỷ lệ giấm/chanh và đường chưa cân bằng.', fixes: ['Quá chua: thêm 1/2 muỗng đường + 1/2 muỗng tương cà. Quá ngọt: vắt thêm 1/2 muỗng nước cốt chanh/giấm và chút nước mắm.'], dont: 'Không nêm giấm khi tắt bếp hoàn toàn sẽ còn mùi hăng.' }
         ],
         'canh-ga-chien-nuoc-mam-1-noi': [
           { id: 'cg-soggy', label: 'Da cánh gà bị ỉu, hết giòn sau khi áo sốt', icon: 'wind', cause: 'Sốt mắm còn quá loãng hoặc đảo quá lâu trong nồi.', fixes: ['Cô đặc sốt mắm đường tỏi ở Mức 4 cho sệt kẹo trước, sau đó tắt bếp mới trút cánh gà vào xóc nhanh 15 giây.'], dont: 'Không đậy nắp sau khi đã áo sốt nước mắm.' }
         ],
         'ga-nau-tieu-xanh-banh-mi-1-noi': [
-          { id: 'gntx-spicy', label: 'Nước hầm bị quá cay nồng mùi tiêu', icon: 'flame', cause: 'Đập nát quá nhiều hạt tiêu xanh từ đầu.', fixes: ['Vớt bớt nhánh tiêu xanh ra, thêm 80ml nước dừa tươi (hoặc 2 thìa sữa tươi không đường) đun nhẹ 2 phút để dịu vị cay.'], dont: 'Không đun sôi quá lâu làm tinh dầu tiêu bị đắng.' }
+          { id: 'gntx-spicy', label: 'Nước hầm bị quá cay nồng mùi tiêu', icon: 'flame', cause: 'Đập nát quá nhiều hạt tiêu xanh từ đầu.', fixes: ['Vớt bớt nhánh tiêu xanh ra, thêm 80ml nước dừa tươi (hoặc 2 muỗng sữa tươi không đường) đun nhẹ 2 phút để dịu vị cay.'], dont: 'Không đun sôi quá lâu làm tinh dầu tiêu bị đắng.' }
         ],
         'chan-gio-ham-nam-dong-co-1-noi': [
           { id: 'cg-cloudy', label: 'Nước hầm chân giò bị đục hoặc hôi', icon: 'droplets', cause: 'Chưa chần kỹ hoặc đun sôi quá mạnh làm vỡ mỡ.', fixes: ['Hạ ngay Mức 2, vớt thật sạch bọt mỡ trên mặt, thả thêm 2 lát gừng nướng và 1 nhánh hành lá để khử mùi.'], dont: 'Không đậy kín nắp đun Mức 7–8 khi hầm xương.' }
         ],
         'ga-rim-mam-toi': [
-          { id: 'grmt-burn', label: 'Tỏi phi bị cháy đắng khi rim', icon: 'flame', cause: 'Cho tỏi băm vào rim chung quá sớm ở lửa cao.', fixes: ['Tắt bếp vớt bỏ tỏi cháy, châm 2 thìa nước nóng làm dịu sốt rồi rắc tỏi phi vàng mới vào bước cuối.'], dont: 'Không để tỏi sống rim quá 5 phút trên lửa lớn.' }
+          { id: 'grmt-burn', label: 'Tỏi phi bị cháy đắng khi rim', icon: 'flame', cause: 'Cho tỏi băm vào rim chung quá sớm ở lửa cao.', fixes: ['Tắt bếp vớt bỏ tỏi cháy, châm 2 muỗng nước nóng làm dịu sốt rồi rắc tỏi phi vàng mới vào bước cuối.'], dont: 'Không để tỏi sống rim quá 5 phút trên lửa lớn.' }
         ],
         'tom-rim-thit-ba-chi': [
-          { id: 'trtb-dry', label: 'Tôm bị khô cứng vỏ', icon: 'wind', cause: 'Cho tôm vào rim từ đầu quá lâu cùng thịt.', fixes: ['Gắp tôm ra trước khi rim thịt kẹo, hoặc thêm 2 thìa nước nóng đảo nhẹ ở Mức 3 cho lớp sốt bóng áo mềm vỏ tôm.'], dont: 'Không rim tôm quá 8 phút trên lửa lớn.' }
+          { id: 'trtb-dry', label: 'Tôm bị khô cứng vỏ', icon: 'wind', cause: 'Cho tôm vào rim từ đầu quá lâu cùng thịt.', fixes: ['Gắp tôm ra trước khi rim thịt kẹo, hoặc thêm 2 muỗng nước nóng đảo nhẹ ở Mức 3 cho lớp sốt bóng áo mềm vỏ tôm.'], dont: 'Không rim tôm quá 8 phút trên lửa lớn.' }
         ],
         'bun-bo-hue-1-noi': [
-          { id: 'bbh-gritty', label: 'Nước dùng bị cặn hoặc mùi mắm ruốc quá nồng', icon: 'droplets', cause: 'Đổ thẳng mắm ruốc chưa lắng cặn vào nồi.', fixes: ['Để nồi lắng 1 phút rồi múc phần nước trong ở trên, thêm 1 lát dứa tươi hoặc 1 thìa đường phèn nấu 3 phút để dịu mùi.'], dont: 'Không khuấy mạnh đáy nồi nếu có cặn mắm ruốc.' },
+          { id: 'bbh-gritty', label: 'Nước dùng bị cặn hoặc mùi mắm ruốc quá nồng', icon: 'droplets', cause: 'Đổ thẳng mắm ruốc chưa lắng cặn vào nồi.', fixes: ['Để nồi lắng 1 phút rồi múc phần nước trong ở trên, thêm 1 lát dứa tươi hoặc 1 muỗng đường phèn nấu 3 phút để dịu mùi.'], dont: 'Không khuấy mạnh đáy nồi nếu có cặn mắm ruốc.' },
           { id: 'bbh-spicy', label: 'Nước lẩu/bún quá cay sa tế', icon: 'flame', cause: 'Cho nhiều sa tế ớt.', fixes: ['Vớt bớt lớp váng dầu ớt đỏ nổi trên mặt nồi và châm thêm 100ml nước sôi + chút đường phèn.'], dont: 'Không đổ nước lạnh trực tiếp làm mất độ nóng thơm.' }
         ],
         'bun-rieu-cua-1-noi': [
           { id: 'brc-broken', label: 'Riêu cua bị vỡ vụn không đóng tảng', icon: 'alert-triangle', cause: 'Khuấy mạnh hoặc đun lửa quá to khi nước cua mới bắt đầu nóng.', fixes: ['Đánh tan 1 quả trứng gà rưới nhẹ vòng tròn lên mặt nồi ở Mức 3 rồi đậy nắp 1 phút để kết dính mảng riêu mới.'], dont: 'Không khuấy nồi khi riêu vừa mới nổi.' }
         ],
         'pho-ga-ta-1-noi': [
-          { id: 'pg-overpower', label: 'Nước phở nồng mùi hồi quế quá gắt', icon: 'wind', cause: 'Ngâm túi gia vị phở trong nồi quá lâu.', fixes: ['Vớt ngay túi thảo mộc ra, châm thêm 150ml nước sôi và 1/2 thìa đường phèn nấu nhẹ 2 phút để cân bằng lại hương gà.'], dont: 'Không để nguyên hoa hồi, quế ngâm suốt bữa ăn.' }
+          { id: 'pg-overpower', label: 'Nước phở nồng mùi hồi quế quá gắt', icon: 'wind', cause: 'Ngâm túi gia vị phở trong nồi quá lâu.', fixes: ['Vớt ngay túi thảo mộc ra, châm thêm 150ml nước sôi và 1/2 muỗng đường phèn nấu nhẹ 2 phút để cân bằng lại hương gà.'], dont: 'Không để nguyên hoa hồi, quế ngâm suốt bữa ăn.' }
         ],
         'hu-tieu-nam-vang-1-noi': [
-          { id: 'htnv-mushy', label: 'Sợi hủ tiếu bị bở nát, dính chùm', icon: 'wind', cause: 'Trụng sợi hủ tiếu quá lâu trong nước sôi.', fixes: ['Xả nhanh sợi hủ tiếu qua nước lọc mát 5 giây rồi xóc ngay với 1/2 thìa dầu tỏi phi để sợi tơi bóng lại.'], dont: 'Không thả hủ tiếu vào đun chung trong nồi nước dùng quá 1 phút.' }
+          { id: 'htnv-mushy', label: 'Sợi hủ tiếu bị bở nát, dính chùm', icon: 'wind', cause: 'Trụng sợi hủ tiếu quá lâu trong nước sôi.', fixes: ['Xả nhanh sợi hủ tiếu qua nước lọc mát 5 giây rồi xóc ngay với 1/2 muỗng dầu tỏi phi để sợi tơi bóng lại.'], dont: 'Không thả hủ tiếu vào đun chung trong nồi nước dùng quá 1 phút.' }
         ],
         'banh-canh-cua-gio-heo-1-noi': [
-          { id: 'bcc-thick', label: 'Nước bánh canh quá đặc sệt như hồ', icon: 'droplets', cause: 'Cho quá nhiều bột năng hoặc sợi bánh canh nhả tinh bột.', fixes: ['Châm từng 80ml nước sôi nóng khuấy đều ở Mức 3 cho loãng mượt vừa ý, nêm thêm 1/2 thìa nước mắm.'], dont: 'Không đổ thêm nước lạnh làm tách lớp bột năng.' }
+          { id: 'bcc-thick', label: 'Nước bánh canh quá đặc sệt như hồ', icon: 'droplets', cause: 'Cho quá nhiều bột năng hoặc sợi bánh canh nhả tinh bột.', fixes: ['Châm từng 80ml nước sôi nóng khuấy đều ở Mức 3 cho loãng mượt vừa ý, nêm thêm 1/2 muỗng nước mắm.'], dont: 'Không đổ thêm nước lạnh làm tách lớp bột năng.' }
         ],
         'lau-rieu-cua-bap-bo-1-noi': [
           { id: 'lrc-salty', label: 'Nước lẩu càng nhúng càng mặn', icon: 'droplets', cause: 'Nước lẩu bốc hơi liên tục khi đun tại bàn.', fixes: ['Châm thêm nước lọc nóng (hoặc nước dừa tươi) mỗi 10 phút thay vì để cạn đặc, thả thêm cà chua và đậu phụ để hút bớt mặn.'], dont: 'Không nêm thêm hạt nêm khi nước lẩu đã cạn quá 1/3.' }
         ],
         'lau-ga-la-e-1-noi': [
-          { id: 'lgle-bitter', label: 'Nước lẩu hơi đắng chát do măng hoặc lá é', icon: 'sparkles', cause: 'Măng chưa luộc kỹ hoặc nấu lá é quá lâu trong nồi.', fixes: ['Vớt bỏ lá é cũ đã úa, thêm 1/2 thìa đường phèn và 100ml nước sôi đun nhẹ 2 phút rồi chỉ nhúng lá é tươi lúc ăn.'], dont: 'Không ninh toàn bộ lá é từ đầu nồi lẩu.' }
+          { id: 'lgle-bitter', label: 'Nước lẩu hơi đắng chát do măng hoặc lá é', icon: 'sparkles', cause: 'Măng chưa luộc kỹ hoặc nấu lá é quá lâu trong nồi.', fixes: ['Vớt bỏ lá é cũ đã úa, thêm 1/2 muỗng đường phèn và 100ml nước sôi đun nhẹ 2 phút rồi chỉ nhúng lá é tươi lúc ăn.'], dont: 'Không ninh toàn bộ lá é từ đầu nồi lẩu.' }
         ],
         'bo-nhung-giam-nuoc-dua-1-noi': [
-          { id: 'bng-sour', label: 'Nước nhúng bị quá chua gắt mùi giấm', icon: 'droplets', cause: 'Cho nhiều giấm gạo mà thiếu nước dừa ngọt.', fixes: ['Thêm 100ml nước dừa tươi + 1 thìa đường phèn + 2 lát dứa tươi đun sôi nhẹ 2 phút để vị chua dịu ngọt ngay.'], dont: 'Không đun sôi quá mạnh làm bay hết hương thơm dừa.' }
+          { id: 'bng-sour', label: 'Nước nhúng bị quá chua gắt mùi giấm', icon: 'droplets', cause: 'Cho nhiều giấm gạo mà thiếu nước dừa ngọt.', fixes: ['Thêm 100ml nước dừa tươi + 1 muỗng đường phèn + 2 lát dứa tươi đun sôi nhẹ 2 phút để vị chua dịu ngọt ngay.'], dont: 'Không đun sôi quá mạnh làm bay hết hương thơm dừa.' }
         ],
         'bach-tuoc-xao-sa-te-1-noi': [
-          { id: 'bt-watery', label: 'Bạch tuộc xào bị ra nhiều nước và dai', icon: 'droplets', cause: 'Chưa chần ráo nước hoặc xào ở lửa nhỏ quá lâu.', fixes: ['Chắt nhanh phần nước thừa trong chảo, tăng Mức 7 đảo mở nắp 30 giây với 1/2 thìa sa tế rồi tắt bếp ngay.'], dont: 'Không đậy nắp hay tiếp tục xào lâu hơn 2 phút.' }
+          { id: 'bt-watery', label: 'Bạch tuộc xào bị ra nhiều nước và dai', icon: 'droplets', cause: 'Chưa chần ráo nước hoặc xào ở lửa nhỏ quá lâu.', fixes: ['Chắt nhanh phần nước thừa trong chảo, tăng Mức 7 đảo mở nắp 30 giây với 1/2 muỗng sa tế rồi tắt bếp ngay.'], dont: 'Không đậy nắp hay tiếp tục xào lâu hơn 2 phút.' }
         ],
         'tom-sot-bo-toi-trung-muoi-1-noi': [
-          { id: 'tstm-clump', label: 'Sốt trứng muối bị vón cục hoặc quá khô', icon: 'wind', cause: 'Lòng đỏ trứng muối tán chưa nhuyễn hoặc đun bơ lửa quá cao.', fixes: ['Hạ Mức 2, thêm 2 thìa sữa tươi không đường + 1/2 thìa bơ lạt miết đều tay cho sốt trứng muối sủi bọt mịn mượt trở lại.'], dont: 'Không bật Mức 6–8 khi đang làm sốt trứng muối.' }
+          { id: 'tstm-clump', label: 'Sốt trứng muối bị vón cục hoặc quá khô', icon: 'wind', cause: 'Lòng đỏ trứng muối tán chưa nhuyễn hoặc đun bơ lửa quá cao.', fixes: ['Hạ Mức 2, thêm 2 muỗng sữa tươi không đường + 1/2 muỗng bơ lạt miết đều tay cho sốt trứng muối sủi bọt mịn mượt trở lại.'], dont: 'Không bật Mức 6–8 khi đang làm sốt trứng muối.' }
         ],
         'banh-flan-caramel-hap-1-noi': [
           { id: 'flan-pitted', label: 'Mặt bánh flan bị rỗ tổ ong', icon: 'flame', cause: 'Hấp lửa quá mạnh (>95°C) hoặc nước đọng trên nắp nhỏ xuống.', fixes: ['Hạ ngay về Mức 1–2 (300–450W), lót khăn sạch dưới nắp nồi; khi ăn rưới thêm chút sữa đặc/cà phê che mặt rỗ vẫn rất ngon.'], dont: 'Không để nước hấp sôi sùng sục.' },
-          { id: 'flan-bitter', label: 'Caramel bị đắng hoặc đóng cứng đáy', icon: 'alert-triangle', cause: 'Thắng đường quá sậm màu.', fixes: ['Khi ăn thêm 1 thìa sữa đặc hoặc đá bào cà phê để cân bằng vị đắng dịu kiểu flan quán.'], dont: 'Không khuấy đường khi đang thắng caramel.' }
+          { id: 'flan-bitter', label: 'Caramel bị đắng hoặc đóng cứng đáy', icon: 'alert-triangle', cause: 'Thắng đường quá sậm màu.', fixes: ['Khi ăn thêm 1 muỗng sữa đặc hoặc đá bào cà phê để cân bằng vị đắng dịu kiểu flan quán.'], dont: 'Không khuấy đường khi đang thắng caramel.' }
         ],
         'tao-pho-duong-hoa-nhai-1-noi': [
-          { id: 'tp-liquid', label: 'Tào phớ bị lỏng, không đông mịn', icon: 'droplets', cause: 'Bột rau câu chưa tan kỹ hoặc thiếu định lượng.', fixes: ['Đổ lại sữa vào nồi, hòa thêm 1g bột rau câu dẻo với 2 thìa nước lạnh khuấy đều ở Mức 3 đến khi sôi lăn tăn, hớt bọt rồi làm mát lại.'], dont: 'Không khuấy hay di chuyển tô khi tào phớ đang nguội.' }
+          { id: 'tp-liquid', label: 'Tào phớ bị lỏng, không đông mịn', icon: 'droplets', cause: 'Bột rau câu chưa tan kỹ hoặc thiếu định lượng.', fixes: ['Đổ lại sữa vào nồi, hòa thêm 1g bột rau câu dẻo với 2 muỗng nước lạnh khuấy đều ở Mức 3 đến khi sôi lăn tăn, hớt bọt rồi làm mát lại.'], dont: 'Không khuấy hay di chuyển tô khi tào phớ đang nguội.' }
         ],
         'che-troi-nuoc-gung-nong-1-noi': [
-          { id: 'ctn-burst', label: 'Viên trôi nước bị nứt vỡ nhân khi luộc', icon: 'alert-triangle', cause: 'Bột nhồi hơi khô hoặc nước luộc sôi trào quá mạnh.', fixes: ['Hạ xuống Mức 4 giữ sôi êm; với viên chưa luộc hãy thêm 1 thìa nước ấm nhồi lại cho vỏ dẻo mịn trước khi bọc nhân.'], dont: 'Không thả viên bánh vào nước đang sôi bùng Mức 9.' }
+          { id: 'ctn-burst', label: 'Viên trôi nước bị nứt vỡ nhân khi luộc', icon: 'alert-triangle', cause: 'Bột nhồi hơi khô hoặc nước luộc sôi trào quá mạnh.', fixes: ['Hạ xuống Mức 4 giữ sôi êm; với viên chưa luộc hãy thêm 1 muỗng nước ấm nhồi lại cho vỏ dẻo mịn trước khi bọc nhân.'], dont: 'Không thả viên bánh vào nước đang sôi bùng Mức 9.' }
         ],
         'che-dau-den-nuoc-cot-dua-1-noi': [
           { id: 'cdd-hard', label: 'Đậu đen ninh 22p vẫn còn sượng cứng', icon: 'flame', cause: 'Đậu đen cũ hoặc chưa ngâm đủ 6–8 tiếng trước khi nấu.', fixes: ['Châm thêm 200ml nước sôi + 1 nhúm cực nhỏ baking soda (cỡ 1/4 hạt đậu), đậy kín nắp ninh Mức 3 thêm 15 phút.'], dont: 'Tuyệt đối không cho đường khi hạt đậu chưa mềm bở.' }
@@ -7910,7 +16532,7 @@
           { id: 'cdx-slimy', label: 'Nha đam bị nhớt hoặc hơi đắng', icon: 'droplets', cause: 'Chưa rửa sạch nhựa vàng dưới vỏ xanh của lá nha đam.', fixes: ['Vớt nha đam ra xả nhanh qua nước đá có vài giọt chanh rồi trộn lại với chút đường phèn trước khi cho vào chè nguội.'], dont: 'Không nấu nha đam sôi lâu trong nồi chè nóng.' }
         ],
         'che-hat-sen-long-nhan-1-noi': [
-          { id: 'chsl-bitter', label: 'Chè hạt sen có vị hơi đắng hậu', icon: 'sparkles', cause: 'Sót 1–2 tim sen xanh trong hạt.', fixes: ['Vớt bỏ hạt có tim xanh, thêm 1/2 thìa đường phèn và vài bông hoa nhài ủ ấm để át vị đắng nhẹ.'], dont: 'Không dầm nát hạt sen trong nồi.' }
+          { id: 'chsl-bitter', label: 'Chè hạt sen có vị hơi đắng hậu', icon: 'sparkles', cause: 'Sót 1–2 tim sen xanh trong hạt.', fixes: ['Vớt bỏ hạt có tim xanh, thêm 1/2 muỗng đường phèn và vài bông hoa nhài ủ ấm để át vị đắng nhẹ.'], dont: 'Không dầm nát hạt sen trong nồi.' }
         ],
         'che-khoai-deo-cot-dua-1-noi': [
           { id: 'ckd-hard', label: 'Viên khoai dẻo bị cứng khi để nguội', icon: 'wind', cause: 'Cho quá nhiều bột năng so với khoai lang.', fixes: ['Đun ấm lại trong nước cốt dừa Mức 2 khoảng 2 phút và ăn lúc ấm hoặc chỉ cho ít đá.'], dont: 'Không ngâm viên khoai dẻo trong nước đá lạnh quá 5 phút.' }
@@ -7934,7 +16556,7 @@
             heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Vàng giòn mặt da' },
             timers: [{ label: 'Chiên vàng da 8p', seconds: 480 }],
             instructions: [
-              `Thấm khô ${formatQty(250 * n)}g má đùi/cánh gà đã khứa nhẹ, đặt mặt da xuống nồi có 1 thìa dầu ở Mức 6 chiên xém vàng đều 2 mặt (khoảng 8 phút). Chắt bớt mỡ thừa nếu nhiều.`
+              `Thấm khô ${formatQty(250 * n)}g má đùi/cánh gà đã khứa nhẹ, đặt mặt da xuống nồi có 1 muỗng dầu ở Mức 6 chiên xém vàng đều 2 mặt (khoảng 8 phút). Chắt bớt mỡ thừa nếu nhiều.`
             ],
             warning: 'Thấm thật khô mặt da gà trước khi cho vào chảo để dầu không bị bắn.'
           },
@@ -7943,7 +16565,7 @@
             heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Rim liu riu thấm thịt' },
             timers: [{ label: 'Rim thấm sốt 7p', seconds: 420 }],
             instructions: [
-              `Hạ Mức 3, đổ hỗn hợp ${formatQty(3 * n)} muỗng canh sốt (nước mắm : đường : tương ớt tỷ lệ 1:1:1) cùng 2 thìa nước lọc vào nồi.`,
+              `Hạ Mức 3, đổ hỗn hợp ${formatQty(3 * n)} muỗng canh sốt (nước mắm : đường : tương ớt tỷ lệ 1:1:1) cùng 2 muỗng nước lọc vào nồi.`,
               `Đậy hé nắp rim liu riu 7 phút, trở mặt gà giữa chừng cho chín mềm thấm đậm tận xương.`
             ],
             warning: 'Không rim ở lửa cao kẻo đường cháy khét trước khi thịt gà chín đều.'
@@ -7965,7 +16587,7 @@
             heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xém cạnh thơm thịt' },
             timers: [{ label: 'Rán xém sườn 5p', seconds: 300 }],
             instructions: [
-              `Thấm thật khô ${formatQty(260 * n)}g sườn non chặt miếng 3–4cm, làm nóng 1 thìa dầu ở Mức 6 rồi rán xém vàng các mặt khoảng 5 phút.`
+              `Thấm thật khô ${formatQty(260 * n)}g sườn non chặt miếng 3–4cm, làm nóng 1 muỗng dầu ở Mức 6 rồi rán xém vàng các mặt khoảng 5 phút.`
             ],
             warning: 'Chần sơ sườn trước 2 phút nếu muốn sạch hoàn toàn bọt xương trước khi rán.'
           },
@@ -7995,17 +16617,17 @@
             heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Vàng ngoài mọng trong' },
             timers: [{ label: 'Áp chảo mặt 1 (3p)', seconds: 180 }, { label: 'Áp chảo mặt 2 (3p)', seconds: 180 }],
             instructions: [
-              `Ướp ${formatQty(180 * n)}g ức gà phi lê (dày ~1,5cm) với muối tiêu. Làm nóng 1/2 thìa dầu ô liu ở Mức 5, áp chảo mỗi mặt đúng 3 phút cùng tỏi đập dập và lá hương thảo.`,
+              `Ướp ${formatQty(180 * n)}g ức gà phi lê (dày ~1,5cm) với muối tiêu. Làm nóng 1/2 muỗng dầu ô liu ở Mức 5, áp chảo mỗi mặt đúng 3 phút cùng tỏi đập dập và lá hương thảo.`,
               `Gắp ức gà ra đĩa cho thịt nghỉ 2 phút để giữ trọn nước ngọt bên trong.`
             ],
             warning: 'Không cắt ức gà ngay khi vừa nhấc khỏi chảo kẻo chảy hết nước làm khô thịt.'
           },
           {
-            id: 2, shortName: 'Xào tỏi bông cải xanh', title: 'Hạ Mức 4 áp chảo nhanh bông cải xanh với 2 thìa nước', durationLabel: '5 phút',
+            id: 2, shortName: 'Xào tỏi bông cải xanh', title: 'Hạ Mức 4 áp chảo nhanh bông cải xanh với 2 muỗng nước', durationLabel: '5 phút',
             heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Chín giòn giữ màu xanh' },
             timers: [{ label: 'Chín bông cải 4p', seconds: 240 }],
             instructions: [
-              `Tận dụng dầu tỏi thơm trong nồi ở Mức 4, cho ${formatQty(150 * n)}g bông cải xanh cùng 2–3 thìa nước lọc vào đậy nắp hấp nhanh 2 phút, sau đó mở nắp đảo thêm 2 phút cho ráo giòn.`
+              `Tận dụng dầu tỏi thơm trong nồi ở Mức 4, cho ${formatQty(150 * n)}g bông cải xanh cùng 2–3 muỗng nước lọc vào đậy nắp hấp nhanh 2 phút, sau đó mở nắp đảo thêm 2 phút cho ráo giòn.`
             ],
             warning: 'Mở nắp ngay sau 2 phút hấp để bông cải giữ màu xanh mướt, không bị úa vàng.'
           },
@@ -8086,7 +16708,7 @@
             timers: [{ label: 'Hấp khoai 10p', seconds: 600 }],
             instructions: [
               `Hấp chín ${formatQty(160 * n)}g khoai lang vàng và tím ở Mức 5 trong 10 phút đến khi xiên đũa xuyên qua dễ dàng.`,
-              `Nghiền nhuyễn khoai lúc còn nóng (tách riêng 2 màu) với ${formatQty(70 * n)}g bột năng, 2 thìa đường và chút nước ấm thành khối dẻo mịn, se dài cắt viên vuông nhỏ.`
+              `Nghiền nhuyễn khoai lúc còn nóng (tách riêng 2 màu) với ${formatQty(70 * n)}g bột năng, 2 muỗng đường và chút nước ấm thành khối dẻo mịn, se dài cắt viên vuông nhỏ.`
             ],
             warning: 'Nhồi bột lúc khoai còn nóng giúp viên khoai dẻo dai không bị bở nát.'
           },
@@ -8122,21 +16744,21 @@
       const V92_BESPOKE_RESCUE = {
         // --- SOUP (13 dishes) ---
         'canh-chua-ca-basa': [
-          { id: 'cccb-fish', label: 'Cá basa bị tanh hoặc nát thịt', icon: 'alert-triangle', cause: 'Cho cá vào khi nước chưa sôi bùng hoặc khuấy mạnh tay.', fixes: ['Không khuấy nồi nữa; thêm 2 lát gừng mỏng, chút rau om ngò gai và 1 thìa nước mắm ngon vào mép nồi để khử tanh.'], dont: 'Không thả cá vào nước nguội hay đun sôi trào mạnh.' },
-          { id: 'cccb-sour', label: 'Nước canh bị quá chua gắt vị me', icon: 'droplets', cause: 'Cho quá nhiều nước cốt me so với đường.', fixes: ['Thêm từng 1/2 thìa đường phèn/đường cát và 1/2 thìa nước mắm ngon khuấy nhẹ ở Mức 3 để cân bằng vị chua ngọt miền Nam.'], dont: 'Không đổ quá nhiều nước lọc làm loãng mùi thơm rau om.' }
+          { id: 'cccb-fish', label: 'Cá basa bị tanh hoặc nát thịt', icon: 'alert-triangle', cause: 'Cho cá vào khi nước chưa sôi bùng hoặc khuấy mạnh tay.', fixes: ['Không khuấy nồi nữa; thêm 2 lát gừng mỏng, chút rau om ngò gai và 1 muỗng nước mắm ngon vào mép nồi để khử tanh.'], dont: 'Không thả cá vào nước nguội hay đun sôi trào mạnh.' },
+          { id: 'cccb-sour', label: 'Nước canh bị quá chua gắt vị me', icon: 'droplets', cause: 'Cho quá nhiều nước cốt me so với đường.', fixes: ['Thêm từng 1/2 muỗng đường phèn/đường cát và 1/2 muỗng nước mắm ngon khuấy nhẹ ở Mức 3 để cân bằng vị chua ngọt miền Nam.'], dont: 'Không đổ quá nhiều nước lọc làm loãng mùi thơm rau om.' }
         ],
         'canh-bi-do-thit-bam': [
           { id: 'cbdtb-mushy', label: 'Bí đỏ bị nát nhừ làm đục nước canh', icon: 'flame', cause: 'Nấu bí quá lâu trên lửa lớn.', fixes: ['Hạ Mức 2 tắt bếp ngay, rắc thêm hành ngò và tiêu xay — nước bí sánh nhẹ tự nhiên ăn với cơm vẫn rất ngọt béo.'], dont: 'Không đun tiếp hoặc khuấy mạnh làm bí nát hoàn toàn.' }
         ],
         'lau-thai-tomyum-mini': [
-          { id: 'lt-bitter', label: 'Nước lẩu Tomyum bị đắng hậu', icon: 'sparkles', cause: 'Vắt nước cốt chanh lúc nước đang sôi bùng hoặc đun lá chanh quá lâu.', fixes: ['Vớt bỏ lá chanh cũ, thêm 1/2 thìa đường phèn + 2 thìa sữa tươi không đường (hoặc nước cốt dừa) ở Mức 2 để làm dịu vị đắng.'], dont: 'Không vắt chanh khi nước lẩu đang sôi sùng sục.' },
+          { id: 'lt-bitter', label: 'Nước lẩu Tomyum bị đắng hậu', icon: 'sparkles', cause: 'Vắt nước cốt chanh lúc nước đang sôi bùng hoặc đun lá chanh quá lâu.', fixes: ['Vớt bỏ lá chanh cũ, thêm 1/2 muỗng đường phèn + 2 muỗng sữa tươi không đường (hoặc nước cốt dừa) ở Mức 2 để làm dịu vị đắng.'], dont: 'Không vắt chanh khi nước lẩu đang sôi sùng sục.' },
           { id: 'lt-spicy', label: 'Lẩu quá cay nồng sa tế', icon: 'flame', cause: 'Cho nhiều gói sốt Tomyum/sa tế.', fixes: ['Vớt bớt lớp dầu ớt nổi trên mặt nồi và châm thêm 100ml nước sôi + vài lát nấm/đậu hũ để hút bớt độ cay.'], dont: 'Không đổ nước lạnh trực tiếp làm mất độ nóng thơm.' }
         ],
         'lau-nam-bo-my-mini': [
           { id: 'lnbm-tough', label: 'Thịt bò Mỹ nhúng bị dai xác', icon: 'wind', cause: 'Nhúng bò quá lâu (trên 30 giây) trong nước sôi mạnh.', fixes: ['Hạ lẩu về Mức 3 giữ sôi lăn tăn, chỉ nhúng từng lát bò 10–15 giây vừa chuyển màu hồng tái là vớt ra ngay.'], dont: 'Không đổ cả đĩa bò vào nồi cùng lúc.' }
         ],
         'canh-cai-thao-thit-bam': [
-          { id: 'cct-break', label: 'Thịt viên bị vỡ vụn trong nồi canh', icon: 'alert-triangle', cause: 'Nước sôi quá mạnh khi thả viên thịt hoặc chưa quết dẻo thịt.', fixes: ['Hạ Mức 3 giữ sôi êm, vớt sạch bọt để nước canh vẫn trong ngọt; lần sau thêm 1/2 thìa bột năng vào thịt bằm giúp viên dai chắc.'], dont: 'Không thả viên thịt vào nước đang sôi bùng Mức 8–9.' }
+          { id: 'cct-break', label: 'Thịt viên bị vỡ vụn trong nồi canh', icon: 'alert-triangle', cause: 'Nước sôi quá mạnh khi thả viên thịt hoặc chưa quết dẻo thịt.', fixes: ['Hạ Mức 3 giữ sôi êm, vớt sạch bọt để nước canh vẫn trong ngọt; lần sau thêm 1/2 muỗng bột năng vào thịt bằm giúp viên dai chắc.'], dont: 'Không thả viên thịt vào nước đang sôi bùng Mức 8–9.' }
         ],
         'sup-hoanh-thanh-tom-thit': [
           { id: 'sht-torn', label: 'Vỏ hoành thánh bị rách bục nhân', icon: 'alert-triangle', cause: 'Luộc lửa quá mạnh hoặc nấu quá 4 phút.', fixes: ['Hạ ngay xuống Mức 3 giữ sôi nhẹ, vớt hoành thánh ra tô trước rồi mới chan nước dùng nóng lên.'], dont: 'Không đậy kín nắp đun sôi trào khi đã thả hoành thánh.' }
@@ -8145,7 +16767,7 @@
           { id: 'ctbbd-thick', label: 'Cháo bí đỏ quá đặc hoặc dễ bén đáy', icon: 'flame', cause: 'Tinh bột bí đỏ và gạo lắng đáy nhanh trên bếp từ.', fixes: ['Châm thêm 80–100ml nước sôi nóng, hạ Mức 2 khuấy nhẹ vòng tròn sát đáy 1 phút cho cháo sánh mượt lại.'], dont: 'Không để cháo sôi ở Mức 5–6 mà không khuấy.' }
         ],
         'chao-ca-hoi-cai-bo-xoi': [
-          { id: 'cch-fishy', label: 'Cháo cá hồi hơi tanh hoặc rau ngả vàng', icon: 'sparkles', cause: 'Áp chảo cá thiếu gừng hoặc nấu cải bó xôi quá lâu.', fixes: ['Thêm 1 lát gừng đập dập vào nồi ủ 1 phút rồi vớt bỏ, rắc chút hành lá băm nhỏ và rưới 1/2 thìa dầu ô liu khi tắt bếp.'], dont: 'Không đậy nắp kín sau khi thả rau xanh vào cháo nóng.' }
+          { id: 'cch-fishy', label: 'Cháo cá hồi hơi tanh hoặc rau ngả vàng', icon: 'sparkles', cause: 'Áp chảo cá thiếu gừng hoặc nấu cải bó xôi quá lâu.', fixes: ['Thêm 1 lát gừng đập dập vào nồi ủ 1 phút rồi vớt bỏ, rắc chút hành lá băm nhỏ và rưới 1/2 muỗng dầu ô liu khi tắt bếp.'], dont: 'Không đậy nắp kín sau khi thả rau xanh vào cháo nóng.' }
         ],
         'chao-ga-hat-sen-nam-huong': [
           { id: 'cghs-hard', label: 'Hạt sen trong cháo vẫn còn sượng', icon: 'flame', cause: 'Hạt sen khô chưa ngâm đủ mềm trước khi nấu cùng cháo.', fixes: ['Châm thêm 120ml nước sôi, đậy kín nắp giữ Mức 2–3 ninh thêm 10 phút cho hạt sen bở tơi mà không cháy đáy.'], dont: 'Không đun lửa lớn làm cạn cháo khi hạt sen chưa bở.' }
@@ -8157,10 +16779,10 @@
           { id: 'sgn-egg', label: 'Vân trứng bị vón cục thay vì kéo tơ mịn', icon: 'wind', cause: 'Đổ trứng quá nhanh một chỗ khi nước chưa tạo dòng xoáy.', fixes: ['Tắt bếp, dùng muôi khuấy nhẹ để tách nhỏ mảng trứng; lần sau rót trứng qua rây thật chậm theo vòng tròn ở Mức 3.'], dont: 'Không đổ trứng khi nồi đang tắt nguội hoàn toàn.' }
         ],
         'sup-cua-nam-tuyet': [
-          { id: 'scnt-watery', label: 'Súp cua bị vữa nước, mất độ sánh', icon: 'droplets', cause: 'Khuấy quá nhiều bằng đũa/muỗng dính nước bọt hoặc bột năng chưa chín kỹ.', fixes: ['Đun sôi nhẹ lại ở Mức 4, hòa thêm 1 thìa cà phê bột năng với 2 thìa nước lạnh rót từ từ khuấy chín trong 1 phút.'], dont: 'Không dùng muỗng đã nếm trực tiếp khuấy lại vào nồi súp.' }
+          { id: 'scnt-watery', label: 'Súp cua bị vữa nước, mất độ sánh', icon: 'droplets', cause: 'Khuấy quá nhiều bằng đũa/muỗng dính nước bọt hoặc bột năng chưa chín kỹ.', fixes: ['Đun sôi nhẹ lại ở Mức 4, hòa thêm 1 muỗng cà phê bột năng với 2 muỗng nước lạnh rót từ từ khuấy chín trong 1 phút.'], dont: 'Không dùng muỗng đã nếm trực tiếp khuấy lại vào nồi súp.' }
         ],
         'sup-bi-do-kem-tuoi': [
-          { id: 'sbdkt-split', label: 'Súp bí đỏ bị tách kem lợn cợn', icon: 'droplets', cause: 'Đun sôi bùng sau khi rót kem tươi/sữa tươi.', fixes: ['Tắt bếp ngay, dùng phới lồng (hoặc máy xay cầm tay) đánh mịn lại 15 giây cùng 1/2 thìa bơ lạt là mượt bóng trở lại.'], dont: 'Không đun sôi mạnh sau khi đã cho kem sữa.' }
+          { id: 'sbdkt-split', label: 'Súp bí đỏ bị tách kem lợn cợn', icon: 'droplets', cause: 'Đun sôi bùng sau khi rót kem tươi/sữa tươi.', fixes: ['Tắt bếp ngay, dùng phới lồng (hoặc máy xay cầm tay) đánh mịn lại 15 giây cùng 1/2 muỗng bơ lạt là mượt bóng trở lại.'], dont: 'Không đun sôi mạnh sau khi đã cho kem sữa.' }
         ],
 
         // --- FUSION (7 dishes) ---
@@ -8168,23 +16790,23 @@
           { id: 'ccrgn-burn', label: 'Sốt cà ri đặc nhanh và bén đáy nồi', icon: 'flame', cause: 'Bật lửa trên Mức 3 sau khi thả viên cà ri Nhật.', fixes: ['Tắt bếp ngay, châm 60–80ml nước sôi khuấy nhẹ phần trên (không cạo đáy cháy), giữ Mức 2 khuấy liên tục đến khi sánh.'], dont: 'Không thả viên cà ri khi nồi đang sôi mạnh.' }
         ],
         'pad-thai-tom-trung-1-chao': [
-          { id: 'pt-sticky', label: 'Sợi phở khô bị dính bết thành cục', icon: 'wind', cause: 'Ngâm phở nước quá nóng hoặc thiếu nước sốt khi xào.', fixes: ['Rưới 2–3 thìa nước ấm + 1/2 thìa dầu ăn vào chảo ở Mức 4, dùng 2 chiếc đũa nâng tơi nhẹ sợi phở ra.'], dont: 'Không luộc chín nhừ bánh phở trước khi xào Pad Thái.' },
-          { id: 'pt-sour', label: 'Sốt me Pad Thái bị quá chua', icon: 'droplets', cause: 'Cốt me đặc hơn khẩu vị.', fixes: ['Thêm 1/2 thìa đường thốt nốt/đường nâu + 1/2 thìa nước mắm đảo nhanh 20 giây, rắc nhiều đậu phộng rang để dịu vị.'], dont: 'Không thêm chanh tươi khi sốt đã đủ chua.' }
+          { id: 'pt-sticky', label: 'Sợi phở khô bị dính bết thành cục', icon: 'wind', cause: 'Ngâm phở nước quá nóng hoặc thiếu nước sốt khi xào.', fixes: ['Rưới 2–3 muỗng nước ấm + 1/2 muỗng dầu ăn vào chảo ở Mức 4, dùng 2 chiếc đũa nâng tơi nhẹ sợi phở ra.'], dont: 'Không luộc chín nhừ bánh phở trước khi xào Pad Thái.' },
+          { id: 'pt-sour', label: 'Sốt me Pad Thái bị quá chua', icon: 'droplets', cause: 'Cốt me đặc hơn khẩu vị.', fixes: ['Thêm 1/2 muỗng đường thốt nốt/đường nâu + 1/2 muỗng nước mắm đảo nhanh 20 giây, rắc nhiều đậu phộng rang để dịu vị.'], dont: 'Không thêm chanh tươi khi sốt đã đủ chua.' }
         ],
         'com-bo-gyudon-hanh-tay': [
           { id: 'gyu-tough', label: 'Thịt bò ba chỉ bị dai khô', icon: 'wind', cause: 'Đun thịt bò quá 3 phút trong nước sốt.', fixes: ['Tắt bếp ngay, chan đẫm nước sốt hành tây ngọt lên cơm và đặt thêm 1 lòng đỏ trứng gà/trứng chần để trộn mềm béo.'], dont: 'Không ninh thịt bò thái lát mỏng quá 2–3 phút.' }
         ],
         'ga-sot-kem-nam-tuscan': [
-          { id: 'tusc-split', label: 'Sốt kem Tuscan bị tách dầu loãng', icon: 'droplets', cause: 'Đun sốt kem tươi ở Mức 5–6 quá lâu.', fixes: ['Hạ Mức 2, thêm 1 thìa phô mai bào (hoặc 2 thìa sữa tươi không đường) khuấy tròn đều tay cho sốt sánh mịn trở lại.'], dont: 'Không đun sôi bùng sốt kem nấm.' }
+          { id: 'tusc-split', label: 'Sốt kem Tuscan bị tách dầu loãng', icon: 'droplets', cause: 'Đun sốt kem tươi ở Mức 5–6 quá lâu.', fixes: ['Hạ Mức 2, thêm 1 muỗng phô mai bào (hoặc 2 muỗng sữa tươi không đường) khuấy tròn đều tay cho sốt sánh mịn trở lại.'], dont: 'Không đun sôi bùng sốt kem nấm.' }
         ],
         'mien-xao-tom-kieu-hoa': [
-          { id: 'mxt-clump', label: 'Miến dong bị dính chùm hoặc nát', icon: 'wind', cause: 'Ngâm miến bằng nước sôi quá lâu trước khi xào.', fixes: ['Tắt bếp, rưới 1 thìa dầu mè + 2 thìa nước ấm rồi dùng đũa đánh tơi sợi miến ngay trên chảo.'], dont: 'Không ngâm miến nước sôi quá 3 phút trước khi xào.' }
+          { id: 'mxt-clump', label: 'Miến dong bị dính chùm hoặc nát', icon: 'wind', cause: 'Ngâm miến bằng nước sôi quá lâu trước khi xào.', fixes: ['Tắt bếp, rưới 1 muỗng dầu mè + 2 muỗng nước ấm rồi dùng đũa đánh tơi sợi miến ngay trên chảo.'], dont: 'Không ngâm miến nước sôi quá 3 phút trước khi xào.' }
         ],
         'com-chien-kim-chi-pho-mai': [
           { id: 'cckc-wet', label: 'Cơm chiên kim chi bị ướt nhão', icon: 'droplets', cause: 'Đổ quá nhiều nước kim chi vào khi chảo chưa đủ nóng.', fixes: ['Tăng Mức 7 dàn mỏng cơm khắp đáy nồi, để yên 30 giây cho bay hơi bớt ẩm rồi mới đảo tiếp, sau đó mới rắc phô mai.'], dont: 'Không đậy nắp khi đang chiên cơm kim chi.' }
         ],
         'ca-hoi-sot-cam-bo-toi-1-noi': [
-          { id: 'chsc-bitter', label: 'Sốt cam bị đắng nhẹ', icon: 'sparkles', cause: 'Vắt lẫn tinh dầu vỏ cam hoặc đun mật ong quá lửa.', fixes: ['Hạ Mức 2, thêm 1/2 thìa bơ lạt + 1/2 thìa mật ong và 1 thìa nước lọc khuấy tan để làm dịu ngay vị đắng.'], dont: 'Không đun sốt cam ở Mức 6–8 làm cháy đường.' }
+          { id: 'chsc-bitter', label: 'Sốt cam bị đắng nhẹ', icon: 'sparkles', cause: 'Vắt lẫn tinh dầu vỏ cam hoặc đun mật ong quá lửa.', fixes: ['Hạ Mức 2, thêm 1/2 muỗng bơ lạt + 1/2 muỗng mật ong và 1 muỗng nước lọc khuấy tan để làm dịu ngay vị đắng.'], dont: 'Không đun sốt cam ở Mức 6–8 làm cháy đường.' }
         ],
 
         // --- HOME (5 dishes) ---
@@ -8195,10 +16817,10 @@
           { id: 'bxhc-watery', label: 'Thịt bò xào bị dai và ra nhiều nước', icon: 'droplets', cause: 'Xào lửa nhỏ hoặc cho quá nhiều thịt vào chảo cùng lúc.', fixes: ['Chắt nhanh phần nước ra chén, tăng Mức 8 đảo lửa lớn đúng 30 giây với hành cần rồi tắt bếp ngay.'], dont: 'Không xào thịt bò ở Mức 3–4.' }
         ],
         'trung-chung-thit-mam-tep': [
-          { id: 'tctmt-salty', label: 'Mắm tép chưng thịt bị mặn gắt', icon: 'droplets', cause: 'Mắm tép vốn có độ mặn rất cao khi cô cạn.', fixes: ['Đập thêm 1 quả trứng gà đánh tan đổ vào đảo chung ở Mức 3 cùng 1/2 thìa đường để trung hòa độ mặn tức thì.'], dont: 'Không nêm thêm muối hay nước mắm khi đã dùng mắm tép.' }
+          { id: 'tctmt-salty', label: 'Mắm tép chưng thịt bị mặn gắt', icon: 'droplets', cause: 'Mắm tép vốn có độ mặn rất cao khi cô cạn.', fixes: ['Đập thêm 1 quả trứng gà đánh tan đổ vào đảo chung ở Mức 3 cùng 1/2 muỗng đường để trung hòa độ mặn tức thì.'], dont: 'Không nêm thêm muối hay nước mắm khi đã dùng mắm tép.' }
         ],
         'muc-xao-sa-te-hanh-tay': [
-          { id: 'mxst-watery', label: 'Mực tiết nhiều nước, bị teo dai', icon: 'droplets', cause: 'Chưa chần sơ hoặc không thấm khô mực trước khi xào.', fixes: ['Chắt bỏ phần nước tiết ra, tăng Mức 7 đảo nhanh 30 giây với hành tây và 1/2 thìa sa tế rồi tắt bếp ngay.'], dont: 'Không xào mực quá 3 phút trên bếp.' }
+          { id: 'mxst-watery', label: 'Mực tiết nhiều nước, bị teo dai', icon: 'droplets', cause: 'Chưa chần sơ hoặc không thấm khô mực trước khi xào.', fixes: ['Chắt bỏ phần nước tiết ra, tăng Mức 7 đảo nhanh 30 giây với hành tây và 1/2 muỗng sa tế rồi tắt bếp ngay.'], dont: 'Không xào mực quá 3 phút trên bếp.' }
         ],
         'trung-hap-thit-bam-nam-meo': [
           { id: 'thtb-pitted', label: 'Mặt trứng hấp bị rỗ hoặc giữa còn sống', icon: 'flame', cause: 'Hấp lửa quá to làm trứng rỗ, hoặc tô sâu quá nên lõi chậm chín.', fixes: ['Hạ Mức 3, phủ khăn/giấy bạc lên miệng tô và hấp thêm 5 phút; xiên tăm giữa tô thấy không dính nước đục là chín.'], dont: 'Không để nước hấp sôi bùng Mức 7–8.' }
@@ -8226,75 +16848,75 @@
       const V95_BESPOKE_RESCUE = {
         // --- EATCLEAN (6 dishes) ---
         'uc-ga-ap-chao-bong-cai': [
-          { id: 'ugbc-dry', label: 'Ức gà áp chảo bị khô xơ bên trong', icon: 'wind', cause: 'Áp chảo lửa quá lớn hoặc cắt lát ngay khi vừa nhấc khỏi chảo.', fixes: ['Thái lát mỏng ngang thớ, rưới 1 thìa nước ấm pha chút dầu ô liu, chanh tươi và tiêu đen lên đĩa rồi đậy nắp ủ 1 phút cho thịt dịu mềm lại.'], dont: 'Không áp chảo tiếp trên bếp nóng vì ức gà sẽ càng xác khô.' },
-          { id: 'ugbc-yellow', label: 'Bông cải xanh bị úa vàng hoặc còn sượng', icon: 'droplets', cause: 'Đậy nắp hấp quá 3 phút làm mất màu xanh, hoặc thiếu nước nên cuống còn cứng.', fixes: ['Nếu cuống còn sượng: thêm 2 thìa nước nóng, đậy nắp đúng 1 phút ở Mức 5 rồi mở nắp ngay lập tức để giữ màu xanh mướt.'], dont: 'Không om bông cải kín nắp quá 3 phút.' }
+          { id: 'ugbc-dry', label: 'Ức gà áp chảo bị khô xơ bên trong', icon: 'wind', cause: 'Áp chảo lửa quá lớn hoặc cắt lát ngay khi vừa nhấc khỏi chảo.', fixes: ['Thái lát mỏng ngang thớ, rưới 1 muỗng nước ấm pha chút dầu ô liu, chanh tươi và tiêu đen lên đĩa rồi đậy nắp ủ 1 phút cho thịt dịu mềm lại.'], dont: 'Không áp chảo tiếp trên bếp nóng vì ức gà sẽ càng xác khô.' },
+          { id: 'ugbc-yellow', label: 'Bông cải xanh bị úa vàng hoặc còn sượng', icon: 'droplets', cause: 'Đậy nắp hấp quá 3 phút làm mất màu xanh, hoặc thiếu nước nên cuống còn cứng.', fixes: ['Nếu cuống còn sượng: thêm 2 muỗng nước nóng, đậy nắp đúng 1 phút ở Mức 5 rồi mở nắp ngay lập tức để giữ màu xanh mướt.'], dont: 'Không om bông cải kín nắp quá 3 phút.' }
         ],
         'canh-rong-bien-dau-hu-tom': [
-          { id: 'crb-fishy', label: 'Canh rong biển còn mùi tanh nhẹ', icon: 'sparkles', cause: 'Chưa xào sơ rong biển với dầu mè hoặc thiếu gừng.', fixes: ['Thả thêm 2–3 lát gừng thái chỉ vào nồi đang nóng, rưới 1/2 thìa dầu mè và chút tiêu xay, ủ 1 phút sẽ thơm dịu ngay.'], dont: 'Không đun sôi quá lâu sau khi thả rong biển khiến rong bị nhũn nhớt.' },
+          { id: 'crb-fishy', label: 'Canh rong biển còn mùi tanh nhẹ', icon: 'sparkles', cause: 'Chưa xào sơ rong biển với dầu mè hoặc thiếu gừng.', fixes: ['Thả thêm 2–3 lát gừng thái chỉ vào nồi đang nóng, rưới 1/2 muỗng dầu mè và chút tiêu xay, ủ 1 phút sẽ thơm dịu ngay.'], dont: 'Không đun sôi quá lâu sau khi thả rong biển khiến rong bị nhũn nhớt.' },
           { id: 'crb-broken', label: 'Đậu hũ non bị vỡ nát trong canh', icon: 'alert-triangle', cause: 'Khuấy mạnh sau khi thả đậu hũ.', fixes: ['Hạ Mức 2 không khuấy nữa, múc nhẹ bằng muôi to từ thành nồi để giữ nguyên các khối đậu còn lại.'], dont: 'Không đun sôi bùng Mức 8 sau khi cho đậu hũ non.' }
         ],
         'mien-tron-uc-ga-nam': [
-          { id: 'mtug-clump', label: 'Miến trộn bị dính chùm, trương nở', icon: 'wind', cause: 'Luộc miến quá lâu hoặc chưa áo dầu mè ngay sau khi vớt.', fixes: ['Rưới 1 thìa nước ấm + 1/2 thìa dầu mè vào tô miến, dùng đũa tơi nhẹ sợi rồi mới trộn phần ức gà và nấm.'], dont: 'Không để miến nóng khô lâu trong rổ mà không xả nhanh nước mát.' },
-          { id: 'mtug-bland', label: 'Sốt trộn ức gà hơi nhạt vị', icon: 'droplets', cause: 'Nấm và miến hút khá nhiều gia vị.', fixes: ['Pha nhanh 1/2 thìa nước tương + 1/4 thìa mật ong + vài giọt chanh tươi rưới đều và rắc thêm tiêu xay.'], dont: 'Không cho muối tinh trực tiếp vào miến khô khó tan đều.' }
+          { id: 'mtug-clump', label: 'Miến trộn bị dính chùm, trương nở', icon: 'wind', cause: 'Luộc miến quá lâu hoặc chưa áo dầu mè ngay sau khi vớt.', fixes: ['Rưới 1 muỗng nước ấm + 1/2 muỗng dầu mè vào tô miến, dùng đũa tơi nhẹ sợi rồi mới trộn phần ức gà và nấm.'], dont: 'Không để miến nóng khô lâu trong rổ mà không xả nhanh nước mát.' },
+          { id: 'mtug-bland', label: 'Sốt trộn ức gà hơi nhạt vị', icon: 'droplets', cause: 'Nấm và miến hút khá nhiều gia vị.', fixes: ['Pha nhanh 1/2 muỗng nước tương + 1/4 muỗng mật ong + vài giọt chanh tươi rưới đều và rắc thêm tiêu xay.'], dont: 'Không cho muối tinh trực tiếp vào miến khô khó tan đều.' }
         ],
         'ca-hoi-sot-bo-chanh': [
-          { id: 'chbc-split', label: 'Sốt bơ chanh bị tách dầu lợn cợn', icon: 'droplets', cause: 'Vắt chanh vào khi bơ đang sôi nóng ở lửa cao.', fixes: ['Tắt bếp hẳn, thêm 1/2 thìa bơ lạt lạnh + 1 thìa nước ấm đánh tròn nhanh tay để nhũ hóa sốt mịn bóng trở lại.'], dont: 'Không đun sôi lại sốt sau khi đã cho nước cốt chanh.' },
+          { id: 'chbc-split', label: 'Sốt bơ chanh bị tách dầu lợn cợn', icon: 'droplets', cause: 'Vắt chanh vào khi bơ đang sôi nóng ở lửa cao.', fixes: ['Tắt bếp hẳn, thêm 1/2 muỗng bơ lạt lạnh + 1 muỗng nước ấm đánh tròn nhanh tay để nhũ hóa sốt mịn bóng trở lại.'], dont: 'Không đun sôi lại sốt sau khi đã cho nước cốt chanh.' },
           { id: 'chbc-stick', label: 'Da cá hồi dính đáy chảo bị rách', icon: 'flame', cause: 'Lật cá quá sớm khi da chưa kịp giòn tự nhả.', fixes: ['Tắt bếp chờ 20 giây, nghiêng chảo lách nhẹ sạn mỏng dọc đáy để tách nguyên miếng cá không bị nát thịt.'], dont: 'Không dùng đũa cậy mạnh khi da đang bám chặt.' }
         ],
         'dau-hu-non-hap-tom-thit': [
           { id: 'dhht-watery', label: 'Đậu hũ tiết nhiều nước làm loãng nước tương', icon: 'droplets', cause: 'Đậu hũ non chứa nhiều nước tự nhiên khi gặp hơi nóng.', fixes: ['Chắt bớt 1/2 phần nước trong đĩa ra chén rồi mới rưới nước tương pha dầu hành nóng lên mặt đậu cho đậm vị.'], dont: 'Không đổ nước tương vào hấp từ đầu kẻo bị loãng nhạt.' },
-          { id: 'dhht-pitted', label: 'Mặt đậu bị rỗ hoặc nhân thịt bị khô', icon: 'flame', cause: 'Hấp ở Mức 7–8 quá lâu trên 12 phút.', fixes: ['Tắt bếp ngay, rưới 1/2 thìa dầu hành nóng và ít nước tương lên mặt nhân tôm thịt để tăng độ bóng mềm.'], dont: 'Không hấp đậu hũ non lửa lớn quá 10 phút.' }
+          { id: 'dhht-pitted', label: 'Mặt đậu bị rỗ hoặc nhân thịt bị khô', icon: 'flame', cause: 'Hấp ở Mức 7–8 quá lâu trên 12 phút.', fixes: ['Tắt bếp ngay, rưới 1/2 muỗng dầu hành nóng và ít nước tương lên mặt nhân tôm thịt để tăng độ bóng mềm.'], dont: 'Không hấp đậu hũ non lửa lớn quá 10 phút.' }
         ],
         'ca-loc-hap-bau-gung-hanh': [
-          { id: 'clhb-fishy', label: 'Cá lóc hấp còn hơi tanh mùi bùn', icon: 'sparkles', cause: 'Thiếu gừng sả lót đáy hoặc chưa cạo sạch nhớt da cá.', fixes: ['Rưới 1 thìa nước tương gừng nóng (đun nhanh 15 giây với gừng sợi và hành lá) lên mình cá, ăn kèm nước mắm gừng ớt sẽ hết tanh ngay.'], dont: 'Không đặt cá vào hấp khi nước dưới xửng chưa sôi có hơi.' },
+          { id: 'clhb-fishy', label: 'Cá lóc hấp còn hơi tanh mùi bùn', icon: 'sparkles', cause: 'Thiếu gừng sả lót đáy hoặc chưa cạo sạch nhớt da cá.', fixes: ['Rưới 1 muỗng nước tương gừng nóng (đun nhanh 15 giây với gừng sợi và hành lá) lên mình cá, ăn kèm nước mắm gừng ớt sẽ hết tanh ngay.'], dont: 'Không đặt cá vào hấp khi nước dưới xửng chưa sôi có hơi.' },
           { id: 'clhb-mushy', label: 'Bầu hấp bị mềm nhũn ra nhiều nước', icon: 'droplets', cause: 'Thái bầu quá mỏng hoặc hấp quá lâu.', fixes: ['Gắp cá và bầu sang đĩa ráo, chắt phần nước ngọt từ bầu pha chút tiêu làm nước canh uống kèm rất thanh.'], dont: 'Không hấp tiếp quá 15 phút khi thịt cá đã chuyển trắng đục.' }
         ],
 
         // --- EXPRESS (6 dishes) ---
         'trung-bac-ca-chua-kieu-hoa': [
-          { id: 'tbcc-dry', label: 'Trứng bác bị khô xác, không mềm mượt', icon: 'wind', cause: 'Đảo trứng quá lâu ở lửa cao đến khi khô kiệt.', fixes: ['Hạ Mức 2, thêm 2 thìa nước lọc + 1/2 thìa tương cà vào phần cà chua tạo sốt sệt rồi đảo nhẹ trứng vào tắt bếp ngay.'], dont: 'Không chiên trứng chín kỹ hoàn toàn trước khi trộn cà chua.' },
-          { id: 'tbcc-sour', label: 'Cà chua tách nước và hơi chua gắt', icon: 'droplets', cause: 'Cà chua xanh/chưa chín mềm đã tắt bếp.', fixes: ['Thêm 1/2 thìa đường và 1/2 thìa bột năng hòa nước (nếu muốn sốt sánh) đun nhẹ 45 giây cho sốt cà ôm mượt lấy trứng.'], dont: 'Không dùng lửa nhỏ liu riu làm cà chua chảy nước mà không sánh.' }
+          { id: 'tbcc-dry', label: 'Trứng bác bị khô xác, không mềm mượt', icon: 'wind', cause: 'Đảo trứng quá lâu ở lửa cao đến khi khô kiệt.', fixes: ['Hạ Mức 2, thêm 2 muỗng nước lọc + 1/2 muỗng tương cà vào phần cà chua tạo sốt sệt rồi đảo nhẹ trứng vào tắt bếp ngay.'], dont: 'Không chiên trứng chín kỹ hoàn toàn trước khi trộn cà chua.' },
+          { id: 'tbcc-sour', label: 'Cà chua tách nước và hơi chua gắt', icon: 'droplets', cause: 'Cà chua xanh/chưa chín mềm đã tắt bếp.', fixes: ['Thêm 1/2 muỗng đường và 1/2 muỗng bột năng hòa nước (nếu muốn sốt sánh) đun nhẹ 45 giây cho sốt cà ôm mượt lấy trứng.'], dont: 'Không dùng lửa nhỏ liu riu làm cà chua chảy nước mà không sánh.' }
         ],
         'com-tron-ca-ngu-mayo-rong-bien': [
-          { id: 'ctcn-rich', label: 'Cơm trộn bị ngấy béo hoặc hơi tanh cá ngừ', icon: 'sparkles', cause: 'Chưa chắt ráo dầu/nước trong hộp cá ngừ hoặc cho nhiều mayo.', fixes: ['Vắt thêm 4–5 giọt nước cốt chanh, rắc thêm rong biển vụn, dưa leo cắt hạt lựu và 1/2 thìa tương ớt để cắt ngấy tức thì.'], dont: 'Không đổ nguyên phần nước ngâm trong hộp cá ngừ vào cơm.' },
+          { id: 'ctcn-rich', label: 'Cơm trộn bị ngấy béo hoặc hơi tanh cá ngừ', icon: 'sparkles', cause: 'Chưa chắt ráo dầu/nước trong hộp cá ngừ hoặc cho nhiều mayo.', fixes: ['Vắt thêm 4–5 giọt nước cốt chanh, rắc thêm rong biển vụn, dưa leo cắt hạt lựu và 1/2 muỗng tương ớt để cắt ngấy tức thì.'], dont: 'Không đổ nguyên phần nước ngâm trong hộp cá ngừ vào cơm.' },
           { id: 'ctcn-wet', label: 'Cơm bị ướt nhão khi trộn', icon: 'droplets', cause: 'Trộn lúc cơm còn quá nóng bốc hơi hoặc cơm nấu nhiều nước.', fixes: ['Tản cơm ra tô rộng 1 phút cho bay bớt hơi ẩm, thêm ít mè rang và rong biển khô để hút bớt ẩm.'], dont: 'Không đậy nắp kín hộp cơm khi cơm còn nóng hổi.' }
         ],
         'mi-tron-bo-dau-phong-cay': [
-          { id: 'mtbdp-clump', label: 'Sốt bơ đậu phộng bị vón cục đặc quánh', icon: 'wind', cause: 'Pha bơ đậu phộng với nước nguội hoặc nước tương lạnh.', fixes: ['Thêm từng 1–2 thìa <strong>nước luộc mì đang nóng</strong> khuấy tròn đều tay đến khi sốt chảy mịn như kem rồi mới trộn mì.'], dont: 'Không đổ nước lạnh vào bơ đậu phộng.' },
-          { id: 'mtbdp-heavy', label: 'Mì trộn ăn nhanh ngấy', icon: 'sparkles', cause: 'Vị béo đậu phộng đậm thiếu điểm chua thanh.', fixes: ['Thêm 1/2 thìa giấm gạo/nước cốt tắc, vài lát dưa leo và chút ớt sa tế để món mì thanh bùng vị ngay.'], dont: 'Không thêm thêm dầu ăn hay bơ.' }
+          { id: 'mtbdp-clump', label: 'Sốt bơ đậu phộng bị vón cục đặc quánh', icon: 'wind', cause: 'Pha bơ đậu phộng với nước nguội hoặc nước tương lạnh.', fixes: ['Thêm từng 1–2 muỗng <strong>nước luộc mì đang nóng</strong> khuấy tròn đều tay đến khi sốt chảy mịn như kem rồi mới trộn mì.'], dont: 'Không đổ nước lạnh vào bơ đậu phộng.' },
+          { id: 'mtbdp-heavy', label: 'Mì trộn ăn nhanh ngấy', icon: 'sparkles', cause: 'Vị béo đậu phộng đậm thiếu điểm chua thanh.', fixes: ['Thêm 1/2 muỗng giấm gạo/nước cốt tắc, vài lát dưa leo và chút ớt sa tế để món mì thanh bùng vị ngay.'], dont: 'Không thêm thêm dầu ăn hay bơ.' }
         ],
         'pad-kra-pao-thit-bam': [
           { id: 'pkp-watery', label: 'Thịt bằm xào ra nhiều nước, không thơm cháy cạnh', icon: 'droplets', cause: 'Xào thịt bằm ở lửa nhỏ Mức 3–4.', fixes: ['Tăng ngay Mức 7–8 đảo mở nắp 1 phút cho bay hơi cạn nước đến khi thịt hơi xém cạnh mới tắt bếp thả lá húng quế.'], dont: 'Không đậy nắp khi xào thịt bằm.' },
           { id: 'pkp-basil', label: 'Lá húng quế bị thâm đen, mất mùi thơm', icon: 'flame', cause: 'Cho lá húng quế vào đảo quá lâu trên lửa lớn.', fixes: ['Lần sau tắt bếp hoàn toàn rồi mới trút lá húng quế vào đảo 10 giây bằng nhiệt dư để lá xanh mướt dậy hương.'], dont: 'Không xào lá húng quế trên 30 giây.' }
         ],
         'uc-ga-sot-teriyaki-meal-prep': [
-          { id: 'ugt-burnt', label: 'Sốt Teriyaki bị cháy đường đắng đáy nồi', icon: 'flame', cause: 'Sốt chứa nhiều mật ong/đường nên cháy rất nhanh ở Mức 6–7.', fixes: ['Tắt bếp ngay, gắp thịt gà sang đĩa sạch; pha nhanh 1 thìa nước tương + 1 thìa nước nóng + 1/2 thìa mật ong đun Mức 2 rưới lại.'], dont: 'Không rim sốt Teriyaki quá Mức 4.' },
+          { id: 'ugt-burnt', label: 'Sốt Teriyaki bị cháy đường đắng đáy nồi', icon: 'flame', cause: 'Sốt chứa nhiều mật ong/đường nên cháy rất nhanh ở Mức 6–7.', fixes: ['Tắt bếp ngay, gắp thịt gà sang đĩa sạch; pha nhanh 1 muỗng nước tương + 1 muỗng nước nóng + 1/2 muỗng mật ong đun Mức 2 rưới lại.'], dont: 'Không rim sốt Teriyaki quá Mức 4.' },
           { id: 'ugt-thin', label: 'Sốt Teriyaki loãng, không bám bóng thịt', icon: 'droplets', cause: 'Cho nhiều nước lọc mà chưa cô sốt.', fixes: ['Gắp thịt ra trước, bật Mức 4 đun mở nắp phần sốt 1–2 phút cho sánh keo lại rồi rưới lên thịt và rắc mè rang.'], dont: 'Không để thịt gà trong nồi nấu quá lâu chỉ để chờ sốt cạn kẻo khô thịt.' }
         ],
         'bo-ham-rau-cu-kieu-au': [
           { id: 'bhrc-tough', label: 'Thịt bò hầm 28 phút vẫn còn dai', icon: 'flame', cause: 'Thái miếng bò to hoặc dùng phần bắp/gân dày.', fixes: ['Châm thêm 100ml nước sôi, đậy kín nắp hạ Mức 3 hầm thêm 15–20 phút cho thịt mềm rục.'], dont: 'Không mở nắp đun lửa to làm cạn sốt khi bò chưa mềm.' },
-          { id: 'bhrc-sour', label: 'Sốt cà chua kiểu Âu hơi chua gắt', icon: 'sparkles', cause: 'Cà chua nhiều axit.', fixes: ['Thêm 1/2 thìa bơ lạt (hoặc 1/2 thìa đường nâu) khuấy tan ở Mức 2 để vị sốt tròn béo dịu ngay.'], dont: 'Không thêm quá nhiều muối khi sốt đã cô đặc.' }
+          { id: 'bhrc-sour', label: 'Sốt cà chua kiểu Âu hơi chua gắt', icon: 'sparkles', cause: 'Cà chua nhiều axit.', fixes: ['Thêm 1/2 muỗng bơ lạt (hoặc 1/2 muỗng đường nâu) khuấy tan ở Mức 2 để vị sốt tròn béo dịu ngay.'], dont: 'Không thêm quá nhiều muối khi sốt đã cô đặc.' }
         ],
 
         // --- VEGAN (6 dishes) ---
         'dau-hu-kho-nam-rom-tieu-xanh': [
-          { id: 'dhkn-broken', label: 'Đậu hũ kho bị vỡ nát hoặc nấm ra nhiều nước', icon: 'alert-triangle', cause: 'Chiên đậu chưa vàng vỏ hoặc đảo mạnh tay.', fixes: ['Mở nắp tăng Mức 5 đun 2 phút cho bay bớt nước nấm (không dùng đũa đảo, chỉ lắc nhẹ nồi) rồi rưới 1/2 thìa dầu hào chay.'], dont: 'Không đảo mạnh đậu hũ đang thấm sốt nóng.' },
-          { id: 'dhkn-spicy', label: 'Vị tiêu xanh quá nồng cay', icon: 'flame', cause: 'Đập dập quá nhiều hạt tiêu xanh.', fixes: ['Vớt bớt nhánh tiêu xanh, thêm 2 thìa nước dừa tươi/nước lọc + 1/2 thìa đường đun nhẹ 1 phút cho dịu vị.'], dont: 'Không đun tiêu xanh quá lâu ở lửa lớn.' }
+          { id: 'dhkn-broken', label: 'Đậu hũ kho bị vỡ nát hoặc nấm ra nhiều nước', icon: 'alert-triangle', cause: 'Chiên đậu chưa vàng vỏ hoặc đảo mạnh tay.', fixes: ['Mở nắp tăng Mức 5 đun 2 phút cho bay bớt nước nấm (không dùng đũa đảo, chỉ lắc nhẹ nồi) rồi rưới 1/2 muỗng dầu hào chay.'], dont: 'Không đảo mạnh đậu hũ đang thấm sốt nóng.' },
+          { id: 'dhkn-spicy', label: 'Vị tiêu xanh quá nồng cay', icon: 'flame', cause: 'Đập dập quá nhiều hạt tiêu xanh.', fixes: ['Vớt bớt nhánh tiêu xanh, thêm 2 muỗng nước dừa tươi/nước lọc + 1/2 muỗng đường đun nhẹ 1 phút cho dịu vị.'], dont: 'Không đun tiêu xanh quá lâu ở lửa lớn.' }
         ],
         'ca-ri-rau-cu-cot-dua-chay': [
-          { id: 'crrc-split', label: 'Nước cốt dừa bị tách dầu lợn cợn', icon: 'droplets', cause: 'Đun sôi mạnh sau khi đổ nước cốt dừa.', fixes: ['Tắt bếp ngay, thêm 2 thìa nước ấm khuấy đều nhẹ tay trên nhiệt dư để nước cà ri mịn béo trở lại.'], dont: 'Không bật trên Mức 3 sau khi đã rót cốt dừa.' },
+          { id: 'crrc-split', label: 'Nước cốt dừa bị tách dầu lợn cợn', icon: 'droplets', cause: 'Đun sôi mạnh sau khi đổ nước cốt dừa.', fixes: ['Tắt bếp ngay, thêm 2 muỗng nước ấm khuấy đều nhẹ tay trên nhiệt dư để nước cà ri mịn béo trở lại.'], dont: 'Không bật trên Mức 3 sau khi đã rót cốt dừa.' },
           { id: 'crrc-mushy', label: 'Khoai lang bị bở nát', icon: 'flame', cause: 'Ninh khoai quá lâu hoặc cắt miếng quá nhỏ.', fixes: ['Không khuấy nữa; phần khoai bở hòa vào nước cà ri giúp sốt sánh béo chấm bánh mì rất ngon.'], dont: 'Không đảo mạnh từ đáy nồi khi khoai đã mềm.' }
         ],
         'com-chien-dua-hat-dieu-chay': [
           { id: 'ccdh-wet', label: 'Cơm chiên bị ướt do nước dứa tiết ra', icon: 'droplets', cause: 'Cho dứa vào quá sớm lúc cơm chưa săn hạt.', fixes: ['Tăng Mức 7 dàn mỏng cơm ra lòng nồi, đảo mở nắp thêm 1–2 phút cho bay hơi ẩm rồi rắc hạt điều giòn lên trên.'], dont: 'Không để dứa tươi ngấm nước mà không thấm ráo trước khi xào.' },
-          { id: 'ccdh-bland', label: 'Cơm chiên chay hơi nhạt vị', icon: 'sparkles', cause: 'Thiếu độ mặn nền cân bằng vị ngọt của dứa.', fixes: ['Rưới 1 thìa nước tương ngon vào mép chảo nóng cho dậy mùi thơm rồi đảo nhanh 20 giây, rắc thêm tiêu xay.'], dont: 'Không đổ nước tương vào giữa đống cơm làm cơm dễ vón.' }
+          { id: 'ccdh-bland', label: 'Cơm chiên chay hơi nhạt vị', icon: 'sparkles', cause: 'Thiếu độ mặn nền cân bằng vị ngọt của dứa.', fixes: ['Rưới 1 muỗng nước tương ngon vào mép chảo nóng cho dậy mùi thơm rồi đảo nhanh 20 giây, rắc thêm tiêu xay.'], dont: 'Không đổ nước tương vào giữa đống cơm làm cơm dễ vón.' }
         ],
         'bun-xao-nghe-nam-chay': [
-          { id: 'bxn-bitter', label: 'Bún xào bị nồng hoặc hơi đắng mùi nghệ', icon: 'sparkles', cause: 'Cho nhiều bột nghệ hoặc phi nghệ cháy ở lửa cao.', fixes: ['Thêm 1/2 thìa đường + 1 thìa nước tương + 2 thìa nước ấm đảo nhẹ ở Mức 4, ăn kèm rau răm/giá sống để dịu mùi nghệ.'], dont: 'Không phi bột nghệ ở Mức 7–8.' },
-          { id: 'bxn-broken', label: 'Sợi bún bị gãy nát, dính đáy', icon: 'wind', cause: 'Bún quá ướt hoặc đảo bằng sạn sắt quá mạnh.', fixes: ['Rưới 1 thìa dầu ăn quanh mép nồi ở Mức 5, dùng 2 chiếc đũa nâng tơi nhẹ sợi bún thay vì dầm nén.'], dont: 'Không xào bún quá lâu trên 4 phút.' }
+          { id: 'bxn-bitter', label: 'Bún xào bị nồng hoặc hơi đắng mùi nghệ', icon: 'sparkles', cause: 'Cho nhiều bột nghệ hoặc phi nghệ cháy ở lửa cao.', fixes: ['Thêm 1/2 muỗng đường + 1 muỗng nước tương + 2 muỗng nước ấm đảo nhẹ ở Mức 4, ăn kèm rau răm/giá sống để dịu mùi nghệ.'], dont: 'Không phi bột nghệ ở Mức 7–8.' },
+          { id: 'bxn-broken', label: 'Sợi bún bị gãy nát, dính đáy', icon: 'wind', cause: 'Bún quá ướt hoặc đảo bằng sạn sắt quá mạnh.', fixes: ['Rưới 1 muỗng dầu ăn quanh mép nồi ở Mức 5, dùng 2 chiếc đũa nâng tơi nhẹ sợi bún thay vì dầm nén.'], dont: 'Không xào bún quá lâu trên 4 phút.' }
         ],
         'canh-nam-rong-bien-dau-hu-chay': [
-          { id: 'cnrb-bland', label: 'Canh chay bị nhạt, thiếu vị ngọt sâu', icon: 'sparkles', cause: 'Chưa xào nấm trước để tiết vị ngọt tự nhiên.', fixes: ['Thêm 1/2 thìa hạt nêm nấm hương + 1/2 thìa nước tương ngon và 1/2 thìa dầu mè ở bước cuối sẽ dậy vị umami ngay.'], dont: 'Không nêm quá nhiều muối tinh làm canh bị mặn chát.' },
+          { id: 'cnrb-bland', label: 'Canh chay bị nhạt, thiếu vị ngọt sâu', icon: 'sparkles', cause: 'Chưa xào nấm trước để tiết vị ngọt tự nhiên.', fixes: ['Thêm 1/2 muỗng hạt nêm nấm hương + 1/2 muỗng nước tương ngon và 1/2 muỗng dầu mè ở bước cuối sẽ dậy vị umami ngay.'], dont: 'Không nêm quá nhiều muối tinh làm canh bị mặn chát.' },
           { id: 'cnrb-slimy', label: 'Rong biển bị mềm nhớt', icon: 'droplets', cause: 'Đun sôi rong biển quá lâu trên 5 phút.', fixes: ['Tắt bếp ngay, thêm vài lát gừng sợi và hành boa-rô để giữ hương thanh mát.'], dont: 'Không ninh rong biển cùng nấm ngay từ đầu.' }
         ],
         'dau-hu-non-hap-tuong-gung': [
@@ -8304,63 +16926,63 @@
 
         // --- BREAKFAST (4 dishes) ---
         'trung-chan-shakshuka': [
-          { id: 'shk-egg', label: 'Lòng trắng chưa chín mà lòng đỏ đã cứng', icon: 'flame', cause: 'Không đậy nắp khi chần trứng nên hơi nóng không phủ mặt trên.', fixes: ['Đậy kín nắp hạ Mức 2 thêm 1 phút (có thể nhỏ 1 thìa nước vào rìa chảo tạo hơi) để lòng trắng chín trắng mịn mà lòng đỏ vẫn chảy.'], dont: 'Không bật Mức 6–7 khi đã đập trứng vào sốt cà.' },
-          { id: 'shk-burn', label: 'Sốt cà chua Shakshuka bị cạn cháy đáy', icon: 'alert-triangle', cause: 'Nấu sốt quá đặc trước khi đập trứng.', fixes: ['Rót 3–4 thìa nước nóng vào rìa chảo ở Mức 2 để làm lỏng sốt lại ngay.'], dont: 'Không cạo lớp cháy đáy trộn lên trứng.' }
+          { id: 'shk-egg', label: 'Lòng trắng chưa chín mà lòng đỏ đã cứng', icon: 'flame', cause: 'Không đậy nắp khi chần trứng nên hơi nóng không phủ mặt trên.', fixes: ['Đậy kín nắp hạ Mức 2 thêm 1 phút (có thể nhỏ 1 muỗng nước vào rìa chảo tạo hơi) để lòng trắng chín trắng mịn mà lòng đỏ vẫn chảy.'], dont: 'Không bật Mức 6–7 khi đã đập trứng vào sốt cà.' },
+          { id: 'shk-burn', label: 'Sốt cà chua Shakshuka bị cạn cháy đáy', icon: 'alert-triangle', cause: 'Nấu sốt quá đặc trước khi đập trứng.', fixes: ['Rót 3–4 muỗng nước nóng vào rìa chảo ở Mức 2 để làm lỏng sốt lại ngay.'], dont: 'Không cạo lớp cháy đáy trộn lên trứng.' }
         ],
         'chao-yen-mach-trung-nam': [
           { id: 'cym-thick', label: 'Cháo yến mạch đặc quánh hoặc trào bọt', icon: 'droplets', cause: 'Yến mạch nở hút nước rất nhanh và dễ tạo bọt trào khi đậy nắp.', fixes: ['Mở nắp hạ Mức 2, châm thêm 50–80ml nước nóng khuấy nhẹ 30 giây là sánh mượt trở lại.'], dont: 'Không đậy kín nắp đun Mức 6–8 khi nấu yến mạch.' },
-          { id: 'cym-bland', label: 'Cháo yến mạch mặn hơi nhạt hoặc ngán', icon: 'sparkles', cause: 'Yến mạch cần điểm nhấn thơm từ nấm và tiêu.', fixes: ['Thêm 1/2 thìa nước tương + 1/2 thìa dầu mè, hành lá và nhiều tiêu đen xay sẽ thơm ngon như cháo gạo.'], dont: 'Không cho quá nhiều nước lọc sau khi đã tắt bếp.' }
+          { id: 'cym-bland', label: 'Cháo yến mạch mặn hơi nhạt hoặc ngán', icon: 'sparkles', cause: 'Yến mạch cần điểm nhấn thơm từ nấm và tiêu.', fixes: ['Thêm 1/2 muỗng nước tương + 1/2 muỗng dầu mè, hành lá và nhiều tiêu đen xay sẽ thơm ngon như cháo gạo.'], dont: 'Không cho quá nhiều nước lọc sau khi đã tắt bếp.' }
         ],
         'mi-trung-dau-hanh': [
-          { id: 'mtdh-clump', label: 'Sợi mì trứng bị dính bết vào nhau', icon: 'wind', cause: 'Luộc mì quá mềm hoặc để lâu không áo dầu hành.', fixes: ['Rưới thêm 1 thìa dầu hành nóng + 1 thìa nước luộc mì ấm rồi dùng đũa đánh tơi ngay.'], dont: 'Không luộc mì trứng quá 3 phút.' },
-          { id: 'mtdh-dark', label: 'Mì bị quá mặn hoặc quá ngọt do tương đen', icon: 'droplets', cause: 'Mỗi loại hắc xì dầu/tương đen có độ mặn ngọt khác nhau.', fixes: ['Nếu mặn: thêm 1/2 thìa đường + chút mỡ hành. Nếu ngọt: thêm 1/2 thìa nước tương thường + vài giọt giấm ớt.'], dont: 'Không đổ hết tương đen cùng lúc mà hãy rưới từ từ.' }
+          { id: 'mtdh-clump', label: 'Sợi mì trứng bị dính bết vào nhau', icon: 'wind', cause: 'Luộc mì quá mềm hoặc để lâu không áo dầu hành.', fixes: ['Rưới thêm 1 muỗng dầu hành nóng + 1 muỗng nước luộc mì ấm rồi dùng đũa đánh tơi ngay.'], dont: 'Không luộc mì trứng quá 3 phút.' },
+          { id: 'mtdh-dark', label: 'Mì bị quá mặn hoặc quá ngọt do tương đen', icon: 'droplets', cause: 'Mỗi loại hắc xì dầu/tương đen có độ mặn ngọt khác nhau.', fixes: ['Nếu mặn: thêm 1/2 muỗng đường + chút mỡ hành. Nếu ngọt: thêm 1/2 muỗng nước tương thường + vài giọt giấm ớt.'], dont: 'Không đổ hết tương đen cùng lúc mà hãy rưới từ từ.' }
         ],
         'banh-mi-chao-trung-xuc-xich': [
-          { id: 'bmc-burn', label: 'Pate và sốt cà bám cháy đáy chảo', icon: 'flame', cause: 'Pate nhiều chất béo và tinh bột dễ xém trên bếp từ.', fixes: ['Tắt bếp ngay, châm 2–3 thìa nước nóng quanh rìa chảo để làm mềm phần sốt ngon ở trên, rắc thêm tiêu và hành ngò.'], dont: 'Không bật trên Mức 5 sau khi đã cho pate và sốt cà vào.' },
+          { id: 'bmc-burn', label: 'Pate và sốt cà bám cháy đáy chảo', icon: 'flame', cause: 'Pate nhiều chất béo và tinh bột dễ xém trên bếp từ.', fixes: ['Tắt bếp ngay, châm 2–3 muỗng nước nóng quanh rìa chảo để làm mềm phần sốt ngon ở trên, rắc thêm tiêu và hành ngò.'], dont: 'Không bật trên Mức 5 sau khi đã cho pate và sốt cà vào.' },
           { id: 'bmc-splatter', label: 'Xúc xích và trứng bắn dầu mạnh', icon: 'alert-triangle', cause: 'Xúc xích còn ướt nước hoặc chảo quá nóng.', fixes: ['Khứa nhẹ thân xúc xích, thấm khô bằng giấy bếp và hạ Mức 4 trước khi đập trứng vào.'], dont: 'Không đập trứng vào dầu đang bốc khói Mức 8.' }
         ],
 
         // --- PASTA (4 dishes: 3 bespoke cards each for tomato-only dishes to guarantee 0 cheese-powder mismatch) ---
         'spicy-combo': [
-          { id: 'sc-spicy', label: 'Sốt mì quá cay so với khẩu vị', icon: 'flame', cause: 'Lỡ tay cho nhiều tương ớt hoặc ớt bột.', fixes: ['Tắt bếp, thêm 2–3 thìa sữa tươi không đường (hoặc 1/2 thìa bơ lạt) + trộn vỡ lòng đỏ trứng ốp la để bọc dịu vị cay tức thì.'], dont: 'Không đổ nhiều nước lọc làm loãng sốt.' },
-          { id: 'sc-clump', label: 'Bột phô mai lắc bị vón cục khi trộn', icon: 'wind', cause: 'Rắc bột phô mai lúc nồi vẫn đang bật lửa cao.', fixes: ['Tắt bếp hoàn toàn, thêm 2 thìa nước luộc mì nóng, miết nhẹ phần bột vón vào thành nồi và đảo nhanh tay.'], dont: 'Không bật lửa lớn sau khi đã rắc bột phô mai.' }
+          { id: 'sc-spicy', label: 'Sốt mì quá cay so với khẩu vị', icon: 'flame', cause: 'Lỡ tay cho nhiều tương ớt hoặc ớt bột.', fixes: ['Tắt bếp, thêm 2–3 muỗng sữa tươi không đường (hoặc 1/2 muỗng bơ lạt) + trộn vỡ lòng đỏ trứng ốp la để bọc dịu vị cay tức thì.'], dont: 'Không đổ nhiều nước lọc làm loãng sốt.' },
+          { id: 'sc-clump', label: 'Bột phô mai lắc bị vón cục khi trộn', icon: 'wind', cause: 'Rắc bột phô mai lúc nồi vẫn đang bật lửa cao.', fixes: ['Tắt bếp hoàn toàn, thêm 2 muỗng nước luộc mì nóng, miết nhẹ phần bột vón vào thành nồi và đảo nhanh tay.'], dont: 'Không bật lửa lớn sau khi đã rắc bột phô mai.' }
         ],
         'napolitan': [
-          { id: 'nap-burn', label: 'Tương cà (ketchup) bị cháy sậm, đắng đáy nồi', icon: 'flame', cause: 'Tương cà Nhật nhiều đường nên xào ở Mức 6–7 rất dễ cháy.', fixes: ['Hạ ngay Mức 3, thêm 3 thìa nước luộc mì nóng + 1/2 thìa bơ lạt đảo đều để hòa tan lớp sốt bám bóng mượt.'], dont: 'Không xào tương cà ở lửa lớn trên 1 phút mà thiếu nước luộc mì.' },
-          { id: 'nap-sour', label: 'Mì Napolitan hơi chua gắt vị tương cà', icon: 'sparkles', cause: 'Chưa cô nhẹ tương cà trước khi cho mì vào.', fixes: ['Thêm 1/2 thìa bơ lạt + 2 thìa sữa tươi không đường đảo ở Mức 2 trong 20 giây để dịu hẳn vị chua gắt.'], dont: 'Không thêm nhiều đường làm mì bị ngọt lợ.' },
-          { id: 'nap-dry', label: 'Sợi mì bị khô, không bóng sốt', icon: 'droplets', cause: 'Mì hút hết nước sốt sau khi tắt bếp.', fixes: ['Rưới thêm 2–3 thìa nước luộc mì nóng + 1/2 thìa bơ lạt đảo nhanh 15 giây ở Mức 2.'], dont: 'Không dùng nước lạnh cứu mì khô.' }
+          { id: 'nap-burn', label: 'Tương cà (ketchup) bị cháy sậm, đắng đáy nồi', icon: 'flame', cause: 'Tương cà Nhật nhiều đường nên xào ở Mức 6–7 rất dễ cháy.', fixes: ['Hạ ngay Mức 3, thêm 3 muỗng nước luộc mì nóng + 1/2 muỗng bơ lạt đảo đều để hòa tan lớp sốt bám bóng mượt.'], dont: 'Không xào tương cà ở lửa lớn trên 1 phút mà thiếu nước luộc mì.' },
+          { id: 'nap-sour', label: 'Mì Napolitan hơi chua gắt vị tương cà', icon: 'sparkles', cause: 'Chưa cô nhẹ tương cà trước khi cho mì vào.', fixes: ['Thêm 1/2 muỗng bơ lạt + 2 muỗng sữa tươi không đường đảo ở Mức 2 trong 20 giây để dịu hẳn vị chua gắt.'], dont: 'Không thêm nhiều đường làm mì bị ngọt lợ.' },
+          { id: 'nap-dry', label: 'Sợi mì bị khô, không bóng sốt', icon: 'droplets', cause: 'Mì hút hết nước sốt sau khi tắt bếp.', fixes: ['Rưới thêm 2–3 muỗng nước luộc mì nóng + 1/2 muỗng bơ lạt đảo nhanh 15 giây ở Mức 2.'], dont: 'Không dùng nước lạnh cứu mì khô.' }
         ],
         'bolognese': [
           { id: 'bol-clump', label: 'Thịt bò bằm bị vón thành cục to', icon: 'wind', cause: 'Không đánh tơi thịt ngay khi mới cho vào chảo.', fixes: ['Dùng sạn gỗ hoặc phới dằm tơi nhẹ thịt khi đã đổ sốt cà chua và nước luộc mì ở Mức 4 để thịt tơi quyện đều sốt.'], dont: 'Không xào thịt bò bằm quá lâu ở lửa cao trước khi đổ sốt.' },
-          { id: 'bol-sour', label: 'Sốt bò bằm bị quá chua gắt', icon: 'sparkles', cause: 'Sốt cà chua đóng chai có độ axit cao.', fixes: ['Thêm 1/2 thìa bơ lạt hoặc 2 thìa sữa tươi không đường (bí quyết chuẩn Ý) ninh nhẹ 1 phút ở Mức 3 để sốt béo mịn hết chua.'], dont: 'Không thêm nhiều đường làm mất vị bò hầm.' },
-          { id: 'bol-dry', label: 'Sốt bị khô đặc, không bám đều sợi mì', icon: 'droplets', cause: 'Hầm cạn nước trước khi trộn mì.', fixes: ['Châm thêm 3–4 thìa nước luộc mì nóng đảo đều ở Mức 3 trong 30 giây cho sốt bóng mượt ôm sát sợi mì.'], dont: 'Không đổ nước lọc nguội vào sốt đang nóng.' }
+          { id: 'bol-sour', label: 'Sốt bò bằm bị quá chua gắt', icon: 'sparkles', cause: 'Sốt cà chua đóng chai có độ axit cao.', fixes: ['Thêm 1/2 muỗng bơ lạt hoặc 2 muỗng sữa tươi không đường (bí quyết chuẩn Ý) ninh nhẹ 1 phút ở Mức 3 để sốt béo mịn hết chua.'], dont: 'Không thêm nhiều đường làm mất vị bò hầm.' },
+          { id: 'bol-dry', label: 'Sốt bị khô đặc, không bám đều sợi mì', icon: 'droplets', cause: 'Hầm cạn nước trước khi trộn mì.', fixes: ['Châm thêm 3–4 muỗng nước luộc mì nóng đảo đều ở Mức 3 trong 30 giây cho sốt bóng mượt ôm sát sợi mì.'], dont: 'Không đổ nước lọc nguội vào sốt đang nóng.' }
         ],
         'pomodoro': [
-          { id: 'pom-watery', label: 'Sốt cà chua tươi bị tách nước loãng', icon: 'droplets', cause: 'Chưa đun đủ thời gian cho cà chua sánh lại hoặc thiếu tinh bột từ nước luộc mì.', fixes: ['Mở nắp tăng Mức 5 đun thêm 2 phút cho bay bớt nước, thêm 1/2 thìa bơ lạt + 2 thìa nước luộc mì lắc mạnh tay cho sốt nhũ hóa sánh đỏ.'], dont: 'Không đậy kín nắp khi đang cô sốt Pomodoro.' },
-          { id: 'pom-garlic', label: 'Tỏi phi bị cháy đắng làm hỏng vị thanh', icon: 'flame', cause: 'Phi tỏi quá Mức 4.', fixes: ['Vớt bỏ ngay phần tỏi cháy trước khi đổ cà chua, thêm 1/2 thìa dầu ô liu/bơ mới để giữ vị ngọt thanh chuẩn Ý.'], dont: 'Không phi tỏi chung lửa lớn.' },
-          { id: 'pom-sour', label: 'Vị cà chua tươi hơi chua gắt', icon: 'sparkles', cause: 'Cà chua chưa chín đỏ hẳn.', fixes: ['Thêm 1/2 thìa bơ lạt và 1 nhúm thật nhỏ đường (hoặc baking soda cỡ đầu tăm) khuấy tan 15 giây sẽ dịu ngay.'], dont: 'Không cho quá nhiều muối để át chua.' }
+          { id: 'pom-watery', label: 'Sốt cà chua tươi bị tách nước loãng', icon: 'droplets', cause: 'Chưa đun đủ thời gian cho cà chua sánh lại hoặc thiếu tinh bột từ nước luộc mì.', fixes: ['Mở nắp tăng Mức 5 đun thêm 2 phút cho bay bớt nước, thêm 1/2 muỗng bơ lạt + 2 muỗng nước luộc mì lắc mạnh tay cho sốt nhũ hóa sánh đỏ.'], dont: 'Không đậy kín nắp khi đang cô sốt Pomodoro.' },
+          { id: 'pom-garlic', label: 'Tỏi phi bị cháy đắng làm hỏng vị thanh', icon: 'flame', cause: 'Phi tỏi quá Mức 4.', fixes: ['Vớt bỏ ngay phần tỏi cháy trước khi đổ cà chua, thêm 1/2 muỗng dầu ô liu/bơ mới để giữ vị ngọt thanh chuẩn Ý.'], dont: 'Không phi tỏi chung lửa lớn.' },
+          { id: 'pom-sour', label: 'Vị cà chua tươi hơi chua gắt', icon: 'sparkles', cause: 'Cà chua chưa chín đỏ hẳn.', fixes: ['Thêm 1/2 muỗng bơ lạt và 1 nhúm thật nhỏ đường (hoặc baking soda cỡ đầu tăm) khuấy tan 15 giây sẽ dịu ngay.'], dont: 'Không cho quá nhiều muối để át chua.' }
         ],
 
         // --- NOODLE (2 dishes) ---
         'nui-xao-bo': [
-          { id: 'nxb-stick', label: 'Nui luộc bị dính đáy nồi khi xào', icon: 'flame', cause: 'Chưa trộn chút dầu ăn vào nui sau khi vớt hoặc chảo khô.', fixes: ['Rưới 2 thìa nước luộc nui ấm + 1/2 thìa dầu ăn quanh mép nồi, hạ Mức 4 đảo nhẹ cho nui tơi bóng lại.'], dont: 'Không để nui luộc ráo lâu bị dính cục trước khi xào.' },
+          { id: 'nxb-stick', label: 'Nui luộc bị dính đáy nồi khi xào', icon: 'flame', cause: 'Chưa trộn chút dầu ăn vào nui sau khi vớt hoặc chảo khô.', fixes: ['Rưới 2 muỗng nước luộc nui ấm + 1/2 muỗng dầu ăn quanh mép nồi, hạ Mức 4 đảo nhẹ cho nui tơi bóng lại.'], dont: 'Không để nui luộc ráo lâu bị dính cục trước khi xào.' },
           { id: 'nxb-tough', label: 'Thịt bò xào bị dai', icon: 'wind', cause: 'Để thịt bò trong nồi xào chung với nui quá lâu.', fixes: ['Luôn xào bò tái trước rồi múc riêng, chỉ trút lại đảo 20 giây cuối cùng với nui và sốt cà chua.'], dont: 'Không xào thịt bò ở lửa nhỏ Mức 3–4.' }
         ],
         'mi-quang-ga-1-noi': [
           { id: 'mqg-thin', label: 'Nước nhưn Mì Quảng bị loãng, không đậm đà', icon: 'droplets', cause: 'Cho quá nhiều nước như nấu phở/bún.', fixes: ['Mở nắp tăng Mức 5 đun cạn bớt nước 3–4 phút cho nước nhưn sánh đậm màu nghệ điều — Mì Quảng chuẩn chỉ chan xâm xấp đáy tô.'], dont: 'Không chan đầy ngập tô như bún nước.' },
-          { id: 'mqg-bitter', label: 'Nước nhưn hơi nồng mùi bột nghệ', icon: 'sparkles', cause: 'Phi bột nghệ quá lâu hoặc cho quá tay.', fixes: ['Thêm 1/2 thìa đường phèn + 1/2 thìa nước mắm ngon, khi ăn vắt chanh và rắc nhiều đậu phộng rang, bánh tráng nướng sẽ thơm hài hòa.'], dont: 'Không phi bột nghệ ở Mức 7–8.' }
+          { id: 'mqg-bitter', label: 'Nước nhưn hơi nồng mùi bột nghệ', icon: 'sparkles', cause: 'Phi bột nghệ quá lâu hoặc cho quá tay.', fixes: ['Thêm 1/2 muỗng đường phèn + 1/2 muỗng nước mắm ngon, khi ăn vắt chanh và rắc nhiều đậu phộng rang, bánh tráng nướng sẽ thơm hài hòa.'], dont: 'Không phi bột nghệ ở Mức 7–8.' }
         ],
 
         // --- BRAISE (1 dish) ---
         'dau-hu-sot-ca-chua': [
           { id: 'dhsc-broken', label: 'Miếng đậu hũ bị nát khi sốt cà', icon: 'alert-triangle', cause: 'Đảo mạnh tay hoặc dùng đậu non chưa rán vàng cạnh.', fixes: ['Không dùng đũa khuấy; chỉ cầm quai nồi lắc nhẹ xoay tròn để sốt cà phủ đều quanh miếng đậu ở Mức 3.'], dont: 'Không đảo mạnh đậu hũ trắng mềm.' },
-          { id: 'dhsc-sour', label: 'Sốt cà chua bị chua gắt hoặc tách nước', icon: 'droplets', cause: 'Cà chua chưa chín nhừ hoặc thiếu nước tạo độ sánh.', fixes: ['Thêm 1/2 thìa đường + 1/2 thìa nước mắm + 2 thìa nước lọc đun sôi nhẹ Mức 4 khoảng 2 phút cho sốt sệt đỏ mượt.'], dont: 'Không tắt bếp khi cà chua còn nguyên vỏ cứng chưa nhuyễn.' }
+          { id: 'dhsc-sour', label: 'Sốt cà chua bị chua gắt hoặc tách nước', icon: 'droplets', cause: 'Cà chua chưa chín nhừ hoặc thiếu nước tạo độ sánh.', fixes: ['Thêm 1/2 muỗng đường + 1/2 muỗng nước mắm + 2 muỗng nước lọc đun sôi nhẹ Mức 4 khoảng 2 phút cho sốt sệt đỏ mượt.'], dont: 'Không tắt bếp khi cà chua còn nguyên vỏ cứng chưa nhuyễn.' }
         ],
 
         // --- RICE (1 dish) ---
         'com-chien-hai-san-trai-thom-1-noi': [
           { id: 'cchs-wet', label: 'Cơm chiên bị ướt do hải sản & dứa tiết nước', icon: 'droplets', cause: 'Chưa thấm khô tôm mực hoặc cho dứa vào quá sớm.', fixes: ['Tăng Mức 7 dàn mỏng cơm khắp lòng nồi, đảo mở nắp 1–2 phút cho hạt cơm khô ráo nhảy tơi rồi mới rắc hành lá và hạt điều.'], dont: 'Không đậy nắp khi chiên cơm hải sản.' },
-          { id: 'cchs-clump', label: 'Hạt cơm vón cục, không vàng đều trứng', icon: 'wind', cause: 'Dùng cơm mới nấu còn nóng ẩm.', fixes: ['Dùng lưng muôi ấn nhẹ tản các cục cơm ở Mức 6 cùng 1/2 thìa dầu ăn, đảo đều tay 2 phút sẽ tơi ngay.'], dont: 'Không đổ thêm nước hay dầu hào lỏng khi cơm đang vón.' }
+          { id: 'cchs-clump', label: 'Hạt cơm vón cục, không vàng đều trứng', icon: 'wind', cause: 'Dùng cơm mới nấu còn nóng ẩm.', fixes: ['Dùng lưng muôi ấn nhẹ tản các cục cơm ở Mức 6 cùng 1/2 muỗng dầu ăn, đảo đều tay 2 phút sẽ tơi ngay.'], dont: 'Không đổ thêm nước hay dầu hào lỏng khi cơm đang vón.' }
         ]
       };
 
@@ -8378,7 +17000,7 @@
         ],
         'rose-korean': [
           'Không có <strong>kem tươi (whipping cream)</strong>: thay bằng 100ml sữa tươi không đường + 1 viên phô mai con bò cười.',
-          'Không có <strong>tương ớt Hàn Quốc (Gochujang)</strong>: thay bằng 1 thìa tương ớt thường + 1/2 thìa tương cà + 1/2 thìa đường.'
+          'Không có <strong>tương ớt Hàn Quốc (Gochujang)</strong>: thay bằng 1 muỗng tương ớt thường + 1/2 muỗng tương cà + 1/2 muỗng đường.'
         ],
         'napolitan': [
           'Không có <strong>ớt chuông xanh</strong>: thay bằng đậu que cắt lát xéo hoặc hành tây tăng thêm 1/2 củ.',
@@ -8386,7 +17008,7 @@
         ],
         'bolognese': [
           'Không có <strong>thịt bò bằm</strong>: thay bằng thịt heo xay (hoặc trộn 50% bò + 50% heo cho mềm béo hơn).',
-          'Không có <strong>sốt cà chua đóng chai</strong>: dùng 2 quả cà chua chín băm nhuyễn + 2 thìa tương cà + 1/2 thìa bơ lạt.'
+          'Không có <strong>sốt cà chua đóng chai</strong>: dùng 2 quả cà chua chín băm nhuyễn + 2 muỗng tương cà + 1/2 muỗng bơ lạt.'
         ],
         'pomodoro': [
           'Không có <strong>lá húng quế Tây (basil)</strong>: thay bằng húng quế Việt hoặc chút ngò rí rắc lúc tắt bếp.',
@@ -8394,14 +17016,14 @@
         ],
         'fried-rice': [
           'Không có <strong>cơm nguội qua đêm</strong>: dùng cơm mới nấu tản ra đĩa rộng quạt nguội 10 phút cho ráo mặt.',
-          'Không có <strong>bột phô mai lắc</strong>: thay bằng 1 thìa bơ lạt + tiêu đen xay và chà bông (ruốc) rắc mặt.'
+          'Không có <strong>bột phô mai lắc</strong>: thay bằng 1 muỗng bơ lạt + tiêu đen xay và chà bông (ruốc) rắc mặt.'
         ],
         'com-ga-hai-nam-1-noi': [
           'Không có <strong>lá dứa tươi</strong>: bỏ qua lá dứa, tăng thêm 2 lát gừng đập dập và 1 tép tỏi khi nấu cơm.',
           'Không có <strong>gà ta nguyên đùi</strong>: dùng má đùi gà công nghiệp bỏ xương, rút ngắn thời gian luộc còn 12 phút.'
         ],
         'chao-thit-bam-bi-do': [
-          'Không có <strong>phô mai tách muối/con bò cười</strong>: thay bằng 1 thìa dầu ô liu hoặc 1/2 thìa bơ lạt cho bé/người lớn.',
+          'Không có <strong>phô mai tách muối/con bò cười</strong>: thay bằng 1 muỗng dầu ô liu hoặc 1/2 muỗng bơ lạt cho bé/người lớn.',
           'Không có <strong>gạo tẻ nấu từ đầu</strong>: dùng cơm nguội bóp tơi nấu với nước sôi rút gọn thời gian còn 10 phút.'
         ],
         'chao-ca-hoi-cai-bo-xoi': [
@@ -8441,20 +17063,20 @@
           'Không có <strong>trái bầu</strong>: thay bằng bí xanh (bí đao) cắt lát hoặc mướp hương.'
         ],
         'bun-bo-hue-1-noi': [
-          'Không có <strong>mắm ruốc Huế</strong>: thay bằng 1/2 thìa mắm tôm pha loãng lắng cặn (hoặc tăng nước mắm + sả ớt).',
+          'Không có <strong>mắm ruốc Huế</strong>: thay bằng 1/2 muỗng mắm tôm pha loãng lắng cặn (hoặc tăng nước mắm + sả ớt).',
           'Không có <strong>giò heo</strong>: dùng 100% thịt bắp bò/nạm bò và chả lụa cắt lát để nấu nhanh trong 30 phút.'
         ],
         'bun-rieu-cua-1-noi': [
           'Không có <strong>cua đồng xay tươi</strong>: dùng cua đồng xay đóng gói siêu thị hoặc riêu cua hộp đóng sẵn.',
-          'Không có <strong>giấm bỗng</strong>: thay bằng nước cốt me chua hoặc 1,5 thìa giấm gạo + 2 quả cà chua chín.'
+          'Không có <strong>giấm bỗng</strong>: thay bằng nước cốt me chua hoặc 1,5 muỗng giấm gạo + 2 quả cà chua chín.'
         ],
         'mi-quang-ga-1-noi': [
           'Không có <strong>sợi Mì Quảng tươi</strong>: thay bằng sợi phở bản to hoặc hủ tiếu bản lớn trụng nhanh.',
           'Không có <strong>củ nén (hành tăm)</strong>: thay bằng hành tím băm + tỏi băm phi thơm với dầu điều và bột nghệ.'
         ],
         'bo-kho-banh-mi-1-noi': [
-          'Không có <strong>nước dừa tươi</strong>: dùng nước lọc + 1/2 thìa đường phèn để tạo vị ngọt thanh.',
-          'Không có <strong>gói gia vị bò kho</strong>: dùng 1/2 thìa ngũ vị hương + 1 cánh hoa hồi + sả đập dập + 2 thìa tương cà.'
+          'Không có <strong>nước dừa tươi</strong>: dùng nước lọc + 1/2 muỗng đường phèn để tạo vị ngọt thanh.',
+          'Không có <strong>gói gia vị bò kho</strong>: dùng 1/2 muỗng ngũ vị hương + 1 cánh hoa hồi + sả đập dập + 2 muỗng tương cà.'
         ],
         'pho-ga-ta-1-noi': [
           'Không có <strong>gà ta</strong>: dùng đùi gà công nghiệp (bớt 5 phút luộc) và thêm 1/2 củ hành tây nướng cho ngọt nước.',
@@ -8470,7 +17092,7 @@
         ],
         'ca-kho-to-ba-chi-1-noi': [
           'Không có <strong>cá basa</strong>: thay bằng cá hú, cá lóc cắt khúc hoặc cá trắm.',
-          'Không có <strong>nước dừa tươi</strong>: dùng nước sôi nóng + 1 thìa nước màu dừa để tạo độ bóng đẹp.'
+          'Không có <strong>nước dừa tươi</strong>: dùng nước sôi nóng + 1 muỗng nước màu dừa để tạo độ bóng đẹp.'
         ],
         'hu-tieu-nam-vang-1-noi': [
           'Không có <strong>tôm khô</strong>: thay bằng 1 miếng mực khô nướng hoặc dùng nước hầm xương/hạt nêm nấm.',
@@ -8482,15 +17104,15 @@
         ],
         'canh-ga-chien-nuoc-mam-1-noi': [
           'Không có <strong>cánh gà</strong>: thay bằng má đùi gà chặt miếng vừa ăn hoặc tỏi gà khứa sâu.',
-          'Không có <strong>bơ lạt</strong>: dùng dầu phi tỏi + 1/2 thìa đường nâu cho nước mắm vẫn thơm bóng.'
+          'Không có <strong>bơ lạt</strong>: dùng dầu phi tỏi + 1/2 muỗng đường nâu cho nước mắm vẫn thơm bóng.'
         ],
         'bo-sot-vang-ruou-do-1-noi': [
-          'Không có <strong>rượu vang đỏ</strong>: thay bằng 2 thìa rượu nấu ăn (hoặc rượu trắng) + 1 thìa nước cốt nho/tương cà.',
+          'Không có <strong>rượu vang đỏ</strong>: thay bằng 2 muỗng rượu nấu ăn (hoặc rượu trắng) + 1 muỗng nước cốt nho/tương cà.',
           'Không có <strong>thịt dẻ sườn bò</strong>: dùng thịt nạm bò hoặc bắp bò cắt vuông nhỏ 2cm.'
         ],
         'ca-hoi-sot-cam-bo-toi-1-noi': [
-          'Không có <strong>cam vàng (cam Navel)</strong>: dùng cam sành vắt nước (thêm 1/2 thìa mật ong vì cam sành chua hơn).',
-          'Không có <strong>bơ lạt</strong>: dùng dầu ô liu + 1/2 thìa bột bắp hòa nước để tạo độ sánh cho sốt cam.'
+          'Không có <strong>cam vàng (cam Navel)</strong>: dùng cam sành vắt nước (thêm 1/2 muỗng mật ong vì cam sành chua hơn).',
+          'Không có <strong>bơ lạt</strong>: dùng dầu ô liu + 1/2 muỗng bột bắp hòa nước để tạo độ sánh cho sốt cam.'
         ],
         'tom-sot-bo-toi-trung-muoi-1-noi': [
           'Không có <strong>trứng muối tươi tự tách</strong>: dùng bột sốt trứng muối đóng gói hoặc lòng đỏ trứng muối hút chân không.',
@@ -8510,7 +17132,7 @@
         ],
         'bo-nhung-giam-nuoc-dua-1-noi': [
           'Không có <strong>mắm nêm pha sẵn</strong>: thay bằng nước mắm tỏi ớt chanh hoặc tương bần.',
-          'Không có <strong>nước dừa tươi</strong>: dùng nước lọc + 2 thìa đường phèn + 3 lát dứa (thơm) đun sôi lấy ngọt.'
+          'Không có <strong>nước dừa tươi</strong>: dùng nước lọc + 2 muỗng đường phèn + 3 lát dứa (thơm) đun sôi lấy ngọt.'
         ],
         'bach-tuoc-xao-sa-te-1-noi': [
           'Không có <strong>bạch tuộc tươi</strong>: thay bằng mực nang/mực ống cắt miếng khứa vảy rồng.',
@@ -8541,7 +17163,7 @@
           'Không có <strong>đường thốt nốt</strong>: dùng đường nâu hoặc đường vàng kết hợp gừng sợi vẫn rất thơm ấm.'
         ],
         'che-bap-nuoc-cot-dua-1-noi': [
-          'Không có <strong>bắp nếp tươi</strong>: dùng bắp Mỹ tươi (giảm 1/3 đường vì bắp Mỹ ngọt hơn, tăng thêm 1/2 thìa bột năng).',
+          'Không có <strong>bắp nếp tươi</strong>: dùng bắp Mỹ tươi (giảm 1/3 đường vì bắp Mỹ ngọt hơn, tăng thêm 1/2 muỗng bột năng).',
           'Không có <strong>bột năng</strong>: thay bằng bột sắn dây hòa nước lạnh giúp chè trong và mát hơn.'
         ],
         'che-dau-den-nuoc-cot-dua-1-noi': [
@@ -8565,7 +17187,7 @@
           'Không có <strong>dầu mè</strong>: thay bằng dầu ăn phi thơm vài lát gừng sợi rưới nóng lên mặt đậu.'
         ],
         'trung-bac-ca-chua-kieu-hoa': [
-          'Không có <strong>tương cà (ketchup)</strong>: thay bằng 1/2 thìa đường + 1/2 thìa giấm gạo và dằm nhuyễn thêm 1/2 quả cà chua chín.',
+          'Không có <strong>tương cà (ketchup)</strong>: thay bằng 1/2 muỗng đường + 1/2 muỗng giấm gạo và dằm nhuyễn thêm 1/2 quả cà chua chín.',
           'Không có <strong>hành lá</strong>: thay bằng ngò rí (rau mùi) hoặc ít tiêu đen xay rắc mặt.'
         ],
         'che-khoai-deo-cot-dua-1-noi': [
@@ -8599,21 +17221,21 @@
       // --- V10.1 STEP 1: SYNC MISSING INGREDIENTS FROM STEPS INTO INGREDIENT GROUPS (33 DISHES) ---
       const V101_MISSING_INGREDIENTS = {
         'bibimbap': [
-          { id: 'v101_bb_dm', name: 'Dầu mè thơm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rưới khi trộn cơm giúp dậy mùi chuẩn Hàn.' }
+          { id: 'v101_bb_dm', name: 'Dầu mè thơm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rưới khi trộn cơm giúp dậy mùi chuẩn Hàn.' }
         ],
         'chicken-soy-rice': [
           { id: 'v101_csr_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Áp chảo thịt gà vàng thơm.' },
-          { id: 'v101_csr_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện tăng hương thơm.' }
+          { id: 'v101_csr_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện tăng hương thơm.' }
         ],
         'century-egg-congee': [
-          { id: 'v101_cec_da', name: 'Dầu ăn', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Xào thơm thịt bằm.' }
+          { id: 'v101_cec_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Xào thơm thịt bằm.' }
         ],
         'com-ga-hai-nam-1-noi': [
-          { id: 'v101_cghn_hn', name: 'Hạt nêm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm nước luộc gà ngọt thanh.' },
+          { id: 'v101_cghn_hn', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm nước luộc gà ngọt thanh.' },
           { id: 'v101_cghn_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm trước khi đảo gạo.' }
         ],
         'nui-xao-bo': [
-          { id: 'v101_nxb_m', name: 'Muối tinh (luộc nui)', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Cho vào nước luộc giúp sợi nui đậm vị.' }
+          { id: 'v101_nxb_m', name: 'Muối tinh (luộc nui)', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Cho vào nước luộc giúp sợi nui đậm vị.' }
         ],
         'kimchi-soup': [
           { id: 'v101_kc_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm cùng thịt ba chỉ và kim chi.' }
@@ -8626,13 +17248,13 @@
         ],
         'dau-hu-sot-ca-chua': [
           { id: 'v101_dhsc_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm làm nền sốt cà chua.' },
-          { id: 'v101_dhsc_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện món ăn.' }
+          { id: 'v101_dhsc_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện món ăn.' }
         ],
         'mi-trung-dau-hanh': [
           { id: 'v101_mtdh_da', name: 'Dầu ăn (làm dầu hành)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đun nóng rưới lên hành lá băm.' }
         ],
         'canh-cai-thao-thit-bam': [
-          { id: 'v101_cct_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm cuối bước giúp canh dậy mùi.' }
+          { id: 'v101_cct_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm cuối bước giúp canh dậy mùi.' }
         ],
         'suon-non-rim-chua-ngot': [
           { id: 'v101_sn_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Rán xém cạnh sườn non.' }
@@ -8641,7 +17263,7 @@
           { id: 'v101_mxst_g', name: 'Gừng đập dập (chần khử tanh)', baseQty: 3, unit: 'lát', badge: 'Gia vị', note: 'Cho vào nước sôi chần sơ mực.' }
         ],
         'canh-nam-rong-bien-dau-hu-chay': [
-          { id: 'v101_cnrb_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rắc nhẹ lúc tắt bếp.' }
+          { id: 'v101_cnrb_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rắc nhẹ lúc tắt bếp.' }
         ],
         'com-ca-ri-ga-nhat': [
           { id: 'v101_ccrg_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Xào săn gà, hành tây và rau củ.' }
@@ -8653,17 +17275,17 @@
           { id: 'v101_sbd_nl', name: 'Nước lọc', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Ninh nhừ bí đỏ trước khi xay mịn.' }
         ],
         'trung-hap-thit-bam-nam-meo': [
-          { id: 'v101_thtb_nt', name: 'Nước tương', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rưới mặt trứng hấp khi gần chín.' },
-          { id: 'v101_thtb_dm', name: 'Dầu mè thơm', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Tăng độ bóng và hương thơm dịu.' }
+          { id: 'v101_thtb_nt', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rưới mặt trứng hấp khi gần chín.' },
+          { id: 'v101_thtb_dm', name: 'Dầu mè thơm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Tăng độ bóng và hương thơm dịu.' }
         ],
         'bun-bo-hue-1-noi': [
           { id: 'v101_bbh_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm đậm đà nước dùng Huế.' },
-          { id: 'v101_bbh_dp', name: 'Đường phèn', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Làm dịu vị mặn mắm ruốc.' },
+          { id: 'v101_bbh_dp', name: 'Đường phèn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Làm dịu vị mặn mắm ruốc.' },
           { id: 'v101_bbh_dd', name: 'Dầu màu điều / dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Phi thơm sả băm tạo màu đỏ óng.' }
         ],
         'bun-rieu-cua-1-noi': [
           { id: 'v101_brc_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm tròn vị nước dùng riêu cua.' },
-          { id: 'v101_brc_m', name: 'Muối tinh', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Cho vào nước cua trước khi đun giúp riêu kết tảng.' }
+          { id: 'v101_brc_m', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Cho vào nước cua trước khi đun giúp riêu kết tảng.' }
         ],
         'mi-quang-ga-1-noi': [
           { id: 'v101_mqg_da', name: 'Dầu ăn / dầu phộng', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Phi thơm hành nén, nghệ và xào gà.' }
@@ -8671,43 +17293,43 @@
         'bo-kho-banh-mi-1-noi': [
           { id: 'v101_bk_nl', name: 'Nước lọc (hoặc nước dừa tươi)', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Hầm mềm thịt bò và cà rốt.' },
           { id: 'v101_bk_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Phi thơm sả hồi và xào săn bò.' },
-          { id: 'v101_bk_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'thìa cà phê', badge: 'Tùy chọn', note: 'Hòa 2 thìa nước lạnh tạo độ sánh chấm bánh mì.' }
+          { id: 'v101_bk_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: 'Hòa 2 muỗng nước lạnh tạo độ sánh chấm bánh mì.' }
         ],
         'pho-ga-ta-1-noi': [
           { id: 'v101_pg_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm cuối bước giữ hương phở thanh.' },
-          { id: 'v101_pg_dp', name: 'Đường phèn', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Tạo độ ngọt thanh tự nhiên.' },
-          { id: 'v101_pg_m', name: 'Muối tinh', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm lúc luộc gà.' },
-          { id: 'v101_pg_hn', name: 'Hạt nêm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Cân bằng vị ngọt nước dùng.' }
+          { id: 'v101_pg_dp', name: 'Đường phèn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Tạo độ ngọt thanh tự nhiên.' },
+          { id: 'v101_pg_m', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm lúc luộc gà.' },
+          { id: 'v101_pg_hn', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Cân bằng vị ngọt nước dùng.' }
         ],
         'lau-ga-la-e-1-noi': [
-          { id: 'v101_lgle_m', name: 'Muối tinh', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm nền nước lẩu.' },
-          { id: 'v101_lgle_dp', name: 'Đường phèn', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Tạo vị ngọt dịu cân bằng cay.' },
-          { id: 'v101_lgle_hn', name: 'Hạt nêm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm nước lẩu đậm đà.' },
+          { id: 'v101_lgle_m', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm nền nước lẩu.' },
+          { id: 'v101_lgle_dp', name: 'Đường phèn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Tạo vị ngọt dịu cân bằng cay.' },
+          { id: 'v101_lgle_hn', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm nước lẩu đậm đà.' },
           { id: 'v101_lgle_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm cùng sả ớt trước khi xào gà.' }
         ],
         'hu-tieu-nam-vang-1-noi': [
           { id: 'v101_htnv_nm', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm nước dùng ngọt đậm.' },
-          { id: 'v101_htnv_nt', name: 'Nước tương', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Ướp và xào thịt bằm thơm đậm.' },
-          { id: 'v101_htnv_dp', name: 'Đường phèn', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Đặc trưng vị ngọt thanh Nam Vang.' },
+          { id: 'v101_htnv_nt', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Ướp và xào thịt bằm thơm đậm.' },
+          { id: 'v101_htnv_dp', name: 'Đường phèn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Đặc trưng vị ngọt thanh Nam Vang.' },
           { id: 'v101_htnv_da', name: 'Dầu ăn (phi tỏi)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Phi tỏi vàng giòn rưới tô hủ tiếu.' }
         ],
         'banh-canh-cua-gio-heo-1-noi': [
-          { id: 'v101_bcc_hn', name: 'Hạt nêm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Xào cua tôm và nêm nước dùng.' },
+          { id: 'v101_bcc_hn', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Xào cua tôm và nêm nước dùng.' },
           { id: 'v101_bcc_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm với dầu màu điều.' }
         ],
         'bo-sot-vang-ruou-do-1-noi': [
-          { id: 'v101_bsv_m', name: 'Muối tinh', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm cân bằng độ đậm sốt vang.' },
-          { id: 'v101_bsv_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'thìa cà phê', badge: 'Tùy chọn', note: 'Tạo độ sánh đỏ bóng mượt.' }
+          { id: 'v101_bsv_m', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm cân bằng độ đậm sốt vang.' },
+          { id: 'v101_bsv_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: 'Tạo độ sánh đỏ bóng mượt.' }
         ],
         'ga-nau-tieu-xanh-banh-mi-1-noi': [
-          { id: 'v101_gntx_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'thìa cà phê', badge: 'Tùy chọn', note: 'Làm sánh nhẹ nước sốt chấm bánh mì.' },
+          { id: 'v101_gntx_bn', name: 'Bột năng (tạo sánh)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: 'Làm sánh nhẹ nước sốt chấm bánh mì.' },
           { id: 'v101_gntx_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Áp chảo vàng da gà trước khi hầm.' }
         ],
         'lau-rieu-cua-bap-bo-1-noi': [
           { id: 'v101_lrc_ht', name: 'Hành tím băm', baseQty: 2, unit: 'củ', badge: 'Gia vị', note: 'Phi thơm xào cà chua tạo màu.' }
         ],
         'bo-nhung-giam-nuoc-dua-1-noi': [
-          { id: 'v101_bng_m', name: 'Muối tinh', baseQty: 0.5, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Cân bằng vị chua ngọt nước giấm dừa.' }
+          { id: 'v101_bng_m', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Cân bằng vị chua ngọt nước giấm dừa.' }
         ],
         'bach-tuoc-xao-sa-te-1-noi': [
           { id: 'v101_bt_da', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Phi thơm tỏi và sốt sa tế.' },
@@ -8717,9 +17339,9 @@
         'com-chien-hai-san-trai-thom-1-noi': [
           { id: 'v101_cchs_da', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Xào hải sản và chiên cơm tơi hạt.' },
           { id: 'v101_cchs_toi', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm dậy mùi hải sản.' },
-          { id: 'v101_cchs_hn', name: 'Hạt nêm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Nêm cơm chiên vừa đậm đà.' },
-          { id: 'v101_cchs_m', name: 'Muối tinh', baseQty: 0.25, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Ướp nhanh tôm mực.' },
-          { id: 'v101_cchs_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện thơm nồng.' }
+          { id: 'v101_cchs_hn', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Nêm cơm chiên vừa đậm đà.' },
+          { id: 'v101_cchs_m', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Ướp nhanh tôm mực.' },
+          { id: 'v101_cchs_td', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rắc hoàn thiện thơm nồng.' }
         ],
         'che-duong-nhan-tuyet-yen-1-noi': [
           { id: 'v101_cdn_nl', name: 'Nước lọc', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu nước chè thanh mát.' }
@@ -8736,53 +17358,53 @@
       // --- V10.2 STEP 2: STANDARDIZE 46 BUNDLED + 30 VAGUE SEASONINGS & EXPAND 12 <=3-ITEM DISHES ---
       const V102_ITEM_UPDATES = {
         'bibimbap': {
-          'pepper': { name: 'Nước tương + 1/2 thìa cà phê đường + 1/4 thìa cà phê tiêu đen' }
+          'pepper': { name: 'Nước tương + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu đen' }
         },
         'tom-rim-thit-ba-chi': {
-          'trt_sauce': { name: 'Nước mắm ngon + 1 muỗng canh đường + 1/4 thìa cà phê tiêu xay + 2 củ hành tím băm' },
+          'trt_sauce': { name: 'Nước mắm ngon + 1 muỗng canh đường + 1/4 muỗng cà phê tiêu xay + 2 củ hành tím băm' },
           'trt_scallion': { name: 'Hành lá cắt nhỏ + 2 lát ớt tươi' }
         },
         'dau-hu-sot-ca-chua': {
-          'dhc_season': { name: 'Nước mắm ngon + 1 thìa cà phê đường + 1/2 thìa cà phê hạt nêm + 10g hành ngò' }
+          'dhc_season': { name: 'Nước mắm ngon + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 10g hành ngò' }
         },
         'trung-chan-shakshuka': {
-          'shk_sp': { name: 'Dầu ô liu/dầu ăn + 2 tép tỏi băm + 1/4 thìa cà phê tiêu + 1/4 thìa cà phê muối' }
+          'shk_sp': { name: 'Dầu ô liu/dầu ăn + 2 tép tỏi băm + 1/4 muỗng cà phê tiêu + 1/4 muỗng cà phê muối' }
         },
         'chao-yen-mach-trung-nam': {
-          'cym_season': { name: 'Nước tương + 1 thìa cà phê dầu mè + 5g gừng sợi + hành lá, 1 thìa cà phê mè rang' }
+          'cym_season': { name: 'Nước tương + 1 muỗng cà phê dầu mè + 5g gừng sợi + hành lá, 1 muỗng cà phê mè rang' }
         },
         'mi-trung-dau-hanh': {
-          'mdh_sauce': { name: 'Nước tương + 1/2 muỗng canh hắc xì dầu (hoặc dầu hào) + 1 thìa cà phê đường' }
+          'mdh_sauce': { name: 'Nước tương + 1/2 muỗng canh hắc xì dầu (hoặc dầu hào) + 1 muỗng cà phê đường' }
         },
         'banh-mi-chao-trung-xuc-xich': {
           'bmc_tom': { name: 'Sốt cà chua + 1 muỗng canh tương ớt + 30ml nước lọc' }
         },
         'uc-ga-ap-chao-bong-cai': {
-          'ugb_salt': { name: 'Muối hồng/muối tinh + 1/2 thìa cà phê lá hương thảo (hoặc 1 thìa cà phê cốt chanh)' }
+          'ugb_salt': { name: 'Muối hồng/muối tinh + 1/2 muỗng cà phê lá hương thảo (hoặc 1 muỗng cà phê cốt chanh)' }
         },
         'canh-rong-bien-dau-hu-tom': {
-          'crb_oil': { name: 'Dầu mè + 2 tép tỏi băm + 1 muỗng canh nước tương + 1/4 thìa cà phê muối + 3 lát gừng' }
+          'crb_oil': { name: 'Dầu mè + 2 tép tỏi băm + 1 muỗng canh nước tương + 1/4 muỗng cà phê muối + 3 lát gừng' }
         },
         'mien-tron-uc-ga-nam': {
-          'mug_sauce': { name: 'Nước tương + 1 thìa cà phê dầu mè + 2 tép tỏi băm + 1/2 muỗng canh mật ong' }
+          'mug_sauce': { name: 'Nước tương + 1 muỗng cà phê dầu mè + 2 tép tỏi băm + 1/2 muỗng canh mật ong' }
         },
         'ca-hoi-sot-bo-chanh': {
-          'chb_lem': { name: 'Nước cốt chanh tươi + 1/4 thìa cà phê muối + 1/4 thìa cà phê tiêu + 5g rau mùi' }
+          'chb_lem': { name: 'Nước cốt chanh tươi + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu + 5g rau mùi' }
         },
         'canh-chua-ca-basa': {
           'ccc_season': { name: 'Nước mắm ngon + 1 muỗng canh đường + 2 tép tỏi băm + ngò gai, rau om, 2 lát ớt' }
         },
         'canh-bi-do-thit-bam': {
-          'cbd_herb': { name: 'Hành tím băm + 10g hành lá, ngò rí + 1 muỗng canh nước mắm + 1/4 thìa cà phê tiêu' }
+          'cbd_herb': { name: 'Hành tím băm + 10g hành lá, ngò rí + 1 muỗng canh nước mắm + 1/4 muỗng cà phê tiêu' }
         },
         'lau-nam-bo-my-mini': {
-          'lnb_broth': { name: 'Nước lọc + 1 muỗng canh nước tương + 1 thìa cà phê hạt nêm + 3 lát gừng' }
+          'lnb_broth': { name: 'Nước lọc + 1 muỗng canh nước tương + 1 muỗng cà phê hạt nêm + 3 lát gừng' }
         },
         'canh-cai-thao-thit-bam': {
-          'cct_meat': { name: 'Thịt heo bằm (ướp 1 củ hành tím băm, 1/4 thìa cà phê tiêu, 1/2 thìa cà phê hạt nêm)' }
+          'cct_meat': { name: 'Thịt heo bằm (ướp 1 củ hành tím băm, 1/4 muỗng cà phê tiêu, 1/2 muỗng cà phê hạt nêm)' }
         },
         'sup-hoanh-thanh-tom-thit': {
-          'sht_top': { name: 'Hành phi + 10g hẹ/hành lá cắt nhỏ + 1/2 thìa cà phê dầu mè + 1/4 thìa cà phê tiêu' }
+          'sht_top': { name: 'Hành phi + 10g hẹ/hành lá cắt nhỏ + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu' }
         },
         'ca-thu-sot-ca-chua': {
           'ctc_sauce': { name: 'Nước mắm ngon + 1 muỗng canh đường + 2 củ hành tím băm + 60ml nước lọc' },
@@ -8790,8 +17412,8 @@
         },
         'bo-xao-hanh-can': {
           'bxh_sauce': [
-            { id: 'bxh_sauce', name: 'Dầu hào + 1 thìa cà phê nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm nhanh tay trên lửa lớn.' },
-            { id: 'v102_bxh_arom', name: 'Tỏi đập dập + 1/4 thìa cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm trước khi xào bò.' }
+            { id: 'bxh_sauce', name: 'Dầu hào + 1 muỗng cà phê nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm nhanh tay trên lửa lớn.' },
+            { id: 'v102_bxh_arom', name: 'Tỏi đập dập + 1/4 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm trước khi xào bò.' }
           ]
         },
         'trung-chung-thit-mam-tep': {
@@ -8802,64 +17424,64 @@
         },
         'thit-rang-chay-canh': {
           'trc_sauce': [
-            { id: 'trc_sauce', name: 'Nước mắm ngon + 1/2 muỗng canh đường + 1/4 thìa cà phê tiêu đen', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Tỷ lệ 1 mắm : 0,5 đường giúp thịt bóng đẹp.' },
+            { id: 'trc_sauce', name: 'Nước mắm ngon + 1/2 muỗng canh đường + 1/4 muỗng cà phê tiêu đen', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Tỷ lệ 1 mắm : 0,5 đường giúp thịt bóng đẹp.' },
             { id: 'v102_trc_shl', name: 'Hành tím băm nhỏ', baseQty: 2, unit: 'củ', badge: 'Gia vị', note: 'Phi thơm cùng mỡ thịt tiết ra.' }
           ],
           'trc_scal': { name: 'Hành lá cắt khúc 3cm + 2 lát ớt tươi' }
         },
         'dau-hu-kho-nam-rom-tieu-xanh': {
-          'dhn_sauce': { name: 'Nước tương + 1 muỗng canh dầu hào chay + 1 thìa cà phê đường + 80ml nước lọc' }
+          'dhn_sauce': { name: 'Nước tương + 1 muỗng canh dầu hào chay + 1 muỗng cà phê đường + 80ml nước lọc' }
         },
         'ca-ri-rau-cu-cot-dua-chay': {
-          'crc_curry': { name: 'Bột cà ri (1 muỗng) + 1 nhánh sả đập dập + 1 thìa cà phê hạt nêm chay + lá húng quế' }
+          'crc_curry': { name: 'Bột cà ri (1 muỗng) + 1 nhánh sả đập dập + 1 muỗng cà phê hạt nêm chay + lá húng quế' }
         },
         'com-chien-dua-hat-dieu-chay': {
-          'ccd_season': { name: 'Nước tương + 1 thìa cà phê hạt nêm chay + 1/4 thìa cà phê tiêu + 10g hành ngò' }
+          'ccd_season': { name: 'Nước tương + 1 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu + 10g hành ngò' }
         },
         'bun-xao-nghe-nam-chay': {
-          'bxn_turm': { name: 'Bột nghệ (1/2 thìa cà phê) + 1,5 muỗng canh nước tương + 1 muỗng canh dầu hào chay' }
+          'bxn_turm': { name: 'Bột nghệ (1/2 muỗng cà phê) + 1,5 muỗng canh nước tương + 1 muỗng canh dầu hào chay' }
         },
         'canh-nam-rong-bien-dau-hu-chay': {
-          'cnr_water': { name: 'Nước lọc + 1 thìa cà phê dầu mè + 5g gừng sợi + 1 thìa cà phê hạt nêm chay + 1 thìa cà phê mè rang' }
+          'cnr_water': { name: 'Nước lọc + 1 muỗng cà phê dầu mè + 5g gừng sợi + 1 muỗng cà phê hạt nêm chay + 1 muỗng cà phê mè rang' }
         },
         'dau-hu-non-hap-tuong-gung': {
           'dht_sauce': [
-            { id: 'dht_sauce', name: 'Nước tương ngon + 1 thìa cà phê đường + 2 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Đun ấm cho sánh vị trước khi rưới.' },
-            { id: 'v102_dht_oil', name: 'Dầu mè thơm', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Rưới sau cùng để dậy mùi thơm.' }
+            { id: 'dht_sauce', name: 'Nước tương ngon + 1 muỗng cà phê đường + 2 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Đun ấm cho sánh vị trước khi rưới.' },
+            { id: 'v102_dht_oil', name: 'Dầu mè thơm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rưới sau cùng để dậy mùi thơm.' }
           ]
         },
         'pad-thai-tom-trung-1-chao': {
           'pth_sauce': { name: 'Sốt me Pad Thái (1,5 muỗng canh cốt me + 1 muỗng canh nước mắm + 1 muỗng canh đường + 2 muỗng canh nước lọc)' }
         },
         'com-bo-gyudon-hanh-tay': {
-          'gyu_sauce': { name: 'Nước tương + 1 muỗng canh đường + 1 thìa cà phê gừng băm + 120ml nước lọc (thêm 1 muỗng canh Mirin nếu có)' }
+          'gyu_sauce': { name: 'Nước tương + 1 muỗng canh đường + 1 muỗng cà phê gừng băm + 120ml nước lọc (thêm 1 muỗng canh Mirin nếu có)' }
         },
         'ga-sot-kem-nam-tuscan': {
-          'tus_cheese': { name: 'Bột phô mai lắc / Parmesan + 1/4 thìa cà phê tiêu đen + 1/4 thìa cà phê muối' }
+          'tus_cheese': { name: 'Bột phô mai lắc / Parmesan + 1/4 muỗng cà phê tiêu đen + 1/4 muỗng cà phê muối' }
         },
         'mien-xao-tom-kieu-hoa': {
-          'mxt_sauce': { name: 'Dầu hào + 1 muỗng canh nước tương + 1 thìa cà phê đường + 40ml nước lọc' }
+          'mxt_sauce': { name: 'Dầu hào + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 40ml nước lọc' }
         },
         'com-chien-kim-chi-pho-mai': {
-          'ckp_sauce': { name: 'Tương ớt Hàn Gochujang (hoặc tương ớt) + 1 thìa cà phê dầu mè + 5g rong biển vụn' }
+          'ckp_sauce': { name: 'Tương ớt Hàn Gochujang (hoặc tương ớt) + 1 muỗng cà phê dầu mè + 5g rong biển vụn' }
         },
         'trung-bac-ca-chua-kieu-hoa': {
-          'tbc_egg': { name: 'Trứng gà tươi (đánh tan với 1 muỗng canh nước lọc + 1/4 thìa cà phê muối)' },
+          'tbc_egg': { name: 'Trứng gà tươi (đánh tan với 1 muỗng canh nước lọc + 1/4 muỗng cà phê muối)' },
           'tbc_season': [
-            { id: 'tbc_season', name: 'Đường cát + 1/2 thìa cà phê nước mắm + 1/4 thìa cà phê muối', baseQty: 1, unit: 'thìa cà phê', badge: 'Gia vị', note: 'Đường giúp dịu vị chua gắt của cà chua.' },
+            { id: 'tbc_season', name: 'Đường cát + 1/2 muỗng cà phê nước mắm + 1/4 muỗng cà phê muối', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Đường giúp dịu vị chua gắt của cà chua.' },
             { id: 'v102_tbc_scal', name: 'Hành lá cắt nhỏ + 1 muỗng canh dầu ăn', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Phi đầu hành và rắc hoàn thiện.' }
           ]
         },
         'dau-hu-non-hap-tom-thit': {
           'dhn_soy': [
-            { id: 'dhn_soy', name: 'Nước tương ngon + 1/2 thìa cà phê đường + 1 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Hòa tan cho vị thanh dịu rồi rưới lên đậu.' },
-            { id: 'v102_dhn_arom', name: 'Gừng thái sợi + hành lá chẻ sợi + 1 thìa cà phê dầu hào (ướp nhân)', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Khử tanh và tăng hương thơm khi hấp.' }
+            { id: 'dhn_soy', name: 'Nước tương ngon + 1/2 muỗng cà phê đường + 1 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Hòa tan cho vị thanh dịu rồi rưới lên đậu.' },
+            { id: 'v102_dhn_arom', name: 'Gừng thái sợi + hành lá chẻ sợi + 1 muỗng cà phê dầu hào (ướp nhân)', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Khử tanh và tăng hương thơm khi hấp.' }
           ]
         },
         'ca-loc-hap-bau-gung-hanh': {
           'clb_ging': [
             { id: 'clb_ging', name: 'Gừng thái sợi + 2 nhánh đầu hành lá', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Xếp lên mình cá khử tanh hiệu quả.' },
-            { id: 'v102_clb_sea', name: 'Nước mắm ngon + 1/2 thìa cà phê hạt nêm + 1/4 thìa cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Ướp cá 10 phút trước khi hấp.' }
+            { id: 'v102_clb_sea', name: 'Nước mắm ngon + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Ướp cá 10 phút trước khi hấp.' }
           ]
         },
         'canh-ga-chien-nuoc-mam-1-noi': {
@@ -8872,56 +17494,56 @@
           'mbd_sauce': { name: 'Nước tương + 1 muỗng canh dầu ớt/sa tế + 1/2 muỗng canh giấm/chanh + 2 tép tỏi băm' }
         },
         'pad-kra-pao-thit-bam': {
-          'pkp_sauce': { name: 'Dầu hào + 1 muỗng canh nước mắm + 1 thìa cà phê hắc xì dầu/nước tương + 1 thìa cà phê đường' }
+          'pkp_sauce': { name: 'Dầu hào + 1 muỗng canh nước mắm + 1 muỗng cà phê hắc xì dầu/nước tương + 1 muỗng cà phê đường' }
         },
         'uc-ga-sot-teriyaki-meal-prep': {
-          'ter_sauce': { name: 'Nước tương + 1 muỗng canh mật ong/đường + 1 thìa cà phê gừng tỏi băm + 2 muỗng canh nước lọc' }
+          'ter_sauce': { name: 'Nước tương + 1 muỗng canh mật ong/đường + 1 muỗng cà phê gừng tỏi băm + 2 muỗng canh nước lọc' }
         },
         'bo-ham-rau-cu-kieu-au': {
-          'bha_herb': { name: 'Bơ lạt + 2 nhánh lá xạ hương/nguyệt quế + 1/4 thìa cà phê tiêu đen + 1/2 thìa cà phê muối' }
+          'bha_herb': { name: 'Bơ lạt + 2 nhánh lá xạ hương/nguyệt quế + 1/4 muỗng cà phê tiêu đen + 1/2 muỗng cà phê muối' }
         },
         'chao-thit-bam-bi-do': {
-          'ctb_season': { name: 'Nước mắm ngon (1/2 thìa cà phê) + 5g hành lá băm + 1 thìa cà phê dầu ăn dặm' }
+          'ctb_season': { name: 'Nước mắm ngon (1/2 muỗng cà phê) + 5g hành lá băm + 1 muỗng cà phê dầu ăn dặm' }
         },
         'chao-ca-hoi-cai-bo-xoi': {
-          'cch_oil': { name: 'Dầu ô liu nguyên chất + 2 lát gừng + 1/2 thìa cà phê nước mắm' }
+          'cch_oil': { name: 'Dầu ô liu nguyên chất + 2 lát gừng + 1/2 muỗng cà phê nước mắm' }
         },
         'chao-ga-hat-sen-nam-huong': {
           'cgh_rice': { name: 'Gạo tẻ pha 15g gạo nếp (tỷ lệ 4:1)' },
-          'cgh_ging': { name: 'Gừng thái sợi + 10g hành lá, ngò rí + 1 muỗng canh nước mắm + 1/4 thìa cà phê tiêu' }
+          'cgh_ging': { name: 'Gừng thái sợi + 10g hành lá, ngò rí + 1 muỗng canh nước mắm + 1/4 muỗng cà phê tiêu' }
         },
         'chao-tom-rau-ngot': {
-          'ctr_sea': { name: 'Hành tím băm + 1 thìa cà phê dầu ăn + 1 thìa cà phê nước mắm ngon' }
+          'ctr_sea': { name: 'Hành tím băm + 1 muỗng cà phê dầu ăn + 1 muỗng cà phê nước mắm ngon' }
         },
         'sup-ga-ngo-non-trung-cut': {
-          'sgn_sea': { name: 'Hạt nêm dịu + 1/4 thìa cà phê muối + 1/2 thìa cà phê dầu mè + 5g ngò rí' }
+          'sgn_sea': { name: 'Hạt nêm dịu + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê dầu mè + 5g ngò rí' }
         },
         'sup-cua-nam-tuyet': {
-          'scn_sea': { name: 'Hành tím băm + 1 thìa cà phê nước mắm + 1/2 thìa cà phê dầu mè + 5g ngò rí' }
+          'scn_sea': { name: 'Hành tím băm + 1 muỗng cà phê nước mắm + 1/2 muỗng cà phê dầu mè + 5g ngò rí' }
         },
         'mi-quang-ga-1-noi': {
-          'mqg_tur': { name: 'Bột nghệ (1/2 thìa cà phê) + 1 muỗng canh dầu phộng + 1 muỗng canh nước mắm + 2 lát ớt thái' }
+          'mqg_tur': { name: 'Bột nghệ (1/2 muỗng cà phê) + 1 muỗng canh dầu phộng + 1 muỗng canh nước mắm + 2 lát ớt thái' }
         },
         'bo-kho-banh-mi-1-noi': {
           'bkh_beef': { name: 'Nạm bò (hoặc bắp bò có gân mỏng) cắt vuông 3cm' },
-          'bkh_brd': { name: 'Bánh mì nóng giòn (hoặc hủ tiếu) + 20g rau quế, ngò gai + 1 thìa cà phê muối tiêu chanh' }
+          'bkh_brd': { name: 'Bánh mì nóng giòn (hoặc hủ tiếu) + 20g rau quế, ngò gai + 1 muỗng cà phê muối tiêu chanh' }
         },
         'ga-nau-tieu-xanh-banh-mi-1-noi': {
           'gntx_chk': { name: 'Đùi gà chặt miếng lớn (ướp 1 muỗng canh nước tương, 2 tép tỏi, 1 nhánh tiêu xanh đập dập)' }
         },
         'chan-gio-ham-nam-dong-co-1-noi': {
-          'cjh_sea': { name: 'Muối hạt + 1 thìa cà phê hạt nêm + 10g hành ngò' }
+          'cjh_sea': { name: 'Muối hạt + 1 muỗng cà phê hạt nêm + 10g hành ngò' }
         },
         'lau-rieu-cua-bap-bo-1-noi': {
-          'lrc_beef': { name: 'Bắp bò hoa thái lát mỏng (ướp 1 thìa cà phê dầu ăn và 3 lát gừng đập dập)' },
-          'lrc_vin': { name: 'Giấm bỗng (3 thìa canh) + 1 muỗng canh hành phi + 1 muỗng canh nước mắm + 1 thìa cà phê hạt nêm' }
+          'lrc_beef': { name: 'Bắp bò hoa thái lát mỏng (ướp 1 muỗng cà phê dầu ăn và 3 lát gừng đập dập)' },
+          'lrc_vin': { name: 'Giấm bỗng (3 muỗng canh) + 1 muỗng canh hành phi + 1 muỗng canh nước mắm + 1 muỗng cà phê hạt nêm' }
         },
         'com-chien-hai-san-trai-thom-1-noi': {
-          'cchs_cas': { name: 'Hạt điều rang + 1 muỗng canh nước mắm ngon + 1/4 thìa cà phê bột cà ri + 10g hành ngò' }
+          'cchs_cas': { name: 'Hạt điều rang + 1 muỗng canh nước mắm ngon + 1/4 muỗng cà phê bột cà ri + 10g hành ngò' }
         },
         'che-dau-xanh-nha-dam-1-noi': {
           'cdx_sug': [
-            { id: 'cdx_sug', name: 'Đường phèn + 2 lá dứa thắt nút + 1/4 thìa cà phê muối', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' },
+            { id: 'cdx_sug', name: 'Đường phèn + 2 lá dứa thắt nút + 1/4 muỗng cà phê muối', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' },
             { id: 'v102_cdx_w', name: 'Nước lọc (nấu chè)', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Đun sôi nhẹ cho đậu xanh nở mềm.' }
           ]
         },
@@ -8935,7 +17557,7 @@
           'ctn_bean': { name: 'Nhân đậu xanh hấp chín sên ngọt với 10g dừa nạo' }
         },
         'che-dau-den-nuoc-cot-dua-1-noi': {
-          'cdd_sug': { name: 'Đường cát/đường nâu + 1/4 thìa cà phê muối + 1/2 thìa cà phê vani (tùy chọn)' }
+          'cdd_sug': { name: 'Đường cát/đường nâu + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê vani (tùy chọn)' }
         },
         'tao-pho-duong-hoa-nhai-1-noi': {
           'tp_sug': [
@@ -8944,7 +17566,7 @@
           ]
         },
         'banh-flan-caramel-hap-1-noi': {
-          'bf_milk': { name: 'Sữa tươi không đường + 2,5 muỗng canh sữa đặc + 1/2 thìa cà phê vani' },
+          'bf_milk': { name: 'Sữa tươi không đường + 2,5 muỗng canh sữa đặc + 1/2 muỗng cà phê vani' },
           'bf_car': [
             { id: 'bf_car', name: 'Đường cát + 2 muỗng canh nước lọc + 3 giọt nước cốt chanh', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nước cốt chanh giúp caramel không bị lại đường.' },
             { id: 'v102_bf_w', name: 'Nước lọc (đổ đáy nồi hấp cách thủy)', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: 'Giữ nước sôi lăn tăn Mức 2 để mặt bánh mịn không rỗ.' }
@@ -8953,7 +17575,7 @@
         'che-khoai-deo-cot-dua-1-noi': {
           'ckd_coco': [
             { id: 'ckd_coco', name: 'Nước cốt dừa + 100ml sữa tươi không đường', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Pha thêm sữa tươi giúp nước chè thơm nhẹ không bị ngấy.' },
-            { id: 'v102_ckd_sug', name: 'Đường cát + 2 lá dứa thắt nút + 1/4 thìa cà phê muối', baseQty: 40, unit: 'g', badge: 'Gia vị', note: 'Hòa tan ở lửa nhỏ để nước cốt dừa không tách dầu.' }
+            { id: 'v102_ckd_sug', name: 'Đường cát + 2 lá dứa thắt nút + 1/4 muỗng cà phê muối', baseQty: 40, unit: 'g', badge: 'Gia vị', note: 'Hòa tan ở lửa nhỏ để nước cốt dừa không tách dầu.' }
           ]
         }
       };
@@ -9125,6 +17747,199 @@
         });
       });
 
+
+      // V13.1.0: Nâng chuẩn 47 món 2 bước thành 3 bước rõ ràng, có mức nhiệt & timer riêng
+      const V131_STEP3_SPLIT = {
+        'com-ga-hai-nam-1-noi': {
+          from: 's2', prevDur: '16 phút',
+          step: { shortName: 'Ủ cơm & dọn đĩa', title: 'Tắt bếp ủ cơm 5 phút, thái gà & rưới sốt gừng hành', durationLabel: '5 phút', heatLevel: 0, heatTag: 'Ủ cơm ráo dẻo', timers: [{ label: 'Ủ cơm 5p', seconds: 300 }], warning: 'Ủ kín nắp đủ 5 phút giúp hạt cơm ráo tơi và thịt gà giữ trọn độ mọng.' }
+        },
+        'tom-rim-thit-ba-chi': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Đảo tôm săn 2p', seconds: 120 }],
+          step: { shortName: 'Rim sốt kẹo bóng', title: 'Hạ mức 4 rim liu riu tôm thịt thấm sốt mắm đường', durationLabel: '9 phút', heatLevel: 4, heatTag: 'Rim kẹo bóng đỏ', timers: [{ label: 'Rim tôm thịt 7p', seconds: 420 }], warning: 'Hạ lửa nhỏ và đảo nhẹ tay để sốt bám bóng mà tôm không bị khô cứng.' }
+        },
+        'dau-hu-sot-ca-chua': {
+          from: 's2', prevDur: '8 phút', prevTimers: [{ label: 'Om sốt cà 6p', seconds: 360 }],
+          step: { shortName: 'Rắc hành & dọn nóng', title: 'Rắc hành lá, ngò rí, tiêu xay & tắt bếp dùng nóng', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện món', timers: [], warning: 'Tắt bếp trước khi rắc hành ngò để giữ màu xanh tươi và hương thơm.' }
+        },
+        'trung-chan-shakshuka': {
+          from: 's2', prevDur: '1 phút', prevTimers: [],
+          step: { shortName: 'Đậy nắp chín lòng đào', title: 'Đậy nắp kín 4 phút mức 3 cho trứng chín lòng đào & rắc tiêu', durationLabel: '4 phút', heatLevel: 3, heatTag: 'Chần trứng lòng đào', timers: [{ label: 'Đậy nắp 4p', seconds: 240 }], warning: 'Canh đúng 4 phút để lòng trắng đông đều mà lòng đỏ vẫn sánh dẻo.' }
+        },
+        'chao-yen-mach-trung-nam': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Đun sôi 2p', seconds: 120 }],
+          step: { shortName: 'Nấu sánh & thả trứng', title: 'Hạ mức 4 nấu yến mạch sánh mịn 4 phút & thả trứng', durationLabel: '5 phút', heatLevel: 4, heatTag: 'Nấu sánh & thả trứng', timers: [{ label: 'Nấu cháo 4p', seconds: 240 }], warning: 'Khuấy đều đáy nồi khi yến mạch bắt đầu sánh để không bén nồi.' }
+        },
+        'mi-trung-dau-hanh': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Ốp la 2p', seconds: 120 }],
+          step: { shortName: 'Thắng dầu hành tương', title: 'Phi xém hành lá mức 4, đun sốt tương đen & rưới lên mì', durationLabel: '3 phút', heatLevel: 4, heatTag: 'Thắng dầu hành', timers: [{ label: 'Phi hành 2p', seconds: 120 }], warning: 'Hạ mức 4 khi phi hành để hành thơm xém cạnh mà không bị cháy đắng.' }
+        },
+        'banh-mi-chao-trung-xuc-xich': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Định hình trứng 1p', seconds: 60 }],
+          step: { shortName: 'Rưới sốt cà quanh chảo', title: 'Rưới sốt cà chua quanh viền chảo đun sôi nhẹ & dùng nóng', durationLabel: '4 phút', heatLevel: 4, heatTag: 'Đun sốt nóng chảo', timers: [{ label: 'Sôi sốt 2p', seconds: 120 }], warning: 'Chờ lòng trắng định hình mới rưới sốt xung quanh để trứng không bị vỡ.' }
+        },
+        'mien-tron-uc-ga-nam': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Xào gà nấm 4p', seconds: 240 }],
+          step: { shortName: 'Đảo miến thấm sốt', title: 'Hạ mức 3 đảo miến thấm sốt dầu mè & tắt bếp rắc mè rang', durationLabel: '4 phút', heatLevel: 3, heatTag: 'Đảo tơi thấm sốt', timers: [{ label: 'Đảo miến 2p', seconds: 120 }], warning: 'Dùng đũa tơi nhẹ sợi miến ở lửa nhỏ để sợi bóng mượt không vón cục.' }
+        },
+        'canh-chua-ca-basa': {
+          from: 's2', prevDur: '8 phút', prevTimers: [{ label: 'Nấu cá chín 6p', seconds: 360 }],
+          step: { shortName: 'Thả rau thơm & tỏi phi', title: 'Nấu đậu bắp 2 phút, thả giá đỗ, rau om ngò gai & tắt bếp', durationLabel: '3 phút', heatLevel: 5, heatTag: 'Chần rau giữ giòn', timers: [{ label: 'Nấu đậu bắp 2p', seconds: 120 }], warning: 'Tắt bếp ngay sau khi thả giá đỗ và rau thơm để rau giữ độ giòn ngọt.' }
+        },
+        'canh-bi-do-thit-bam': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Đun sôi hớt bọt 2p', seconds: 120 }],
+          step: { shortName: 'Ninh bí bở & nêm vị', title: 'Thả bí đỏ hạ mức 5 ninh 10 phút mềm dẻo & rắc hành ngò', durationLabel: '10 phút', heatLevel: 5, heatTag: 'Ninh bí chín bở', timers: [{ label: 'Ninh bí 10p', seconds: 600 }], warning: 'Không khuấy mạnh khi bí đã mềm để nước canh trong và miếng bí đẹp.' }
+        },
+        'lau-thai-tomyum-mini': {
+          from: 's2', prevDur: '5 phút', prevTimers: [{ label: 'Nấu tôm nấm 4p', seconds: 240 }],
+          step: { shortName: 'Vắt chanh & ăn nóng', title: 'Hạ mức 3, vắt chanh tươi, rắc ngò gai & thưởng thức nóng', durationLabel: '3 phút', heatLevel: 3, heatTag: 'Giữ nóng tại nồi', timers: [{ label: 'Giữ ấm 2p', seconds: 120 }], warning: 'Chỉ vắt nước cốt chanh khi đã hạ lửa nhỏ để nước lẩu không bị đắng.' }
+        },
+        'lau-nam-bo-my-mini': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Nấu rau nấm 3p', seconds: 180 }],
+          step: { shortName: 'Nhúng bò Mỹ mềm ngọt', title: 'Nhúng từng lát ba chỉ bò Mỹ 25 giây vừa chín tới & chấm sốt', durationLabel: '4 phút', heatLevel: 4, heatTag: 'Nhúng sôi lăn tăn', timers: [{ label: 'Nhúng bò 25 giây', seconds: 25 }], warning: 'Nhúng bò nhanh khoảng 25 giây để thịt mềm ngọt, không bị dai.' }
+        },
+        'canh-cai-thao-thit-bam': {
+          from: 's2', prevDur: '5 phút', prevTimers: [{ label: 'Nấu cải thảo 3p', seconds: 180 }],
+          step: { shortName: 'Nêm vị & rắc hành tiêu', title: 'Nêm nước mắm vừa miệng, rắc hành ngò tiêu xay & tắt bếp', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện canh', timers: [], warning: 'Nêm gia vị ở bước cuối giúp giữ vị ngọt thanh tự nhiên của cải thảo.' }
+        },
+        'sup-hoanh-thanh-tom-thit': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Chần cải 1p', seconds: 60 }],
+          step: { shortName: 'Rưới dầu mè & hành phi', title: 'Rưới dầu mè thơm, rắc hành phi, hẹ cắt nhỏ & tiêu đen', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện tô súp', timers: [], warning: 'Rưới dầu mè sau khi tắt bếp để giữ trọn hương thơm đặc trưng.' }
+        },
+        'ca-thu-sot-ca-chua': {
+          from: 's2', prevDur: '4 phút', prevTimers: [{ label: 'Xào sốt cà 3p', seconds: 180 }],
+          step: { shortName: 'Om cá thấm sốt đỏ', title: 'Hạ mức 3 đậy nắp om cá 7 phút (lật 1 lần) đến khi sốt sánh', durationLabel: '8 phút', heatLevel: 3, heatTag: 'Om cá thấm vị', timers: [{ label: 'Om cá 7p', seconds: 420 }], warning: 'Lật khứa cá nhẹ tay ở phút thứ 4 để cá thấm đều 2 mặt mà không nát.' }
+        },
+        'bo-xao-hanh-can': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Xào rau củ 3p', seconds: 180 }],
+          step: { shortName: 'Đảo bò quyện rau & tiêu', title: 'Trút bò vào đảo nhanh 30 giây lửa lớn, rắc tiêu đen & tắt bếp', durationLabel: '2 phút', heatLevel: 7, heatTag: 'Xóc nhanh giữ mềm', timers: [{ label: 'Đảo bò 30 giây', seconds: 30 }], warning: 'Đảo nhanh đúng 30 giây rồi tắt bếp ngay để thịt bò mềm mọng.' }
+        },
+        'trung-chung-thit-mam-tep': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Đổ hỗn hợp 1p', seconds: 60 }],
+          step: { shortName: 'Đậy nắp chưng mềm xốp', title: 'Đậy nắp kín chưng mức 2 trong 7 phút đến khi trứng phồng xốp', durationLabel: '8 phút', heatLevel: 2, heatTag: 'Chưng lửa nhỏ', timers: [{ label: 'Chưng trứng 7p', seconds: 420 }], warning: 'Giữ mức 2 nhỏ đều để mặt trứng mịn xốp và không bị cháy đáy.' }
+        },
+        'muc-xao-sa-te-hanh-tay': {
+          from: 's2', prevDur: '5 phút', prevTimers: [{ label: 'Xào rau củ 2p', seconds: 120 }],
+          step: { shortName: 'Xóc mực sa tế bóng đỏ', title: 'Trút mực & sa tế dầu hào xóc mạnh tay 1 phút, thêm hành lá', durationLabel: '3 phút', heatLevel: 7, heatTag: 'Xóc lửa lớn', timers: [{ label: 'Xóc mực 1p', seconds: 60 }], warning: 'Xóc nhanh tay ở mức 7 để mực giòn sần sật và không ra nước.' }
+        },
+        'thit-rang-chay-canh': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Áo mắm đường 2p', seconds: 120 }],
+          step: { shortName: 'Đảo hành lá & tiêu xay', title: 'Thả hành lá, ớt lát & tiêu đen xay đảo nhanh 15 giây rồi tắt bếp', durationLabel: '2 phút', heatLevel: 4, heatTag: 'Đảo thơm hoàn thiện', timers: [{ label: 'Đảo hành 15 giây', seconds: 15 }], warning: 'Tắt bếp ngay sau khi hành lá vừa dịu để giữ màu xanh bắt mắt.' }
+        },
+        'dau-hu-kho-nam-rom-tieu-xanh': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Đun sôi sốt 2p', seconds: 120 }],
+          step: { shortName: 'Kho liu riu sánh kẹo', title: 'Hạ mức 3 kho liu riu 8 phút cho sốt kẹo bóng quanh đậu & nấm', durationLabel: '9 phút', heatLevel: 3, heatTag: 'Kho liu riu', timers: [{ label: 'Kho đậu nấm 8p', seconds: 480 }], warning: 'Đảo nhẹ tay để miếng đậu hũ nguyên vẹn và thấm đều hương tiêu xanh.' }
+        },
+        'com-chien-dua-hat-dieu-chay': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Chiên cơm tơi 5p', seconds: 300 }],
+          step: { shortName: 'Nêm vị & trộn hạt điều', title: 'Nêm nước tương chay, đảo hạt điều rang giòn, ngò rí & tắt bếp', durationLabel: '3 phút', heatLevel: 6, heatTag: 'Trộn giòn hoàn thiện', timers: [{ label: 'Đảo sốt 1p', seconds: 60 }], warning: 'Chỉ cho hạt điều rang vào phút cuối để giữ độ giòn bùi.' }
+        },
+        'bun-xao-nghe-nam-chay': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Đảo bún nghệ 3p', seconds: 180 }],
+          step: { shortName: 'Thêm lá hẹ & ớt tiêu', title: 'Thả lá hẹ cắt khúc, ớt lát & tiêu đảo nhanh 30 giây rồi tắt bếp', durationLabel: '2 phút', heatLevel: 5, heatTag: 'Đảo thơm hoàn thiện', timers: [{ label: 'Đảo hẹ 30 giây', seconds: 30 }], warning: 'Đảo nhanh lá hẹ vừa chín tới để giữ độ giòn thơm và màu xanh đẹp.' }
+        },
+        'dau-hu-non-hap-tuong-gung': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Đun sôi sốt 1p', seconds: 60 }],
+          step: { shortName: 'Rưới sốt nóng gừng hành', title: 'Xếp gừng chỉ, hành chẻ sợi, mè rang & rưới đều sốt nóng lên đậu', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Rưới sốt thưởng thức', timers: [], warning: 'Rưới sốt khi còn thật nóng để làm dậy mùi thơm của gừng và hành lá.' }
+        },
+        'pad-thai-tom-trung-1-chao': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Đảo sốt Pad Thái 3p', seconds: 180 }],
+          step: { shortName: 'Thả giá hẹ & rắc lạc', title: 'Đảo nhanh giá đỗ lá hẹ 20 giây, tắt bếp rắc đậu phộng & vắt chanh', durationLabel: '3 phút', heatLevel: 6, heatTag: 'Đảo giòn giá hẹ', timers: [{ label: 'Đảo giá hẹ 20 giây', seconds: 20 }], warning: 'Tắt bếp ngay sau 20 giây để giá đỗ giữ được độ giòn mát.' }
+        },
+        'com-bo-gyudon-hanh-tay': {
+          from: 's2', prevDur: '5 phút', prevTimers: [{ label: 'Nấu bò Mỹ 3p', seconds: 180 }],
+          step: { shortName: 'Chan cơm & rắc hành', title: 'Xếp thịt bò hành tây lên cơm nóng, chan sốt & thêm hành lá', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Trình bày thưởng thức', timers: [], warning: 'Dọn nóng ngay để hạt cơm thấm đều nước sốt Gyudon ngọt dịu.' }
+        },
+        'ga-sot-kem-nam-tuscan': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Om sốt kem 3,5p', seconds: 210 }],
+          step: { shortName: 'Thả cải bó xôi & tắt bếp', title: 'Thả cải bó xôi đảo 45 giây vừa xẹp xanh mướt, rắc tiêu & tắt bếp', durationLabel: '2 phút', heatLevel: 3, heatTag: 'Đảo rau xanh mướt', timers: [{ label: 'Đảo cải 45 giây', seconds: 45 }], warning: 'Không nấu cải bó xôi quá lâu để giữ màu xanh tươi và độ ngọt.' }
+        },
+        'mien-xao-tom-kieu-hoa': {
+          from: 's2', prevDur: '7 phút', prevTimers: [{ label: 'Đảo miến tơi 3,5p', seconds: 210 }],
+          step: { shortName: 'Thả hành lá & tiêu xay', title: 'Cho hành lá cắt khúc & tiêu đen xay đảo nhanh 15 giây rồi tắt bếp', durationLabel: '2 phút', heatLevel: 6, heatTag: 'Dậy mùi hành tiêu', timers: [{ label: 'Đảo hành 15 giây', seconds: 15 }], warning: 'Tắt bếp ngay khi hành vừa thơm để sợi miến tơi bóng không dính.' }
+        },
+        'com-chien-kim-chi-pho-mai': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Đập trứng rải phô mai 1p', seconds: 60 }],
+          step: { shortName: 'Đậy nắp tan phô mai', title: 'Đậy nắp kính 2,5 phút cho phô mai kéo sợi, rắc rong biển & mè rang', durationLabel: '4 phút', heatLevel: 2, heatTag: 'Tan chảy phô mai', timers: [{ label: 'Đậy nắp 2,5p', seconds: 150 }], warning: 'Giữ mức 2 nhẹ để phô mai tan mượt mà đáy cơm không bị cháy khét.' }
+        },
+        'trung-bac-ca-chua-kieu-hoa': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Xào cà chua 2p', seconds: 120 }],
+          step: { shortName: 'Đảo quyện trứng & hành', title: 'Trút trứng vào đảo nhẹ 20 giây thấm sốt cà, rắc hành lá & tắt bếp', durationLabel: '1 phút', heatLevel: 5, heatTag: 'Đảo quyện nhanh', timers: [{ label: 'Đảo trứng 20 giây', seconds: 20 }], warning: 'Đảo nhẹ tay để giữ miếng trứng bông mềm, không bị nát vụn.' }
+        },
+        'com-tron-ca-ngu-mayo-rong-bien': {
+          from: 's2', prevDur: '1 phút', prevTimers: [],
+          step: { shortName: 'Rưới sốt & trộn đều', title: 'Rưới sốt Mayo, nước tương, dầu mè, rắc mè rang & trộn đều thưởng thức', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Trộn sốt ăn ngay', timers: [], warning: 'Trộn đều ngay khi cơm còn ấm để sốt Mayo và dầu mè quyện thơm.' }
+        },
+        'mi-tron-bo-dau-phong-cay': {
+          from: 's2', prevDur: '1 phút', prevTimers: [],
+          step: { shortName: 'Rắc dưa leo & đậu phộng', title: 'Xếp dưa leo bào sợi, hành lá, đậu phộng rang & thêm dầu ớt cay', durationLabel: '1 phút', heatLevel: 0, heatTag: 'Topping & chỉnh cay', timers: [], warning: 'Ăn ngay sau khi trộn để sợi mì dai bóng và đậu phộng giòn thơm.' }
+        },
+        'pad-kra-pao-thit-bam': {
+          from: 's2', prevDur: '6 phút', prevTimers: [{ label: 'Xào thịt săn 4,5p', seconds: 270 }],
+          step: { shortName: 'Áo sốt & đảo lá húng quế', title: 'Rưới sốt mắm dầu hào đảo 1 phút, tắt bếp thả lá húng quế đảo dậy mùi', durationLabel: '3 phút', heatLevel: 7, heatTag: 'Áo sốt dậy mùi quế', timers: [{ label: 'Áo sốt 1p', seconds: 60 }], warning: 'Tắt bếp rồi mới thả lá húng quế để lá không bị thâm và giữ mùi thơm nồng.' }
+        },
+        'uc-ga-sot-teriyaki-meal-prep': {
+          from: 's2', prevDur: '4 phút', prevTimers: [{ label: 'Rim Teriyaki 3p', seconds: 180 }],
+          step: { shortName: 'Để gà nghỉ & thái lát', title: 'Tắt bếp để gà nghỉ 2 phút, thái lát xéo, rưới sốt & rắc mè rang', durationLabel: '3 phút', heatLevel: 0, heatTag: 'Nghỉ thịt giữ mọng', timers: [{ label: 'Để gà nghỉ 2p', seconds: 120 }], warning: 'Để ức gà nghỉ 2 phút trước khi thái giúp nước thịt không chảy ra ngoài.' }
+        },
+        'bo-ham-rau-cu-kieu-au': {
+          from: 's2', prevDur: '19 phút', prevTimers: [{ label: 'Hầm bò 18p', seconds: 1080 }],
+          step: { shortName: 'Nêm lại & rắc ngò tây', title: 'Mở nắp nêm lại muối tiêu vừa miệng, tắt bếp rắc ngò & chia hộp', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện & chia hộp', timers: [], warning: 'Nếu làm Meal Prep, để nguội bớt trước khi đậy nắp hộp cất tủ mát.' }
+        },
+        'chao-thit-bam-bi-do': {
+          from: 's2', prevDur: '16 phút', prevTimers: [{ label: 'Ninh cháo 15p', seconds: 900 }],
+          step: { shortName: 'Tán bí đỏ & thả phô mai', title: 'Tắt bếp, tán nhẹ bí đỏ cho sánh vàng, thả phô mai & thịt bằm', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Tán mịn & hoàn thiện', timers: [], warning: 'Khuấy đều phô mai lúc cháo còn nóng để cháo béo mịn tự nhiên.' }
+        },
+        'chao-ga-hat-sen-nam-huong': {
+          from: 's2', prevDur: '14 phút', prevTimers: [{ label: 'Ninh cháo 14p', seconds: 840 }],
+          step: { shortName: 'Nêm vị & xếp gà xé', title: 'Nêm nước mắm vừa miệng, tắt bếp xếp gà xé sợi, gừng & hành ngò', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện tô cháo', timers: [], warning: 'Ăn nóng cùng gừng sợi giúp ấm bụng và tăng hương vị bồi bổ.' }
+        },
+        'chao-tom-rau-ngot': {
+          from: 's2', prevDur: '14 phút', prevTimers: [{ label: 'Ninh cháo 14p', seconds: 840 }],
+          step: { shortName: 'Thả rau ngót & tôm xào', title: 'Nấu rau ngót 2 phút cho mềm xanh, trút tôm xào đảo đều & tắt bếp', durationLabel: '3 phút', heatLevel: 3, heatTag: 'Nấu rau giữ ngọt', timers: [{ label: 'Nấu rau ngót 2p', seconds: 120 }], warning: 'Không nấu rau ngót quá lâu để giữ màu xanh mướt và vị ngọt thanh.' }
+        },
+        'sup-ga-ngo-non-trung-cut': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Khuấy sánh 2p', seconds: 120 }],
+          step: { shortName: 'Kéo vân trứng tơ mịn', title: 'Khuấy 1 chiều rót chậm trứng đánh tan, sôi lăn tăn 30 giây thì tắt bếp', durationLabel: '2 phút', heatLevel: 3, heatTag: 'Kéo vân trứng tơ', timers: [{ label: 'Sôi vân trứng 30 giây', seconds: 30 }], warning: 'Rót trứng thật chậm theo dòng mảnh để tạo sợi vân tơ đẹp mắt.' }
+        },
+        'sup-cua-nam-tuyet': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Khuấy sánh 2p', seconds: 120 }],
+          step: { shortName: 'Rưới vân trứng & xếp cua', title: 'Rót chậm trứng tạo vân tơ, tắt bếp múc ra tô xếp thịt cua & ngò rí', durationLabel: '2 phút', heatLevel: 3, heatTag: 'Kéo vân trứng', timers: [{ label: 'Sôi vân trứng 30 giây', seconds: 30 }], warning: 'Xếp phần thịt cua để riêng lên mặt tô giúp món súp thơm ngọt và đẹp mắt.' }
+        },
+        'trung-hap-thit-bam-nam-meo': {
+          from: 's2', prevDur: '10 phút', prevTimers: [{ label: 'Hấp trứng 10p', seconds: 600 }],
+          step: { shortName: 'Kiểm tra chín & rưới dầu mè', title: 'Xiên tăm kiểm tra trứng chín mịn, tắt bếp rắc hành lá & rưới dầu mè', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Kiểm tra & thưởng thức', timers: [], warning: 'Mở nắp nghiêng nhẹ để hơi nước không nhỏ xuống làm rỗ mặt trứng.' }
+        },
+        'ca-loc-hap-bau-gung-hanh': {
+          from: 's2', prevDur: '10 phút', prevTimers: [{ label: 'Hấp cá bầu 10p', seconds: 600 }],
+          step: { shortName: 'Rắc hành lá & dọn nóng', title: 'Mở nắp kiểm tra cá chín trắng, rắc hành lá cắt khúc & tắt bếp dùng nóng', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Hoàn thiện món hấp', timers: [], warning: 'Dùng nóng ngay kèm nước mắm gừng ớt để giữ trọn vị ngọt của cá và bầu.' }
+        },
+        'mi-quang-ga-1-noi': {
+          from: 's2', prevDur: '17 phút', prevTimers: [{ label: 'Om gà 16p', seconds: 960 }],
+          step: { shortName: 'Nêm nước nhưn & trình bày', title: 'Nêm nước nhưn đậm đà, xếp mì Quảng rau sống, chan sốt & rắc đậu phộng', durationLabel: '3 phút', heatLevel: 3, heatTag: 'Nêm đậm & trình bày', timers: [{ label: 'Nêm sôi lại 1p', seconds: 60 }], warning: 'Chan nước nhưn xâm xấp đúng chuẩn Mì Quảng, không chan ngập như phở.' }
+        },
+        'canh-ga-chien-nuoc-mam-1-noi': {
+          from: 's2', prevDur: '2 phút', prevTimers: [{ label: 'Phi bơ tỏi 1p', seconds: 60 }],
+          step: { shortName: 'Đảo keo sốt nước mắm', title: 'Đổ sốt mắm đường đảo nhanh 2 phút cho keo bóng bám kín cánh gà', durationLabel: '2 phút', heatLevel: 4, heatTag: 'Áo sốt keo bóng', timers: [{ label: 'Đảo sốt 2p', seconds: 120 }], warning: 'Đảo liên tục trên mức 4 để sốt bóng đẹp, không bị cháy đường.' }
+        },
+        'tom-sot-bo-toi-trung-muoi-1-noi': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Khuấy sốt trứng muối 2p', seconds: 120 }],
+          step: { shortName: 'Áo tôm sốt trứng muối', title: 'Đổ tôm vào đảo nhanh 45 giây cho sốt trứng muối bám đều & dọn nóng', durationLabel: '2 phút', heatLevel: 4, heatTag: 'Áo sốt bơ trứng muối', timers: [{ label: 'Áo tôm 45 giây', seconds: 45 }], warning: 'Đảo nhanh tay rồi tắt bếp ngay để vỏ tôm vẫn giòn và sốt không tách dầu.' }
+        },
+        'lau-rieu-cua-bap-bo-1-noi': {
+          from: 's1', prevDur: '11 phút', prevTimers: [{ label: 'Đun đóng tảng riêu 8p', seconds: 480 }],
+          step: { shortName: 'Nêm vị riêu & đậu hũ', title: 'Trút cà chua, đậu hũ chiên, giấm bỗng & nêm nước lẩu chua thanh', durationLabel: '3 phút', heatLevel: 4, heatTag: 'Nêm nước lẩu riêu', timers: [{ label: 'Nêm sôi nhẹ 2p', seconds: 120 }], warning: 'Trút nhẹ vào góc nồi để giữ nguyên tảng gạch riêu cua nổi đẹp.' }
+        },
+        'bo-nhung-giam-nuoc-dua-1-noi': {
+          from: 's1', prevDur: '7 phút', prevTimers: [{ label: 'Đun sôi nước dừa 5p', seconds: 300 }],
+          step: { shortName: 'Nêm giấm gạo chua thanh', title: 'Nêm giấm gạo, đường phèn & muối tạo vị nước nhúng chua ngọt thanh nhẹ', durationLabel: '3 phút', heatLevel: 5, heatTag: 'Nêm nước nhúng', timers: [{ label: 'Đun tan gia vị 2p', seconds: 120 }], warning: 'Nêm giấm sau khi nước dừa sôi giúp giữ mùi thơm dịu, không bị bay hết vị chua.' }
+        },
+        'che-duong-nhan-tuyet-yen-1-noi': {
+          from: 's2', prevDur: '3 phút', prevTimers: [{ label: 'Nấu tuyết yến 3p', seconds: 180 }],
+          step: { shortName: 'Thả kỷ tử & hạt chia', title: 'Tắt bếp thả kỷ tử và hạt chia khuấy nhẹ, để nguội làm mát', durationLabel: '2 phút', heatLevel: 0, heatTag: 'Ủ mát thưởng thức', timers: [], warning: 'Không đun sôi tuyết yến và kỷ tử quá lâu để giữ sợi giòn mát đẹp mắt.' }
+        }
+      };
+
       // Wrap all built-in RECIPES once at startup:
       // 1) Normalize heat to canonical Mức->W->°C table
       // 2) Ensure every hasSpiceControl recipe actually adapts to spice ('mild'|'medium'|'hot')
@@ -9139,15 +17954,63 @@
             ignoresSpice = (sMild === sHot);
           } catch (e) { ignoresSpice = false; }
         }
+        const splitCfg = V131_STEP3_SPLIT[r.id];
         r.buildSteps = (n, spice = 'medium') => {
-          const steps = origBuild(n, spice) || [];
+          let steps = (origBuild(n, spice) || []).map((st) => ({
+            ...st,
+            instructions: Array.isArray(st.instructions) ? [...st.instructions] : [],
+            timers: Array.isArray(st.timers) ? st.timers.map((t) => ({ ...t })) : []
+          }));
+          if (splitCfg && steps.length === 2) {
+            const sc = splitCfg.step;
+            const lv = Number(sc.heatLevel) || 0;
+            const newHeat = {
+              level: lv === 0 ? 'Tắt bếp (0)' : ('Mức ' + lv),
+              ledCount: lv,
+              isOffHighlight: lv === 0,
+              tag: sc.heatTag || ''
+            };
+            if (splitCfg.from === 's1' && steps[0].instructions.length >= 2) {
+              const moved = steps[0].instructions.slice(1);
+              steps[0].instructions = [steps[0].instructions[0]];
+              if (splitCfg.prevDur) steps[0].durationLabel = splitCfg.prevDur;
+              if (splitCfg.prevTimers) steps[0].timers = splitCfg.prevTimers.map((t) => ({ ...t }));
+              const inserted = {
+                id: 2,
+                shortName: sc.shortName,
+                title: sc.title,
+                durationLabel: sc.durationLabel,
+                heat: newHeat,
+                timers: (sc.timers || []).map((t) => ({ ...t })),
+                instructions: moved,
+                warning: sc.warning || ''
+              };
+              steps = [steps[0], inserted, { ...steps[1], id: 3 }];
+            } else if (splitCfg.from === 's2' && steps[1].instructions.length >= 2) {
+              const moved = steps[1].instructions.slice(1);
+              steps[1].instructions = [steps[1].instructions[0]];
+              if (splitCfg.prevDur) steps[1].durationLabel = splitCfg.prevDur;
+              if (splitCfg.prevTimers) steps[1].timers = splitCfg.prevTimers.map((t) => ({ ...t }));
+              const appended = {
+                id: 3,
+                shortName: sc.shortName,
+                title: sc.title,
+                durationLabel: sc.durationLabel,
+                heat: newHeat,
+                timers: (sc.timers || []).map((t) => ({ ...t })),
+                instructions: moved,
+                warning: sc.warning || ''
+              };
+              steps = [steps[0], steps[1], appended];
+            }
+          }
           return steps.map((st, idx) => {
             const normHeat = normalizeStepHeat(st.heat);
             let instrs = Array.isArray(st.instructions) ? [...st.instructions] : [];
             if (ignoresSpice && idx === steps.length - 1) {
               instrs.push(getSpiceGuidanceHtml(spice, n));
             }
-            return { ...st, heat: normHeat, instructions: instrs };
+            return { ...st, id: idx + 1, heat: normHeat, instructions: instrs };
           });
         };
       });

@@ -1,10 +1,9 @@
 {
-  "version": "12.0.0",
+  "version": "15.1.0",
   "releasedAt": "2026-12-30",
   "changelog": [
-    "Giai đoạn 3 (v12.0): Tách toàn bộ khối dữ liệu 100 công thức sang mô-đun ./data/recipes-data.js (giảm index.html xuống ~200 KB) và tích hợp IndexedDB (Bep1NoiDB) lưu trữ dung lượng lớn",
-    "Chia sẻ Giỏ đi chợ & Thực đơn tuần bằng Link rút gọn và Mã QR ngoại tuyến (không cần server) — người nhà quét mã nhập ngay 1 chạm",
-    "Đồng bộ đám mây tùy chọn qua Google Drive AppData (riêng tư, không cần backend) & bổ sung bộ lọc dinh dưỡng Low-Carb ≤ 35g và Mềm dịu dễ tiêu",
-    "Nâng cấp bộ kiểm định tự động qa-check.js lên 12 cửa (hỗ trợ kiến trúc mô-đun, IndexedDB, QR/Link & Cloud Sync)"
+    "Cải thiện bố cục tab Món ăn (v15.1.0): Di chuyển hàng công cụ (Tủ lạnh, Chọn giúp, Mẹo bếp, Thêm món) cùng ngăn kéo Tủ lạnh xuống ngay dưới mục 'Gợi ý hôm nay'",
+    "Khóa treo (sticky) thanh tab danh mục (Tất cả, Cơm nhà kho, ...) cùng dòng Bộ lọc & số lượng món ngay dưới thanh tiêu đề khi cuộn trang, hỗ trợ đầy đủ cả chế độ Sáng và Tối",
+    "Vá 6 lỗi giao diện & Dark Mode: Đổi selector html.dark chuẩn cho modal Chọn giúp và in ấn, bổ sung viền tối #EAE2D6 cho 200 thẻ món, sửa dòng phụ đề khởi tạo cũ '10 công thức 1 nồi' -> '200 công thức 1 nồi', thống nhất 'muỗng chén' và căn chuẩn top-[60px] cho thanh hẹn giờ"
   ]
 }

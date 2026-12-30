@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 12 Cửa (QA Gate v12.0.0)
- * Hỗ trợ kiến trúc mô-đun (index.html + data/recipes-data.js + data/qr-mini.js).
+ * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 12 Cửa (QA Gate v15.1.0)
+ * Hỗ trợ kiến trúc mô-đun Web tĩnh Zero-Build (index.html + assets/app.css + js/*.js + data/*.js).
  * Không cần cài thư viện ngoài (chỉ dùng Node.js chuẩn >= 16).
  */
 "use strict";
@@ -43,20 +43,48 @@ function parseMin(dl) {
 }
 
 // ============================================================================
-// GATE 1: CÚ PHÁP JS (INDEX + DATA + QR) & ĐỒNG BỘ PHIÊN BẢN
+// GATE 1: CÚ PHÁP JS (MÔ-ĐUN JS + DATA + QR) & ĐỒNG BỘ PHIÊN BẢN
 // ============================================================================
 const g1Err = [];
 let html = "", htmlHeadBody = "", fullScript = "", dataSrc = "", qrSrc = "", appVer = "";
+const jsModuleFiles = [
+  "js/boot-shell.js",
+  "js/core/storage.js",
+  "js/core/search.js",
+  "js/core/culinary-engine.js",
+  "js/core/share-crypto.js",
+  "js/app.js",
+  "js/features/smart-picker.js",
+  "js/features/shortcuts.js",
+  "js/features/print-export.js"
+];
+const jsModuleSources = {};
 try {
   html = fs.readFileSync(indexPath, "utf8");
-  const scriptStart = html.indexOf("<script>\n    (function () {");
-  const scriptEnd = html.lastIndexOf("</script>");
-  if (scriptStart === -1 || scriptEnd === -1) throw new Error("Không tìm thấy thẻ <script> chính trong index.html");
-  htmlHeadBody = html.slice(0, scriptStart);
-  fullScript = html.slice(scriptStart + "<script>".length, scriptEnd);
-  new vm.Script(fullScript);
+  htmlHeadBody = html;
+  if (/<style\b[^>]*>[\s\S]{500,}<\/style>/i.test(html)) {
+    g1Err.push("index.html vẫn còn khối <style> nội tuyến lớn chưa tách ra assets/app.css");
+  }
+  if (/<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]{500,}<\/script>/i.test(html)) {
+    g1Err.push("index.html vẫn còn khối <script> nội tuyến lớn chưa tách ra js/*.js");
+  }
+  for (const modRel of jsModuleFiles) {
+    const modAbs = path.join(targetDir, modRel);
+    if (!fs.existsSync(modAbs)) {
+      g1Err.push(`Thiếu tệp mô-đun JS: ${modRel}`);
+      continue;
+    }
+    const modSrc = fs.readFileSync(modAbs, "utf8");
+    try {
+      new vm.Script(modSrc, { filename: modRel });
+    } catch (e) {
+      g1Err.push(`Lỗi cú pháp JS trong ${modRel}: ${e.message}`);
+    }
+    jsModuleSources[modRel] = modSrc;
+  }
+  fullScript = jsModuleFiles.map(m => jsModuleSources[m] || "").join("\n");
 } catch (err) {
-  g1Err.push(`Lỗi cú pháp JS trong index.html: ${err.message}`);
+  g1Err.push(`Lỗi đọc index.html / mô-đun JS: ${err.message}`);
 }
 
 try {
@@ -73,10 +101,10 @@ try {
   g1Err.push(`Lỗi cú pháp data/qr-mini.js: ${err.message}`);
 }
 
-const mAppVer = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+const mAppVer = fullScript.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
 const mBadgeVer = html.match(/>v(\d+\.\d+\.\d+)<\/span>/);
 appVer = mAppVer ? mAppVer[1] : "";
-if (!appVer) g1Err.push("Thiếu const APP_VERSION trong index.html");
+if (!appVer) g1Err.push("Thiếu const APP_VERSION trong js/app.js");
 if (!mBadgeVer || mBadgeVer[1] !== appVer) g1Err.push(`Badge header (${mBadgeVer ? mBadgeVer[1] : "null"}) lệch APP_VERSION (${appVer})`);
 
 let swSrc = "";
@@ -106,12 +134,15 @@ if (!fullScript || !dataSrc || g1Err.some(e => e.startsWith("Lỗi cú pháp")))
   printReportAndExit();
 }
 
-// Load modular data & runtime helpers
+// Load modular data & core JS modules directly in Node VM (matching browser load order)
 const sandbox = { window: {}, globalThis: {}, TextEncoder, TextDecoder, Uint8Array, Int8Array, btoa, atob };
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.runInNewContext(dataSrc, sandbox);
 vm.runInNewContext(qrSrc, sandbox);
+vm.runInNewContext(jsModuleSources["js/core/search.js"], sandbox);
+vm.runInNewContext(jsModuleSources["js/core/culinary-engine.js"], sandbox);
+vm.runInNewContext(jsModuleSources["js/core/share-crypto.js"], sandbox);
 
 const evalCode = `
   const state = { cooktopMaxW: 2000, cooktopProfile: 'scale9', servings: 2, spice: 'medium', pantry: [] };
@@ -124,11 +155,10 @@ const evalCode = `
     CANONICAL_HEAT_MAP, normalizeStepHeat, getSpiceGuidanceHtml,
     scaleEmbeddedQuantitiesInName
   } = BEP_DATA;
-  ${extractBetween(fullScript, "function levelToInduction(lvl)", "function hydrateCustomRecipe(raw)")}
-  ${extractBetween(fullScript, "const DIETARY_TAG_META =", "const CATEGORY_RESCUE_LABELS =")}
-  ${extractBetween(fullScript, "const CATEGORY_RESCUE_LABELS =", "const AISLE_META =")}
-  ${extractBetween(fullScript, "function getEffectiveInductionRows(recipe)", "function renderInductionTable(recipe)")}
-  ${extractBetween(fullScript, "function encodeSharePayload(obj)", "function renderQrToCanvas(canvas, text)")}
+  const { getRecipeRescueCases, getRecipeDietaryTags } = BepCulinary;
+  const { encodeSharePayload, decodeSharePayload } = BepShare;
+  ${extractBetween(jsModuleSources["js/app.js"], "function levelToInduction(lvl)", "function hydrateCustomRecipe(raw)")}
+  ${extractBetween(jsModuleSources["js/app.js"], "function getEffectiveInductionRows(recipe)", "function renderInductionTable(recipe)")}
   return {
     state, escapeHtml, RECIPE_MACROS, RECIPES,
     getRecipeRescueCases, getEffectiveInductionRows,
@@ -136,7 +166,7 @@ const evalCode = `
     encodeSharePayload, decodeSharePayload
   };
 `;
-const env = new Function("BEP_DATA", evalCode)(sandbox.BEP_DATA);
+const env = new Function("BEP_DATA", "BepCulinary", "BepShare", evalCode)(sandbox.BEP_DATA, sandbox.BepCulinary, sandbox.BepShare);
 const {
   RECIPES, RECIPE_MACROS, getEffectiveInductionRows, getRecipeRescueCases,
   getRecipeDietaryTags, scaleEmbeddedQuantitiesInName, calibrateHeat, escapeHtml,
@@ -229,6 +259,7 @@ for (const r of RECIPES) {
   if (!Array.isArray(rows) || rows.length === 0) g4Err.push(`[${r.id}] thiếu bảng nhiệt bếp từ (inductionRows)`);
   const s1 = r.buildSteps(1, "mild"), s2 = r.buildSteps(2, "medium"), s4 = r.buildSteps(4, "hot");
   if (s2.length >= 3) stepGe3++;
+  else g4Err.push(`[${r.id}] chỉ có ${s2.length} bước (yêu cầu ≥ 3 bước)`);
   if (r.hasSpiceControl) {
     spiceTotal++;
     if (JSON.stringify(r.buildSteps(2, "mild")) !== JSON.stringify(r.buildSteps(2, "hot"))) spiceOk++;
@@ -253,7 +284,7 @@ for (const r of RECIPES) {
   }
   if (r.timeMin && sumSteps > 0 && Math.abs(r.timeMin - sumSteps) >= 5) g4Err.push(`[${r.id}] timeMin lệch tổng bước`);
 }
-recordGate(4, "Bếp từ, Timer, Chia khẩu phần & Độ cay", g4Err, `${stepGe3}/100 món ≥ 3 bước | ${spiceOk}/${spiceTotal} món cay chuẩn`);
+recordGate(4, "Bếp từ, Timer, Chia khẩu phần & Độ cay", g4Err, `${stepGe3}/${RECIPES.length} món ≥ 3 bước | ${spiceOk}/${spiceTotal} món cay chuẩn`);
 
 // ============================================================================
 // GATE 5: MẸO CỨU MÓN & THAY THẾ NGUYÊN LIỆU
@@ -268,7 +299,7 @@ for (const r of RECIPES) {
   if (Array.isArray(r.substitutions) && r.substitutions.length >= 2) subOk++;
   else g5Err.push(`[${r.id}] thiếu gợi ý thay thế`);
 }
-recordGate(5, "Mẹo cứu món & Thay thế nguyên liệu", g5Err, `${bespokeCount}/100 mẹo cứu riêng | ${subOk}/100 thay thế ≥ 2 mẹo`);
+recordGate(5, "Mẹo cứu món & Thay thế nguyên liệu", g5Err, `${bespokeCount}/${RECIPES.length} mẹo cứu riêng | ${subOk}/${RECIPES.length} thay thế ≥ 2 mẹo`);
 
 // ============================================================================
 // GATE 6: CẤU TRÚC TỆP PWA & MANIFEST
@@ -276,7 +307,12 @@ recordGate(5, "Mẹo cứu món & Thay thế nguyên liệu", g5Err, `${bespokeC
 const g6Err = [];
 const requiredFiles = [
   "index.html", "sw.js", "version.json", "manifest.webmanifest",
-  "data/recipes-data.js", "data/qr-mini.js",
+  "assets/tailwind-static.css", "assets/app.css",
+  "vendor/lucide.min.js", "vendor/confetti.browser.min.js",
+  "data/recipes-index.js", "data/recipes-data.js", "data/qr-mini.js", "data/cloud-config.js",
+  "js/boot-shell.js", "js/core/storage.js", "js/core/search.js",
+  "js/core/culinary-engine.js", "js/core/share-crypto.js", "js/app.js",
+  "js/features/smart-picker.js", "js/features/shortcuts.js", "js/features/print-export.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon-180.png", "icons/favicon-32.png", "icons/brand-logo.webp"
 ];
 for (const rf of requiredFiles) {
@@ -286,7 +322,10 @@ if (fs.existsSync(manifestPath)) {
   try {
     const mf = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
     if (!mf.name || !mf.icons || mf.icons.length === 0) g6Err.push("manifest.webmanifest thiếu name hoặc icons");
+    if (!Array.isArray(mf.shortcuts) || mf.shortcuts.length < 3) g6Err.push("manifest.webmanifest thiếu shortcuts PWA (>= 3 lối tắt)");
     if (mf.icons && mf.icons.some(ic => ic.purpose === "any maskable")) g6Err.push('manifest.webmanifest không nên gộp "any maskable"');
+    if (RECIPES.length >= 200 && /100\s*(món|công thức)/i.test((mf.name || "") + " " + (mf.description || ""))) g6Err.push("manifest.webmanifest vẫn ghi cũ 100 món");
+    if (RECIPES.length >= 200 && /<title>[^<]*100\s*món/i.test(html)) g6Err.push("index.html <title> vẫn ghi cũ 100 món");
   } catch (e) { g6Err.push(`manifest.webmanifest lỗi JSON: ${e.message}`); }
 }
 recordGate(6, "Cấu trúc tệp PWA & Manifest", g6Err, `${requiredFiles.length}/${requiredFiles.length} tệp chuẩn PWA`);
@@ -305,6 +344,10 @@ if (/\bgetActiveRecipe\s*\(/.test(fullScript)) g7Err.push("Phát hiện gọi h�
 if (/\brenderRecipeDetail\s*\(/.test(fullScript)) g7Err.push("Phát hiện gọi hàm không tồn tại renderRecipeDetail()");
 if (typeof escapeHtml !== "function" || escapeHtml("<script>") !== "&lt;script&gt;") g7Err.push("Thiếu hoặc lỗi escapeHtml()");
 if (fullScript.includes(">${ex.text}</span>")) g7Err.push("Mục mua thêm chưa escapeHtml");
+if (fullScript.includes("<li class=\"truncate\">${r.title}</li>")) g7Err.push("Combo lịch tuần chưa escapeHtml(r.title)");
+if (!fullScript.includes("safeImageUrl(")) g7Err.push("Thiếu kiểm tra safeImageUrl() cho ảnh món ăn");
+if (fullScript.includes("state.shoppingCart[rid] = {")) g7Err.push("BepAppAPI.toggleCart gán object vào shoppingCart thay vì số nguyên");
+if (fullScript.includes("state.cookedHistory")) g7Err.push("smart-picker.js dùng sai tên trường state.cookedHistory (đúng là state.cookHistory)");
 recordGate(7, "An toàn Runtime (DOM, Hàm & XSS)", g7Err, `${new Set(getByIdMatches).size} DOM ID khớp | 0 hàm lỗi`);
 
 // ============================================================================
@@ -312,16 +355,39 @@ recordGate(7, "An toàn Runtime (DOM, Hàm & XSS)", g7Err, `${new Set(getByIdMat
 // ============================================================================
 const g8Err = [];
 let imgChecked = 0;
+const seenIds = new Set();
+const seenImgs = new Set();
+const seenShorts = new Set();
 for (const r of RECIPES) {
+  if (seenIds.has(r.id)) g8Err.push(`Trùng ID công thức: ${r.id}`);
+  seenIds.add(r.id);
+  if (r.shortTitle) {
+    if (seenShorts.has(r.shortTitle)) g8Err.push(`Trùng shortTitle: ${r.shortTitle} (${r.id})`);
+    seenShorts.add(r.shortTitle);
+  }
   if (!r.image || r.image.startsWith("data:image/")) { g8Err.push(`[${r.id}] vẫn nhúng base64`); continue; }
+  if (seenImgs.has(r.image)) g8Err.push(`Trùng đường dẫn ảnh: ${r.image} (${r.id})`);
+  seenImgs.add(r.image);
   const absImg = path.join(targetDir, r.image.replace(/^\.\//, ""));
   if (!fs.existsSync(absImg)) g8Err.push(`[${r.id}] thiếu tệp ảnh ${r.image}`);
   else imgChecked++;
 }
 if (html.includes("data:image/")) g8Err.push("index.html vẫn còn chuỗi data:image/ base64");
+if (/cdn\.tailwindcss\.com|unpkg\.com\/lucide|canvas-confetti/i.test(html)) g8Err.push("index.html vẫn còn phụ thuộc CDN ngoài cho CSS/Icon/Confetti");
+if (!swSrc.includes("./assets/tailwind-static.css") || !swSrc.includes("./assets/app.css") || !swSrc.includes("./vendor/lucide.min.js")) g8Err.push("sw.js chưa pre-cache assets/tailwind-static.css, assets/app.css hoặc vendor/lucide.min.js");
+for (const modRel of jsModuleFiles) {
+  if (!swSrc.includes("./" + modRel)) g8Err.push(`sw.js chưa pre-cache ./${modRel}`);
+}
 if (!swSrc.includes("CDN_CACHE_NAME") || !swSrc.includes("IMG_CACHE_NAME")) g8Err.push("sw.js thiếu cache CDN/ảnh riêng");
+const maxImgMatch = swSrc.match(/MAX_IMG_CACHE_ENTRIES\s*=\s*(\d+)/);
+if (maxImgMatch && Number(maxImgMatch[1]) < RECIPES.length) {
+  g8Err.push(`sw.js MAX_IMG_CACHE_ENTRIES (${maxImgMatch[1]}) nhỏ hơn tổng số món (${RECIPES.length})`);
+}
+const appCssSrc = fs.existsSync(path.join(targetDir, "assets", "app.css")) ? fs.readFileSync(path.join(targetDir, "assets", "app.css"), "utf8") : "";
+if (!appCssSrc.includes("#active-timer-bar") || !appCssSrc.includes("#toast")) g8Err.push("assets/app.css @media print thiếu #active-timer-bar hoặc #toast");
+if (!appCssSrc.includes("content-visibility: auto") || !appCssSrc.includes("@media print")) g8Err.push("assets/app.css thiếu tối ưu content-visibility hoặc @media print (v15.0)");
 const htmlSizeKb = Math.round(Buffer.byteLength(html, "utf8") / 1024);
-recordGate(8, "Hiệu năng & True Offline PWA", g8Err, `index.html ${htmlSizeKb} KB | ${imgChecked}/100 ảnh WebP rời`);
+recordGate(8, "Hiệu năng & True Offline PWA", g8Err, `index.html ${htmlSizeKb} KB | ${imgChecked}/${RECIPES.length} ảnh WebP rời`);
 
 // ============================================================================
 // GATE 9: SAO LƯU, NHÃN CHAY/SỮA & CHÍNH XÁC MACRO
@@ -334,11 +400,17 @@ for (const r of RECIPES) {
   if (tags.vegan && /(phô mai|bơ lạt|sữa tươi|kem tươi|sữa đặc|parmesan|mozzarella|cheddar)/.test(ingText)) {
     g9Err.push(`[${r.id}] gắn nhầm nhãn Chay dù có bơ/sữa/phô mai`);
   }
+  if (r.softDigest && r.hasSpiceControl) g9Err.push(`[${r.id}] mâu thuẫn softDigest=true với hasSpiceControl=true`);
+  if (/\(Meal Prep\)/i.test(r.title || "") && !r.mealPrep) g9Err.push(`[${r.id}] tiêu đề có (Meal Prep) nhưng thiếu cờ mealPrep: true`);
   const m = RECIPE_MACROS[r.id];
   if (!m) g9Err.push(`[${r.id}] thiếu RECIPE_MACROS`);
   else if (Math.abs((m.p * 4 + m.c * 4 + m.f * 9) - (r.kcal || 0)) > 60) g9Err.push(`[${r.id}] lệch kcal vs macro`);
 }
-recordGate(9, "Sao lưu, Nhãn Chay/Sữa & Chính xác Macro", g9Err, `100/100 món chuẩn nhãn & macro | Backup đủ trường`);
+const recipeIdSet = new Set(RECIPES.map(r => r.id));
+for (const mk of Object.keys(RECIPE_MACROS)) {
+  if (!recipeIdSet.has(mk)) g9Err.push(`RECIPE_MACROS dư key mồ côi: ${mk}`);
+}
+recordGate(9, "Sao lưu, Nhãn Chay/Sữa & Chính xác Macro", g9Err, `${RECIPES.length}/${RECIPES.length} món chuẩn nhãn & macro | Backup đủ trường`);
 
 // ============================================================================
 // GATE 10: GIỎ ĐI CHỢ, NHÂN ĐỊNH LƯỢNG, BẾP TỪ & TÍNH NĂNG GIAI ĐOẠN 2
@@ -358,6 +430,8 @@ env.state.cooktopProfile = "watt_only";
 if (!/^(800|1200)W$/.test(calibrateHeat({ level: "Mức 5", watt: "1000W", ledCount: 5 }).level)) g10Err.push("cooktopProfile watt_only sai");
 env.state.cooktopProfile = "scale9";
 if (!fullScript.includes("toggleVoiceCommands") || !fullScript.includes("planner-rescue-btn")) g10Err.push("Thiếu tính năng Giai đoạn 2");
+if (!fullScript.includes("normalizeViSearch") || !fullScript.includes("matchesSmartSearch")) g10Err.push("Thiếu tìm kiếm không dấu & từ đồng nghĩa (v13.2)");
+if (!fullScript.includes("ensureWakeLock") || !fullScript.includes("prefetchAllOfflineImages")) g10Err.push("Thiếu Auto Wake Lock hoặc tải 200 ảnh offline (v13.2)");
 recordGate(10, "Giỏ đi chợ, Bếp từ đa thang & Lệnh nói", g10Err, `Gộp đi chợ | 4 hồ sơ bếp từ | Lệnh nói & Giải cứu tủ`);
 
 // ============================================================================
@@ -370,11 +444,18 @@ if (!swSrc.includes("./data/recipes-data.js") || !swSrc.includes("./data/qr-mini
 if (!fullScript.includes("const Bep1NoiDB =") || !fullScript.includes("indexedDB.open")) {
   g11Err.push("Thiếu bộ lưu trữ IndexedDB (Bep1NoiDB)");
 }
-if (htmlSizeKb > 600) {
-  g11Err.push(`index.html (${htmlSizeKb} KB) chưa được tách gọn dữ liệu (< 600 KB)`);
+if (!html.includes('<script defer src="./data/recipes-data.js">') || !html.includes('<script src="./js/boot-shell.js">') || !html.includes('<script defer src="./js/app.js">')) {
+  g11Err.push("index.html chưa nạp đủ chuỗi mô-đun tĩnh Zero-Build (boot-shell.js, recipes-data.js, app.js)");
+}
+if (!html.includes('<link rel="stylesheet" href="./assets/app.css"')) {
+  g11Err.push("index.html chưa liên kết ./assets/app.css");
+}
+if (htmlSizeKb > 150) {
+  g11Err.push(`index.html (${htmlSizeKb} KB) chưa được tách gọn CSS/JS (< 150 KB)`);
 }
 const dataKb = Math.round(Buffer.byteLength(dataSrc, "utf8") / 1024);
-recordGate(11, "Kiến trúc mô-đun dữ liệu & IndexedDB", g11Err, `index.html ${htmlSizeKb} KB + data ${dataKb} KB | IndexedDB sẵn sàng`);
+const jsTotalKb = Math.round(Buffer.byteLength(fullScript, "utf8") / 1024);
+recordGate(11, "Kiến trúc mô-đun Zero-Build & IndexedDB", g11Err, `index.html ${htmlSizeKb} KB + 9 mô-đun JS ${jsTotalKb} KB + data ${dataKb} KB`);
 
 // ============================================================================
 // GATE 12: CHIA SẺ LINK/QR NGOẠI TUYẾN & ĐỒNG BỘ GOOGLE DRIVE (GIAI ĐOẠN 3)
@@ -402,7 +483,7 @@ printReportAndExit();
 
 function printReportAndExit() {
   console.log(`\n=============================================================`);
-  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 12 CỬA (QA GATE v12.0)`);
+  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 12 CỬA (QA GATE v15.1.0)`);
   console.log(`  Thư mục: ${targetDir}`);
   console.log(`=============================================================`);
   let totalErrors = 0;

@@ -1,7 +1,7 @@
 {
-  "name": "Bếp 1 Nồi — Sổ Tay 100 Món Chuẩn Bếp Từ",
+  "name": "Bếp 1 Nồi — Sổ Tay 200 Món Chuẩn Bếp Từ",
   "short_name": "Bếp 1 Nồi",
-  "description": "100 công thức 1 nồi chuẩn mức nhiệt bếp từ (1-9, W, °C), quản lý tủ lạnh, đi chợ và thực đơn tuần.",
+  "description": "200 công thức 1 nồi chuẩn mức nhiệt bếp từ (1-9, W, °C), quản lý tủ lạnh, đi chợ và thực đơn tuần.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -33,6 +33,47 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hôm nay ăn gì?",
+      "short_name": "Chọn món",
+      "description": "Gợi ý nhanh món 1 nồi phù hợp thời gian và tủ lạnh",
+      "url": "./index.html#open=picker",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Lịch ăn tuần",
+      "short_name": "Lịch tuần",
+      "description": "Mở nhanh kế hoạch thực đơn 3–7 ngày",
+      "url": "./index.html#open=planner",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Giỏ đi chợ",
+      "short_name": "Đi chợ",
+      "description": "Xem danh sách nguyên liệu gộp theo quầy siêu thị",
+      "url": "./index.html#open=shopping",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
