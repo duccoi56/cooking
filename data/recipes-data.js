@@ -1456,7 +1456,7 @@
               timers: [],
               instructions: [
                 `Múc <strong>${n} tô cơm trắng nóng</strong>, xếp thịt bò xào thơm lên một bên và đặt <strong>trứng ốp la lòng đào</strong> lên bên còn lại.`,
-                `Rưới <strong>${formatQty(n * getSpiceMultiplier(spice))} muỗng canh tương ớt</strong> (${getSpiceLabel(spice).toLowerCase()}), rắc hành lá (và mè rang hoặc chút mè rang, dầu mè và 1/2 muỗng tương ớt Gochujang. Chọc vỡ lòng đỏ trộn đều và ăn ngay!`
+                `Rưới <strong>${formatQty(n * getSpiceMultiplier(spice))} muỗng canh tương ớt</strong> (${getSpiceLabel(spice).toLowerCase()}), rắc hành lá, mè rang và vài giọt dầu mè (nếu có). Chọc vỡ lòng đỏ trộn đều và ăn ngay!`
               ],
               warning: 'Nếu dùng cơm nguội, có thể làm nóng cơm trực tiếp trong nồi sau khi múc thịt bò ra khoảng 1 phút ở mức 4.'
             }
@@ -16390,14 +16390,27 @@
               level: canon.level,
               watt: canon.watt,
               temp: canon.temp,
+              color: heat.color || canon.color,
               ledCount: canon.ledCount,
               isOffHighlight: canon.isOffHighlight
             };
           }
         }
-        // If step ends with Tắt bếp / 0W, ensure ledCount=0 & isOffHighlight=true
+        // If step ends with Tắt bếp / 0W, ensure ledCount=0, isOffHighlight=true & canonical watt/temp/color
         if (/tắt bếp|\(0\)|chưa bật/i.test(lvStr) && !/→\s*mức/i.test(lvStr)) {
-          return { ...heat, ledCount: 0, isOffHighlight: true };
+          return {
+            ...CANONICAL_HEAT_MAP[0],
+            ...heat,
+            watt: heat.watt || CANONICAL_HEAT_MAP[0].watt,
+            temp: heat.temp || CANONICAL_HEAT_MAP[0].temp,
+            color: heat.color || CANONICAL_HEAT_MAP[0].color,
+            ledCount: 0,
+            isOffHighlight: true
+          };
+        }
+        if (!heat.watt || !heat.temp || !heat.color) {
+          const fb = CANONICAL_HEAT_MAP[Math.max(0, Math.min(9, Number(heat.ledCount) || 0))] || CANONICAL_HEAT_MAP[0];
+          return { ...heat, watt: heat.watt || fb.watt, temp: heat.temp || fb.temp, color: heat.color || fb.color };
         }
         return heat;
       }
@@ -19555,6 +19568,134 @@
     replaceInSteps('bach-tuoc-xao-sa-te-1-noi', (line, n) =>
       line.replace(/trút chén sốt sa tế vào/g, 'trút chén sốt sa tế (đã trộn ' + formatQty(0.5 * n) + ' muỗng canh đường và gia vị) vào')
     );
+
+    // v15.3.7: Deep Audit Fixes — complete heat normalization, explicit seasoning mentions & exact dynamic scaling (verified 2x == 2*1x)
+    for (const r of RECIPES) {
+      if (!r || typeof r.buildSteps !== 'function') continue;
+      const origBuild = r.buildSteps;
+      r.buildSteps = function (n, spice) {
+        const steps = origBuild.call(this, n, spice);
+        if (Array.isArray(steps)) {
+          for (const st of steps) {
+            if (st && st.heat) st.heat = normalizeStepHeat(st.heat);
+          }
+        }
+        return steps;
+      };
+    }
+
+    replaceInSteps('mi-trung-dau-hanh', (line) =>
+      line.replace(/sốt tương đen \(đã khuấy tan/g, 'sốt tương đen (nước tương, hắc xì dầu/dầu hào đã khuấy tan')
+    );
+    replaceInSteps('mien-tron-uc-ga-nam', (line) =>
+      line.replace(/sốt nước tương dầu mè/g, 'sốt nước tương, dầu mè và mật ong')
+    );
+    replaceInSteps('ca-ri-rau-cu-cot-dua-chay', (line, n) =>
+      line.replace(/nêm lại vừa ăn/g, 'nêm ' + formatQty(1 * n) + ' muỗng cà phê hạt nêm chay vừa ăn')
+    );
+    replaceInSteps('chan-gio-ham-nam-dong-co-1-noi', (line, n) =>
+      line.replace(/nêm lại vừa miệng/g, 'nêm ' + formatQty(1 * n) + ' muỗng cà phê hạt nêm vừa miệng')
+    );
+
+    replaceInSteps('korean-ramen', (line, n) =>
+      n === 1 ? line : line.replace(/2\/3 gói súp mì/g, formatQty(Math.round((2 / 3) * n * 4) / 4) + ' gói súp mì')
+    );
+    replaceInSteps('mi-goi-trung-ca-chua-cai-thia', (line, n) =>
+      n === 1 ? line : line.replace(/1\/2 gói bột nêm của mì/g, formatQty(0.5 * n) + ' gói bột nêm của mì')
+    );
+    const exactHalfTbspRecipes = [
+      'chao-yen-mach-trung-nam', 'canh-bi-do-thit-bam', 'trung-chung-thit-mam-tep',
+      'banh-mi-chao-ca-ngu-sot-ca', 'chao-trung-thit-bam-gung', 'mi-goi-trung-ca-chua-cai-thia',
+      'dau-hu-trung-sot-nam-dong-co', 'thit-bam-xao-ca-chua-trung-cut', 'com-thit-bam-trung-op-la',
+      'uc-ga-sot-mat-ong-mu-tat', 'nam-dui-ga-rim-tuong-toi-chay', 'ca-tim-kho-tieu-dau-hu-chay',
+      'bi-do-kho-dau-phong-chay', 'chao-nam-bao-ngu-dau-xanh-chay',
+      'bun-gao-lut-xao-cai-thao-chay', 'uc-ga-hap-gung-cai-thao', 'bo-xao-bong-cai-nam-huong',
+      'bun-thit-nuong-ap-chao-1-chao', 'mi-xao-bo-cai-ngot-1-chao', 'ca-chua-nhoi-thit-sot-1-chao',
+      'bo-xao-tieu-den-kieu-hong-kong', 'bo-luc-lac-bo-toi-kieu-au'
+    ];
+    for (const rid of exactHalfTbspRecipes) {
+      replaceInSteps(rid, (line, n) =>
+        n === 1 ? line : line.replace(/1\/2 muỗng canh/g, formatQty(0.5 * n) + ' muỗng canh')
+      );
+    }
+
+    // v15.3.8: Dynamic scaling for split/seasoning quantities & typo polish
+    replaceInSteps('mi-y-ga-sot-pesto-hung-que', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng cà phê dầu ô liu/g, formatQty(1 * n) + ' muỗng cà phê dầu ô liu')
+        .replace(/1,5 muỗng cà phê dầu ô liu còn lại/g, formatQty(1.5 * n) + ' muỗng cà phê dầu ô liu còn lại')
+        .replace(/1\/4 muỗng cà phê muối/g, formatQty(0.25 * n) + ' muỗng cà phê muối')
+        .replace(/1\/2 muỗng cà phê nước cốt chanh/g, formatQty(0.5 * n) + ' muỗng cà phê nước cốt chanh');
+    });
+    replaceInSteps('mi-y-tom-sot-bo-toi-chanh', (line, n) =>
+      n === 1 ? line : line.replace(/1\/2 muỗng cà phê muối/g, formatQty(0.5 * n) + ' muỗng cà phê muối')
+    );
+    replaceInSteps('thit-kho-tieu-xanh-1-noi', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1\/2 muỗng cà phê nước tương/g, formatQty(0.5 * n) + ' muỗng cà phê nước tương')
+        .replace(/Đập nhẹ 1 nhánh tiêu xanh, để nguyên 1 nhánh/g, 'Đập nhẹ ' + formatQty(1 * n) + ' nhánh tiêu xanh, để nguyên ' + formatQty(1 * n) + ' nhánh');
+    });
+    replaceInSteps('ga-nau-tieu-xanh-banh-mi-1-noi', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng dầu/g, formatQty(1 * n) + ' muỗng dầu')
+        .replace(/1\/2 nhánh tiêu xanh/g, formatQty(0.5 * n) + ' nhánh tiêu xanh')
+        .replace(/1 muỗng bột năng/g, formatQty(1 * n) + ' muỗng bột năng');
+    });
+    replaceInSteps('ga-kho-nghe-tuoi-sa-1-noi', (line, n) => {
+      let out = line.replace(/Tắt bếp, Thêm /g, 'Tắt bếp, thêm ');
+      if (n > 1) {
+        out = out.replace(/1\/2 muỗng cà phê tiêu đen xay/g, formatQty(0.5 * n) + ' muỗng cà phê tiêu đen xay');
+      }
+      return out;
+    });
+    replaceInSteps('bibimbap', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1\/2 muỗng cà phê đường/g, formatQty(0.5 * n) + ' muỗng cà phê đường')
+        .replace(/1\/2 muỗng tương ớt Gochujang/g, formatQty(0.5 * n) + ' muỗng tương ớt Gochujang');
+    });
+    replaceInSteps('nui-xao-bo', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1\/2 muỗng muối/g, formatQty(0.5 * n) + ' muỗng muối')
+        .replace(/1 muỗng dầu ăn/g, formatQty(1 * n) + ' muỗng dầu ăn');
+    });
+    replaceInSteps('suon-non-rim-chua-ngot', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng dầu/g, formatQty(1 * n) + ' muỗng dầu')
+        .replace(/mỗi thứ 1 muỗng/g, 'mỗi thứ ' + formatQty(1 * n) + ' muỗng');
+    });
+    replaceInSteps('ga-rim-mam-toi', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng dầu/g, formatQty(1 * n) + ' muỗng dầu')
+        .replace(/2 muỗng nước lọc/g, formatQty(2 * n) + ' muỗng nước lọc');
+    });
+    replaceInSteps('thit-rang-chay-canh', (line, n) =>
+      n === 1 ? line : line.replace(/1 muỗng nước lọc/g, formatQty(1 * n) + ' muỗng nước lọc')
+    );
+    replaceInSteps('canh-nam-rong-bien-dau-hu-chay', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng dầu mè/g, formatQty(1 * n) + ' muỗng dầu mè')
+        .replace(/1\/2 muỗng hạt nêm chay/g, formatQty(0.5 * n) + ' muỗng hạt nêm chay');
+    });
+    replaceInSteps('trung-chung-thit-mam-tep', (line, n) =>
+      n === 1 ? line : line.replace(/1\/2 muỗng nước mắm/g, formatQty(0.5 * n) + ' muỗng nước mắm')
+    );
+    replaceInSteps('sup-hoanh-thanh-tom-thit', (line, n) =>
+      n === 1 ? line : line.replace(/1\/2 muỗng nước tương/g, formatQty(0.5 * n) + ' muỗng nước tương')
+    );
+    replaceInSteps('com-ga-hai-nam-1-noi', (line, n) => {
+      if (n === 1) return line;
+      return line
+        .replace(/1 muỗng dầu ăn/g, formatQty(1 * n) + ' muỗng dầu ăn')
+        .replace(/1\/4 muỗng bột nghệ/g, formatQty(0.25 * n) + ' muỗng bột nghệ');
+    });
   })();
 
   root.BEP_DATA = {

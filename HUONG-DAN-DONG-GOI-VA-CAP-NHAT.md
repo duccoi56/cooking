@@ -1,4 +1,4 @@
-# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v15.3.6)
+# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v15.3.9)
 
 Gói này đã hoàn thiện trọn bộ **3 giai đoạn nâng cấp**: kiến trúc tách mô-đun dữ liệu nhẹ gọn, **True Offline PWA**, lưu trữ **IndexedDB**, điều khiển **Lệnh nói rảnh tay**, **Giải cứu tủ lạnh**, **Chia sẻ Link & Mã QR ngoại tuyến (v1–v10 chuẩn ISO/IEC 18004)** và **Đồng bộ Đám mây Thời gian thực (Đăng nhập Google 1 chạm hoặc Mã đồng bộ gia đình)**.
 
@@ -30,7 +30,8 @@ service cloud.firestore {
       allow get: if request.auth != null && roomHash.size() == 64;
       allow create, update: if request.auth != null
         && roomHash.size() == 64
-        && request.resource.data.size() <= 50;
+        && request.resource.data.keys().hasOnly(['app', 'version', 'mode', 'updatedAt', 'data'])
+        && request.resource.data.app == 'Bep1Noi';
     }
   }
 }

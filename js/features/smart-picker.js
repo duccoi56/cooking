@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.6 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
+// Bếp 1 Nồi v15.3.9 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
 (function () {
   'use strict';
 
@@ -37,9 +37,11 @@
       return ['rice', 'braise', 'home', 'fusion', 'express'].includes(cat) || /(?:^|\s)(kho|rim|xào|sốt|áp chảo|cơm)(?:\s|$)/i.test(title);
     }
     if (mood === 'noodle') {
+      if (cat === 'dessert') return false;
       return cat === 'noodle' || cat === 'pasta' || /mì|bún|miến|phở|hủ tiếu|nui/i.test(title);
     }
     if (mood === 'soup') {
+      if (cat === 'dessert') return false;
       return cat === 'soup' || /canh|súp|cháo|lẩu/i.test(title);
     }
     if (mood === 'light') {
@@ -48,6 +50,7 @@
       return cat === 'vegan' || cat === 'eatclean' || /chay|hấp|luộc|thanh đạm/i.test(title);
     }
     if (mood === 'spicy') {
+      if (cat === 'dessert') return false;
       return Boolean(recipe.hasSpiceControl) || /cay|sa tế|tứ xuyên|kim chi|tiêu xanh|ớt|tomyum|pad kra pao/i.test(title);
     }
     return true;
@@ -74,7 +77,7 @@
     if (pool.length === 0) {
       relaxedFilter = true;
       const nonDessert = all.filter((r) => String(r.category || '').toLowerCase() !== 'dessert');
-      pool = (['all', 'savory', 'light'].includes(mood) && nonDessert.length > 0) ? nonDessert : all.slice();
+      pool = (mood !== 'dessert' && nonDessert.length > 0) ? nonDessert : all.slice();
     }
 
     // Exclude recently cooked dishes (last 3 days) when enough options remain

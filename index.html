@@ -959,7 +959,7 @@
   </main>
 
   <!-- MODAL 1: CUSTOM RECIPE BUILDER -->
-  <div id="modal-custom-recipe" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-custom-recipe" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1076,7 +1076,7 @@
   </div>
 
   <!-- MODAL 2: BACKUP & RESTORE JSON -->
-  <div id="modal-backup" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-backup" role="dialog" aria-modal="true" aria-label="Sao lưu và Khôi phục dữ liệu" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1202,7 +1202,7 @@
   </div>
 
   <!-- MODAL V12.0: SHARE LINK & OFFLINE QR CODE -->
-  <div id="modal-share-qr" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-share-qr" role="dialog" aria-modal="true" aria-labelledby="share-qr-title" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1239,7 +1239,7 @@
   </div>
 
   <!-- MODAL 3: FULL-SCREEN HANDS-FREE COOKING MODE -->
-  <div id="modal-cook-mode" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-[#18110D] text-white flex flex-col">
+  <div id="modal-cook-mode" role="dialog" aria-modal="true" aria-labelledby="cm-recipe-title" class="hidden fixed inset-0 z-50 bg-[#18110D] text-white flex flex-col">
     <!-- Top Bar -->
     <div class="px-4 sm:px-6 py-3 border-b border-white/10 bg-[#231914]/90 backdrop-blur-md flex items-center justify-between gap-2">
       <div class="min-w-0 flex items-center gap-2.5">
@@ -1353,7 +1353,7 @@
   </nav>
 
   <!-- MODAL 4: COOKING HISTORY & STATS -->
-  <div id="modal-stats" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-stats" role="dialog" aria-modal="true" aria-label="Lịch sử và Thống kê vào bếp" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1405,7 +1405,7 @@
   
 
   <!-- V7.2: POCKET KITCHEN HANDBOOK MODAL (Hẹn giờ nhanh · 8 Sốt quốc dân · Thời gian & Quy đổi) -->
-  <div id="modal-cheat-drawer" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-cheat-drawer" role="dialog" aria-modal="true" aria-label="Mẹo Bếp và 8 Sốt Quốc Dân" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#FAF7F2] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col border border-[#E8DFD1] shadow-2xl overflow-hidden">
       <div class="px-5 pt-5 pb-3 border-b border-[#E8DFD1] bg-white space-y-3 shrink-0">
         <div class="flex items-center justify-between gap-2">
@@ -1552,7 +1552,7 @@
   </div>
 
   <!-- V3.3 Shareable PNG Card Preview Modal -->
-  <div id="modal-card-preview" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-card-preview" role="dialog" aria-modal="true" aria-labelledby="card-preview-title" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#FAF7F2] rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-[#E8DFD1] shadow-2xl p-4 sm:p-5 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h3 id="card-preview-title" class="font-editorial text-lg font-semibold text-[#231914]">Thẻ ảnh chia sẻ (PNG)</h3>
@@ -1573,7 +1573,7 @@
     </div>
   </div>
 
-  <div id="modal-settings" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center sm:justify-end p-3 sm:p-4">
+  <div id="modal-settings" role="dialog" aria-modal="true" aria-label="Cài đặt Bếp nhà mình" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center sm:justify-end p-3 sm:p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div>
@@ -1694,7 +1694,7 @@
               <div class="flex items-center gap-2">
                 <img src="./icons/brand-logo.webp" alt="Bếp 1 Nồi" class="w-7 h-7 rounded-lg object-cover shadow-sm" />
                 <div>
-                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v15.3.6</span></div>
+                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v15.3.9</span></div>
                   <div id="app-update-status" class="text-[11px] text-[#6E6158]">Tự động kiểm tra khi có bản mới</div>
                 </div>
               </div>
@@ -1745,7 +1745,7 @@
   </div>
 
   <!-- V5.3: 3-TAP KITCHEN SETUP WIZARD MODAL -->
-  <div id="modal-kitchen-wizard" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-kitchen-wizard" role="dialog" aria-modal="true" aria-label="Thiết lập loại bếp và khẩu phần" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] bg-[#FAF7F2] flex items-center justify-between">
         <div>
@@ -1800,7 +1800,7 @@
 
 
   <!-- MODAL: V15.0.0 SMART "HÔM NAY ĂN GÌ?" PICKER -->
-  <div id="modal-smart-picker" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-smart-picker" role="dialog" aria-modal="true" aria-label="Gợi ý Hôm nay ăn gì" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="px-5 py-4 border-b border-[#EAE2D6] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -1848,7 +1848,7 @@
     </div>
   </div>
 
-  <!-- Zero-Build Static Modules (v15.3.6) -->
+  <!-- Zero-Build Static Modules (v15.3.9) -->
   <script src="./data/recipes-index.js"></script>
   <script src="./js/boot-shell.js"></script>
   <script defer src="./data/recipes-data.js"></script>

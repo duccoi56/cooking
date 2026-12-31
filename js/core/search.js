@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.6 — Smart Vietnamese Accent-Insensitive Search & URL Safety
+// Bếp 1 Nồi v15.3.9 — Smart Vietnamese Accent-Insensitive Search & URL Safety
 (function () {
   'use strict';
   function safeImageUrl(url) {

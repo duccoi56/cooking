@@ -1,4 +1,4 @@
-/* Bếp 1 Nồi v15.3.6 — Custom Editorial Styles (Zero-Build Static CSS) */
+/* Bếp 1 Nồi v15.3.9 — Custom Editorial Styles (Zero-Build Static CSS) */
 :root {
   --bg-cream: #FBF9F5;
   --surface: #FFFFFF;
@@ -85,7 +85,8 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* CHẶNG 4: WARM ESPRESSO DARK MODE */
+/* CHẶNG 4: WARM ESPRESSO DARK MODE (screen-only so @media print stays ink-saving white) */
+@media screen {
 html.dark body { background-color: #16110E; color: #F5EFE8; }
 html.dark header { background-color: rgba(22, 17, 14, 0.94) !important; border-color: #362B24 !important; }
 html.dark .bg-white { background-color: #211A15 !important; }
@@ -164,6 +165,7 @@ html.dark #sp-cart-btn {
   background: #2C231E !important;
   border-color: #463932 !important;
   color: #F5EFE6 !important;
+}
 }
 
 /* V15.3.3 Print-Friendly Kitchen Sheet (Recipe & Shopping List) */

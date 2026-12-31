@@ -1,6 +1,6 @@
-const CACHE_NAME = 'bep-1-noi-v15.3.6';
+const CACHE_NAME = 'bep-1-noi-v15.3.9';
 const IMG_CACHE_NAME = 'bep-1-noi-images-v2';
-const MAX_IMG_CACHE_ENTRIES = 250;
+const MAX_IMG_CACHE_ENTRIES = 300;
 
 async function trimImageCache(cacheName, maxEntries) {
   try {

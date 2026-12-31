@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.5 — Main Application Runtime (Zero-Build Static PWA)
+// Bếp 1 Nồi v15.3.9 — Main Application Runtime (Zero-Build Static PWA)
 (function () {
   'use strict';
   function __bootBepApp() {
@@ -151,10 +151,12 @@
   }
 
   function calibrateHeat(heat) {
+    const normHeat = (typeof normalizeStepHeat === 'function') ? normalizeStepHeat(heat) : heat;
     const maxW = Number(state.cooktopMaxW) || 2000;
     const profile = state.cooktopProfile || 'scale9';
-    if (!heat || heat.isOffHighlight) return heat;
-    if (maxW === 2000 && profile === 'scale9') return heat;
+    if (!normHeat || normHeat.isOffHighlight) return normHeat;
+    if (maxW === 2000 && profile === 'scale9') return normHeat;
+    heat = normHeat;
     const baseLed = Number(heat.ledCount) || 0;
     if (baseLed <= 0) return heat;
 
@@ -188,13 +190,14 @@
       adjLevel = adjWatt;
     } else {
       const suffix = profile === 'scale8' ? ' /8' : profile === 'scale10' ? ' /10' : (maxW === 2200 ? ' (bếp âm)' : '');
-      adjLevel = rawLevel.replace(/(Mức\s*)(\d)(?:(\s*[–-]\s*)(\d))?/g, (_, pfx, a, sep, b) => {
+      adjLevel = rawLevel.replace(/(Mức\s*)?(\d)(?:(\s*[–-]\s*)(\d))?/g, (_, pfx, a, sep, b) => {
+        const prefix = pfx || '';
         const na = scaleLvNum(Number(a));
         if (b) {
           const nb = scaleLvNum(Number(b));
-          return na === nb ? `${pfx}${na}` : `${pfx}${na}${sep}${nb}`;
+          return na === nb ? `${prefix}${na}` : `${prefix}${na}${sep}${nb}`;
         }
-        return `${pfx}${na}`;
+        return `${prefix}${na}`;
       }) + suffix;
     }
 
@@ -214,6 +217,13 @@
     if (!baseLv) return row;
     const h = calibrateHeat({ ledCount: baseLv, watt: row.watt, level: row.level, isOffHighlight: false });
     return { ...row, level: h.level, watt: h.watt };
+  }
+
+  function getSafeCostVnd(recipeOrVal) {
+    const rawVal = (recipeOrVal && typeof recipeOrVal === 'object') ? recipeOrVal.costVnd : recipeOrVal;
+    if (rawVal === '' || rawVal === null || rawVal === undefined) return 32000;
+    const n = Number(rawVal);
+    return (Number.isFinite(n) && n >= 0) ? n : 32000;
   }
 
   function hydrateCustomRecipe(raw) {
@@ -236,7 +246,7 @@
       timeMin: Number(raw.timeMin) || 15,
       difficulty: raw.difficulty || 'Dễ',
       kcal: Number(raw.kcal) || 520,
-      costVnd: Number(raw.costVnd) || 32000,
+      costVnd: getSafeCostVnd(raw),
       flavor: raw.flavor || 'Công thức tự thêm',
       hasSpiceControl: false,
       image: (typeof raw.customImage === 'string' && /^(data:image\/(png|jpeg|jpg|webp|gif);base64,|\.\/images\/)/.test(raw.customImage)) ? raw.customImage : (PRESET_IMAGES[raw.imagePreset] || PRESET_IMAGES.pasta),
@@ -938,14 +948,14 @@
       .filter(({ recipe, match }) => {
         if (CAT_GROUPS[state.hubCategory] && !CAT_GROUPS[state.hubCategory].includes(recipe.category)) return false;
         if (['pasta', 'noodle', 'rice', 'soup', 'braise', 'breakfast', 'eatclean', 'home', 'vegan', 'fusion', 'express', 'dessert'].includes(state.hubCategory) && recipe.category !== state.hubCategory) return false;
-        if (state.hubCategory === 'budget' && (recipe.costVnd || 32000) > 25000) return false;
+        if (state.hubCategory === 'budget' && getSafeCostVnd(recipe) > 25000) return false;
         if (state.hubCategory === 'quick' && recipe.timeMin > 15) return false;
         if (state.hubCategory === 'fav' && !state.favorites[recipe.id]) return false;
         if (state.hubCategory === 'custom' && !recipe.isCustom) return false;
         // V3.4 Multi-Condition AND Filters
         if (state.hubFilters.express8 && recipe.timeMin > 8) return false;
         if (state.hubFilters.quick && recipe.timeMin > 15) return false;
-        if (state.hubFilters.budget && (recipe.costVnd || 32000) > 25000) return false;
+        if (state.hubFilters.budget && getSafeCostVnd(recipe) > 25000) return false;
         if (state.hubFilters.lowCal && (recipe.kcal || 520) >= 450) return false;
         if (state.hubFilters.highProtein && getRecipeMacros(recipe).p < 30) return false;
       if (state.hubFilters.lowCarb && getRecipeMacros(recipe).c > 35) return false;
@@ -1008,9 +1018,9 @@
           ? 'Khớp 100% tủ lạnh · Nấu ngay'
           : (m.hasFilter ? `Khớp ${m.pct}% tủ lạnh · Gợi ý hàng đầu` : 'Gợi ý hôm nay · Chuẩn 1 nồi'));
       featuredEl.innerHTML = `
-        <article class="recipe-card bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer shadow-[0_2px_12px_rgba(35,25,20,0.04)]" data-open-recipe="${r.id}">
+        <article class="recipe-card bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer shadow-[0_2px_12px_rgba(35,25,20,0.04)]" data-open-recipe="${escapeHtml(r.id)}">
           <div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] overflow-hidden bg-[#231914]">
-            <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover object-center" />
+            <img src="${escapeHtml(safeImageUrl(r.image))}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover object-center" />
           </div>
           <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div class="space-y-3">
@@ -1020,11 +1030,11 @@
               <div class="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#5A4E45] tabular-nums">
                 <span>${r.timeMin} phút</span>
                 <span class="text-[#D4C8B8]">·</span>
-                <span>${r.difficulty}</span>
+                <span>${escapeHtml(r.difficulty)}</span>
                 <span class="text-[#D4C8B8]">·</span>
                 <span>~${r.kcal || 520} kcal</span>
                 <span class="text-[#D4C8B8]">·</span>
-                <span class="text-[#15803D] font-bold">${formatK(r.costVnd || 32000)}/phần</span>
+                <span class="text-[#15803D] font-bold">${formatK(getSafeCostVnd(r))}/phần</span>
                 ${r.prepBadge ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10px] font-extrabold">${r.prepBadge}</span>` : ''}
               </div>
             </div>
@@ -1033,7 +1043,7 @@
                 <span>Xem công thức</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </span>
-              <button type="button" data-toggle-cart="${r.id}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs font-bold transition ${inCart ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#15803D]' : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#5A4E45] hover:border-[#231914]'}">
+              <button type="button" data-toggle-cart="${escapeHtml(r.id)}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs font-bold transition ${inCart ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#15803D]' : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#5A4E45] hover:border-[#231914]'}">
                 <i data-lucide="${inCart ? 'check' : 'shopping-cart'}" class="w-3.5 h-3.5"></i>
                 <span>${inCart ? 'Trong giỏ' : '+ Giỏ'}</span>
               </button>
@@ -1061,14 +1071,14 @@
         : '';
 
       return `
-        <article class="recipe-card recipe-card-cv bg-white rounded-2xl border border-[#EAE2D6] overflow-hidden flex flex-col cursor-pointer shadow-[0_1px_4px_rgba(35,25,20,0.03)]" data-open-recipe="${recipe.id}">
+        <article class="recipe-card recipe-card-cv bg-white rounded-2xl border border-[#EAE2D6] overflow-hidden flex flex-col cursor-pointer shadow-[0_1px_4px_rgba(35,25,20,0.03)]" data-open-recipe="${escapeHtml(recipe.id)}">
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#231914]">
             <img src="${escapeHtml(safeImageUrl(recipe.image))}" alt="${escapeHtml(recipe.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
               ${recipe.isCustom ? '<span class="px-2 py-0.5 rounded-full bg-[#4338CA] text-white text-[10px] font-bold">Tự thêm</span>' : ''}
               ${matchChip}
             </div>
-            <button type="button" data-toggle-fav="${recipe.id}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-105 transition ${isFav ? 'text-[#C83E2B]' : 'text-[#6E6158]'}" aria-label="Yêu thích">
+            <button type="button" data-toggle-fav="${escapeHtml(recipe.id)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-105 transition ${isFav ? 'text-[#C83E2B]' : 'text-[#6E6158]'}" aria-label="Yêu thích">
               <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-[#C83E2B]' : ''}"></i>
             </button>
           </div>
@@ -1076,7 +1086,7 @@
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
             <div class="space-y-1.5">
               <p class="text-xs font-semibold text-[#6E6158] tabular-nums flex items-center gap-1.5 flex-wrap">
-                <span>${recipe.timeMin} phút · <span class="text-[#15803D] font-bold">${formatK(recipe.costVnd || 32000)}</span>${match.hasFilter && match.pct < 100 ? ` · Đủ ${match.pct}% đồ` : ''}</span>
+                <span>${recipe.timeMin} phút · <span class="text-[#15803D] font-bold">${formatK(getSafeCostVnd(recipe))}</span>${match.hasFilter && match.pct < 100 ? ` · Đủ ${match.pct}% đồ` : ''}</span>
                 ${recipe.prepBadge ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10px] font-extrabold">⏳ ${escapeHtml(recipe.prepBadge)}</span>` : ''}
               </p>
               <h3 class="font-editorial text-lg sm:text-[21px] font-semibold text-[#231914] leading-snug">${escapeHtml(recipe.title)}</h3>
@@ -1085,7 +1095,7 @@
             </div>
 
             <div class="pt-3 border-t border-[#F3EDE3] flex items-center justify-between gap-2">
-              <button type="button" data-toggle-cart="${recipe.id}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition ${inCart ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#15803D]' : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#5A4E45] hover:border-[#C83E2B] hover:text-[#C83E2B]'}">
+              <button type="button" data-toggle-cart="${escapeHtml(recipe.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition ${inCart ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#15803D]' : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#5A4E45] hover:border-[#C83E2B] hover:text-[#C83E2B]'}">
                 <i data-lucide="${inCart ? 'check' : 'shopping-cart'}" class="w-3 h-3"></i>
                 <span>${inCart ? 'Trong giỏ' : '+ Giỏ'}</span>
               </button>
@@ -1158,7 +1168,7 @@
       : state.servings + ' phần • ' + recipe.flavor;
 
     const prepSuffix = recipe.prepBadge ? ` • ${recipe.prepBadge}` : '';
-    document.getElementById('hero-time-desktop').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-[#FBBF24]"></i> ~${recipe.timeMin} phút${prepSuffix}`;
+    document.getElementById('hero-time-desktop').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-[#FBBF24]"></i> ~${recipe.timeMin} phút${escapeHtml(prepSuffix)}`;
     document.getElementById('hero-time-mobile').textContent = '~' + recipe.timeMin + ' phút' + prepSuffix;
     document.getElementById('hero-meta-desktop').textContent = metaText;
     document.getElementById('hero-meta-mobile').textContent = metaText;
@@ -1185,7 +1195,7 @@
     });
 
     const perKcal = recipe.kcal || 520;
-    const perCost = recipe.costVnd || 32000;
+    const perCost = getSafeCostVnd(recipe);
     const kcalEl = document.getElementById('recipe-kcal-readout');
     const costEl = document.getElementById('recipe-cost-readout');
     if (kcalEl) {
@@ -1340,10 +1350,11 @@
   }
 
   function renderLedBar(ledCount, color, isOffHighlight) {
+    const safeColor = color || '#EA580C';
     let segs = '';
     for (let i = 1; i <= 9; i++) {
       const lit = i <= ledCount;
-      segs += `<div class="led-seg flex-1 h-2.5 rounded-full" style="background-color: ${lit ? color : '#E5DDD0'}; opacity: ${lit ? 1 : 0.45};"></div>`;
+      segs += `<div class="led-seg flex-1 h-2.5 rounded-full" style="background-color: ${lit ? safeColor : '#E5DDD0'}; opacity: ${lit ? 1 : 0.45};"></div>`;
     }
     const badge = isOffHighlight
       ? '<span class="px-2 py-0.5 rounded-md bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide">0W • TẮT BẾP</span>'
@@ -1363,13 +1374,13 @@
       const qtyText = formatIngredientAmount(rawVal, item.unit, item.name);
       if (darkTheme) {
         return `<li class="flex items-baseline justify-between gap-3 py-1.5 border-b border-white/10 last:border-0 text-xs sm:text-sm">
-          <span class="text-white/90">${scaleEmbeddedQuantitiesInName(item.name, state.servings)}</span>
-          <span class="font-bold text-[#FBBF24] whitespace-nowrap shrink-0">${qtyText}</span>
+          <span class="text-white/90">${escapeHtml(scaleEmbeddedQuantitiesInName(item.name, state.servings))}</span>
+          <span class="font-bold text-[#FBBF24] whitespace-nowrap shrink-0">${escapeHtml(qtyText)}</span>
         </li>`;
       }
       return `<li class="flex items-baseline justify-between gap-3 py-1.5 border-b border-[#F3EDE3] last:border-0 text-xs sm:text-sm">
-        <span class="text-[#231914] font-medium">${scaleEmbeddedQuantitiesInName(item.name, state.servings)}</span>
-        <span class="font-bold text-[#C83E2B] whitespace-nowrap shrink-0">${qtyText}</span>
+        <span class="text-[#231914] font-medium">${escapeHtml(scaleEmbeddedQuantitiesInName(item.name, state.servings))}</span>
+        <span class="font-bold text-[#C83E2B] whitespace-nowrap shrink-0">${escapeHtml(qtyText)}</span>
       </li>`;
     }).join('');
     return { unitLabel, count: items.length, rows };
@@ -1431,7 +1442,7 @@
       const done = !!compMap[s.id];
       const active = state.focusMode || activeStepId === s.id;
       const calHeat = calibrateHeat(s.heat);
-      const heatText = calHeat[state.unit];
+      const heatText = calHeat[state.unit] || calHeat.level || '0W (Tắt)';
 
       const timersHtml = s.timers.length ? `
         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -1778,7 +1789,7 @@
     const cartIds = Object.keys(state.shoppingCart || {}).filter(rid => validRecMap.has(rid));
     const totalBudget = cartIds.reduce((sum, rid) => {
       const r = validRecMap.get(rid);
-      return sum + ((r && r.costVnd) ? r.costVnd : 32000) * (state.shoppingCart[rid] || 1);
+      return sum + getSafeCostVnd(r) * (state.shoppingCart[rid] || 1);
     }, 0);
     document.getElementById('shopping-summary-pill').textContent = cartIds.length > 0
       ? `${cartIds.length} món • ~${formatVnd(totalBudget)}`
@@ -2605,7 +2616,7 @@
     document.getElementById('cf-flavor').value = editRaw ? (editRaw.flavor || '') : 'Thơm ngon, dễ nấu';
     document.getElementById('cf-image-preset').value = editRaw ? (editRaw.imagePreset || 'pasta') : 'pasta';
     document.getElementById('cf-kcal').value = editRaw ? (editRaw.kcal || 520) : 520;
-    document.getElementById('cf-cost').value = editRaw ? (editRaw.costVnd || 32000) : 32000;
+    document.getElementById('cf-cost').value = editRaw ? getSafeCostVnd(editRaw) : 32000;
     document.getElementById('cf-tip').value = editRaw ? (editRaw.tip || '') : '';
     document.getElementById('cf-ingredients').value = editRaw
       ? (editRaw.rawIngredients || []).map(i => `${i.name} | ${i.qty} | ${i.unit}`).join('\n')
@@ -2703,8 +2714,12 @@
     }
 
     const editId = document.getElementById('cf-edit-id').value;
+    const existingCustom = editId ? (state.customRecipes || []).find(r => r.id === editId) : null;
+    const nowTs = Date.now();
     const payload = {
-      id: editId || ('custom-' + Date.now()),
+      id: editId || ('custom-' + nowTs),
+      createdAt: (existingCustom && existingCustom.createdAt) ? existingCustom.createdAt : nowTs,
+      updatedAt: nowTs,
       title,
       category: document.getElementById('cf-category').value,
       timeMin: Number(document.getElementById('cf-time').value) || 15,
@@ -2713,7 +2728,7 @@
       imagePreset: document.getElementById('cf-image-preset').value,
       customImage: document.getElementById('cf-custom-image').value || '',
       kcal: Number(document.getElementById('cf-kcal').value) || 520,
-      costVnd: Number(document.getElementById('cf-cost').value) || 32000,
+      costVnd: getSafeCostVnd(document.getElementById('cf-cost').value),
       tip: document.getElementById('cf-tip').value.trim(),
       rawIngredients,
       rawSteps
@@ -2782,6 +2797,12 @@
   document.getElementById('close-backup-modal').addEventListener('click', () => {
     document.getElementById('modal-backup').classList.add('hidden');
   });
+  document.getElementById('modal-backup')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-backup') e.target.classList.add('hidden');
+  });
+  document.getElementById('modal-custom-recipe')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-custom-recipe') closeCustomModal();
+  });
 
   document.getElementById('backup-download-btn').addEventListener('click', () => {
     try {
@@ -2838,23 +2859,31 @@
         showToast('Mã JSON không đúng định dạng sao lưu của Bếp 1 Nồi');
         return;
       }
-      if (d.unit) state.unit = d.unit;
-      if (d.measureUnit) state.measureUnit = d.measureUnit;
-      if (d.potType) state.potType = d.potType;
-      if (d.cooktopMaxW) state.cooktopMaxW = Number(d.cooktopMaxW) || 2000;
-      if (d.cooktopProfile) state.cooktopProfile = d.cooktopProfile;
-      if (Array.isArray(d.pantry)) state.pantry = d.pantry;
-      if (d.favorites && typeof d.favorites === 'object') state.favorites = d.favorites;
-      if (d.shoppingCart && typeof d.shoppingCart === 'object') state.shoppingCart = d.shoppingCart;
-      if (d.plannerDays) state.plannerDays = d.plannerDays;
-      if (d.mealPlan && typeof d.mealPlan === 'object') state.mealPlan = d.mealPlan;
+      if (['level', 'watt', 'temp'].includes(d.unit)) state.unit = d.unit;
+      if (['metric', 'spoon'].includes(d.measureUnit)) state.measureUnit = d.measureUnit;
+      if (['nonstick', 'stainless'].includes(d.potType)) state.potType = d.potType;
+      if ([1800, 2000, 2200].includes(Number(d.cooktopMaxW))) state.cooktopMaxW = Number(d.cooktopMaxW);
+      if (['scale9', 'scale8', 'scale10', 'watt_only'].includes(d.cooktopProfile)) state.cooktopProfile = d.cooktopProfile;
+      if (Array.isArray(d.pantry)) state.pantry = d.pantry.filter(x => typeof x === 'string');
+      if (d.favorites && typeof d.favorites === 'object' && !Array.isArray(d.favorites)) state.favorites = d.favorites;
+      if (d.shoppingCart && typeof d.shoppingCart === 'object' && !Array.isArray(d.shoppingCart)) state.shoppingCart = d.shoppingCart;
+      if ([3, 5, 7].includes(Number(d.plannerDays))) state.plannerDays = Number(d.plannerDays);
+      if (d.mealPlan && typeof d.mealPlan === 'object' && !Array.isArray(d.mealPlan)) state.mealPlan = d.mealPlan;
       if (typeof d.darkMode === 'boolean') state.darkMode = d.darkMode;
       if (typeof d.soundEnabled === 'boolean') state.soundEnabled = d.soundEnabled;
       if (typeof d.autoSpeak === 'boolean') state.autoSpeak = d.autoSpeak;
-      if (d.servings) state.servings = Number(d.servings) || 1;
-      if (d.spice) state.spice = d.spice;
-      if (Array.isArray(d.expiringPantry)) state.expiringPantry = d.expiringPantry;
-      if (d.shoppingBought && typeof d.shoppingBought === 'object') state.shoppingBought = d.shoppingBought;
+      if (d.servings) state.servings = Math.max(1, Math.min(20, Number(d.servings) || 1));
+      if (['mild', 'medium', 'hot'].includes(d.spice)) state.spice = d.spice;
+      if (d._deletedIds && typeof d._deletedIds === 'object' && !Array.isArray(d._deletedIds)) {
+        const cleanDel = {};
+        for (const [k, v] of Object.entries(d._deletedIds)) {
+          const ts = Number(v);
+          if (Number.isFinite(ts) && ts > 0) cleanDel[String(k).slice(0, 80)] = ts;
+        }
+        state._deletedIds = cleanDel;
+      }
+      if (Array.isArray(d.expiringPantry)) state.expiringPantry = d.expiringPantry.filter(x => typeof x === 'string');
+      if (d.shoppingBought && typeof d.shoppingBought === 'object' && !Array.isArray(d.shoppingBought)) state.shoppingBought = d.shoppingBought;
       if (typeof d.shoppingHidePantry === 'boolean') state.shoppingHidePantry = d.shoppingHidePantry;
       if (typeof d.shoppingHideBought === 'boolean') state.shoppingHideBought = d.shoppingHideBought;
       if (Array.isArray(d.extraShoppingItems)) {
@@ -2862,18 +2891,34 @@
           .filter(x => x && typeof x === 'object' && typeof x.text === 'string')
           .map(x => ({ id: String(x.id || ('ex_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).replace(/[^a-zA-Z0-9_-]/g, ''), text: String(x.text).slice(0, 140), bought: !!x.bought, updatedAt: Number(x.updatedAt) || Date.now() }));
       }
-      if (d.weeklyBudgetVnd) state.weeklyBudgetVnd = Number(d.weeklyBudgetVnd) || 250000;
+      if (d.weeklyBudgetVnd) state.weeklyBudgetVnd = Math.max(50000, Math.min(10000000, Number(d.weeklyBudgetVnd) || 250000));
       if (typeof d.kitchenSetupDone === 'boolean') state.kitchenSetupDone = d.kitchenSetupDone;
-      if (Array.isArray(d.cookHistory)) state.cookHistory = d.cookHistory;
-      if (d.recipeNotes && typeof d.recipeNotes === 'object') {
+      if (Array.isArray(d.cookHistory)) {
+        state.cookHistory = d.cookHistory
+          .filter(h => h && typeof h === 'object' && typeof h.title === 'string')
+          .map(h => ({
+            ...h,
+            id: String(h.id || ('log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).replace(/[^a-zA-Z0-9_-]/g, ''),
+            servings: Math.max(1, Math.min(50, Number(h.servings) || 1)),
+            costVnd: Math.max(0, Number(h.costVnd) || 0)
+          }))
+          .slice(0, 200);
+      }
+      if (d.recipeNotes && typeof d.recipeNotes === 'object' && !Array.isArray(d.recipeNotes)) {
         state.recipeNotes = d.recipeNotes;
-      } else if (d.notesByRecipe && typeof d.notesByRecipe === 'object') {
+      } else if (d.notesByRecipe && typeof d.notesByRecipe === 'object' && !Array.isArray(d.notesByRecipe)) {
         state.recipeNotes = d.notesByRecipe;
       }
       if (Array.isArray(d.customRecipes)) {
+        const restoreTs = Date.now();
         state.customRecipes = d.customRecipes
           .filter(x => x && typeof x === 'object' && typeof x.title === 'string')
-          .map(x => ({ ...x, id: String(x.id || ('custom_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '') }));
+          .map(x => ({
+            ...x,
+            id: String(x.id || ('custom_' + restoreTs)).replace(/[^a-zA-Z0-9_-]/g, ''),
+            createdAt: Number(x.createdAt) || restoreTs,
+            updatedAt: Number(x.updatedAt) || Number(x.createdAt) || restoreTs
+          }));
       }
       saveState();
       document.getElementById('modal-backup').classList.add('hidden');
@@ -2924,7 +2969,7 @@
     });
 
     const calHeat = calibrateHeat(step.heat);
-    const heatText = state.unit === 'watt' ? calHeat.watt : state.unit === 'level' ? calHeat.level : calHeat.temp;
+    const heatText = (state.unit === 'watt' ? calHeat.watt : state.unit === 'level' ? calHeat.level : calHeat.temp) || calHeat.level || '0W (Tắt)';
     const isOff = !!step.heat.isOffHighlight;
     const heatBg = isOff
       ? 'bg-[#14532D]/60 border-[#4ADE80]/50'
@@ -3207,7 +3252,7 @@
     grid.innerHTML = SMART_COMBOS_3DISH.map(combo => {
       const items = combo.recipeIds.map(id => byId[id]).filter(Boolean);
       if (items.length === 0) return '';
-      const totalCost = items.reduce((s, r) => s + (r.costVnd || 32000) * srv, 0);
+      const totalCost = items.reduce((s, r) => s + getSafeCostVnd(r) * srv, 0);
       return `
         <div class="min-w-[270px] max-w-[295px] shrink-0 snap-start rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1] p-3.5 flex flex-col justify-between gap-2.5">
           <div class="space-y-1.5">
@@ -3272,7 +3317,7 @@
       if (recipe) {
         filledCount++;
         totalKcal += (recipe.kcal || 520);
-        totalCost += (recipe.costVnd || 32000) * srv;
+        totalCost += getSafeCostVnd(recipe) * srv;
         totalServings += srv;
         const rm = getRecipeMacros(recipe);
         totalP += rm.p;
@@ -3282,7 +3327,7 @@
 
       const optionsHtml = [
         `<option value="">— Chưa chọn món cho ${DAY_LABELS[i]} —</option>`,
-        ...recipes.map(r => `<option value="${escapeHtml(r.id)}" ${recipe && recipe.id === r.id ? 'selected' : ''}>${escapeHtml(r.shortTitle)} (${r.timeMin}p • ${formatK(r.costVnd || 32000)})</option>`)
+        ...recipes.map(r => `<option value="${escapeHtml(r.id)}" ${recipe && recipe.id === r.id ? 'selected' : ''}>${escapeHtml(r.shortTitle)} (${r.timeMin}p • ${formatK(getSafeCostVnd(r))})</option>`)
       ].join('');
 
       const detailHtml = recipe
@@ -3291,7 +3336,7 @@
                <img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.shortTitle)}" class="w-14 h-14 rounded-2xl object-cover shrink-0 bg-[#231914]" />
                <div class="min-w-0">
                  <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(recipe.title)}</p>
-                 <p class="text-[11px] text-[#6E6158] mt-0.5">${recipe.timeMin} phút • ~${recipe.kcal || 520} kcal/phần • <span class="text-[#15803D] font-bold">~${formatVnd((recipe.costVnd || 32000) * srv)}</span></p>
+                 <p class="text-[11px] text-[#6E6158] mt-0.5">${recipe.timeMin} phút • ~${recipe.kcal || 520} kcal/phần • <span class="text-[#15803D] font-bold">~${formatVnd(getSafeCostVnd(recipe) * srv)}</span></p>
                </div>
              </div>
              <div class="flex items-center gap-2 shrink-0">
@@ -3300,7 +3345,7 @@
                  <span class="text-xs font-extrabold w-12 text-center text-[#C83E2B]">${srv} phần</span>
                  <button type="button" data-plan-inc="${i}" class="w-7 h-7 rounded-lg hover:bg-[#EFE8DC] font-extrabold text-sm">+</button>
                </div>
-               <button type="button" data-plan-cook="${recipe.id}" class="px-3 py-2 rounded-xl bg-[#231914] hover:bg-[#3A2D24] text-white text-xs font-extrabold transition">Nấu</button>
+               <button type="button" data-plan-cook="${escapeHtml(recipe.id)}" class="px-3 py-2 rounded-xl bg-[#231914] hover:bg-[#3A2D24] text-white text-xs font-extrabold transition">Nấu</button>
                <button type="button" data-plan-clear="${i}" class="w-8 h-8 rounded-xl text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center" aria-label="Xóa món ngày này">
                  <i data-lucide="x" class="w-4 h-4"></i>
                </button>
@@ -3545,7 +3590,7 @@
 
     // Budget-aware randomized selection with category diversity across consecutive days
     const shuffled = [...allPool].sort(() => Math.random() - 0.5);
-    const cheapSorted = [...allPool].sort((a, b) => (a.costVnd || 32000) - (b.costVnd || 32000));
+    const cheapSorted = [...allPool].sort((a, b) => getSafeCostVnd(a) - getSafeCostVnd(b));
     const chosen = [];
     let spent = 0;
 
@@ -3555,15 +3600,15 @@
       const minFutureCost = cheapSorted
         .filter(r => !chosen.some(c => c.id === r.id))
         .slice(0, Math.max(0, remainingDays - 1))
-        .reduce((s, r) => s + (r.costVnd || 32000) * srv, 0);
+        .reduce((s, r) => s + getSafeCostVnd(r) * srv, 0);
       const maxForToday = budget - spent - minFutureCost;
-      const candidate = shuffled.find(r => !chosen.some(c => c.id === r.id) && r.category !== prevCat && (r.costVnd || 32000) * srv <= maxForToday)
-        || shuffled.find(r => !chosen.some(c => c.id === r.id) && (r.costVnd || 32000) * srv <= maxForToday)
+      const candidate = shuffled.find(r => !chosen.some(c => c.id === r.id) && r.category !== prevCat && getSafeCostVnd(r) * srv <= maxForToday)
+        || shuffled.find(r => !chosen.some(c => c.id === r.id) && getSafeCostVnd(r) * srv <= maxForToday)
         || cheapSorted.find(r => !chosen.some(c => c.id === r.id) && r.category !== prevCat)
         || cheapSorted.find(r => !chosen.some(c => c.id === r.id))
         || shuffled[i % shuffled.length];
       chosen.push(candidate);
-      spent += (candidate.costVnd || 32000) * srv;
+      spent += getSafeCostVnd(candidate) * srv;
     }
 
     state.mealPlan = {};
@@ -4305,7 +4350,7 @@
       const srv = state.servings || 1;
       const m = getRecipeMacros(recipe);
       const kcalTotal = (recipe.kcal || 520) * srv;
-      const costTotal = (recipe.costVnd || 32000) * srv;
+      const costTotal = getSafeCostVnd(recipe) * srv;
       ctx.fillStyle = '#5A4E45';
       ctx.font = '700 24px Inter, sans-serif';
       ctx.fillText(`${recipe.timeMin} phút   •   ${recipe.difficulty}   •   ~${kcalTotal} kcal   •   ~${formatVnd(costTotal)}`, 64, y + 14);
@@ -4436,7 +4481,7 @@
       const srv = r ? Math.max(1, Number(entry.servings) || 1) : 1;
       if (r) {
         filled++;
-        totalCost += (r.costVnd || 32000) * srv;
+        totalCost += getSafeCostVnd(r) * srv;
         totalKcal += (r.kcal || 520);
         const rm = getRecipeMacros(r);
         totP += rm.p; totC += rm.c; totF += rm.f;
@@ -4465,7 +4510,7 @@
         ctx.textAlign = 'right';
         ctx.fillStyle = '#15803D';
         ctx.font = '800 26px Inter, sans-serif';
-        ctx.fillText(`~${formatVnd((r.costVnd || 32000) * srv)}`, 984, y + 72);
+        ctx.fillText(`~${formatVnd(getSafeCostVnd(r) * srv)}`, 984, y + 72);
         ctx.textAlign = 'left';
       } else {
         ctx.fillStyle = '#9C8E82';
@@ -4543,7 +4588,7 @@
       const r = (entry && byId[entry.recipeId]) ? byId[entry.recipeId] : null;
       if (r) {
         const srv = Number(entry.servings) || 1;
-        lines.push(`${DAY_LABELS[i]}: ${r.title} (${srv} phần • ~${formatVnd((r.costVnd || 32000) * srv)})`);
+        lines.push(`${DAY_LABELS[i]}: ${r.title} (${srv} phần • ~${formatVnd(getSafeCostVnd(r) * srv)})`);
       } else {
         lines.push(`${DAY_LABELS[i]}: (Chưa chọn món)`);
       }
@@ -4593,7 +4638,7 @@
     const heatSpoken = state.unit === 'watt' ? calH.watt : state.unit === 'level' ? calH.level : calH.temp;
     const bodyText = step.instructions.map(stripHtml).join('. ');
     const sensoryText = stripHtml(getStepSensoryCue(step, recipe));
-    const fullScript = `Bước ${curId}: ${step.title}. Chỉnh bếp ${friendlyHeat}, ${heatSpoken}. ${bodyText}. Đạt chuẩn khi: ${sensoryText}`;
+    const fullScript = `Bước ${curId}: ${stripHtml(step.title)}. Chỉnh bếp ${friendlyHeat}, ${heatSpoken}. ${bodyText}. Đạt chuẩn khi: ${sensoryText}`;
 
     try {
       window.speechSynthesis.cancel();
@@ -4629,11 +4674,11 @@
       recipeId: recipe.id,
       title: recipe.shortTitle || recipe.title,
       servings: srv,
-      costVnd: (recipe.costVnd || 32000) * srv,
+      costVnd: getSafeCostVnd(recipe) * srv,
       kcal: (recipe.kcal || 520) * srv,
       cookedAt: new Date().toISOString()
     });
-    if (state.cookHistory.length > 60) state.cookHistory = state.cookHistory.slice(0, 60);
+    if (state.cookHistory.length > 200) state.cookHistory = state.cookHistory.slice(0, 200);
   }
 
   function renderStatsModal() {
@@ -4645,7 +4690,8 @@
     // Estimate savings vs eating out (~65,000đ per serving)
     const totalSaved = hist.reduce((sum, h) => {
       const eatingOut = 65000 * (h.servings || 1);
-      return sum + Math.max(0, eatingOut - (h.costVnd || 32000));
+      const cost = (typeof h.costVnd === 'number' && Number.isFinite(h.costVnd)) ? h.costVnd : 32000;
+      return sum + Math.max(0, eatingOut - cost);
     }, 0);
 
     const counts = {};
@@ -4677,9 +4723,9 @@
           <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1]">
             <div class="min-w-0">
               <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(item.title)}</p>
-              <p class="text-[11px] text-[#6E6158]">${dateStr} • ${item.servings} phần • ~${formatVnd(item.costVnd)}</p>
+              <p class="text-[11px] text-[#6E6158]">${dateStr} • ${Math.max(1, Number(item.servings) || 1)} phần • ~${formatVnd(item.costVnd)}</p>
             </div>
-            <button type="button" data-del-log="${item.id}" class="w-8 h-8 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center shrink-0" aria-label="Xóa mục lịch sử">
+            <button type="button" data-del-log="${escapeHtml(item.id)}" class="w-8 h-8 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center shrink-0" aria-label="Xóa mục lịch sử">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -4697,6 +4743,9 @@
   document.getElementById('close-stats-modal').addEventListener('click', () => {
     document.getElementById('modal-stats').classList.add('hidden');
   });
+  document.getElementById('modal-stats')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-stats') e.target.classList.add('hidden');
+  });
 
   document.getElementById('log-cooked-btn').addEventListener('click', () => {
     const recipe = getCurrentRecipe();
@@ -4708,12 +4757,17 @@
   document.getElementById('stats-history-list').addEventListener('click', (e) => {
     const del = e.target.closest('[data-del-log]');
     if (!del) return;
+    if (!state._deletedIds || typeof state._deletedIds !== 'object') state._deletedIds = {};
+    state._deletedIds[String(del.dataset.delLog)] = Date.now();
     state.cookHistory = (state.cookHistory || []).filter(h => h.id !== del.dataset.delLog);
     saveState();
     renderStatsModal();
   });
 
   document.getElementById('stats-clear-btn').addEventListener('click', () => {
+    if (!state._deletedIds || typeof state._deletedIds !== 'object') state._deletedIds = {};
+    const nowTs = Date.now();
+    (state.cookHistory || []).forEach(h => { if (h && h.id) state._deletedIds[String(h.id)] = nowTs; });
     state.cookHistory = [];
     saveState();
     renderStatsModal();
@@ -4830,7 +4884,7 @@
       imagePreset: cur.category || 'pasta',
       customImage: cur.image,
       kcal: cur.kcal || 520,
-      costVnd: cur.costVnd || 32000,
+      costVnd: getSafeCostVnd(cur),
       tip: cur.goldenTip || '',
       rawIngredients,
       rawSteps
@@ -4927,15 +4981,15 @@
         const remainingPool = pool.filter(r => !chosen.some(c => c.id === r.id));
         if (remainingPool.length === 0) break;
         const minFutureCost = [...remainingPool]
-          .sort((a, b) => (a.costVnd || 32000) - (b.costVnd || 32000))
+          .sort((a, b) => getSafeCostVnd(a) - getSafeCostVnd(b))
           .slice(0, Math.max(0, remainingDays - 1))
-          .reduce((s, r) => s + (r.costVnd || 32000) * srv, 0);
+          .reduce((s, r) => s + getSafeCostVnd(r) * srv, 0);
         const maxForToday = budget - spent - minFutureCost;
 
         let best = null;
         let bestScore = -Infinity;
         for (const r of remainingPool) {
-          const cost = (r.costVnd || 32000) * srv;
+          const cost = getSafeCostVnd(r) * srv;
           const allP = [...(r.requiredPantry || []), ...(r.optionalPantry || [])];
           let score = 0;
           allP.forEach(pid => {
@@ -4949,7 +5003,7 @@
         }
         if (best) {
           chosen.push(best);
-          spent += (best.costVnd || 32000) * srv;
+          spent += getSafeCostVnd(best) * srv;
           [...(best.requiredPantry || []), ...(best.optionalPantry || [])].forEach(pid => {
             if (expiringSet.has(pid)) coveredExpiring.add(pid);
             usedFreshPantry.add(pid);
@@ -4998,6 +5052,72 @@
     updateVoiceCmdUI('');
   }
 
+  function parseVietnameseTimerSeconds(rawText) {
+    const t = String(rawText || '').toLowerCase().trim();
+    if (!t) return 0;
+    const UNITS = { 'không': 0, 'một': 1, 'mốt': 1, 'hai': 2, 'ba': 3, 'bốn': 4, 'tư': 4, 'năm': 5, 'lăm': 5, 'sáu': 6, 'bảy': 7, 'bẩy': 7, 'tám': 8, 'chín': 9 };
+    const TENS = { 'hai': 20, 'ba': 30, 'bốn': 40, 'năm': 50, 'sáu': 60, 'bảy': 70, 'bẩy': 70, 'tám': 80, 'chín': 90 };
+    // Preserve decimal numbers like "1,5" or "1.5" without RegExp lookbehind (Safari < 16.4 safe)
+    const normalized = t.replace(/(\d)[,.](\d)/g, '$1__DEC__$2');
+    const words = normalized.replace(/[^a-zA-ZÀ-ỹ0-9_\s]/g, ' ').replace(/__DEC__/g, '.').split(/\s+/).filter(Boolean);
+    function extractNumberBefore(unitIdx) {
+      if (unitIdx <= 0) return null;
+      const prev = words[unitIdx - 1];
+      if (/^\d+(?:\.\d+)?$/.test(prev)) return Number(prev);
+      if (prev === 'nửa') return 0.5;
+      const w3 = unitIdx >= 3 ? words[unitIdx - 3] : '';
+      const w2 = unitIdx >= 2 ? words[unitIdx - 2] : '';
+      const w1 = prev;
+      if (w2 === 'mươi' && w3 in TENS && w1 in UNITS) return TENS[w3] + UNITS[w1];
+      if (w1 === 'mươi' && w2 in TENS) return TENS[w2];
+      if (w2 === 'mười' && w1 in UNITS) return 10 + UNITS[w1];
+      if (w2 in TENS && (w1 === 'lăm' || w1 === 'mốt' || w1 === 'tư')) return TENS[w2] + UNITS[w1];
+      if (w1 === 'mười') return 10;
+      if (w1 in UNITS) return UNITS[w1];
+      return null;
+    }
+    function extractNumberAt(startIdx) {
+      if (startIdx >= words.length) return null;
+      const w1 = words[startIdx] || '';
+      const w2 = words[startIdx + 1] || '';
+      const w3 = words[startIdx + 2] || '';
+      if (/^\d+$/.test(w1)) return Number(w1);
+      if (w1 in TENS && w2 === 'mươi' && w3 in UNITS) return TENS[w1] + UNITS[w3];
+      if (w1 in TENS && w2 === 'mươi') return TENS[w1];
+      if (w1 === 'mười' && w2 in UNITS) return 10 + UNITS[w2];
+      if (w1 in TENS && (w2 === 'lăm' || w2 === 'mốt' || w2 === 'tư')) return TENS[w1] + UNITS[w2];
+      if (w1 === 'mười') return 10;
+      if (w1 in UNITS) return UNITS[w1];
+      return null;
+    }
+    let totalSec = 0;
+    const minIdx = words.indexOf('phút');
+    const secIdx = words.indexOf('giây');
+    if (minIdx !== -1) {
+      const mVal = extractNumberBefore(minIdx);
+      if (mVal !== null && mVal > 0) {
+        totalSec += Math.round(mVal * 60);
+        if (words[minIdx + 1] === 'rưỡi') {
+          totalSec += 30;
+        } else if (secIdx === -1) {
+          // Support natural shorthand like "1 phút 30" or "hai phút ba mươi" without saying "giây"
+          const trailingSec = extractNumberAt(minIdx + 1);
+          if (trailingSec !== null && trailingSec > 0 && trailingSec < 60) {
+            totalSec += Math.round(trailingSec);
+          }
+        }
+      } else if (words[minIdx + 1] === 'rưỡi') {
+        // Support natural shorthand "phút rưỡi" (meaning 1 phút 30 giây)
+        totalSec += 90;
+      }
+    }
+    if (secIdx !== -1) {
+      const sVal = extractNumberBefore(secIdx);
+      if (sVal !== null && sVal > 0) totalSec += Math.round(sVal);
+    }
+    return totalSec;
+  }
+
   function handleVoiceCommandTranscript(rawText) {
     const t = String(rawText || '').toLowerCase().trim();
     if (!t || !cookModeOpen) return;
@@ -5031,21 +5151,10 @@
       return;
     }
     if (/(hẹn giờ|đếm giờ|bật giờ|timer)/.test(t)) {
-      const viNumNorm = t
-        .replace(/\bmười lăm\b/g, '15').replace(/\bmười hai\b/g, '12').replace(/\bmười một\b/g, '11')
-        .replace(/\bhai mươi\b/g, '20').replace(/\bba mươi\b/g, '30').replace(/\bbốn mươi lăm\b/g, '45')
-        .replace(/\bmười\b/g, '10').replace(/\bchín\b/g, '9').replace(/\btám\b/g, '8')
-        .replace(/\bbảy\b/g, '7').replace(/\bsáu\b/g, '6').replace(/\bnăm\b/g, '5')
-        .replace(/\bbốn\b/g, '4').replace(/\btư\b/g, '4').replace(/\bba\b/g, '3')
-        .replace(/\bhai\b/g, '2').replace(/\bmột\b/g, '1');
-      const mMin = viNumNorm.match(/(\d+)\s*phút/);
-      const mSec = viNumNorm.match(/(\d+)\s*giây/);
-      if (mMin || mSec) {
-        const totalSec = (mMin ? Number(mMin[1]) * 60 : 0) + (mSec ? Number(mSec[1]) : 0);
-        if (totalSec > 0) {
-          startTimer('voice_custom_' + Date.now(), 'Hẹn giờ giọng nói', totalSec);
-          return;
-        }
+      const totalSec = parseVietnameseTimerSeconds(t);
+      if (totalSec > 0) {
+        startTimer('voice_custom_' + Date.now(), 'Hẹn giờ giọng nói', totalSec);
+        return;
       }
       const recipe = getCurrentRecipe();
       if (!recipe) return;
@@ -5213,9 +5322,11 @@
     let imported = false;
     if (data.t === 'cart') {
       const nextCart = {};
+      let skippedCart = 0;
       data.i.forEach(([k, srv]) => {
         const rid = resolveId(k);
         if (rid) nextCart[rid] = Math.max(1, Number(srv) || 1);
+        else skippedCart++;
       });
       const cnt = Object.keys(nextCart).length;
       if (cnt > 0) {
@@ -5229,16 +5340,23 @@
         state.view = 'shopping';
         saveState();
         renderApp();
-        showToast(`Đã nhập Giỏ đi chợ chia sẻ (${cnt} món)!`);
+        showToast(skippedCart > 0
+          ? `Đã nhập Giỏ đi chợ chia sẻ (${cnt} món, bỏ qua ${skippedCart} món tự thêm không có trên máy này)!`
+          : `Đã nhập Giỏ đi chợ chia sẻ (${cnt} món)!`);
         imported = true;
+      } else if (skippedCart > 0) {
+        showToast('Link chia sẻ chỉ chứa món tự thêm không có trên máy này.');
       }
     } else if (data.t === 'plan') {
       const nextPlan = {};
+      let skippedPlan = 0;
       data.i.forEach(([dayIdx, k, srv]) => {
         const rid = resolveId(k);
         const dIdx = Number(dayIdx);
         if (rid && Number.isInteger(dIdx) && dIdx >= 0 && dIdx < 7) {
           nextPlan[dIdx] = { recipeId: rid, servings: Math.max(1, Number(srv) || 1) };
+        } else {
+          skippedPlan++;
         }
       });
       const cnt = Object.keys(nextPlan).length;
@@ -5253,8 +5371,12 @@
         state.view = 'planner';
         saveState();
         renderApp();
-        showToast(`Đã nhập Thực đơn tuần chia sẻ (${cnt} bữa)!`);
+        showToast(skippedPlan > 0
+          ? `Đã nhập Thực đơn tuần chia sẻ (${cnt} bữa, bỏ qua ${skippedPlan} món tự thêm không có trên máy này)!`
+          : `Đã nhập Thực đơn tuần chia sẻ (${cnt} bữa)!`);
         imported = true;
+      } else if (skippedPlan > 0) {
+        showToast('Link thực đơn chia sẻ chỉ chứa món tự thêm không có trên máy này.');
       }
     }
     try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
@@ -5271,6 +5393,9 @@
   const closeShareQrBtn = document.getElementById('close-share-qr-modal');
   if (closeShareQrBtn) closeShareQrBtn.addEventListener('click', () => {
     document.getElementById('modal-share-qr')?.classList.add('hidden');
+  });
+  document.getElementById('modal-share-qr')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-share-qr') e.target.classList.add('hidden');
   });
   const shareCopyBtn = document.getElementById('share-qr-copy-btn');
   if (shareCopyBtn) shareCopyBtn.addEventListener('click', () => {
@@ -5342,41 +5467,62 @@
       return itemTs > delTs;
     };
 
-    // Respect remoteIsNewer for mutable maps so un-favoriting & note edits/deletions sync accurately
-    const remoteNotes = remoteData.recipeNotes || remoteData.notesByRecipe || {};
-    state.favorites = remoteIsNewer
-      ? { ...(remoteData.favorites || {}) }
-      : { ...(remoteData.favorites || {}), ...(state.favorites || {}) };
-    state.recipeNotes = remoteIsNewer
-      ? { ...remoteNotes }
-      : { ...remoteNotes, ...(state.recipeNotes || {}) };
-    state.shoppingBought = remoteIsNewer
-      ? { ...(remoteData.shoppingBought || {}) }
-      : { ...(remoteData.shoppingBought || {}), ...(state.shoppingBought || {}) };
-    state.customRecipes = mergeById(state.customRecipes, remoteData.customRecipes).filter(isNotDeleted);
-    state.cookHistory = mergeById(state.cookHistory, remoteData.cookHistory)
+    // Respect remoteIsNewer for mutable maps so un-favoriting, note edits/deletions & bought toggles sync accurately in both directions
+    const rawRemoteNotes = (remoteData.recipeNotes && typeof remoteData.recipeNotes === 'object' && !Array.isArray(remoteData.recipeNotes))
+      ? remoteData.recipeNotes
+      : ((remoteData.notesByRecipe && typeof remoteData.notesByRecipe === 'object' && !Array.isArray(remoteData.notesByRecipe)) ? remoteData.notesByRecipe : {});
+    if (remoteIsNewer) {
+      state.favorites = (remoteData.favorites && typeof remoteData.favorites === 'object' && !Array.isArray(remoteData.favorites)) ? { ...remoteData.favorites } : {};
+      state.recipeNotes = { ...rawRemoteNotes };
+      state.shoppingBought = (remoteData.shoppingBought && typeof remoteData.shoppingBought === 'object' && !Array.isArray(remoteData.shoppingBought)) ? { ...remoteData.shoppingBought } : {};
+    }
+    const safeRemoteCustom = Array.isArray(remoteData.customRecipes)
+      ? remoteData.customRecipes
+        .filter(x => x && typeof x === 'object' && typeof x.title === 'string')
+        .map(x => ({ ...x, id: String(x.id || ('custom_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '') }))
+      : [];
+    const safeRemoteHistory = Array.isArray(remoteData.cookHistory)
+      ? remoteData.cookHistory
+        .filter(h => h && typeof h === 'object' && typeof h.title === 'string')
+        .map(h => ({
+          ...h,
+          id: String(h.id || ('log_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, ''),
+          servings: Math.max(1, Math.min(50, Number(h.servings) || 1)),
+          costVnd: Math.max(0, Number(h.costVnd) || 0)
+        }))
+      : [];
+    const safeRemoteExtras = Array.isArray(remoteData.extraShoppingItems)
+      ? remoteData.extraShoppingItems
+        .filter(x => x && typeof x === 'object' && typeof x.text === 'string')
+        .map(x => ({ id: String(x.id || ('ex_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, ''), text: String(x.text).slice(0, 140), bought: !!x.bought, updatedAt: Number(x.updatedAt) || 0 }))
+      : [];
+    state.customRecipes = mergeById(state.customRecipes, safeRemoteCustom).filter(isNotDeleted);
+    state.cookHistory = mergeById(state.cookHistory, safeRemoteHistory)
+      .filter(isNotDeleted)
       .sort((a, b) => new Date(b.cookedAt || 0) - new Date(a.cookedAt || 0))
       .slice(0, 200);
-    state.extraShoppingItems = mergeById(state.extraShoppingItems, remoteData.extraShoppingItems).filter(isNotDeleted);
+    state.extraShoppingItems = mergeById(state.extraShoppingItems, safeRemoteExtras).filter(isNotDeleted);
 
-    // Adopt newer snapshot for replaceable plan/cart/settings fields
+    // Adopt newer snapshot with strict whitelist validation for plan/cart/settings fields
     if (remoteIsNewer) {
-      if (remoteData.unit) state.unit = remoteData.unit;
-      if (remoteData.measureUnit) state.measureUnit = remoteData.measureUnit;
-      if (remoteData.potType) state.potType = remoteData.potType;
-      if (remoteData.cooktopMaxW) state.cooktopMaxW = Number(remoteData.cooktopMaxW) || 2000;
-      if (remoteData.cooktopProfile) state.cooktopProfile = remoteData.cooktopProfile;
-      if (remoteData.servings) state.servings = Number(remoteData.servings) || 1;
-      if (remoteData.spice) state.spice = remoteData.spice;
-      if (Array.isArray(remoteData.pantry)) state.pantry = remoteData.pantry;
-      if (Array.isArray(remoteData.expiringPantry)) state.expiringPantry = remoteData.expiringPantry;
-      if (remoteData.shoppingCart && typeof remoteData.shoppingCart === 'object') state.shoppingCart = remoteData.shoppingCart;
+      if (['level', 'watt', 'temp'].includes(remoteData.unit)) state.unit = remoteData.unit;
+      if (['metric', 'spoon'].includes(remoteData.measureUnit)) state.measureUnit = remoteData.measureUnit;
+      if (['nonstick', 'stainless'].includes(remoteData.potType)) state.potType = remoteData.potType;
+      if ([1800, 2000, 2200].includes(Number(remoteData.cooktopMaxW))) state.cooktopMaxW = Number(remoteData.cooktopMaxW);
+      if (['scale9', 'scale8', 'scale10', 'watt_only'].includes(remoteData.cooktopProfile)) state.cooktopProfile = remoteData.cooktopProfile;
+      if (remoteData.servings) state.servings = Math.max(1, Math.min(20, Number(remoteData.servings) || 1));
+      if (['mild', 'medium', 'hot'].includes(remoteData.spice)) state.spice = remoteData.spice;
+      if (Array.isArray(remoteData.pantry)) state.pantry = remoteData.pantry.filter(x => typeof x === 'string');
+      if (Array.isArray(remoteData.expiringPantry)) state.expiringPantry = remoteData.expiringPantry.filter(x => typeof x === 'string');
+      if (remoteData.shoppingCart && typeof remoteData.shoppingCart === 'object' && !Array.isArray(remoteData.shoppingCart)) state.shoppingCart = remoteData.shoppingCart;
       if (typeof remoteData.shoppingHidePantry === 'boolean') state.shoppingHidePantry = remoteData.shoppingHidePantry;
       if (typeof remoteData.shoppingHideBought === 'boolean') state.shoppingHideBought = remoteData.shoppingHideBought;
-      if (remoteData.plannerDays) state.plannerDays = remoteData.plannerDays;
-      if (remoteData.weeklyBudgetVnd) state.weeklyBudgetVnd = Number(remoteData.weeklyBudgetVnd) || 250000;
-      if (remoteData.mealPlan && typeof remoteData.mealPlan === 'object') state.mealPlan = remoteData.mealPlan;
+      if ([3, 5, 7].includes(Number(remoteData.plannerDays))) state.plannerDays = Number(remoteData.plannerDays);
+      if (remoteData.weeklyBudgetVnd) state.weeklyBudgetVnd = Math.max(50000, Math.min(10000000, Number(remoteData.weeklyBudgetVnd) || 250000));
+      if (remoteData.mealPlan && typeof remoteData.mealPlan === 'object' && !Array.isArray(remoteData.mealPlan)) state.mealPlan = remoteData.mealPlan;
       if (typeof remoteData.darkMode === 'boolean') state.darkMode = remoteData.darkMode;
+      if (typeof remoteData.soundEnabled === 'boolean') state.soundEnabled = remoteData.soundEnabled;
+      if (typeof remoteData.autoSpeak === 'boolean') state.autoSpeak = remoteData.autoSpeak;
       if (typeof remoteData.kitchenSetupDone === 'boolean') state.kitchenSetupDone = remoteData.kitchenSetupDone;
       state._updatedAt = Math.max(localTs, remoteTs);
     }
@@ -5438,13 +5584,16 @@
       let cloudData = exported.data;
       let strippedPhotos = false;
       if (new TextEncoder().encode(JSON.stringify(cloudData)).length > 900000 && Array.isArray(cloudData.customRecipes)) {
-        cloudData = {
-          ...cloudData,
-          customRecipes: cloudData.customRecipes.map(r => (r && typeof r.customImage === 'string' && r.customImage.length > 80000)
-            ? { ...r, customImage: '' }
-            : r)
-        };
-        strippedPhotos = true;
+        for (const threshold of [80000, 20000, 0]) {
+          if (new TextEncoder().encode(JSON.stringify(cloudData)).length <= 900000) break;
+          cloudData = {
+            ...cloudData,
+            customRecipes: cloudData.customRecipes.map(r => (r && typeof r.customImage === 'string' && r.customImage.length > threshold)
+              ? { ...r, customImage: '' }
+              : r)
+          };
+          strippedPhotos = true;
+        }
       }
       await activeCloudDocRef.set({
         app: 'Bep1Noi',
@@ -5688,9 +5837,14 @@
     document.getElementById('share-qr-title').textContent = 'Quét QR để đồng bộ gia đình';
     document.getElementById('share-qr-url-input').value = syncUrl;
     const okQr = renderQrToCanvas(document.getElementById('share-qr-canvas'), syncUrl);
-    document.getElementById('share-qr-note').textContent = okQr
-      ? ('Quét mã hoặc nhập thủ công: ' + code)
-      : ('Sao chép link hoặc nhập mã: ' + code);
+    const qrNoteEl = document.getElementById('share-qr-note');
+    if (qrNoteEl) {
+      qrNoteEl.textContent = okQr
+        ? ('Quét mã hoặc nhập thủ công: ' + code)
+        : ('Sao chép link hoặc nhập mã: ' + code);
+      qrNoteEl.classList.toggle('text-amber-700', !okQr);
+      qrNoteEl.classList.toggle('font-semibold', !okQr);
+    }
     document.getElementById('modal-share-qr')?.classList.remove('hidden');
     if (window.lucide) window.lucide.createIcons();
   });
@@ -5773,10 +5927,10 @@
   }
 
   // Expose cloud helpers for QA verification
-  window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode };
+  window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode, parseVietnameseTimerSeconds, calibrateHeat, calibrateInductionRow, getSafeCostVnd };
 
   // --- V8.4: AUTO-UPDATE & PWA ENGINE ---
-  const APP_VERSION = '15.3.6';
+  const APP_VERSION = '15.3.9';
   let waitingServiceWorker = null;
   let deferredInstallPrompt = null;
 
@@ -5893,6 +6047,10 @@
           return;
         }
         try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) await reg.update().catch(() => {});
+          }
           if ('caches' in window) {
             const keys = await caches.keys();
             await Promise.all(keys.filter(k => k.startsWith('bep-1-noi-v')).map(k => caches.delete(k)));
@@ -5930,7 +6088,7 @@
           stEl.textContent = 'Đã lưu trọn bộ ' + cachedCount + '/' + urls.length + ' ảnh offline';
           if (btnEl && !prefetchRunning) btnEl.textContent = 'Đã đủ ảnh';
         } else {
-          stEl.textContent = 'Đã lưu ' + cachedCount + '/' + urls.length + ' ảnh offline (~9,6 MB)';
+          stEl.textContent = 'Đã lưu ' + cachedCount + '/' + urls.length + ' ảnh offline (~8,9 MB)';
           if (btnEl && !prefetchRunning) btnEl.textContent = cachedCount > 0 ? 'Tải nốt ảnh' : 'Tải 200 ảnh';
         }
       } catch (_) {}
@@ -5959,6 +6117,8 @@
         const urls = [...new Set(RECIPES.map(r => r.image).filter(Boolean).map(u => new URL(u, window.location.href).href))];
         const total = urls.length;
         let done = 0;
+        let saved = 0;
+        let failed = 0;
         const BATCH = 6;
         for (let i = 0; i < total; i += BATCH) {
           if (prefetchAbort) break;
@@ -5966,19 +6126,30 @@
           await Promise.all(chunk.map(async (u) => {
             try {
               const hit = await cache.match(u);
-              if (!hit) {
+              if (hit) {
+                saved++;
+              } else {
                 const res = await fetch(u);
-                if (res && res.ok) await cache.put(u, res.clone());
+                if (res && res.ok) {
+                  await cache.put(u, res.clone());
+                  saved++;
+                } else {
+                  failed++;
+                }
               }
-            } catch (_) {}
+            } catch (_) {
+              failed++;
+            }
             done++;
           }));
           const pct = Math.round((done / total) * 100);
           if (barEl) barEl.style.width = pct + '%';
-          if (stEl) stEl.textContent = 'Đang lưu ảnh offline: ' + done + '/' + total + ' (' + pct + '%)';
+          if (stEl) stEl.textContent = 'Đang lưu ảnh offline: ' + saved + '/' + total + ' (' + pct + '%)';
         }
         if (prefetchAbort) {
-          showToast('Đã tạm dừng tải ảnh offline (' + done + '/' + total + ')');
+          showToast('Đã tạm dừng tải ảnh offline (' + saved + '/' + total + ')');
+        } else if (failed > 0) {
+          showToast('Đã lưu ' + saved + '/' + total + ' ảnh (' + failed + ' ảnh lỗi mạng — hãy kiểm tra kết nối và bấm Tải nốt ảnh).');
         } else {
           showToast('Đã lưu trọn bộ ' + total + ' ảnh món ăn để xem ngoại tuyến!');
         }

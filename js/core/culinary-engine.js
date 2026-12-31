@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.6 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
+// Bếp 1 Nồi v15.3.9 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
 (function () {
   'use strict';
   // --- V7.1: DEEP CULINARY KNOWLEDGE ENGINE (PREP, PAIRING & REHEATING) ---
@@ -991,7 +991,7 @@
       .replace(/bột phô mai/g, 'bot_pho_mai');
 
     // 1. Seasoning packets, sauces, oils, spices & thickeners explicitly marked or starting with spice/sauce words
-    if (/^(gói gia vị|dầu ăn|dầu ô liu|dầu mè|dầu phộng|dầu điều|nước tương|xì dầu|dầu hào|nước mắm|mắm tôm|mắm ruốc|mắm tép|giấm|dấm|muối|đường|mật ong|tiêu|tương ớt|tương cà|tương đen|tương hột|sốt |sa tế|hạt nêm|ớt bột|ớt khô|gochujang|bột phô mai|bột bắp|bột năng|bột cà ri|bột nghệ|ngũ vị hương|mù tạt|pesto|quế|hoa hồi|thảo quả|tinh chất vani|vani|rượu )/.test(coreNm)) {
+    if (/^(gói gia vị|dầu ăn|dầu ô liu|dầu mè|dầu phộng|dầu điều|dầu màu điều|dầu nóng|nước tương|xì dầu|dầu hào|nước mắm|mắm tôm|mắm ruốc|mắm tép|giấm|dấm|muối|đường|mật ong|tiêu|tương ớt|tương cà|tương đen|tương hột|tương đậu|sốt |sa tế|hạt nêm|ớt bột|ớt khô|gochujang|bột phô mai|bột bắp|bột năng|bột cà ri|bột nghệ|ngũ vị hương|mù tạt|pesto|quế|hoa hồi|thảo quả|tinh chất vani|vani|rượu )/.test(coreNm)) {
       return 'spices';
     }
 
@@ -1001,7 +1001,7 @@
     }
 
     // 3. Clear produce, herbs, mushrooms & tofu before protein (e.g. nấm đùi gà, đậu hũ trứng, cải thìa)
-    if (/^(nấm|đậu hũ|tàu hũ|cải |cọng cải|rau |bông cải|cà chua|cà rốt|cà tím|bí đỏ|bí ngòi|khoai |hành |tỏi |gừng |sả |ớt tươi|ớt đỏ|ớt xiêm|ớt hiểm|ớt sừng|ớt chỉ|ớt cắt|ớt chuông|ớt lát|ớt thái|lá é|lá hẹ|lá chanh|lá dứa|lá xạ hương|lá hương thảo|lá cà ri|xạ hương|hương thảo|ngò |húng |thì là|cần tây|cần tàu|giá đỗ|dưa leo|dứa|thơm|măng |bầu|khổ qua|đậu que|đậu hà lan|đậu cô ve|đậu bắp|củ cải|bắp cải|bắp (?!bò)|ngô |chanh |tắc|quả sấu|sấu|chuối|nha đam|kim chi|rong biển|mộc nhĩ|nấm mèo)/.test(coreNm)) {
+    if (/^(nấm|đậu hũ|tàu hũ|cải |cọng cải|rau |bông cải|cà chua|cà rốt|cà tím|bí đỏ|bí ngòi|khoai |hành |tỏi |gừng |nghệ tươi|sả |ớt tươi|ớt đỏ|ớt xiêm|ớt hiểm|ớt sừng|ớt chỉ|ớt cắt|ớt chuông|ớt lát|ớt thái|lá é|lá hẹ|lá chanh|lá dứa|lá húng|lá xạ hương|lá hương thảo|lá cà ri|xạ hương|hương thảo|ngò |húng |thì là|cần tây|cần tàu|giá đỗ|dưa leo|dứa|thơm|măng |bầu|khổ qua|đậu que|đậu hà lan|đậu cô ve|đậu bắp|củ cải|bắp cải|bắp (?!bò)|ngô |chanh |tắc|quả sấu|sấu|chuối|nha đam|kim chi|rong biển|mộc nhĩ|nấm mèo)/.test(coreNm)) {
       return 'produce';
     }
 

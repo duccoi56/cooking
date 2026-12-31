@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 14 Cửa (QA Gate v15.3.6)
+ * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 14 Cửa (QA Gate v15.3.9)
  * Hỗ trợ kiến trúc mô-đun Web tĩnh Zero-Build (index.html + assets/app.css + js/*.js + data/*.js).
  * Không cần cài thư viện ngoài (chỉ dùng Node.js chuẩn >= 16).
  */
@@ -861,7 +861,7 @@ if (!tktxPep || tktxPep.baseQty > 20) {
   g14Err.push('thit-kho-tieu-xanh-1-noi định lượng tiêu xanh vẫn bất thường (>20g)');
 }
 
-// 9. v15.3.6 deep audit regression checks (cache sync, Firestore delete, XSS, CSS shadows, A11y, scaling)
+// 9. v15.3.7 deep audit regression checks (cache sync, Firestore delete, XSS, CSS shadows, A11y, scaling)
 const swImgMatch = swSrc.match(/IMG_CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
 const appImgMatch = appJsText1535.match(/IMG_CACHE_NAME_CLIENT\s*=\s*['"]([^'"]+)['"]/);
 if (!swImgMatch || !appImgMatch || swImgMatch[1] !== appImgMatch[1]) {
@@ -899,9 +899,133 @@ for (const r of RECIPES) {
   }
 }
 
+// v15.3.7 Regression Locks: Complete heat fields, zero XSS in quick ingredients, Unicode-safe Vietnamese voice timer, & Cloud Sync deletion integrity
+for (const r of RECIPES) {
+  const s1 = r.buildSteps(1, 'medium');
+  for (let si = 0; si < s1.length; si++) {
+    const h = s1[si] && s1[si].heat;
+    if (!h || !h.level || !h.watt || !h.temp || !h.color) {
+      g14Err.push(`${r.id} bước ${si + 1} thiếu trường heat (level/watt/temp/color)`);
+    }
+  }
+}
+if (appJsText1535.includes('>${scaleEmbeddedQuantitiesInName(item.name, state.servings)}</span>') || appJsText1535.includes('>${qtyText}</span>')) {
+  g14Err.push('js/app.js buildQuickIngredientsHtml chưa bọc escapeHtml chống Stored XSS');
+}
+if (appJsText1535.includes('data-del-log="${item.id}"') || appJsText1535.includes('data-open-recipe="${recipe.id}"')) {
+  g14Err.push('js/app.js vẫn còn thuộc tính data-* chưa escapeHtml');
+}
+if (!appJsText1535.includes('function parseVietnameseTimerSeconds(')) {
+  g14Err.push('js/app.js thiếu hàm parseVietnameseTimerSeconds chuẩn hóa số tiếng Việt');
+}
+if (!/state\.cookHistory\s*=\s*mergeById\(state\.cookHistory,\s*(?:remoteData\.cookHistory|safeRemoteHistory)\)\s*\.filter\(isNotDeleted\)/.test(appJsText1535)) {
+  g14Err.push('js/app.js mergeCloudPayload chưa lọc isNotDeleted cho cookHistory');
+}
+if (appJsText1535.includes(': { ...(remoteData.favorites || {}), ...(state.favorites || {}) }')) {
+  g14Err.push('js/app.js mergeCloudPayload vẫn trộn ngược favorites cũ từ cloud khi máy cục bộ mới hơn');
+}
+
+// v15.3.8 Regression Locks: LED color, custom recipe updatedAt, voice timer decimals/shorthand, Cloud Sync whitelist, Smart Picker fallback, TTS stripHtml & storage falsy
+if (!appJsText1535.includes('updatedAt: nowTs')) {
+  g14Err.push('js/app.js custom-recipe-form thiếu updatedAt cho đồng bộ Cloud Sync');
+}
+if (!appJsText1535.includes('stripHtml(step.title)')) {
+  g14Err.push('js/app.js speakCurrentStep chưa dùng stripHtml(step.title)');
+}
+if (!appJsText1535.includes("['level', 'watt', 'temp'].includes(remoteData.unit)")) {
+  g14Err.push('js/app.js mergeCloudPayload thiếu whitelist validation');
+}
+if (!appJsText1535.includes("typeof remoteData.soundEnabled === 'boolean'") || !appJsText1535.includes("typeof remoteData.autoSpeak === 'boolean'")) {
+  g14Err.push('js/app.js mergeCloudPayload thiếu đồng bộ soundEnabled/autoSpeak');
+}
+if (!appJsText1535.includes('escapeHtml(prepSuffix)')) {
+  g14Err.push('js/app.js renderRecipeHero chưa escapeHtml(prepSuffix)');
+}
+{
+  const fnMatch = appJsText1535.match(/function parseVietnameseTimerSeconds\(rawText\)[\s\S]*?\n  \}/);
+  if (!fnMatch) {
+    g14Err.push('Không trích xuất được parseVietnameseTimerSeconds để kiểm thử');
+  } else {
+    const parseTimer = new Function('rawText', fnMatch[0] + '\nreturn parseVietnameseTimerSeconds(rawText);');
+    const timerCases = [
+      ['hẹn giờ 1,5 phút', 90],
+      ['hẹn giờ 1.5 phút', 90],
+      ['hẹn giờ phút rưỡi', 90],
+      ['hẹn giờ 1 phút 30', 90],
+      ['hẹn giờ bẩy phút', 420],
+      ['hẹn giờ hai mươi lăm phút', 1500],
+      ['hẹn giờ nửa phút', 30]
+    ];
+    for (const [inp, exp] of timerCases) {
+      const got = parseTimer(inp);
+      if (got !== exp) g14Err.push(`parseVietnameseTimerSeconds("${inp}") trả về ${got}s (kỳ vọng ${exp}s)`);
+    }
+  }
+}
+{
+  const spTxt = fs.readFileSync(path.join(targetDir, 'js/features/smart-picker.js'), 'utf8');
+  if (!spTxt.includes("mood !== 'dessert' && nonDessert.length > 0")) {
+    g14Err.push('js/features/smart-picker.js chưa loại dessert cho mọi nhóm mặn/mì/canh/cay khi mở rộng bộ lọc');
+  }
+  const stTxt = fs.readFileSync(path.join(targetDir, 'js/core/storage.js'), 'utf8');
+  if (!stTxt.includes('req.result !== undefined ? req.result : null')) {
+    g14Err.push('js/core/storage.js chưa bảo toàn giá trị falsy');
+  }
+}
+
+// v15.3.9 Regression Locks: Safari lookbehind-free timer, calibrateInductionRow bare levels, bibimbap parens, 5 aisle fixes, getSafeCostVnd, offline prefetch failure tracking, screen-only Dark Mode & 10/10 modal A11y
+if (/\(\?<[=!]/.test(appJsText1535)) {
+  g14Err.push('js/app.js chứa RegExp lookbehind gây crash Safari < 16.4');
+}
+if (!appJsText1535.includes('function getSafeCostVnd(') || /\.costVnd\s*\|\|\s*32000/.test(appJsText1535)) {
+  g14Err.push('js/app.js vẫn còn chỗ ép costVnd=0 thành 32000 thay vì dùng getSafeCostVnd');
+}
+if (!appJsText1535.includes('let failed = 0;')) {
+  g14Err.push('js/app.js prefetchAllOfflineImages chưa đếm lỗi mạng khi tải ảnh offline');
+}
+{
+  const cssTxt = fs.readFileSync(path.join(targetDir, 'assets/app.css'), 'utf8');
+  if (!cssTxt.includes('@media screen {\nhtml.dark body')) {
+    g14Err.push('assets/app.css chưa bọc Dark Mode trong @media screen');
+  }
+  const htmlTxt = fs.readFileSync(path.join(targetDir, 'index.html'), 'utf8');
+  const modalTags = [...htmlTxt.matchAll(/<div[^>]*\bid="(modal-[^"]+)"[^>]*>/g)];
+  modalTags.forEach(m => {
+    if (!/aria-label(?:ledby)?=/.test(m[0])) {
+      g14Err.push(`index.html #${m[1]} thiếu aria-label/aria-labelledby`);
+    }
+  });
+  // Verify 5 aisle fixes
+  const aisleChecks = [
+    ['Nghệ tươi (cạo vỏ, giã dập hoặc thái lát mỏng)', 'produce'],
+    ['Lá húng quế hoặc hành lá', 'produce'],
+    ['Dầu màu điều', 'spices'],
+    ['Dầu nóng', 'spices'],
+    ['Tương đậu Tứ Xuyên', 'spices']
+  ];
+  if (typeof classifyAisle === 'function') {
+    for (const [nm, exp] of aisleChecks) {
+      const got = classifyAisle({ name: nm, isSpiceOrOil: nm.includes('Lá húng') });
+      if (got !== exp) g14Err.push(`classifyAisle("${nm}") trả về "${got}" (kỳ vọng "${exp}")`);
+    }
+  }
+  // Verify unbalanced parentheses across all 200 recipes steps
+  for (const r of RECIPES) {
+    const steps = r.buildSteps(1, 'medium');
+    for (const st of steps) {
+      for (const ins of (st.instructions || [])) {
+        const plain = String(ins).replace(/<[^>]+>/g, '');
+        if ((plain.match(/\(/g) || []).length !== (plain.match(/\)/g) || []).length) {
+          g14Err.push(`${r.id} bước ${st.id} bị lệch dấu ngoặc đơn`);
+        }
+      }
+    }
+  }
+}
+
 recordGate(
   14,
-  "Định lượng, Đơn vị, Pantry ID, Quầy chợ, Mẹo sâu & Hồi quy (v15.3.6)",
+  "Định lượng, Đơn vị, Pantry ID, Quầy chợ, Mẹo sâu & Hồi quy (v15.3.9)",
   g14Err,
   `Pantry khớp 100% | 0 lỗi định lượng/rau thơm | 12/12 quầy chợ | Chay/Cứu món/Cảm quan/SmartPicker chuẩn`
 );
@@ -910,7 +1034,7 @@ printReportAndExit();
 
 function printReportAndExit() {
   console.log(`\n=============================================================`);
-  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 14 CỬA (QA GATE v15.3.6)`);
+  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 14 CỬA (QA GATE v15.3.9)`);
   console.log(`  Thư mục: ${targetDir}`);
   console.log(`=============================================================`);
   let totalErrors = 0;
