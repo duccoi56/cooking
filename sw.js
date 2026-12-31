@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bep-1-noi-v15.1.0';
-const IMG_CACHE_NAME = 'bep-1-noi-images-v1';
+const CACHE_NAME = 'bep-1-noi-v15.3.6';
+const IMG_CACHE_NAME = 'bep-1-noi-images-v2';
 const MAX_IMG_CACHE_ENTRIES = 250;
 
 async function trimImageCache(cacheName, maxEntries) {
@@ -56,7 +56,7 @@ const ALLOWED_CDN_HOSTS = new Set([
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const coreCache = await caches.open(CACHE_NAME);
-    await coreCache.addAll(CORE_ASSETS).catch(() => {});
+    await coreCache.addAll(CORE_ASSETS);
     const cdnCache = await caches.open(CDN_CACHE_NAME);
     await Promise.all(
       CDN_ASSETS.map((url) =>
@@ -114,7 +114,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for recipe images (separate cache so app updates don't re-download 100 photos)
+  // Cache-first for recipe images (separate cache so app updates don't re-download 200 photos)
   if (url.pathname.includes('/images/')) {
     event.respondWith(
       caches.open(IMG_CACHE_NAME).then((cache) =>
@@ -145,7 +145,11 @@ self.addEventListener('fetch', (event) => {
               return res;
             })
             .catch(() => cached || cache.match('./index.html'));
-          return cached || networkFetch;
+          if (cached) {
+            event.waitUntil(networkFetch);
+            return cached;
+          }
+          return networkFetch;
         })
       )
     );

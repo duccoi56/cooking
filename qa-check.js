@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 12 Cửa (QA Gate v15.1.0)
+ * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 14 Cửa (QA Gate v15.3.6)
  * Hỗ trợ kiến trúc mô-đun Web tĩnh Zero-Build (index.html + assets/app.css + js/*.js + data/*.js).
  * Không cần cài thư viện ngoài (chỉ dùng Node.js chuẩn >= 16).
  */
@@ -131,7 +131,8 @@ if (fs.existsSync(versionPath)) {
 recordGate(1, "Cú pháp JS (App + Data + QR) & Đồng bộ phiên bản", g1Err, `v${appVer || "?"} | 0 lỗi cú pháp`);
 
 if (!fullScript || !dataSrc || g1Err.some(e => e.startsWith("Lỗi cú pháp"))) {
-  printReportAndExit();
+  
+printReportAndExit();
 }
 
 // Load modular data & core JS modules directly in Node VM (matching browser load order)
@@ -479,11 +480,437 @@ if (!fs.existsSync(path.join(targetDir, "data", "cloud-config.js")) || !swSrc.in
 }
 recordGate(12, "Chia sẻ Link/QR ngoại tuyến & Đồng bộ Google/Mã gia đình", g12Err, `QR ${qrMat ? qrMat.size + "x" + qrMat.size : "ERR"} | Link Share + Firebase Google/Sync Code`);
 
+// ============================================================================
+// GATE 13: KIỂM ĐỊNH SÂU NGỮ NGHĨA ẨM THỰC, CHAY/TRÁNG MIỆNG & TÁCH NGUYÊN LIỆU
+// ============================================================================
+const g13Err = [];
+const {
+  getRecipeDeepTips: g13DeepTips,
+  getStepSensoryCue: g13SensoryCue,
+  getParallelPrepHint: g13ParallelHint,
+  CATEGORY_RESCUE_MAP: g13RescueMap,
+  SMART_COMBOS_3DISH: g13Combos
+} = sandbox.BepCulinary || {};
+
+let g13CompoundCount = 0;
+let g13VeganChecked = 0;
+let g13DessertChecked = 0;
+let g13SoakChecked = 0;
+const g13TitleSet = new Set();
+
+for (const r of RECIPES) {
+  // 1. Unique recipe title check
+  const normTitle = String(r.title || "").toLowerCase().trim();
+  if (g13TitleSet.has(normTitle)) {
+    g13Err.push(`[${r.id}] Trùng tiêu đề công thức: "${r.title}"`);
+  }
+  g13TitleSet.add(normTitle);
+
+  // 2. Zero top-level compound '+' ingredient rows & zero malformed split names
+  for (const g of (r.ingredientGroups || [])) {
+    for (const it of (g.items || [])) {
+      const nm = String(it.name || "").trim();
+      const noParen = nm.replace(/\([^)]*\)/g, "");
+      if (/\+/.test(noParen)) {
+        g13CompoundCount++;
+        g13Err.push(`[${r.id}] Dòng nguyên liệu vẫn gộp dấu '+': "${nm}"`);
+      }
+      if (/^\d/.test(nm) || (/^Dứa\b/i.test(nm) && it.unit === "lá")) {
+        g13Err.push(`[${r.id}] Tên/đơn vị nguyên liệu lệch chuẩn: "${nm}" (${it.baseQty} ${it.unit})`);
+      }
+    }
+  }
+
+  // 3. Vegan semantic integrity
+  const dTags = getRecipeDietaryTags(r);
+  if (dTags.vegan) {
+    g13VeganChecked++;
+    if (typeof g13DeepTips === "function") {
+      const tipsText = JSON.stringify(g13DeepTips(r) || "");
+      if (/lọc da gà|khử hôi gà|mổ cá|bóc vỏ tôm|thịt heo|thịt bò/i.test(tipsText)) {
+        g13Err.push(`[${r.id}] Món thuần chay nhưng mẹo sơ chế nhắc nguyên liệu động vật`);
+      }
+    }
+    if (typeof g13ParallelHint === "function") {
+      for (const st of (r.steps || [])) {
+        const ph = String(g13ParallelHint(r, st) || "");
+        if (/ướp thịt|thái thịt|sơ chế cá|đập trứng/i.test(ph)) {
+          g13Err.push(`[${r.id}] Món thuần chay nhưng gợi ý làm song song nhắc thịt/cá/trứng: "${ph}"`);
+          break;
+        }
+      }
+    }
+  }
+
+  // 4. Dessert semantic integrity
+  if (r.category === "dessert") {
+    g13DessertChecked++;
+    if (typeof g13SensoryCue === "function") {
+      for (const st of (r.steps || [])) {
+        const cue = String(g13SensoryCue(st, r) || "");
+        if (/phi tỏi|nước mắm|thịt săn|xào săn/i.test(cue)) {
+          g13Err.push(`[${r.id}] Món tráng miệng nhưng dấu hiệu cảm quan bước nấu là món mặn: "${cue}"`);
+          break;
+        }
+      }
+    }
+    if (typeof g13ParallelHint === "function") {
+      for (const st of (r.steps || [])) {
+        const ph = String(g13ParallelHint(r, st) || "");
+        if (/hành tỏi|thái thịt|ướp thịt|sơ chế cá/i.test(ph)) {
+          g13Err.push(`[${r.id}] Món tráng miệng nhưng gợi ý song song nhắc món mặn: "${ph}"`);
+          break;
+        }
+      }
+    }
+  }
+
+  // 5. Long-soaking recipes must expose prepBadge & prepNote
+  const allText = JSON.stringify({ ing: r.ingredientGroups, steps: r.steps });
+  if (/ngâm[^".,;]{0,50}(tiếng|giờ|qua đêm)/i.test(allText)) {
+    g13SoakChecked++;
+    if (!r.prepBadge || !r.prepNote) {
+      g13Err.push(`[${r.id}] Món cần ngâm dài nhưng thiếu prepBadge hoặc prepNote`);
+    }
+  }
+}
+
+// 6. Vegan rescue map must not suggest animal products
+if (g13RescueMap && Array.isArray(g13RescueMap.vegan)) {
+  const veganRescueText = JSON.stringify(g13RescueMap.vegan);
+  if (/trứng gà|thịt gà|sữa chua|nước mắm cá/i.test(veganRescueText)) {
+    g13Err.push("CATEGORY_RESCUE_MAP.vegan còn chứa gợi ý nguyên liệu động vật");
+  }
+}
+
+// 7. SMART_COMBOS_3DISH integrity
+if (Array.isArray(g13Combos)) {
+  for (const cb of g13Combos) {
+    const ids = Array.isArray(cb.recipeIds) ? cb.recipeIds : (Array.isArray(cb.ids) ? cb.ids : []);
+    if (ids.length !== 3 || new Set(ids).size !== 3) {
+      g13Err.push(`Combo "${cb.name || cb.id}" không đủ 3 món khác nhau`);
+    }
+    for (const cid of ids) {
+      if (!recipeIdSet.has(cid)) {
+        g13Err.push(`Combo "${cb.name || cb.id}" trỏ tới ID không tồn tại: ${cid}`);
+      }
+    }
+  }
+}
+
+// 8. Phase 2 & Phase 3 UI/Logic features present
+if (!fullScript.includes("canonicalizeShoppingName")) {
+  g13Err.push("Thiếu hàm canonicalizeShoppingName() gộp thông minh giỏ đi chợ");
+}
+if (!html.includes('id="recipe-prep-alert"') || !html.includes('id="planner-diet-select"')) {
+  g13Err.push("Thiếu phần tử #recipe-prep-alert hoặc #planner-diet-select trong index.html");
+}
+
+recordGate(
+  13,
+  "Ngữ nghĩa Ẩm thực, Chay/Tráng miệng & Nguyên liệu tách đơn",
+  g13Err,
+  `0 dòng gộp '+' | ${g13VeganChecked} chay + ${g13DessertChecked} chè/bánh + ${g13SoakChecked} ngâm chuẩn | ${Array.isArray(g13Combos) ? g13Combos.length : 0} combo khớp`
+);
+
+// ============================================================================
+// CỬA 14: KHÓA CHẶT ĐỊNH LƯỢNG, ĐƠN VỊ, PANTRY ID, QUẦY CHỢ & MẸO NẤU & HỒI QUY (v15.3.5)
+// ============================================================================
+const g14Err = [];
+const pantryIdSet = new Set(((sandbox.BEP_DATA && sandbox.BEP_DATA.PANTRY_ITEMS) || []).map(p => p.id));
+
+// 1. Pantry ID integrity across PANTRY_PRESETS & all 200 recipes
+for (const [presetKey, pIds] of Object.entries((sandbox.BEP_DATA && sandbox.BEP_DATA.PANTRY_PRESETS) || {})) {
+  const arr = Array.isArray(pIds) ? pIds : (Array.isArray(pIds.items) ? pIds.items : []);
+  for (const pid of arr) {
+    if (!pantryIdSet.has(pid)) g14Err.push(`PANTRY_PRESETS.${presetKey} tham chiếu ID không tồn tại: "${pid}"`);
+  }
+}
+for (const r of RECIPES) {
+  for (const pid of [...(r.requiredPantry || []), ...(r.optionalPantry || [])]) {
+    if (!pantryIdSet.has(pid)) g14Err.push(`[${r.id}] pantry ID không có trong PANTRY_ITEMS: "${pid}"`);
+  }
+}
+
+// 2. Ingredient name/unit/quantity sanity & duplicate check per recipe
+for (const r of RECIPES) {
+  const seenNames = new Set();
+  const allItems = (r.ingredientGroups || []).flatMap(g => g.items || []);
+  for (const it of allItems) {
+    const nm = String(it.name || '');
+    const u = String(it.unit || '');
+    const q = Number(it.baseQty);
+    if (/cải muỗng canh/i.test(nm)) g14Err.push(`[${r.id}] Lỗi tên "Cải muỗng canh": ${nm}`);
+    const coreForUnit = nm.replace(/\([^)]*\)/g, ' ').trim();
+    if (u === 'ml' && !/^nước\s/i.test(coreForUnit) && /gừng|hạt nêm|mè rang|sả đập|bánh mì|dầu mè/i.test(coreForUnit)) {
+      g14Err.push(`[${r.id}] Nguyên liệu khô/dầu dùng sai đơn vị ml: ${nm} (${q} ${u})`);
+    }
+    if (u === 'ổ' && !/bánh mì/i.test(nm)) {
+      g14Err.push(`[${r.id}] Nguyên liệu không phải bánh mì dùng đơn vị ổ: ${nm}`);
+    }
+    if (/vani/i.test(nm) && u === 'g' && q >= 15) {
+      g14Err.push(`[${r.id}] Vani định lượng quá lớn: ${q}${u}`);
+    }
+    if (/^tiêu\b/i.test(nm) && u === 'muỗng canh' && q >= 0.5) {
+      g14Err.push(`[${r.id}] Tiêu dùng quá nhiều (muỗng canh): ${nm} ${q} ${u}`);
+    }
+    if (/bún tươi ăn kèm/i.test(nm) && u === 'g' && q <= 30) {
+      g14Err.push(`[${r.id}] Bún tươi ăn kèm định lượng quá nhỏ: ${q}g`);
+    }
+    const normKey = nm.toLowerCase().replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    if (seenNames.has(normKey)) {
+      g14Err.push(`[${r.id}] Nguyên liệu bị trùng lặp: "${nm}"`);
+    }
+    seenNames.add(normKey);
+  }
+}
+
+// 3. classifyAisle regression checks
+const classifyAisleFn = sandbox.BepCulinary && sandbox.BepCulinary.classifyAisle;
+if (typeof classifyAisleFn === 'function') {
+  const aisleExpectations = [
+    [{ name: 'Phi lê cá hồi còn da' }, 'protein'],
+    [{ name: 'Má đùi gà lọc xương' }, 'protein'],
+    [{ name: 'Lòng đỏ trứng muối' }, 'protein'],
+    [{ name: 'Nghêu tươi sống' }, 'protein'],
+    [{ name: 'Giò sống' }, 'protein'],
+    [{ name: 'Sữa tươi không đường' }, 'pantry'],
+    [{ name: 'Đậu hũ trứng' }, 'produce'],
+    [{ name: 'Nấm đùi gà' }, 'produce'],
+    [{ name: 'Cải thìa' }, 'produce'],
+    [{ name: 'Gói gia vị bò kho' }, 'spices'],
+    [{ name: 'Bắp bò' }, 'protein'],
+    [{ name: 'Bắp mỹ ngọt' }, 'produce']
+  ];
+  for (const [sample, expected] of aisleExpectations) {
+    const got = classifyAisleFn(sample);
+    if (got !== expected) {
+      g14Err.push(`classifyAisle("${sample.name}") = "${got}", kỳ vọng "${expected}"`);
+    }
+  }
+}
+
+// 4. getRecipeDeepTips semantic regression checks
+const deepTipsFn = sandbox.BepCulinary && sandbox.BepCulinary.getRecipeDeepTips;
+if (typeof deepTipsFn === 'function') {
+  const byId = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+  const checks = [
+    ['com-thit-bam-trung-op-la', t => !/rửa nhanh thịt heo qua nước muối/i.test(t.prep), 'Thịt bằm không được khuyên rửa nước muối'],
+    ['ba-chi-xao-kim-chi-1-chao', t => !/chần sơ thịt/i.test(t.prep), 'Ba chỉ xào nhanh không khuyên chần sơ 2-3 phút'],
+    ['dau-hu-trung-sot-nam-dong-co', t => !/ngâm đậu hũ.*nước ấm/i.test(t.prep), 'Đậu hũ trứng không khuyên ngâm nước muối'],
+    ['pumpkin-cream-soup', t => !/cơm trắng|nước mắm/i.test(t.pairing), 'Súp kem bí đỏ không ghép cơm trắng + nước mắm'],
+    ['chao-thit-bam-bi-do', t => !/cơm trắng|nước mắm/i.test(t.pairing), 'Cháo không ghép cơm trắng + nước mắm'],
+    ['chao-yen-mach-sua-chuoi', t => !/trứng ốp la|rửa rau củ/i.test(t.prep + ' ' + t.pairing), 'Bữa sáng ngọt không khuyên rửa rau / trứng ốp la'],
+    ['salad-am-uc-ga-ca-chua-trung', t => /để riêng|trộn/i.test(t.storage), 'Salad ấm cần khuyên tách rau khi bảo quản']
+  ];
+  for (const [rid, pred, msg] of checks) {
+    if (byId[rid]) {
+      const tips = deepTipsFn(byId[rid]);
+      if (!pred(tips)) g14Err.push(`[${rid}] ${msg}`);
+    }
+  }
+}
+
+// 5. Liquid dishes must list water/broth/coconut/milk
+const liquidMustHave = [
+  'chao-thit-bam-bi-do', 'chao-ca-hoi-cai-bo-xoi', 'chao-ga-hat-sen-nam-huong',
+  'chao-tom-rau-ngot', 'sup-ga-ngo-non-trung-cut', 'bun-rieu-cua-1-noi',
+  'hu-tieu-nam-vang-1-noi', 'banh-canh-cua-gio-heo-1-noi', 'chan-gio-ham-nam-dong-co-1-noi',
+  'lau-rieu-cua-bap-bo-1-noi', 'vit-om-sau-khoai-mon-1-noi', 'lau-ga-la-e-1-noi',
+  'bo-sot-vang-ruou-do-1-noi', 'che-dau-den-nuoc-cot-dua-1-noi'
+];
+for (const rid of liquidMustHave) {
+  const r = RECIPES.find(x => x.id === rid);
+  if (r) {
+    const hasLiq = (r.ingredientGroups || []).flatMap(g => g.items || []).some(it => it.unit === 'ml' && Number(it.baseQty) >= 200);
+    if (!hasLiq) g14Err.push(`[${rid}] Món nước/cháo/lẩu/chè thiếu nước lọc/nước dùng (>=200ml)`);
+  }
+}
+
+
+// 6. v15.3.5 deep regression checks (herbs, pantry, dietary tags, rescue, sensory, parallel prep, SmartPicker)
+for (const r of RECIPES) {
+  const allItems = (r.ingredientGroups || []).flatMap(g => g.items || []);
+  for (const it of allItems) {
+    const nm = String(it.name || '');
+    if (/hành lá|ngò rí|hành ngò|lá hương thảo/i.test(nm) && it.unit === 'muỗng cà phê' && Number(it.baseQty) <= 0.5) {
+      g14Err.push(`[${r.id}] Rau thơm dùng đơn vị quá nhỏ: ${nm} (${it.baseQty} ${it.unit})`);
+    }
+  }
+}
+const rById14 = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+if (rById14['mi-tron-bo-dau-phong-cay'] && (rById14['mi-tron-bo-dau-phong-cay'].requiredPantry || []).includes('tuna')) {
+  g14Err.push('[mi-tron-bo-dau-phong-cay] requiredPantry không được chứa "tuna"');
+}
+if (rById14['com-chien-kim-chi-pho-mai']) {
+  const k = rById14['com-chien-kim-chi-pho-mai'];
+  const kt = [k.heroDesc, k.onePotLogic, ...(k.steps || []).map(s => s.instruction)].join(' ');
+  if (/xúc xích|ba chỉ/i.test(kt)) g14Err.push('[com-chien-kim-chi-pho-mai] còn nhắc nguyên liệu ảo xúc xích/ba chỉ');
+}
+const dietFn14 = sandbox.BepCulinary && sandbox.BepCulinary.getRecipeDietaryTags;
+if (typeof dietFn14 === 'function') {
+  for (const id of ['che-bap-nuoc-cot-dua-1-noi', 'che-dau-den-nuoc-cot-dua-1-noi', 'che-khoai-mon-sap-cot-dua', 'tao-pho-duong-hoa-nhai-1-noi']) {
+    if (rById14[id] && !dietFn14(rById14[id]).vegan) g14Err.push(`[${id}] Chè/tào phớ thuần thực vật phải có nhãn vegan=true`);
+  }
+  if (rById14['ngheu-hap-sa-ot-10-phut'] && dietFn14(rById14['ngheu-hap-sa-ot-10-phut']).vegan) {
+    g14Err.push('[ngheu-hap-sa-ot-10-phut] Món nghêu không được gắn nhãn vegan=true');
+  }
+}
+const rescueFn14 = sandbox.BepCulinary && sandbox.BepCulinary.getRecipeRescueCases;
+const sensoryFn14 = sandbox.BepCulinary && sandbox.BepCulinary.getStepSensoryCue;
+const prepFn14 = sandbox.BepCulinary && sandbox.BepCulinary.getParallelPrepHint;
+for (const r of RECIPES) {
+  if (typeof rescueFn14 === 'function' && /cháo|cơm chiên|cơm rang/i.test(r.title)) {
+    const rIds = rescueFn14(r).map(c => c.id);
+    if (rIds.includes('rice-mushy') || rIds.includes('rice-hard')) {
+      g14Err.push(`[${r.id}] Cháo/cơm chiên bị gán thẻ cứu cơm nhão/khô: ${rIds.join(',')}`);
+    }
+  }
+  if (typeof sensoryFn14 === 'function' && /cháo/i.test(r.title)) {
+    for (const st of r.steps || []) {
+      const cue = sensoryFn14(r, st);
+      if (cue && /cạn mặt|xới tơi/i.test(cue)) g14Err.push(`[${r.id}] Cháo bị gán cảm quan cơm khô: "${cue}"`);
+    }
+  }
+  if (typeof prepFn14 === 'function') {
+    const ingLow = (r.ingredientGroups || []).flatMap(g => g.items || []).map(i => i.name).join(' ').toLowerCase();
+    const cleanedEgg = ingLow.replace(/mì trứng|đậu hũ trứng|trứng muối|trứng cút luộc|trứng bắc thảo/g, '');
+    const hasRawEgg = /trứng gà|trứng vịt|\btrứng\b/.test(cleanedEgg);
+    for (const st of r.steps || []) {
+      const hint = prepFn14(r, st);
+      if (hint && /đập trứng/i.test(hint) && !hasRawEgg) {
+        g14Err.push(`[${r.id}] Gợi ý song song khuyên đập trứng khi không có trứng tươi`);
+      }
+    }
+  }
+}
+try {
+  const spSandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [], addEventListener: () => {} },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    BepCulinary: sandbox.BepCulinary,
+    BepAppAPI: { getAllRecipes: () => RECIPES, getState: () => ({ cookHistory: [] }) }
+  };
+  spSandbox.window = spSandbox;
+  vm.createContext(spSandbox);
+  vm.runInContext(jsModuleSources["js/features/smart-picker.js"], spSandbox);
+  if (spSandbox.BepSmartPicker && typeof spSandbox.BepSmartPicker.buildCandidatePool === 'function') {
+    for (const mood of ['savory', 'all']) {
+      const pool = spSandbox.BepSmartPicker.buildCandidatePool({ mood });
+      const bad = pool.filter(r => r.category === 'dessert');
+      if (bad.length > 0) g14Err.push(`SmartPicker mood="${mood}" trả về ${bad.length} món tráng miệng`);
+    }
+  }
+} catch (e) {
+  g14Err.push(`Lỗi kiểm tra SmartPicker: ${e.message}`);
+}
+
+// 7. v15.3.5 deep regression checks (index macros, Lucide icons, PNG HTML strip, CSS/A11y, express time)
+try {
+  const idxCtx = { window: {}, globalThis: {} };
+  idxCtx.window = idxCtx; idxCtx.globalThis = idxCtx;
+  vm.runInNewContext(fs.readFileSync(path.join(targetDir, 'data/recipes-index.js'), 'utf8'), idxCtx);
+  const idxArr = idxCtx.BEP_RECIPE_INDEX || [];
+  const emptyIdxMacro = idxArr.filter(x => !x.macro || typeof x.macro.p !== 'number' || typeof x.macro.c !== 'number' || typeof x.macro.f !== 'number');
+  if (emptyIdxMacro.length > 0) g14Err.push(`recipes-index.js có ${emptyIdxMacro.length} mục thiếu macro {p,c,f}`);
+} catch (e) { g14Err.push('Lỗi đọc recipes-index.js: ' + e.message); }
+
+if (!fs.readFileSync(path.join(targetDir, 'js/app.js'), 'utf8').includes('cleanOnePotText')) {
+  g14Err.push('js/app.js chưa bóc thẻ HTML trước khi vẽ onePotLogic lên ảnh PNG');
+}
+const appCssText = fs.readFileSync(path.join(targetDir, 'assets/app.css'), 'utf8');
+if (!appCssText.includes('.shadow-xs')) g14Err.push('assets/app.css thiếu class .shadow-xs');
+if (!appCssText.includes('.print-mode-shopping') || !appCssText.includes('.print-mode-recipe')) {
+  g14Err.push('assets/app.css thiếu quy tắc .print-mode-shopping / .print-mode-recipe');
+}
+const htmlText = fs.readFileSync(path.join(targetDir, 'index.html'), 'utf8');
+if ((htmlText.match(/role="dialog" aria-modal="true"/g) || []).length < 10) {
+  g14Err.push('index.html thiếu role="dialog" aria-modal="true" trên các modal');
+}
+if (RECIPES.some(r => r.category === 'express' && r.timeMin > 15)) {
+  g14Err.push('Danh mục express còn món có timeMin > 15 phút');
+}
+if (fs.readFileSync(path.join(targetDir, 'data/recipes-data.js'), 'utf8').includes("icon: 'salt'")) {
+  g14Err.push("data/recipes-data.js còn dùng icon 'salt' không tồn tại trong Lucide");
+}
+
+// 8. v15.3.5 deep audit regression checks (security, cloud sync, print, recipes)
+const appJsText1535 = fs.readFileSync(path.join(targetDir, 'js/app.js'), 'utf8');
+if (appJsText1535.includes("Cần mở ứng dụng qua HTTPS (hoặc localhost) để đồng bộ Mã gia đình")) {
+  g14Err.push('js/app.js còn khối chặn crypto.subtle vô hiệu hóa SHA-256 thuần JS');
+}
+if (!appJsText1535.includes('it.dishes.map(escapeHtml).join')) {
+  g14Err.push('js/app.js renderShopping chưa escapeHtml cho it.dishes');
+}
+if (!appJsText1535.includes("triggerPrint('print-mode-recipe')")) {
+  g14Err.push('js/app.js nút in công thức chưa dùng BepPrint.triggerPrint(print-mode-recipe)');
+}
+if (!appJsText1535.includes('s.remove(); reject(')) {
+  g14Err.push('js/app.js loadScriptOnce chưa gỡ thẻ script lỗi khi onerror');
+}
+if (!appJsText1535.includes('Bạn có muốn kết nối đồng bộ dữ liệu bếp với Mã gia đình')) {
+  g14Err.push('js/app.js chưa hỏi xác nhận trước khi kết nối phòng từ #sync=');
+}
+if (!appCssText.includes('body.print-mode-recipe #panel-ingredients')) {
+  g14Err.push('assets/app.css print-mode-recipe chưa hiển thị đồng thời bảng nguyên liệu và các bước');
+}
+const tktxRec = RECIPES.find(r => r.id === 'thit-kho-tieu-xanh-1-noi');
+const tktxPep = tktxRec && tktxRec.ingredientGroups.flatMap(g => g.items).find(i => i.id === 'tktx_pep');
+if (!tktxPep || tktxPep.baseQty > 20) {
+  g14Err.push('thit-kho-tieu-xanh-1-noi định lượng tiêu xanh vẫn bất thường (>20g)');
+}
+
+// 9. v15.3.6 deep audit regression checks (cache sync, Firestore delete, XSS, CSS shadows, A11y, scaling)
+const swImgMatch = swSrc.match(/IMG_CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+const appImgMatch = appJsText1535.match(/IMG_CACHE_NAME_CLIENT\s*=\s*['"]([^'"]+)['"]/);
+if (!swImgMatch || !appImgMatch || swImgMatch[1] !== appImgMatch[1]) {
+  g14Err.push(`Lệch tên cache ảnh giữa sw.js (${swImgMatch ? swImgMatch[1] : 'null'}) và js/app.js (${appImgMatch ? appImgMatch[1] : 'null'})`);
+}
+if (/activeCloudDocRef\.set\([\s\S]{0,220}\{\s*merge:\s*true\s*\}/.test(appJsText1535)) {
+  g14Err.push('js/app.js activeCloudDocRef.set vẫn dùng { merge: true } gây lỗi xóa khóa trên Firestore');
+}
+if (appJsText1535.includes('data-extra-toggle="${ex.id}"') || appJsText1535.includes('data-cart-dec="${rid}"')) {
+  g14Err.push('js/app.js renderShopping vẫn chưa escapeHtml cho ex.id hoặc rid');
+}
+const reqShadows = [
+  'shadow-\\[0_-4px_16px_rgba\\(35\\,25\\,20\\,0\\.05\\)\\]',
+  'shadow-\\[0_1px_2px_rgba\\(35\\,25\\,20\\,0\\.03\\)\\]',
+  'shadow-\\[0_1px_3px_rgba\\(35\\,25\\,20\\,0\\.03\\)\\]',
+  'shadow-\\[0_1px_4px_rgba\\(35\\,25\\,20\\,0\\.03\\)\\]',
+  'shadow-\\[0_2px_12px_rgba\\(35\\,25\\,20\\,0\\.04\\)\\]'
+];
+for (const sh of reqShadows) {
+  if (!appCssText.includes(sh)) g14Err.push(`assets/app.css thiếu lớp bóng đổ tùy biến ${sh}`);
+}
+const htmlText1536 = fs.readFileSync(path.join(targetDir, 'index.html'), 'utf8');
+if (!/id="close-card-preview"[^>]*aria-label=/.test(htmlText1536)) {
+  g14Err.push('index.html nút #close-card-preview thiếu aria-label');
+}
+const sgnRec = RECIPES.find(r => r.id === 'sup-ga-ngo-non-trung-cut');
+const sgnEgg = sgnRec && sgnRec.ingredientGroups.flatMap(g => g.items).find(i => i.id === 'sgn_egg');
+if (!sgnEgg || sgnEgg.unit !== 'quả') {
+  g14Err.push('sup-ga-ngo-non-trung-cut đơn vị trứng gà chưa chuẩn (phải là quả)');
+}
+for (const r of RECIPES) {
+  const s1Txt = r.buildSteps(1, 'medium').map(s => (s.instructions || []).join(' ')).join(' ');
+  if (/\/khẩu phần/i.test(s1Txt)) {
+    g14Err.push(`${r.id} vẫn còn ghi cứng "/khẩu phần" thay vì tự nhân theo n`);
+  }
+}
+
+recordGate(
+  14,
+  "Định lượng, Đơn vị, Pantry ID, Quầy chợ, Mẹo sâu & Hồi quy (v15.3.6)",
+  g14Err,
+  `Pantry khớp 100% | 0 lỗi định lượng/rau thơm | 12/12 quầy chợ | Chay/Cứu món/Cảm quan/SmartPicker chuẩn`
+);
+
 printReportAndExit();
 
 function printReportAndExit() {
   console.log(`\n=============================================================`);
-  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 12 CỬA (QA GATE v15.1.0)`);
+  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 14 CỬA (QA GATE v15.3.6)`);
   console.log(`  Thư mục: ${targetDir}`);
   console.log(`=============================================================`);
   let totalErrors = 0;

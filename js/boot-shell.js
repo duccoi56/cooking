@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v14.0.0 — Instant First-Paint Shell (runs synchronously after recipes-index.js)
+// Bếp 1 Nồi v15.3.6 — Instant First-Paint Shell (runs synchronously after recipes-index.js)
 (function () {
   'use strict';
   function __renderInstantHubShell() {

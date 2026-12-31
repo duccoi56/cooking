@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.0.1 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
+// Bếp 1 Nồi v15.3.6 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
 (function () {
   'use strict';
 
@@ -32,11 +32,9 @@
     if (!mood || mood === 'all') return true;
     const cat = String(recipe.category || '').toLowerCase();
     const title = String(recipe.title || '').toLowerCase();
-    const tags = (window.BepCulinary && typeof window.BepCulinary.getRecipeDietaryTags === 'function')
-      ? window.BepCulinary.getRecipeDietaryTags(recipe)
-      : {};
     if (mood === 'savory') {
-      return ['rice', 'braise', 'home', 'fusion', 'express'].includes(cat) || /kho|rim|xào|sốt|áp chảo|cơm/i.test(title);
+      if (cat === 'dessert') return false;
+      return ['rice', 'braise', 'home', 'fusion', 'express'].includes(cat) || /(?:^|\s)(kho|rim|xào|sốt|áp chảo|cơm)(?:\s|$)/i.test(title);
     }
     if (mood === 'noodle') {
       return cat === 'noodle' || cat === 'pasta' || /mì|bún|miến|phở|hủ tiếu|nui/i.test(title);
@@ -45,10 +43,12 @@
       return cat === 'soup' || /canh|súp|cháo|lẩu/i.test(title);
     }
     if (mood === 'light') {
-      return cat === 'vegan' || cat === 'eatclean' || !!tags.vegan || /chay|hấp|luộc|thanh đạm|đậu hũ|đậu phụ|nấm/i.test(title);
+      if (cat === 'dessert') return false;
+      if (recipe.hasSpiceControl || /kem tươi|phô mai|tứ xuyên|mapo|sa tế|chiên giòn|bơ tỏi/i.test(title)) return false;
+      return cat === 'vegan' || cat === 'eatclean' || /chay|hấp|luộc|thanh đạm/i.test(title);
     }
     if (mood === 'spicy') {
-      return Boolean(recipe.hasSpiceControl) || /cay|sa tế|tứ xuyên|kim chi|tiêu|ớt/i.test(title);
+      return Boolean(recipe.hasSpiceControl) || /cay|sa tế|tứ xuyên|kim chi|tiêu xanh|ớt|tomyum|pad kra pao/i.test(title);
     }
     return true;
   }
@@ -64,12 +64,18 @@
     const recentIds = getRecentlyCookedIds(state);
 
     let pool = all.filter((r) => {
+      if (mood === 'all' && String(r.category || '').toLowerCase() === 'dessert') return false;
       if (maxMin > 0 && (Number(r.timeMin) || 20) > maxMin) return false;
       if (!matchesMood(r, mood)) return false;
       return true;
     });
 
-    if (pool.length === 0) pool = all.slice();
+    let relaxedFilter = false;
+    if (pool.length === 0) {
+      relaxedFilter = true;
+      const nonDessert = all.filter((r) => String(r.category || '').toLowerCase() !== 'dessert');
+      pool = (['all', 'savory', 'light'].includes(mood) && nonDessert.length > 0) ? nonDessert : all.slice();
+    }
 
     // Exclude recently cooked dishes (last 3 days) when enough options remain
     const freshPool = pool.filter((r) => !recentIds.has(r.id));
@@ -83,6 +89,7 @@
         pool = good.slice(0, Math.min(good.length, 24)).map((x) => x.r);
       }
     }
+    pool._relaxedFilter = relaxedFilter;
     return pool;
   }
 
@@ -98,7 +105,7 @@
     lastPickedIds.push(chosen.id);
     if (lastPickedIds.length > 15) lastPickedIds.shift();
     currentPick = chosen;
-    return { recipe: chosen, poolSize: pool.length };
+    return { recipe: chosen, poolSize: pool.length, relaxedFilter: !!pool._relaxedFilter };
   }
 
   function getCurrentOpts() {
@@ -131,7 +138,11 @@
     const state = api.getState() || {};
     const inCart = !!(state.shoppingCart && Number(state.shoppingCart[r.id]) > 0);
 
-    if (countEl) countEl.textContent = `Đã lọc ${result.poolSize} món phù hợp (tự tránh món vừa nấu 3 ngày qua)`;
+    if (countEl) {
+      countEl.textContent = result.relaxedFilter
+        ? `Không có món khớp 100% bộ lọc — đang gợi ý mở rộng từ ${result.poolSize} món`
+        : `Đã lọc ${result.poolSize} món phù hợp (tự tránh món vừa nấu 3 ngày qua)`;
+    }
 
     const matchBadge = match && match.hasFilter
       ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#15803D]">Khớp ${match.pct}% tủ lạnh</span>`
@@ -149,7 +160,7 @@
             ${matchBadge}
           </div>
           <h4 class="font-editorial text-xl font-bold text-[#231914] leading-snug">${esc(r.title)}</h4>
-          <p class="text-xs text-[#6E6158] leading-relaxed">${esc(r.flavor || r.onePotLogic || 'Chuẩn 1 nồi, gọn bếp từ.')}</p>
+          <p class="text-xs text-[#6E6158] leading-relaxed">${esc(r.flavor || String(r.onePotLogic || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') || 'Chuẩn 1 nồi, gọn bếp từ.')}</p>
         </div>
       </div>
     `;

@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v14.0.0 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
+// Bếp 1 Nồi v15.3.6 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
 (function () {
   'use strict';
   // --- V7.1: DEEP CULINARY KNOWLEDGE ENGINE (PREP, PAIRING & REHEATING) ---
@@ -8,10 +8,17 @@
       .join(' ')
       .toLowerCase();
     const titleLow = ((recipe && recipe.title) || '').toLowerCase();
+    const rid = (recipe && recipe.id) || '';
     const allText = titleLow + ' ' + ingText;
     const cat = (recipe && recipe.category) || 'home';
+    const SWEET_BF_IDS = new Set(['chao-yen-mach-sua-chuoi', 'banh-kech-yen-mach-chuoi', 'banh-mi-nuong-bo-sua-trung-kieu-phap']);
+    const isSweetBreakfast = SWEET_BF_IDS.has(rid) || (
+      cat === 'breakfast' &&
+      /sữa chuối|bánh kếch|french toast|bơ sữa|mật ong|hạt chia/.test(allText) &&
+      !/(?:^|\s)(thịt|tôm|cá|xúc xích|lạp xưởng|phô mai|rau củ|frittata|trứng chiên)(?:\s|$)/.test(allText)
+    );
 
-    // 0. Dedicated branch for Vietnamese Desserts & Sweet Soups (V8.3)
+    // 0. Dedicated branch for Vietnamese Desserts & Sweet Soups (V15.3.1)
     if (cat === 'dessert') {
       let dPrep = 'Ngâm trước các loại đậu, hạt sen hoặc bột báng bằng nước ấm theo đúng thời gian để khi nấu trên bếp từ hạt nở mềm nhanh, không bị sượng và tiết kiệm điện.';
       if (/flan|caramel/i.test(allText)) {
@@ -20,40 +27,165 @@
         dPrep = 'Gọt sạch hoàn toàn phần vỏ xanh nha đam, bóp nhẹ với muối và nước cốt chanh rồi xả thật sạch nhớt để chè giòn mát và không bị đắng.';
       } else if (/tào phớ/i.test(allText)) {
         dPrep = 'Hòa tan bột rau câu dẻo vào sữa đậu nành nguội trước khi bật bếp và hớt sạch bọt khí lúc sôi lăn tăn để mặt tào phớ trắng mịn như lụa.';
+      } else if (/chè bắp|ngô nếp/i.test(allText)) {
+        dPrep = 'Bào mỏng hạt bắp nếp tươi và giữ lại cùi bắp luộc lấy nước ngọt tự nhiên; hòa tan bột năng bằng nước lạnh trước khi rót từ từ để chè sánh trong không vón cục.';
+      } else if (/khoai dẻo/i.test(allText)) {
+        dPrep = 'Hấp khoai chín bở rồi nghiền mịn khi còn nóng, nhồi bột năng từ từ từng chút đến khi dẻo mịn không dính tay; luộc viên khoai trong nước sôi đến khi nổi lên thì vớt ngay vào nước lạnh để giữ độ dai giòn.';
+      } else if (/khoai môn/i.test(allText)) {
+        dPrep = 'Đeo găng tay khi gọt khoai môn để tránh ngứa, cắt khối vuông đều 1,8cm rồi ngâm nhanh nước muối loãng và xả sạch bớt nhớt để nồi chè bở dẻo, không bị nát vụn.';
+      } else if (/trôi nước/i.test(allText)) {
+        dPrep = 'Nhồi bột nếp với nước ấm (khoảng 60–70°C) để vỏ bánh dẻo mềm không bị nứt khi luộc; luộc viên bánh đến khi nổi hẳn lên mặt nước thêm 1 phút rồi thả ngay vào nồi nước đường gừng ấm.';
+      } else if (/dưỡng nhan|tuyết yến/i.test(allText)) {
+        dPrep = 'Ngâm nở tuyết yến, nhựa đào và bồ mễ đủ thời gian rồi nhặt thật sạch tạp chất dưới rây; chỉ cho tuyết yến vào 5 phút cuối ở lửa nhỏ để giữ sợi trong mềm, không bị tan nước.';
       }
       const dPairing = /trôi nước|gừng/i.test(allText)
-        ? 'Ngon nhất khi ăn nóng hổi ngày mát trời; rắc thêm mè trắng rang thơm và 1 thìa nước cốt dừa béo mặn nhẹ.'
-        : 'Ăn ấm dịu bụng hoặc để ngăn mát 2 tiếng, thêm chút đá bào và mè rang/đậu phộng giã dập khi thưởng thức.';
-      const dStorage = 'Để nguội hoàn toàn rồi đậy kín cất ngăn mát tủ lạnh dùng trong 2–3 ngày. Với các món có nước cốt dừa, khi hâm ấm chỉ để mức 2–3 khuấy đều, không đun sôi bùng kẻo cốt dừa bị tách dầu.';
+        ? 'Ngon nhất khi ăn nóng hổi ngày mát trời; rắc thêm mè trắng rang thơm và 1 muỗng canh nước cốt dừa béo mặn nhẹ.'
+        : /flan/i.test(allText)
+          ? 'Để ngăn mát tủ lạnh ít nhất 2 tiếng cho bánh định hình chắc mịn; khi ăn có thể thêm chút đá bào và 1–2 muỗng cà phê đen pha đậm.'
+          : /tào phớ/i.test(allText)
+            ? 'Ăn ấm dịu bụng hoặc để mát rưới nước đường gừng hoa nhài thơm thanh, thêm chút đá bào nếu thích.'
+            : 'Ăn ấm dịu bụng hoặc để ngăn mát 2 tiếng, thêm chút đá bào và mè rang/đậu phộng giã dập khi thưởng thức.';
+      const dStorage = /nước cốt dừa/i.test(allText)
+        ? 'Để nguội hoàn toàn rồi đậy kín cất ngăn mát tủ lạnh dùng trong 2–3 ngày. Khi hâm ấm món có nước cốt dừa, chỉ để mức 2–3 khuấy đều, không đun sôi bùng kẻo cốt dừa bị tách dầu.'
+        : 'Để nguội hoàn toàn rồi đậy kín cất ngăn mát tủ lạnh dùng trong 2–3 ngày (riêng bánh flan/tào phớ nên ăn lạnh, không đun lại).';
       return { prep: dPrep, pairing: dPairing, storage: dStorage };
     }
 
-    // 1. Prep & Deodorize Tip based on actual main protein/ingredient
-    let prep = 'Rửa rau củ để thật ráo nước và đong sẵn gia vị ra chén nhỏ trước khi bật bếp từ, vì bếp từ lên nhiệt rất nhanh.';
-    if (/cá hồi|cá basa|cá thu|phi lê cá/.test(allText)) {
-      prep = 'Rửa cá nhanh với nước muối loãng pha vài lát gừng đập dập (hoặc ngâm sữa tươi 5 phút với cá hồi), sau đó thấm thật khô bằng khăn giấy trước khi nấu để cá sạch tanh và không bắn dầu.';
-    } else if (/mực/.test(allText)) {
-      prep = 'Bóp nhẹ mực với chút muối hạt và gừng đập dập rồi xả sạch, để thật ráo nước trước khi thả vào chảo nóng giúp mực giòn ngọt và không ra nước.';
-    } else if (/tôm/.test(allText)) {
-      prep = 'Bóc vỏ, rạch nhẹ sống lưng rút chỉ đen rồi rửa qua nước muối loãng và thấm khô — tôm khi áp chảo hay rim sẽ săn giòn, đỏ đẹp và thơm ngọt.';
-    } else if (/thịt ba chỉ|sườn non/.test(allText)) {
-      prep = 'Chần sơ thịt 2 phút trong nước sôi có vài lát gừng và chút muối, vớt ra rửa sạch bọt trước khi kho/rim để nước kho trong veo và thịt thơm béo không bị hôi.';
-    } else if (/thịt bò|bò mỹ|bò bằm/.test(allText)) {
-      prep = 'Nếu dùng thịt bò lát, thái mỏng ngang thớ và trộn trước 1 thìa nhỏ dầu ăn (chưa cho muối vội) để thịt mềm mọng, xào nhanh không bị dai hay ra nước.';
-    } else if (/ức gà|đùi gà|thịt gà/.test(allText)) {
-      prep = 'Chà nhẹ thịt gà với chút muối hạt hoặc lát chanh rồi rửa sạch, thấm khô; khứa nhẹ vài đường ở phần thịt dày để gà chín đều nhanh và thấm gia vị.';
+    // 1. Prep & Deodorize Tip based on actual main protein/ingredient (vegan-safe & full odor coverage)
+    const cleanText = allText
+      .replace(/nấm đùi gà/g, 'nam_dui_ga')
+      .replace(/mắm tôm/g, 'mam_tom')
+      .replace(/sa tế tôm/g, 'sa_te_tom')
+      .replace(/đậu hũ trứng/g, 'dau_hu_trung');
+    const hasVeggie = /cải |rau |bông cải|cà chua|cà rốt|bí đỏ|bí ngòi|khoai |ớt chuông|hành tây|cần tây|cần tàu|bầu|đậu que|măng |bắp cải|khổ qua|cà tím|củ cải|dưa leo|dứa|thơm|giá đỗ|củ sen/.test(allText);
+    const hasSilkenTofu = /đậu hũ non|đậu hũ trứng|tàu hũ non/.test(allText);
+    const isSteamedEgg = /trứng hấp|trứng chưng/.test(titleLow);
+    const isQuickPorkStirFry = /xào|rang cháy cạnh/.test(titleLow) && /ba chỉ/.test(cleanText) && !/(?:^|\s)(kho|hầm|om|ninh)(?:\s|$)/.test(titleLow);
+
+    let prep = hasVeggie
+      ? 'Rửa rau củ để thật ráo nước và đong sẵn gia vị ra chén nhỏ trước khi bật bếp từ, vì bếp từ lên nhiệt rất nhanh.'
+      : 'Chuẩn bị và đong sẵn toàn bộ nguyên liệu, gia vị ra chén nhỏ trước khi bật bếp từ, vì bếp từ lên nhiệt rất nhanh.';
+
+    if (isSweetBreakfast) {
+      if (rid === 'chao-yen-mach-sua-chuoi' || /cháo yến mạch/.test(titleLow)) {
+        prep = 'Đong sẵn yến mạch cán dẹt, cắt lát chuối chín và ngâm nhanh hạt chia trước khi đun sữa tươi ở lửa nhỏ mức 3–4 để cháo sánh mịn, không trào hay khét đáy.';
+      } else if (rid === 'banh-kech-yen-mach-chuoi' || /bánh kếch/.test(titleLow)) {
+        prep = 'Dầm thật nhuyễn chuối chín rồi mới đánh đều cùng trứng gà và yến mạch, để bột nghỉ 2 phút cho nở nhẹ trước khi áp chảo lửa nhỏ mức 2–3 để mặt bánh vàng đều không khét.';
+      } else {
+        prep = 'Đánh tan đều trứng gà với sữa tươi và chút vani ra đĩa sâu lòng, nhúng lát bánh mì gối vừa thấm đều 2 mặt (không ngâm quá lâu kẻo nhũn) trước khi áp chảo bơ lửa nhỏ mức 3.';
+      }
+    } else if (cat === 'vegan') {
+      if (hasSilkenTofu) {
+        prep = 'Mở hộp đậu hũ non thật nhẹ tay, cắt trực tiếp trên đĩa sâu lòng và để ráo tự nhiên (không ngâm nước muối hay đảo mạnh) để đậu giữ nguyên khối mịn mượt.';
+      } else if (/đậu hũ/.test(allText)) {
+        prep = 'Ngâm đậu hũ trắng vào nước ấm pha chút muối khoảng 3 phút rồi thấm khô trước khi cắt giúp miếng đậu chắc mịn, khi áp chảo hay kho không bị vỡ nát.';
+      } else if (/nấm đông cô|nấm hương|nấm rơm|nấm đùi gà|nấm kim châm|nấm bào ngư|nấm mỡ/.test(allText)) {
+        prep = 'Không ngâm nấm tươi quá lâu trong nước kẻo sũng nước mất ngọt; chỉ rửa nhanh dưới vòi rồi thấm khô (hoặc vắt ráo nấm khô ngâm) trước khi áp chảo/xào.';
+      }
+    } else if (isSteamedEgg) {
+      const hasMeatOrMix = /thịt|tôm|nấm|mắm tép/.test(cleanText);
+      prep = hasMeatOrMix
+        ? 'Đánh tan trứng nhẹ tay một chiều cùng nước ấm rồi lọc trứng qua rây trước, sau đó mới trộn nhẹ với thịt bằm/nấm/mắm tép; khi hấp giữ lửa nhỏ mức 2–3 và hé nhẹ nắp để mặt trứng mịn mượt, không rỗ.'
+        : 'Đánh tan trứng nhẹ tay một chiều cùng nước ấm rồi lọc qua rây cho hết lợn cợn; khi hấp giữ lửa nhỏ mức 2–3 và hé nhẹ nắp (hoặc bọc màng chịu nhiệt chọc lỗ) để mặt trứng mịn như tàu hũ, không rỗ.';
+    } else if (/thịt vịt|vịt om/.test(cleanText)) {
+      prep = 'Chà kỹ thịt vịt với muối hạt, gừng đập dập và 1–2 muỗng canh rượu trắng (hoặc giấm/chanh) trong 3 phút rồi rửa sạch, thấm khô để khử sạch hoàn toàn mùi hôi vịt.';
+    } else if (/cá hồi|cá basa|cá thu|cá lóc|cá nục|cá kho|phi lê cá/.test(cleanText) && /ba chỉ|thịt heo/.test(cleanText)) {
+      prep = 'Rửa cá nhanh với nước muối loãng pha lát gừng, bỏ sạch màng đen bụng cá rồi thấm thật khô; thịt ba chỉ rửa nhanh nước muối loãng, thấm ráo cắt miếng vừa để khi kho cùng cá vừa thơm béo vừa không tanh.';
+    } else if (/cá hồi/.test(cleanText)) {
+      prep = 'Rửa nhanh phi lê cá hồi với nước muối loãng pha lát gừng (hoặc ngâm sữa tươi không đường 5 phút để khử mùi tanh), sau đó thấm thật khô bằng khăn giấy trước khi áp chảo/hấp để cá săn thơm và không bắn dầu.';
+    } else if (/cá basa|cá thu|cá lóc|cá nục|cá kho|phi lê cá/.test(cleanText)) {
+      prep = 'Rửa cá nhanh với nước muối loãng pha vài lát gừng đập dập, bỏ sạch màng đen bụng cá (nếu dùng cá cắt khúc/nguyên con) rồi thấm thật khô bằng khăn giấy để cá sạch tanh và không bắn dầu.';
+    } else if (/cá ngừ|cá mặn/.test(cleanText)) {
+      prep = /cá mặn/.test(cleanText)
+        ? 'Rửa nhanh cá mặn với nước ấm, thấm thật khô rồi mới chiên xé nhỏ để cá thơm bùi, dịu bớt vị mặn gắt và không tanh.'
+        : 'Chắt bỏ phần lớn nước/dầu ngâm cá ngừ hộp trước khi xào hoặc trộn, thêm chút tiêu xay và hành/chanh giúp cá thơm bùi, không bị ướt nhão hay tanh.';
+    } else if (/nghêu|ngao|sò|hến/.test(cleanText)) {
+      prep = 'Ngâm nghêu/ngao/sò trong nước vo gạo có vài lát ớt tươi 20–30 phút để nhả sạch cát, chà kỹ vỏ rồi rửa lại nhiều lần nước sạch trước khi hấp/xào.';
+    } else if (/mực|bạch tuộc/.test(cleanText)) {
+      prep = 'Bóp nhẹ mực/bạch tuộc với muối hạt và gừng đập dập (hoặc lát chanh) rồi xả sạch, để thật ráo nước trước khi thả vào chảo nóng giúp giòn ngọt, sạch tanh và không ra nước.';
+    } else if (/thịt cua|cua gỡ|ghẹ|cua đồng|thanh cua/.test(cleanText)) {
+      if (/thanh cua/.test(cleanText)) {
+        prep = 'Rã đông thanh cua tự nhiên và thấm ráo nước trước khi xé sợi để khi chiên/xào không bị bở nát hay làm ướt chảo.';
+      } else if (/giò heo|chân giò/.test(cleanText)) {
+        prep = 'Chần sơ giò heo 2–3 phút với nước sôi có lát gừng rồi rửa sạch bọt trước khi ninh; thịt cua nhặt kỹ mảnh vỏ vụn, ướp nhẹ đầu hành tiêu (không rửa nước lã) để giữ vị ngọt.';
+      } else if (/bắp bò|thịt bò/.test(cleanText)) {
+        prep = 'Thịt cua nhặt kỹ vỏ vụn, không rửa lại nước lã; bắp bò thái thật mỏng ngang thớ, ướp vài lát gừng đập dập và 1/2 muỗng dầu ăn để khi nhúng lẩu vừa mềm ngọt vừa sạch mùi.';
+      } else {
+        prep = 'Nhặt kỹ mảnh vỏ vụn trong thịt cua/ghẹ, ướp nhẹ đầu hành băm và tiêu xay cho thơm ngọt; không rửa lại nước lã kẻo trôi vị ngọt tự nhiên.';
+      }
+    } else if (/tôm/.test(cleanText) && /thịt ba chỉ/.test(cleanText)) {
+      prep = 'Tôm cắt râu, rút chỉ đen và thấm khô; thịt ba chỉ rửa nhanh nước muối loãng, thấm ráo rồi thái lát mỏng 0,5cm để áp chảo ra bớt mỡ và rim cùng tôm săn bóng, không tanh.';
+    } else if (/tôm/.test(cleanText)) {
+      prep = 'Bóc vỏ (hoặc cắt râu), rạch nhẹ sống lưng rút chỉ đen rồi rửa qua nước muối loãng và thấm khô — tôm khi áp chảo hay rim sẽ săn giòn, đỏ đẹp và thơm ngọt.';
+    } else if (isQuickPorkStirFry) {
+      prep = 'Rửa nhanh thịt ba chỉ với nước muối loãng, thấm thật khô bằng khăn giấy rồi thái lát mỏng 3–4mm (không cần luộc trước) để khi áp chảo nhanh xém cạnh, ra mỡ thơm mà không bắn dầu.';
+    } else if (/thịt ba chỉ|sườn non|chân giò|giò heo/.test(cleanText)) {
+      prep = 'Chần sơ thịt/sườn/chân giò 2–3 phút trong nước sôi có vài lát gừng và chút muối, vớt ra rửa sạch bọt trước khi kho/rim/ninh để nước trong veo và thịt thơm béo không bị hôi.';
+    } else if (/thịt bò|bò mỹ|bò bằm|nạm bò|bắp bò|dẻ sườn|thăn bò|vai bò/.test(cleanText)) {
+      prep = /nạm bò|bắp bò|dẻ sườn|bò kho|bò hầm|sốt vang/.test(cleanText)
+        ? 'Chần sơ nạm/bắp bò 2 phút với nước sôi có vài lát gừng sả đập dập rồi rửa sạch bọt, thấm khô trước khi ướp để thịt thơm mềm và nước hầm trong ngọt.'
+        : 'Thái thịt bò mỏng ngang thớ (hoặc dùng bò bằm tơi) và trộn trước 1 muỗng cà phê dầu ăn (chưa cho muối vội) để thịt mềm mọng, xào nhanh không bị dai hay ra nước.';
+    } else if (/thịt heo bằm|thịt bằm|bằm nhuyễn|gà bằm/.test(cleanText)) {
+      prep = 'Không rửa thịt bằm trực tiếp dưới nước; ướp trước với 1/2 muỗng cà phê dầu ăn, chút tiêu và đầu hành băm giúp thịt tơi mềm, thơm ngọt và không bị vón cục khi xào hay nấu canh.';
+    } else if (/ức gà thái sợi|gà xé/.test(cleanText) && !/đùi gà|cánh gà|má đùi|chặt miếng/.test(cleanText)) {
+      prep = 'Rửa nhanh thịt gà với nước muối loãng, thấm thật khô trước khi thái sợi mảnh đều tay (hoặc xé sợi sau khi luộc) và trộn chút dầu ăn/gia vị nhẹ để thịt mềm mọng, không bị khô xơ.';
+    } else if (/ức gà|đùi gà|cánh gà|má đùi|gà ta|thịt gà/.test(cleanText)) {
+      prep = 'Chà nhẹ thịt gà với chút muối hạt hoặc lát chanh rồi rửa sạch, thấm khô; khứa nhẹ vài đường ở phần thịt dày để gà khử sạch mùi, chín đều nhanh và thấm gia vị.';
+    } else if (/thịt heo|thịt nạc/.test(cleanText)) {
+      prep = 'Rửa nhanh thịt heo qua nước muối loãng, thấm thật khô trước khi ướp và áp chảo/xào để thịt thơm mềm, không hôi và không ra nước.';
+    } else if (hasSilkenTofu) {
+      prep = 'Mở hộp đậu hũ non/đậu hũ trứng thật nhẹ tay, cắt trực tiếp và thả nhẹ vào chảo/đĩa (không ngâm nước muối hay đảo mạnh) để miếng đậu mềm mịn không bị nát.';
     } else if (/đậu hũ/.test(allText)) {
-      prep = 'Ngâm đậu hũ vào nước ấm pha chút muối khoảng 3 phút trước khi cắt giúp miếng đậu chắc mịn hơn, khi kho hoặc đảo nhẹ tay không bị vỡ nát.';
-    } else if (/nấm đông cô|nấm hương|nấm rơm|nấm đùi gà|nấm kim châm/.test(allText)) {
+      prep = 'Ngâm đậu hũ trắng vào nước ấm pha chút muối khoảng 3 phút rồi thấm khô trước khi cắt giúp miếng đậu chắc mịn hơn, khi kho hoặc đảo nhẹ tay không bị vỡ nát.';
+    } else if (/nấm đông cô|nấm hương|nấm rơm|nấm đùi gà|nấm kim châm|nấm bào ngư|nấm mỡ/.test(allText)) {
       prep = 'Không ngâm nấm tươi quá lâu trong nước kẻo sũng nước mất ngọt; chỉ rửa nhanh dưới vòi rồi thấm khô (hoặc vắt ráo nấm đông cô ngâm) trước khi xào.';
+    } else if (/kim chi/.test(allText)) {
+      prep = 'Cắt kim chi thành miếng vừa ăn và vắt nhẹ (giữ lại 1–2 muỗng nước kim chi để tạo vị) giúp cơm/món chiên không bị ướt nhão mà vẫn đậm vị chua cay.';
+    } else if (/cơm nguội/.test(allText)) {
+      prep = 'Dùng cơm nguội để mát qua đêm, bóp tơi hạt trước khi chiên (có thể trộn sẵn 1/2 muỗng dầu ăn hoặc lòng đỏ trứng) để hạt cơm tơi bóng, không vón cục trên bếp từ.';
+    } else if (/lạp xưởng/.test(allText)) {
+      prep = 'Áp chảo lạp xưởng với 2 muỗng canh nước lọc trước cho chín mềm bên trong và ra bớt dầu, khi nước cạn lạp xưởng sẽ tự xém thơm bóng đẹp mà không bị cháy khét.';
+    } else if (/tóp mỡ/.test(allText) && !/xúc xích/.test(allText)) {
+      prep = 'Chuẩn bị sẵn tóp mỡ giòn (hoặc thắng nhanh mỡ heo lửa vừa mức 5 cho vàng giòn), phi thơm tỏi và pha sẵn chén sốt trộn trong tô trước khi trụng mì và chần trứng lòng đào.';
+    } else if (/xúc xích/.test(allText)) {
+      prep = 'Thái xúc xích lát xéo đều tay (hoặc khứa nhẹ), đập sẵn trứng ra chén nhỏ và đong sẵn gia vị trước khi bật bếp từ để thao tác nhanh gọn, không bị cháy sốt.';
+    } else if (/bơ đậu phộng/.test(allText)) {
+      prep = 'Khuấy tan bơ đậu phộng với 2 muỗng canh nước ấm (không dùng nước lạnh) cùng gia vị trong tô trước khi trụng mì để sốt mịn mượt, không bị vón cục.';
+    } else if (/trứng gà|trứng vịt|trứng cút/.test(allText)) {
+      prep = 'Đập sẵn trứng ra chén nhỏ trước khi nấu (hoặc đánh nhẹ tay cùng 1 muỗng nước lọc/sữa cho món trứng bác, chiên cuộn) giúp trứng bông mềm, không bị tanh hay vỡ lòng đỏ.';
     }
 
     // 2. Meal Pairing Tip
+    const isCongee = /(?:^|\s)cháo(?:\s|$)/.test(titleLow);
+    const ingNoFakeEgg = ingText.replace(/mì trứng|đậu hũ trứng|không trứng/g, '');
+    const hasEggAlready = /trứng|ốp la|lòng đào|shakshuka|frittata/.test(titleLow) || /trứng/.test(ingNoFakeEgg);
+    const isBanhMiChao = /bánh mì chảo/.test(titleLow);
+    const isXoi = /(?:^|\s)xôi(?:\s|$)/.test(titleLow);
+    const isBraiseLike = /(?:^|\s)(kho|rim|om|hầm)(?:\s|$)/.test(titleLow) || (cat === 'braise' && !/chiên/.test(titleLow));
+
     let pairing = 'Dùng nóng ngay sau khi tắt bếp; thêm chút tiêu xay và hành lá tươi để món ăn dậy mùi thơm tròn vị.';
-    if (cat === 'braise' || cat === 'home') {
-      pairing = 'Cực kỳ đưa cơm trắng nóng; ăn kèm dưa leo cắt lát, dưa cải chua hoặc rau luộc chấm nước kho giúp cân bằng vị mặn ngọt, ăn hoài không ngấy.';
+    if (isSweetBreakfast) {
+      pairing = 'Thưởng thức ấm nóng ngay khi vừa chín; có thể thêm vài lát trái cây tươi, rắc hạt chia/hạnh nhân hoặc rưới thêm chút mật ong và dùng kèm ly sữa ấm hoặc trà nóng.';
+    } else if (isCongee) {
+      pairing = 'Ăn nóng hổi ngay khi múc ra tô; rắc thêm hành lá, tiêu xay, chút dầu mè (hoặc quẩy giòn/gừng sợi) để ấm bụng và dễ tiêu.';
+    } else if (isBanhMiChao) {
+      pairing = 'Chấm cùng bánh mì nóng giòn, ăn kèm dưa leo cắt lát, đồ chua (cà rốt củ cải ngâm) và chút tương ớt để cân bằng vị béo ngậy.';
+    } else if (isXoi) {
+      pairing = 'Ăn nóng kèm dưa leo cắt lát hoặc đồ chua và rưới thêm chút nước tương ớt/mỡ hành để xôi dẻo thơm, ăn không bị ngán.';
+    } else if (cat === 'braise' || cat === 'home') {
+      pairing = isBraiseLike
+        ? 'Cực kỳ đưa cơm trắng nóng; ăn kèm dưa leo cắt lát, dưa cải chua hoặc rau luộc chấm nước kho/sốt giúp cân bằng vị mặn ngọt, ăn hoài không ngấy.'
+        : 'Rất đưa cơm trắng nóng; ăn kèm chén canh rau thanh mát cùng dưa leo hoặc đồ chua giúp bữa cơm hài hòa, đỡ ngấy.';
     } else if (cat === 'soup') {
-      pairing = 'Ăn nóng cùng cơm trắng hoặc bún tươi; chuẩn bị thêm chén nước mắm mặn dầm vài lát ớt tươi để chấm thịt/cá cho đậm vị.';
+      if (/súp kem|súp bí đỏ/.test(titleLow)) {
+        pairing = 'Rất hợp chấm cùng bánh mì nướng giòn áp chảo bơ tỏi; rắc thêm chút tiêu xay và vài giọt kem tươi/dầu ô liu lên mặt bát súp.';
+      } else if (/^súp(?:\s|$)/.test(titleLow)) {
+        pairing = 'Ăn nóng kèm chút tiêu xay, ngò rí cắt nhỏ và vài giọt dầu mè (hoặc giấm ớt tỏi nếu thích vị chua cay nhẹ) — đã đủ đầy cho một bữa nhẹ ấm bụng.';
+      } else if (/lẩu|nhúng giấm/.test(titleLow)) {
+        pairing = 'Ăn nóng cùng bún tươi hoặc mì gói, nhúng kèm rau xanh/nấm tươi và chuẩn bị chén muối tiêu chanh hoặc nước mắm ớt để chấm thịt, hải sản.';
+      } else {
+        pairing = 'Ăn nóng cùng cơm trắng hoặc bún tươi; chuẩn bị thêm chén nước mắm mặn dầm vài lát ớt tươi để chấm thịt/cá cho đậm vị.';
+      }
     } else if (cat === 'pasta' || cat === 'fusion') {
       pairing = 'Rắc thêm chút tiêu đen mới xay và ăn kèm ít cà chua bi hoặc xà lách trộn dầu giấm nhẹ để cắt độ béo ngậy của sốt.';
     } else if (cat === 'rice') {
@@ -61,21 +193,47 @@
     } else if (cat === 'vegan' || cat === 'eatclean') {
       pairing = 'Thêm chén nước tương dầm tỏi ớt hoặc vài hạt mè rang/lát bơ tươi giúp tăng hương vị bùi thơm mà vẫn giữ trọn độ thanh đạm.';
     } else if (cat === 'breakfast' || cat === 'express' || cat === 'noodle') {
-      pairing = 'Có thể thả thêm 1 quả trứng ốp la hoặc ít rau cải chần chung nồi ở phút cuối để bữa ăn đủ chất mà vẫn gọn nhẹ trong 10 phút.';
+      if (/phở|bún bò|bún riêu|bún mọc|hủ tiếu|bánh canh|miến|mì quảng|hoành thánh/.test(titleLow)) {
+        pairing = 'Ăn nóng hổi ngay khi vừa múc ra tô; dọn kèm rau sống/giá trụng, lát chanh tươi, ớt cắt lát và chút tương ớt hoặc tương đen để nước dùng tròn vị chuẩn tiệm.';
+      } else if (/nghêu|ngao|sò|ốc/.test(titleLow)) {
+        pairing = 'Thưởng thức nóng ngay khi nghêu vừa mở miệng; chấm kèm muối tiêu chanh hoặc muối ớt xanh sẽ làm nổi bật vị ngọt thanh tự nhiên của hải sản.';
+      } else if (/bò hầm|sốt vang/.test(titleLow)) {
+        pairing = 'Cực kỳ hợp chấm cùng bánh mì nóng giòn, ăn kèm cơm trắng hoặc mì Ý luộc và ít dưa leo/xà lách trộn nhẹ để cân bằng vị đậm đà.';
+      } else {
+        pairing = hasEggAlready
+          ? 'Ăn nóng ngay khi vừa chín; có thể kèm vài lát dưa leo, cà chua bi hoặc ít rau cải luộc/chần nhanh để bữa ăn thêm thanh mát và đủ chất xơ.'
+          : 'Có thể ăn kèm 1 quả trứng ốp la hoặc ít rau cải chần chung nồi ở phút cuối để bữa ăn đủ chất mà vẫn gọn nhẹ.';
+      }
     }
 
-    // 3. Storage & Induction Reheating Tip
-    let storage = 'Cất hộp kín trong ngăn mát tối đa 2 ngày. Khi hâm lại trên bếp từ, thêm 2 thìa nước nóng, đậy nắp bật lửa nhỏ (mức 2–3) khoảng 3 phút.';
-    if (/kem tươi|phô mai|sữa tươi|carbonara|rose|tuscan|bí đỏ/.test(allText) && (cat === 'pasta' || cat === 'fusion' || /súp kem/.test(allText))) {
-      storage = 'Ngon nhất khi ăn nóng ngay; nếu còn dư cất hộp kín tủ mát tối đa 1 ngày. Khi hâm lại thêm 2 thìa sữa tươi hoặc nước nóng, để lửa nhỏ mức 2–3 đảo đều tay để sốt mượt không tách dầu.';
+    // 3. Storage & Induction Reheating Tip (Seafood & Congee/Soup checked BEFORE Braise; word-bounded "kho")
+    const hasSeafood = /(?:^|\s)(tôm|cá|mực|bạch tuộc|nghêu|ngao|cua|ghẹ)(?:\s|$)/.test(cleanText);
+    const isBraisedFish = /cá.*(?:^|\s)kho(?:\s|$)/.test(titleLow);
+    const isTrueBraiseOrStew = (
+      (/(?:^|\s)(kho|hầm|cà ri|om|sốt vang)(?:\s|$)/.test(titleLow) || (cat === 'braise' && !/chiên|xào|hấp|đậu hũ/.test(titleLow))) &&
+      !hasSeafood &&
+      !/xào|hấp|chiên|trứng|cơm chiên|đậu hũ/.test(titleLow)
+    );
+
+    let storage = 'Cất hộp kín trong ngăn mát tối đa 2 ngày. Khi hâm lại trên bếp từ, thêm 2 muỗng canh nước nóng, đậy nắp bật lửa nhỏ (mức 2–3) khoảng 3 phút.';
+    if (/salad/.test(titleLow)) {
+      storage = 'Nên ăn ngay khi phần ức gà/trứng còn ấm để rau salad giữ độ giòn tươi. Nếu chuẩn bị trước, để riêng phần gà/trứng và rau/sốt trong ngăn mát tối đa 1 ngày; khi ăn chỉ hâm ấm phần gà rồi mới trộn cùng rau và sốt.';
+    } else if (isSweetBreakfast) {
+      storage = 'Ngon nhất khi ăn ấm nóng ngay; nếu còn dư cất hộp kín ngăn mát tối đa 1 ngày. Khi hâm lại thêm 1–2 muỗng canh sữa tươi hoặc nước ấm, làm nóng nhẹ ở mức 2 trong 1–2 phút.';
+    } else if (/kem tươi|phô mai|sữa tươi|carbonara|rose|tuscan|bí đỏ/.test(allText) && (cat === 'pasta' || cat === 'fusion' || /súp kem|súp bí đỏ/.test(titleLow))) {
+      storage = 'Ngon nhất khi ăn nóng ngay; nếu còn dư cất hộp kín tủ mát tối đa 1 ngày. Khi hâm lại thêm 2 muỗng canh sữa tươi hoặc nước nóng, để lửa nhỏ mức 2–3 đảo đều tay để sốt mượt không tách dầu.';
+    } else if (isCongee || /^súp(?:\s|$)/.test(titleLow)) {
+      storage = 'Cất hộp kín ngăn mát tối đa 1–2 ngày (cháo/súp có hải sản chỉ nên dùng trong 24 giờ). Khi hâm lại thêm 3–4 muỗng canh nước sôi, đun lửa nhỏ mức 2–3 và khuấy đều đáy nồi để không bị khét.';
+    } else if (isBraisedFish) {
+      storage = 'Cá kho để nguội cất hộp kín ngăn mát dùng ngon trong 1–2 ngày (càng kho lại càng săn chắc). Khi hâm thêm 2 muỗng canh nước nóng, đậy nắp mức 2–3 khoảng 3–4 phút, hạn chế đảo mạnh làm nát cá.';
+    } else if (hasSeafood) {
+      storage = 'Món hải sản/cá ngon nhất khi ăn trong ngày; nếu cần cất tủ mát chỉ nên giữ tối đa 24 giờ và hâm nhanh ở lửa vừa mức 4 một lần duy nhất để thịt cá/tôm/mực không bị khô dai.';
     } else if (cat === 'pasta' || cat === 'noodle' || /pad thái|bún xào|miến xào/.test(allText)) {
-      storage = 'Nên ăn trong ngày (cất tủ mát tối đa 1 ngày để sợi không bị nở mềm). Khi hâm lại rưới 2 thìa nước nóng quanh thành nồi, đảo nhẹ lửa nhỏ mức 3 trong 2 phút.';
-    } else if (cat === 'braise' || cat === 'home' || /bò hầm|cà ri|kho/.test(allText)) {
-      storage = 'Càng để qua đêm càng thấm vị — bảo quản hộp kín ngăn mát được 2–3 ngày (rất hợp nấu trước cho ngày bận). Khi hâm lại thêm 2–3 thìa nước sôi, đậy nắp lửa nhỏ mức 3 trong 3–4 phút.';
+      storage = 'Nên ăn trong ngày (cất tủ mát tối đa 1 ngày để sợi không bị nở mềm). Khi hâm lại rưới 2 muỗng canh nước nóng quanh thành nồi, đảo nhẹ lửa nhỏ mức 3 trong 2 phút.';
+    } else if (isTrueBraiseOrStew) {
+      storage = 'Càng để qua đêm càng thấm vị — bảo quản hộp kín ngăn mát được 2–3 ngày (rất hợp nấu trước cho ngày bận). Khi hâm lại thêm 2–3 muỗng canh nước sôi, đậy nắp lửa nhỏ mức 3 trong 3–4 phút.';
     } else if (cat === 'soup') {
       storage = 'Vớt riêng phần rau xanh (nếu còn) trước khi cất tủ mát để rau không bị úa (giữ được 1–2 ngày). Khi hâm lại đun sôi lăn tăn mức 4 rồi thả rau vào sau cùng.';
-    } else if (/tôm|cá|mực/.test(allText)) {
-      storage = 'Món hải sản/cá ngon nhất khi ăn trong ngày; nếu cần cất tủ mát chỉ nên giữ tối đa 24 giờ và hâm nhanh ở lửa vừa mức 4 một lần duy nhất để thịt cá/tôm không bị khô.';
     }
 
     return { prep, pairing, storage };
@@ -83,15 +241,15 @@
 
   // --- V5.4: SMART VIETNAMESE INGREDIENT SUBSTITUTIONS ---
   const SMART_SUB_RULES = [
-    { re: /kem tươi|whipping|heavy cream/, tip: 'Không có <strong>kem tươi</strong>: thay bằng sữa tươi không đường + 1 thìa nhỏ bơ lạt (hoặc 1 miếng phô mai con bò cười).' },
+    { re: /kem tươi|whipping|heavy cream/, tip: 'Không có <strong>kem tươi</strong>: thay bằng sữa tươi không đường + 1 muỗng cà phê bơ lạt (hoặc 1 miếng phô mai con bò cười).' },
     { re: /bơ lạt|bơ thực vật/, tip: 'Không có <strong>bơ lạt</strong>: thay bằng dầu ăn thường hoặc dầu ô liu với lượng tương đương.' },
     { re: /phô mai|parmesan|mozzarella|cheddar/, tip: 'Không có <strong>phô mai</strong>: thay bằng 1 miếng phô mai tam giác nghiền mịn hoặc 1 lòng đỏ trứng gà trộn lúc tắt bếp để tạo độ béo.' },
-    { re: /rượu nấu ăn|mirin|rượu trắng/, tip: 'Không có <strong>rượu nấu ăn / mirin</strong>: thay bằng 1 thìa nhỏ gừng băm + 1/2 thìa nhỏ đường để khử mùi tanh và dịu vị.' },
+    { re: /rượu nấu ăn|mirin|rượu trắng/, tip: 'Không có <strong>rượu nấu ăn / mirin</strong>: thay bằng 1 muỗng cà phê gừng băm + 1/2 muỗng cà phê đường để khử mùi tanh và dịu vị.' },
     { re: /nước cốt dừa/, tip: 'Không có <strong>nước cốt dừa</strong>: thay bằng sữa tươi không đường (giảm nhẹ nước lọc đi 1 chút để vẫn sánh béo).' },
-    { re: /dầu hào/, tip: 'Không có <strong>dầu hào</strong>: pha 1 thìa nước tương + 1/2 thìa nhỏ đường + vài giọt dầu mè.' },
+    { re: /dầu hào/, tip: 'Không có <strong>dầu hào</strong>: pha 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + vài giọt dầu mè.' },
     { re: /nấm đông cô|nấm hương|nấm đùi gà|nấm kim châm|nấm rơm/, tip: 'Không có đúng loại <strong>nấm</strong>: đổi linh hoạt sang nấm rơm, nấm đùi gà, nấm bào ngư hoặc nấm kim châm đều hợp.' },
-    { re: /tương ớt hàn|gochujang|sa tế/, tip: 'Không có <strong>sốt cay/sa tế</strong>: thay bằng tương ớt thường + 1/2 thìa nhỏ nước tương + 1/4 thìa nhỏ đường (hoặc bỏ qua nếu nấu cho bé).' },
-    { re: /bột năng|bột bắp/, tip: 'Không có <strong>bột năng / bột bắp</strong>: thay bằng 1 thìa nhỏ bột mì hòa nước lạnh, hoặc mở nắp đun thêm 1–2 phút cho sốt tự sánh.' },
+    { re: /tương ớt hàn|gochujang|sa tế/, tip: 'Không có <strong>sốt cay/sa tế</strong>: thay bằng tương ớt thường + 1/2 muỗng cà phê nước tương + 1/4 muỗng cà phê đường (hoặc bỏ qua nếu nấu cho bé).' },
+    { re: /bột năng|bột bắp/, tip: 'Không có <strong>bột năng / bột bắp</strong>: thay bằng 1 muỗng cà phê bột mì hòa nước lạnh, hoặc mở nắp đun thêm 1–2 phút cho sốt tự sánh.' },
     { re: /thì là|húng quế|ngò gai|rau mùi|hành boa-rô/, tip: 'Không có <strong>rau thơm đúng loại</strong>: thay bằng hành lá cắt nhỏ + chút tiêu xay rắc lúc tắt bếp vẫn rất thơm.' },
     { re: /nước mắm/, tip: 'Ăn chay hoặc hết <strong>nước mắm</strong>: thay bằng nước tương ngon + 1 nhúm muối nhỏ để giữ độ đậm đà.' },
     { re: /cá hồi|cá thu|cá basa/, tip: 'Đổi loại <strong>cá</strong>: có thể thay linh hoạt bằng phi lê cá basa, cá diêu hồng hoặc ức gà cắt miếng vừa ăn.' },
@@ -117,7 +275,7 @@
     if (matched.length === 0) {
       matched.push(
         'Không có <strong>hành tím / tỏi tươi</strong>: thay bằng đầu hành lá băm nhỏ phi thơm.',
-        'Không có <strong>nước dùng</strong>: dùng nước lọc nóng + 1/2 thìa nhỏ hạt nêm hoặc nước tương ngon.',
+        'Không có <strong>nước dùng</strong>: dùng nước lọc nóng + 1/2 muỗng cà phê hạt nêm hoặc nước tương ngon.',
         'Muốn giảm mặn cho bé: nêm một nửa lượng gia vị trước, múc phần của bé ra rồi mới nêm đậm cho người lớn.'
       );
     }
@@ -158,11 +316,16 @@
     const titleLow = ((recipe.title || '') + ' ' + (recipe.flavor || '') + ' ' + (recipe.tagline || '')).toLowerCase();
     const allText = titleLow + ' ' + ingText;
 
-    const hasAnimal = /thịt|ba chỉ|sườn|bò|gà|xúc xích|tôm|cá|mực|bạch tuộc|cua|ghẹ|vịt|chân giò|trứng|mắm|hàu|tép|tóp mỡ|hoành thánh/.test(allText);
-    const hasDairy = /phô mai|sữa tươi|kem tươi|whipping|bơ lạt|mayo|mayonnaise|sữa đặc|mozzarella|parmesan|cheddar|bơ tỏi/.test(allText);
+    const cleanDietaryText = allText
+      .replace(/nấm đùi gà/g, 'nam_dui_ga')
+      .replace(/thịt nha đam/g, 'nha_dam')
+      .replace(/đường cát/g, 'duong_cat')
+      .replace(/hoặc\s+[\d.,]*\s*lá\s+gelatin/g, 'tuy_chon_dong');
+    const hasAnimal = /thịt|ba chỉ|sườn|bò|gà|xúc xích|tôm|(?:^|[^a-zà-ỹ])cá(?=$|[^a-zà-ỹ])|mực|bạch tuộc|cua|ghẹ|vịt|chân giò|trứng|mắm(?!\s*chay)|hàu|dầu hào(?!\s*chay)|tép|tóp mỡ|hoành thánh|gelatin|pate|lạp xưởng|chả lụa|nghêu|ngao|sò|hến/.test(cleanDietaryText);
+    const hasDairy = /phô mai|sữa tươi|kem tươi|whipping|bơ lạt|sữa đặc|mozzarella|parmesan|cheddar|bơ tỏi/.test(cleanDietaryText);
     const isVegan = recipe.category === 'vegan' || (!hasAnimal && !hasDairy);
     const isDairyFree = !hasDairy;
-    const isSpicy = /cay|ớt|sa tế|kim chi|tomyum|tiêu xanh|gochujang|tương ớt|pad kra pao/.test(allText);
+    const isSpicy = /cay|ớt|sa tế|kim chi|tomyum|tiêu xanh|gochujang|tương ớt|pad kra pao|mù tạt/.test(allText);
     const hasAlcohol = /rượu vang/i.test(allText);
     const isKidFriendly = !isSpicy && !recipe.hasSpiceControl && !hasAlcohol && recipe.category !== 'dessert';
     const isMealPrep = Boolean(recipe.mealPrep) || MEAL_PREP_IDS.has(recipe.id) || /meal prep|đóng hộp/.test(titleLow) || recipe.category === 'braise';
@@ -180,84 +343,84 @@
       id: 'combo-pork-home',
       title: 'Combo Cơm Nhà Thịt Ba Chỉ',
       badge: 'Tiết kiệm · Đậm vị Việt',
-      shared: 'Thịt ba chỉ · Trứng · Đậu hũ · Hành tỏi',
+      shared: 'Thịt ba chỉ · Hành lá · Tiêu xay · Gia vị cơm nhà',
       recipeIds: ['thit-kho-trung-cut', 'thit-rang-chay-canh', 'kimchi-soup']
     },
     {
       id: 'combo-chicken-prep',
-      title: 'Combo Ức Gà & Nấm Eat Clean',
+      title: 'Combo Ức Gà & Bông Cải Eat Clean',
       badge: 'Giàu đạm · Hợp Meal Prep',
-      shared: 'Ức gà · Nấm đông cô · Bông cải · Nước tương',
+      shared: 'Ức gà phi lê · Tỏi băm · Mè trắng (2 món) · Gia vị Eat Clean',
       recipeIds: ['uc-ga-ap-chao-bong-cai', 'uc-ga-sot-teriyaki-meal-prep', 'mien-tron-uc-ga-nam']
     },
     {
       id: 'combo-minced-budget',
       title: 'Combo Thịt Bằm & Cà Chua Sinh Viên',
       badge: 'Siêu tiết kiệm · Nấu nhanh',
-      shared: 'Thịt heo bằm · Cà chua · Trứng gà · Hành tỏi',
+      shared: 'Thịt heo bằm (2 món) · Cà chua (2 món) · Trứng gà (2 món) · Nước mắm',
       recipeIds: ['dau-hu-sot-ca-chua', 'trung-bac-ca-chua-kieu-hoa', 'pad-kra-pao-thit-bam']
     },
     {
       id: 'combo-shrimp-asian',
-      title: 'Combo Tôm Tươi Á – Âu 15 Phút',
+      title: 'Combo Tôm Tươi Kiểu Á 15 Phút',
       badge: 'Không sữa · Ít ngấy',
-      shared: 'Tôm tươi · Đậu hũ · Trứng gà · Hành lá',
+      shared: 'Tôm tươi · Đậu hũ (2 món) · Trứng gà (2 món) · Tỏi & rau thơm',
       recipeIds: ['canh-rong-bien-dau-hu-tom', 'pad-thai-tom-trung-1-chao', 'mien-xao-tom-kieu-hoa']
     },
     {
       id: 'combo-vegan-mushroom',
       title: 'Combo Thuần Chay Nấm & Đậu Hũ',
       badge: '100% Thuần chay · Thanh đạm',
-      shared: 'Đậu hũ · Nấm rơm/đùi gà · Nước tương · Hành',
+      shared: 'Đậu hũ · Nấm tươi · Nước tương/Dầu hào chay (2 món) · Gia vị thuần chay',
       recipeIds: ['dau-hu-kho-nam-rom-tieu-xanh', 'canh-nam-rong-bien-dau-hu-chay', 'bun-xao-nghe-nam-chay']
     },
     {
       id: 'combo-kids-soft',
       title: 'Combo Món Mềm Cho Bé & Dễ Tiêu',
       badge: 'Ít cay · Dịu bụng cả nhà',
-      shared: 'Gạo tẻ · Bí đỏ · Thịt bằm · Trứng gà',
+      shared: 'Thịt bằm (2 món) · Trứng (2 món) · Hành lá · Hạt nêm/Nước mắm dịu',
       recipeIds: ['chao-thit-bam-bi-do', 'sup-ga-ngo-non-trung-cut', 'trung-hap-thit-bam-nam-meo']
     },
     {
       id: 'combo-recovery-warm',
       title: 'Combo Bồi Bổ Giải Cảm Ấm Bụng',
-      badge: 'Thanh ngọt · Không dầu mỡ',
-      shared: 'Gà · Cá lóc · Gừng tươi · Hạt sen',
+      badge: 'Thanh ngọt · Dễ tiêu',
+      shared: 'Gừng tươi (2 món) · Hạt sen (2 món) · Hành lá · Nấu 1 nồi thanh nhẹ',
       recipeIds: ['chao-ga-hat-sen-nam-huong', 'ca-loc-hap-bau-gung-hanh', 'che-hat-sen-long-nhan-1-noi']
     },
     {
       id: 'combo-weekend-viet',
       title: 'Combo Đặc Sản 3 Miền Cuối Tuần',
       badge: 'Đổi gió cả nhà · Nấu gọn 1 nồi',
-      shared: 'Bún / Bánh phở · Thịt bò · Gà · Sả gừng',
+      shared: 'Thịt gà (2 món) · Hành tây/tím (2 món) · Nước mắm ngon & chanh ớt',
       recipeIds: ['bun-bo-hue-1-noi', 'pho-ga-ta-1-noi', 'mi-quang-ga-1-noi']
     },
     {
       id: 'combo-feast-guests',
       title: 'Combo Đãi Khách Sang Xịn Mà Nhàn',
       badge: 'Tiệc tại gia · 1 nồi không rửa',
-      shared: 'Cánh gà · Cá hồi · Tôm sú · Bơ tỏi',
+      shared: 'Bơ lạt · Tỏi băm · Đường/Mật ong · Nấu gọn 1 nồi',
       recipeIds: ['canh-ga-chien-nuoc-mam-1-noi', 'ca-hoi-sot-cam-bo-toi-1-noi', 'tom-sot-bo-toi-trung-muoi-1-noi']
     },
     {
       id: 'combo-hotpot-rainy',
       title: 'Combo Lẩu & Hầm Nóng Ngày Mưa',
-      badge: 'Ấm áp quây quần · Chấm bánh mì',
-      shared: 'Thịt bò · Thịt gà · Nấm · Sả ớt',
+      badge: 'Ấm áp quây quần · Nóng hổi',
+      shared: 'Thịt bò (2 món) · Sả đập dập (2 món) · Nước dùng nóng · Rau nhúng/bánh mì',
       recipeIds: ['lau-ga-la-e-1-noi', 'bo-kho-banh-mi-1-noi', 'lau-rieu-cua-bap-bo-1-noi']
     },
     {
       id: 'combo-seafood-light',
       title: 'Combo Hải Sản Thanh Mát & Cháo Tôm',
       badge: 'Giàu canxi · Ít ngấy',
-      shared: 'Tôm tươi · Đậu hũ non · Cua gỡ · Hành ngò',
+      shared: 'Tôm tươi · Hành/Ngò (2 món) · Tiêu xay (2 món) · Nước mắm/Nước tương',
       recipeIds: ['chao-tom-rau-ngot', 'dau-hu-non-hap-tom-thit', 'banh-canh-cua-gio-heo-1-noi']
     },
     {
       id: 'combo-sweet-cooling',
       title: 'Combo Chè Thanh Mát Giải Nhiệt',
       badge: 'Tráng miệng 1 nồi · Ngọt thanh',
-      shared: 'Đường phèn · Nước cốt dừa · Lá dứa · Hạt sen',
+      shared: 'Lá dứa · Đường phèn (2 món) · Nước lọc · Nấu ngọt thanh 1 nồi',
       recipeIds: ['che-dau-xanh-nha-dam-1-noi', 'che-duong-nhan-tuyet-yen-1-noi', 'che-chuoi-chung-bot-bang-1-noi']
     }
   ];
@@ -452,7 +615,7 @@
         cause: 'Cho hơi nhiều nước ở bước đầu hoặc đậy nắp kín suốt quá trình kho.',
         fixes: [
           '<strong>Tạo độ sánh bóng:</strong> Mở nắp, tăng nhẹ lên mức 5–6 (1000–1200W) trong 2 phút, thêm 1/2 muỗng cà phê nước tương đậm đặc hoặc dầu hào.',
-          'Tắt bếp và thả 1/2 thìa nhỏ dầu ăn/dầu mè đảo nhẹ để bề mặt món kho lên màu bóng đẹp.'
+          'Tắt bếp và thả 1/2 muỗng cà phê dầu ăn/dầu mè đảo nhẹ để bề mặt món kho lên màu bóng đẹp.'
         ],
         dont: 'Không cho quá nhiều bột năng vào món kho truyền thống vì dễ làm sốt đục, lợn cợn.'
       }
@@ -539,7 +702,7 @@
         cause: 'Đun kem tươi, sữa hoặc phô mai ở mức nhiệt quá cao (>800W) khiến chất béo tách khỏi nước.',
         fixes: [
           '<strong>Nhũ hóa lại trong 30 giây:</strong> Tắt bếp ngay, thêm 1–2 muỗng canh nước nóng (hoặc sữa tươi lạnh) rồi khuấy vòng tròn nhanh tay cho sốt mượt lại.',
-          'Nếu vẫn lợn cợn, thả thêm 1/2 thìa nhỏ bơ lạnh và khuấy liên tục bằng nhiệt dư.'
+          'Nếu vẫn lợn cợn, thả thêm 1/2 muỗng cà phê bơ lạnh và khuấy liên tục bằng nhiệt dư.'
         ],
         dont: 'Không bật lửa lớn đun sôi lại hỗn hợp đã tách dầu vì càng đun càng vón cục.'
       },
@@ -573,40 +736,40 @@
     ],
     vegan: [
       {
-        id: 'vegan-stick', label: 'Đậu hũ/trứng dính đáy hoặc nát', icon: 'alert-triangle',
+        id: 'vegan-stick', label: 'Đậu hũ dính đáy hoặc dễ nát', icon: 'alert-triangle',
         cause: 'Lật đảo quá sớm khi bề mặt chưa se vàng hoặc mặt nồi chưa đủ nóng trước khi cho dầu.',
         fixes: [
           '<strong>Tách nhẹ không nát:</strong> Tắt bếp 15 giây để đáy nồi hạ nhiệt nhẹ — lớp vỏ sẽ tự co và tách ra dễ dàng hơn khi lùa thìa dẹt sát đáy.',
-          'Nếu đậu/trứng đã vỡ nhẹ, chuyển sang kiểu sốt sệt/trộn cơm nóng và rắc hành tiêu lên trên vẫn rất ngon.'
+          'Nếu miếng đậu đã vỡ nhẹ, chuyển sang kiểu sốt sệt chan cơm nóng và rắc tiêu xay, mè rang lên trên vẫn rất ngon.'
         ],
-        dont: 'Không cố dùng đũa gắp mạnh khi miếng đậu/trứng còn bám chặt đáy nồi.'
+        dont: 'Không cố dùng đũa gắp mạnh khi miếng đậu hũ còn bám chặt đáy nồi.'
       },
       {
         id: 'vegan-watery', label: 'Rau củ/nấm ra nhiều nước, mềm nhũn', icon: 'droplets',
         cause: 'Đậy nắp khi xào hoặc nêm muối quá sớm làm rau nấm bị tiết nước.',
         fixes: [
-          '<strong>Rút nước nhanh giữ giòn:</strong> Mở nắp, tăng bếp từ lên mức 7 (1400W) đảo nhanh 30–45 giây cho nước bay hơi, hoặc hòa 1/2 thìa nhỏ bột bắp với 1 thìa nước rưới vào làm sốt sánh ôm rau.',
+          '<strong>Rút nước nhanh giữ giòn:</strong> Mở nắp, tăng bếp từ lên mức 7 (1400W) đảo nhanh 30–45 giây cho nước bay hơi, hoặc hòa 1/2 muỗng cà phê bột bắp với 1 thìa nước rưới vào làm sốt sánh ôm rau.',
           'Chắt nhanh phần nước dư ra chén (dùng làm nước canh) rồi đảo thêm 1 thìa dầu mè.'
         ],
         dont: 'Không tiếp tục đậy nắp om lâu khiến rau chuyển màu úa vàng.'
       },
       {
-        id: 'vegan-bland', label: 'Món chay/Eat Clean bị nhạt vị', icon: 'sparkles',
+        id: 'vegan-bland', label: 'Món chay bị nhạt, thiếu vị đậm đà', icon: 'sparkles',
         cause: 'Ít dầu mỡ và không dùng nước mắm/xương thịt nên vị umami lên chậm.',
         fixes: [
           '<strong>Bơm vị umami trong 10 giây:</strong> Rưới 1/2 muỗng canh nước tương ngon + vài giọt dầu mè rang + 1 nhúm tiêu xay hoặc mè rang lên mặt món ngay lúc tắt bếp.',
-          'Thêm 1/2 thìa nhỏ tương ớt/sa tế chay hoặc vắt vài giọt tắc để món bùng vị ngay.'
+          'Thêm 1/2 muỗng cà phê tương ớt/sa tế chay hoặc vắt vài giọt tắc để món bùng vị ngay.'
         ],
         dont: 'Không rắc nhiều muối tinh trực tiếp vì chỉ làm mặn gắt chứ không thơm.'
       },
       {
-        id: 'vegan-overcook', label: 'Trứng/đạm chín quá tay, hơi khô', icon: 'flame',
-        cause: 'Nhiệt dư đáy nồi vẫn tiếp tục làm chín trứng/ức gà sau khi tắt bếp.',
+        id: 'vegan-overcook', label: 'Đậu hũ / nấm bị khô hoặc dai quá tay', icon: 'flame',
+        cause: 'Áp chảo lửa quá lớn hoặc để nhiệt dư đáy nồi làm rút hết độ ẩm của đậu và nấm.',
         fixes: [
-          '<strong>Bù ẩm tức thì:</strong> Rưới 1–2 muỗng canh nước sốt nóng, dầu ô liu hoặc sữa chua không đường/sốt mè rang lên mặt món trước khi ăn.',
+          '<strong>Bù ẩm tức thì:</strong> Rưới 1–2 muỗng canh nước sốt nóng, dầu ô liu hoặc sốt mè rang chay lên mặt món trước khi ăn.',
           'Lần sau tắt bếp sớm hơn 30 giây và nhấc nồi ra khỏi vùng nấu ngay.'
         ],
-        dont: 'Không hâm lại ở mức nhiệt cao làm bề mặt càng khô cứng hơn.'
+        dont: 'Không hâm lại ở mức nhiệt cao làm bề mặt đậu hũ và nấm càng khô cứng hơn.'
       }
     ]
   };
@@ -625,15 +788,45 @@
     return 'vegan';
   }
 
+  function isRescueCardRelevant(card, recipe) {
+    if (!card || !recipe) return true;
+    const titleLow = (recipe.title || '').toLowerCase();
+    const ingOnly = (recipe.ingredientGroups || []).flatMap(g => (g.items || []).map(i => i.name || '')).join(' ').toLowerCase();
+    const ingText = ingOnly + ' ' + titleLow;
+    const id = card.id || '';
+    if (id === 'dessert-flan') return /flan/i.test(ingText);
+    if (id === 'dessert-taopho') return /tào phớ/i.test(ingText);
+    if (id === 'dessert-curdle') return /nước cốt dừa|cốt dừa/i.test(ingText);
+    if (id === 'dessert-bean') return /đậu xanh|đậu đen|đậu đỏ|hạt sen|bột báng/i.test(ingText);
+    if (id === 'bf-burn') return /bánh mì|pate/i.test(ingText);
+    if (id === 'bf-oats') return /yến mạch/i.test(ingText);
+    if (id === 'bf-noodle') return /mì /i.test(ingText);
+    if (id === 'bf-egg') return /trứng/i.test(ingText.replace(/mì trứng|đậu hũ trứng/g, ''));
+    if (id === 'soup-sour') return /chua|kim chi|me|tomyum|sấu|cà chua|cay|ớt|sa tế/i.test(ingText);
+    if (id === 'fusion-split') return /kem tươi|whipping|bơ lạt|phô mai|sữa tươi/i.test(ingText);
+    if (id === 'fusion-soggy') return /mì|bún|miến|hủ tiếu|phở|nui/i.test(ingText);
+    if (id === 'ex-clump') return /bơ đậu phộng|teriyaki/i.test(ingText);
+    if (id === 'ex-rich') return /mayo|trứng/i.test(ingText.replace(/mì trứng|đậu hũ trứng/g, ''));
+    if (id === 'ex-tough') return /hầm|ninh|thịt bò|sườn|ba chỉ|thịt heo|thịt gà/i.test(ingText);
+    if (id === 'braise-tough') return /thịt|sườn|bò|gà|vịt|chân giò/i.test(ingText) && !/cá|mực|bạch tuộc|tôm/i.test(titleLow);
+    if (id === 'ec-dry') return /áp chảo|chiên/i.test(titleLow) && /ức gà|gà|cá/i.test(ingText);
+    if (id === 'ec-stick') return /áp chảo|chiên/i.test(titleLow) && /cá|thịt|gà/i.test(ingText);
+    if (id === 'rice-mushy' || id === 'rice-hard') return !/(?:^|\s)cháo(?:\s|$)|cơm chiên/i.test(titleLow);
+    if (id === 'rice-clump') return /cơm chiên|cơm trộn|bibimbap/i.test(titleLow);
+    if (id === 'vegan-stick') return /đậu hũ|tàu hũ/i.test(ingText);
+    return true;
+  }
+
   function getRecipeRescueCases(recipe) {
     const key = getRecipeRescueCategory(recipe);
-    const fallbackPool = key === 'pasta' ? ((window.BEP_DATA && window.BEP_DATA.COMMON_PASTA_RESCUE) || []) : (CATEGORY_RESCUE_MAP[key] || ((window.BEP_DATA && window.BEP_DATA.COMMON_PASTA_RESCUE) || []));
+    const rawPool = key === 'pasta' ? ((window.BEP_DATA && window.BEP_DATA.COMMON_PASTA_RESCUE) || []) : (CATEGORY_RESCUE_MAP[key] || ((window.BEP_DATA && window.BEP_DATA.COMMON_PASTA_RESCUE) || []));
+    const fallbackPool = rawPool.filter(c => isRescueCardRelevant(c, recipe));
     const raw = recipe && Array.isArray(recipe.rescueCases) ? recipe.rescueCases : null;
     if (!raw || raw === ((window.BEP_DATA && window.BEP_DATA.COMMON_PASTA_RESCUE) || [])) {
-      return fallbackPool;
+      return fallbackPool.length ? fallbackPool : rawPool;
     }
     if (raw.length >= 3) return raw;
-    // Top up recipes that only had 1-2 bespoke rescue cards with category-matched cards up to 4
+    // Top up recipes that only had 1-2 bespoke rescue cards with ingredient-relevant category cards up to 4
     const usedIds = new Set(raw.map(c => c.id));
     const merged = [...raw];
     for (const item of fallbackPool) {
@@ -652,6 +845,31 @@
     const text = ((step.title || '') + ' ' + (step.shortName || '') + ' ' + rawInstr).toLowerCase();
     const cat = (recipe && recipe.category) || '';
 
+    if (cat === 'dessert') {
+      if (/caramel|thắng đường/.test(text)) {
+        return 'Đường tan chảy sủi bọt nhỏ chuyển sang màu hổ phách cánh gián thơm nhẹ — tắt bếp ngay, không chờ sẫm đen kẻo đắng.';
+      }
+      if (/hấp cách thủy|flan/.test(text)) {
+        return 'Mặt bánh se mịn, nghiêng nhẹ khuôn thấy phần giữa chỉ rung nhẹ như thạch và không còn sóng nước lỏng.';
+      }
+      if (/bột báng|trân châu|viên bánh|viên khoai|nổi/.test(text)) {
+        return 'Viên bánh/hạt bột nổi lên mặt nước, phần vỏ chuyển trong veo không còn lõi trắng đục ở giữa.';
+      }
+      if (/nước cốt dừa|sữa tươi|sữa đậu nành/.test(text)) {
+        return 'Mặt nồi chỉ sủi tăm lăn tăn quanh mép, dậy mùi thơm béo dịu — không đun sôi bùng để tránh tách dầu hoặc vón cặn.';
+      }
+      const recIngsLow = ((recipe && recipe.ingredientGroups) || []).flatMap(g => (g.items || []).map(i => i.name || '')).join(' ').toLowerCase();
+      const hasPandan = /lá dứa/i.test(recIngsLow);
+      if (/đậu xanh|đậu đen|hạt sen|khoai|ninh|nấu mềm/.test(text)) {
+        return hasPandan
+          ? 'Dùng thìa miết nhẹ thấy hạt đậu/sen/khoai bở mềm tơi mịn, nước chè trong và thơm thoang thoảng lá dứa.'
+          : 'Dùng thìa miết nhẹ thấy hạt đậu/sen/khoai bở mềm tơi mịn, nước chè trong thơm tự nhiên, không bị nát vụn.';
+      }
+      return hasPandan
+        ? 'Đường tan hoàn toàn, nước chè trong mượt dậy hương lá dứa dịu ngọt, không bị khét đáy nồi.'
+        : 'Đường tan hoàn toàn, nước chè/nước đường trong mượt dậy mùi thơm dịu nhẹ, không bị khét đáy nồi.';
+    }
+
     if (/phi thơm|tỏi|hành tím|hành tây|sả|gừng/.test(text) && /phi|xào|đảo/.test(text) && !/luộc|ninh/.test(text)) {
       return 'Tỏi/hành vừa chuyển vàng nhạt viền, dậy mùi thơm nồng — chuyển bước ngay, không chờ sậm màu kẻo đắng.';
     }
@@ -662,9 +880,15 @@
       return 'Sốt hòa quyện mịn bóng như nhung, kéo đũa thấy tạo vệt nhẹ ở đáy nồi và không bị tách váng dầu.';
     }
     if (/luộc mì|luộc nui|chần mì|trụng bún|mì ý|mì gói/.test(text)) {
-      return 'Cắn thử hoặc bẻ đôi sợi thấy lõi trắng bên trong còn mỏng như sợi chỉ (al dente), nước luộc hơi đục tinh bột.';
+      const isItalianPasta = /mì ý|spaghetti|nui|macaroni/i.test(((recipe && recipe.title) || '') + ' ' + text);
+      return isItalianPasta
+        ? 'Cắn thử hoặc bẻ đôi sợi thấy lõi trắng bên trong còn mỏng như sợi chỉ (al dente), nước luộc hơi đục tinh bột.'
+        : 'Sợi mì/bún vừa tơi mềm nhưng vẫn còn độ dai nhẹ (không bở nát), vớt ra ráo nước ngay.';
     }
-    if (/nấu cơm|gạo|risotto|cháo|ủ hơi/.test(text)) {
+    if (/(?:^|\s)cháo(?:\s|$)|nấu bung|ninh cháo/.test(text) || /(?:^|\s)cháo(?:\s|$)/.test(((recipe && recipe.title) || '').toLowerCase())) {
+      return 'Hạt gạo nở bung sánh mịn, mặt nồi sủi tăm nhẹ đều, khuấy sát đáy không bị bén khét và dậy mùi thơm dịu.';
+    }
+    if (/nấu cơm|risotto|ủ hơi/.test(text) || (/gạo/.test(text) && !/áp chảo|chiên|xào/.test((step.title || '').toLowerCase()))) {
       return 'Mặt nồi rút cạn nước xuất hiện lỗ hơi nhỏ; hạt gạo nở trong viền, ăn thử dẻo mềm không còn nhân cứng.';
     }
     if (/áp chảo|chiên|rán|ốp la|xém cạnh|xào thịt|xào gà|xào bò|xào tôm|xào xúc xích/.test(text)) {
@@ -717,15 +941,37 @@
     if (!isWaiting) return '';
 
     const allIngs = (recipe.ingredientGroups || []).flatMap(g => g.items || []).map(i => (i.name || '').toLowerCase()).join(' ');
+    const cleanIngs = allIngs.replace(/nấm đùi gà/g, 'nam_dui_ga').replace(/thịt nha đam/g, 'nha_dam').replace(/trứng gà/g, 'trung_ga');
+    const cat = (recipe && recipe.category) || '';
     const tasks = [];
-    if (step.id <= 2) {
-      if (/xúc xích|thịt|bò|gà|ba chỉ|tôm/.test(allIngs)) tasks.push('thái sẵn thịt/topping');
-      if (/trứng/.test(allIngs)) tasks.push('đập trứng ra chén sẵn');
+
+    if (cat === 'dessert') {
+      if (step.id <= 2) {
+        if (/đường|nước cốt dừa/.test(allIngs)) tasks.push('đong sẵn đường và nước cốt dừa ra chén');
+        if (/gừng|lá dứa|chuối|khoai|nha đam/.test(allIngs)) tasks.push('rửa lá dứa hoặc cắt sẵn topping trái cây/gừng');
+        if (/trứng/.test(allIngs)) tasks.push('đập trứng ra tô và chuẩn bị rây lọc mịn');
+      } else {
+        tasks.push('rửa nhanh dụng cụ đã dùng');
+        tasks.push('chuẩn bị chén/ly, mè rang hoặc đá viên ăn kèm');
+      }
+    } else if (step.id <= 2) {
+      if (cat === 'vegan') {
+        if (/đậu hũ|nấm/.test(allIngs)) tasks.push('cắt sẵn đậu hũ/nấm cho ráo nước');
+      } else if (/xúc xích|thịt|bò|gà|ba chỉ|tôm|mực|cá|vịt|sườn/.test(cleanIngs)) {
+        tasks.push('thái sẵn thịt/hải sản và thấm khô');
+      }
+      const rawEggIngs = allIngs.replace(/mì trứng|đậu hũ trứng|trứng cút luộc|trứng cút đã luộc|trứng muối|trứng bắc thảo|trứng bách thảo|không trứng/g, '');
+      if (/trứng/.test(rawEggIngs)) tasks.push('đập trứng ra chén sẵn');
       if (/tỏi|hành|gừng|ớt chuông|nấm|bí đỏ/.test(allIngs)) tasks.push('băm tỏi hành & cắt rau củ');
       if (/sốt|nước tương|dầu hào|tương cà|tương ớt/.test(allIngs)) tasks.push('pha sẵn chén sốt để khỏi lúng túng');
     } else {
+      const isSweetBf = ['chao-yen-mach-sua-chuoi', 'banh-kech-yen-mach-chuoi', 'banh-mi-nuong-bo-sua-trung-kieu-phap'].includes(recipe && recipe.id);
       tasks.push('rửa nhanh dao thớt đã dùng');
-      tasks.push('chuẩn bị tô nóng, đũa muỗng và hành lá/tiêu rắc mặt');
+      tasks.push(
+        isSweetBf
+          ? 'chuẩn bị đĩa, mật ong/sữa đặc hoặc trái cây tươi ăn kèm'
+          : (cat === 'vegan' ? 'chuẩn bị tô nóng, đũa muỗng và mè rang/tiêu rắc mặt' : 'chuẩn bị tô nóng, đũa muỗng và hành lá/tiêu rắc mặt')
+      );
     }
     if (tasks.length === 0) return '';
     return 'Tận dụng lúc chờ: ' + tasks.slice(0, 3).join(', ') + '.';
@@ -733,15 +979,52 @@
 
   function classifyAisle(item) {
     const nm = (item.name || '').toLowerCase();
-    if (item.isSpiceOrOil || /dầu ăn|dầu ô liu|dầu mè|nước tương|xì dầu|dầu hào|nước mắm|muối|đường|tiêu|tương ớt|tương cà|sốt cà|sa tế|hạt nêm|ớt bột|gochujang|bột phô mai|bột bắp/.test(nm)) {
+    const coreNm = nm.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    const cleanCore = coreNm
+      .replace(/nấm đùi gà/g, 'nam_dui_ga')
+      .replace(/đậu hũ trứng/g, 'dau_hu_trung')
+      .replace(/mắm tôm/g, 'mam_tom')
+      .replace(/sa tế tôm/g, 'sa_te_tom')
+      .replace(/dầu hào/g, 'dau_hao')
+      .replace(/thịt nha đam/g, 'nha_dam')
+      .replace(/sốt bò kho|gia vị bò kho/g, 'gia_vi_bo_kho')
+      .replace(/bột phô mai/g, 'bot_pho_mai');
+
+    // 1. Seasoning packets, sauces, oils, spices & thickeners explicitly marked or starting with spice/sauce words
+    if (/^(gói gia vị|dầu ăn|dầu ô liu|dầu mè|dầu phộng|dầu điều|nước tương|xì dầu|dầu hào|nước mắm|mắm tôm|mắm ruốc|mắm tép|giấm|dấm|muối|đường|mật ong|tiêu|tương ớt|tương cà|tương đen|tương hột|sốt |sa tế|hạt nêm|ớt bột|ớt khô|gochujang|bột phô mai|bột bắp|bột năng|bột cà ri|bột nghệ|ngũ vị hương|mù tạt|pesto|quế|hoa hồi|thảo quả|tinh chất vani|vani|rượu )/.test(coreNm)) {
       return 'spices';
     }
-    if (/thịt|bò|gà|heo|ba chỉ|tôm|xúc xích|trứng|tóp mỡ|cá/.test(nm)) {
-      return 'protein';
+
+    // 2. Dairy, milk, cream, butter, cheese, breads, noodles, rice & dry pantry staples (checked before spices so "Sữa tươi không đường" != spices)
+    if (/^(sữa tươi|sữa đặc|sữa đậu nành|sữa hạt|kem tươi|whipping|phô mai|bơ lạt|bơ thực vật|bơ đậu phộng|bánh mì|bánh tráng|bún |phở |bánh phở|hủ tiếu|miến |mì |nui |gạo |cơm |yến mạch|xôi |nước lọc|nước dùng|nước dừa|nước cốt dừa|trân châu|bột báng|bột rau câu|tuyết yến|nhựa đào|bồ mễ|long nhãn|táo đỏ|kỷ tử|hạt chia|hạt điều|đậu phộng|hạt sen|đậu xanh|đậu đen|dừa nạo)/.test(coreNm)) {
+      return 'pantry';
     }
-    if (/hành|tỏi|gừng|nấm|bí đỏ|kim chi|đậu hũ|ớt chuông|mộc nhĩ|cà rốt|cà chua|rau|húng|ngò|chanh|tắc/.test(nm)) {
+
+    // 3. Clear produce, herbs, mushrooms & tofu before protein (e.g. nấm đùi gà, đậu hũ trứng, cải thìa)
+    if (/^(nấm|đậu hũ|tàu hũ|cải |cọng cải|rau |bông cải|cà chua|cà rốt|cà tím|bí đỏ|bí ngòi|khoai |hành |tỏi |gừng |sả |ớt tươi|ớt đỏ|ớt xiêm|ớt hiểm|ớt sừng|ớt chỉ|ớt cắt|ớt chuông|ớt lát|ớt thái|lá é|lá hẹ|lá chanh|lá dứa|lá xạ hương|lá hương thảo|lá cà ri|xạ hương|hương thảo|ngò |húng |thì là|cần tây|cần tàu|giá đỗ|dưa leo|dứa|thơm|măng |bầu|khổ qua|đậu que|đậu hà lan|đậu cô ve|đậu bắp|củ cải|bắp cải|bắp (?!bò)|ngô |chanh |tắc|quả sấu|sấu|chuối|nha đam|kim chi|rong biển|mộc nhĩ|nấm mèo)/.test(coreNm)) {
       return 'produce';
     }
+
+    // 4. Clear proteins (checked before generic spices regex so "Phi lê cá hồi", "Má đùi gà", "Lòng đỏ trứng muối", "Nghêu tươi", "Giò sống" -> protein)
+    if (/^(thịt|ba chỉ|sườn|chân giò|giò heo|giò sống|bò|nạm bò|bắp bò|dẻ sườn|thăn bò|gà|ức gà|đùi gà|má đùi|cánh gà|vịt|tôm|cá|phi lê cá|mực|bạch tuộc|cua|ghẹ|thanh cua|nghêu|ngao|sò|hến|xúc xích|lạp xưởng|chả lụa|giò lụa|pate|pa-tê|trứng|lòng đỏ trứng|tóp mỡ|hoành thánh|chà bông)/.test(cleanCore)) {
+      return 'protein';
+    }
+
+    // 5. Secondary spices/sauces/oils check
+    if (item.isSpiceOrOil || /dầu ăn|dầu ô liu|dầu mè|nước tương|xì dầu|dầu hào|nước mắm|mắm tôm|mắm ruốc|mắm tép|giấm|dấm|muối|đường|mật ong|tiêu|tương ớt|tương cà|tương đen|tương hột|sốt |sa tế|hạt nêm|ớt bột|gochujang|bot_pho_mai|bột bắp|bột năng|bột cà ri|bột nghệ|ngũ vị hương|mù tạt|pesto|quế|hồi|vani/.test(cleanCore)) {
+      return 'spices';
+    }
+
+    // 6. Secondary protein match
+    if (/thịt|bò|gà|heo|ba chỉ|sườn|chân giò|giò heo|giò sống|vịt|tôm|cá|mực|bạch tuộc|cua|ghẹ|thanh cua|nghêu|ngao|sò|hến|xúc xích|lạp xưởng|chả lụa|pate|trứng|tóp mỡ|hoành thánh/.test(cleanCore)) {
+      return 'protein';
+    }
+
+    // 7. Secondary produce, mushrooms & tofu
+    if (/hành|tỏi|gừng|sả|nấm|bí đỏ|bí ngòi|kim chi|đậu hũ|tàu hũ|ớt chuông|ớt tươi|mộc nhĩ|cà rốt|cà chua|cà tím|củ cải|dưa leo|dứa|rau|cải|húng|ngò|chanh|tắc|lá dứa|lá é|lá hẹ|lá chanh|xạ hương|chuối|nha đam|bầu|khổ qua|đậu que|đậu hà lan|đậu bắp|măng|bắp cải|giá đỗ|cần tây|cần tàu|sấu|rong biển/.test(coreNm)) {
+      return 'produce';
+    }
+
     return 'pantry';
   }
 
@@ -772,14 +1055,14 @@
   const PANTRY_TEXT_RULES = [
     { id: 'salmon', rx: /cá hồi/i },
     { id: 'tuna', rx: /cá ngừ/i },
-    { id: 'fish', rx: /cá lóc|cá basa|cá hú|cá quả|phi lê cá|cá tươi/i },
+    { id: 'fish', rx: /cá lóc|cá basa|cá thu|cá nục|cá mặn|cá hú|cá quả|phi lê cá|cá tươi/i },
     { id: 'squid', rx: /mực|bạch tuộc/i },
     { id: 'shrimp', rx: /tôm tươi|tôm sú|tôm bóc/i },
     { id: 'ribs', rx: /sườn non|sườn heo/i },
     { id: 'pork', rx: /ba chỉ|nạc vai|chân giò|thịt heo|nạc thăn/i },
     { id: 'meat', rx: /thịt bò|bắp bò|nạm bò|dẻ sườn|thăn bò|thịt bằm|thịt vịt/i },
-    { id: 'chicken', rx: /thịt gà|ức gà|đùi gà|má đùi/i },
-    { id: 'sausage', rx: /xúc xích|chả lụa|giò lụa/i },
+    { id: 'chicken', rx: /thịt gà|ức gà|đùi gà|má đùi|cánh gà/i },
+    { id: 'sausage', rx: /xúc xích|lạp xưởng|chả lụa|giò lụa/i },
     { id: 'egg', rx: /trứng gà|trứng cút|trứng muối|trứng vịt/i },
     { id: 'tofu', rx: /đậu hũ|tàu hũ/i },
     { id: 'cheese', rx: /phô mai/i },
@@ -789,12 +1072,12 @@
     { id: 'tomato', rx: /cà chua/i },
     { id: 'broccoli', rx: /bông cải|măng tây/i },
     { id: 'pumpkin', rx: /bí đỏ/i },
-    { id: 'cabbage', rx: /cải thảo|cải bó xôi|rau cải/i },
+    { id: 'cabbage', rx: /cải thảo|cải bó xôi|cải thìa|cải ngọt|bắp cải|rau cải/i },
     { id: 'mushroom', rx: /nấm /i },
-    { id: 'veggies', rx: /hành tây|ớt chuông|cà rốt|khoai tây|bầu non|rau ngót|cần tây/i },
+    { id: 'veggies', rx: /hành tây|ớt chuông|cà rốt|khoai tây|khoai môn|khoai lang|cà tím|đậu que|bí ngòi|khổ qua|bầu non|rau ngót|cần tây/i },
     { id: 'pasta', rx: /mì ý|spaghetti|nui/i },
     { id: 'noodle', rx: /bún|bánh phở|hủ tiếu|bánh canh|miến|mì quảng|mì gói|mì udon|mì trứng/i },
-    { id: 'rice', rx: /gạo tẻ|gạo nếp|cơm nguội/i },
+    { id: 'rice', rx: /gạo tẻ|gạo nếp|gạo lứt|cơm nguội/i },
     { id: 'oats', rx: /yến mạch/i },
     { id: 'seaweed', rx: /rong biển/i }
   ];

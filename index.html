@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sổ tay 200 công thức nấu ăn 1 nồi chuẩn mức nhiệt bếp từ (1–9, W, °C), quản lý tủ lạnh, lập thực đơn tuần và giỏ đi chợ hoạt động 100% ngoại tuyến." />
   <meta name="theme-color" content="#C83E2B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -447,6 +448,7 @@
               </span>
             </div>
             <div id="recipe-dietary-badges" class="flex items-center gap-1.5 flex-wrap"></div>
+            <div id="recipe-prep-alert" class="hidden rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-2.5 text-xs text-[#92400E] leading-relaxed"></div>
           </div>
 
           <details class="group">
@@ -575,7 +577,7 @@
           </h4>
           <span id="recipe-note-saved-badge" class="hidden text-[11px] font-bold text-[#15803D]">✓ Đã lưu</span>
         </div>
-        <textarea id="family-note-input" rows="2" placeholder="Ví dụ: Lần trước bớt nửa thìa đường vừa miệng hơn, bé thích ăn thêm trứng..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1] text-xs sm:text-sm text-[#231914] placeholder:text-[#9A8E85] focus:outline-none focus:border-[#C83E2B] transition resize-none"></textarea>
+        <textarea id="family-note-input" rows="2" placeholder="Ví dụ: Lần trước bớt nửa muỗng đường vừa miệng hơn, bé thích ăn thêm trứng..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1] text-xs sm:text-sm text-[#231914] placeholder:text-[#9A8E85] focus:outline-none focus:border-[#C83E2B] transition resize-none"></textarea>
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap" id="recipe-note-presets">
             <button type="button" data-note-preset="Bớt cay cho bé ăn chung" class="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E8DFD1] hover:border-[#C83E2B] text-[11px] font-semibold text-[#5A4E45] transition">+ Bớt cay cho bé</button>
@@ -921,6 +923,14 @@
               <i data-lucide="flame" class="w-3.5 h-3.5 text-[#FDE68A]"></i>
               <span>Giải cứu tủ lạnh</span>
             </button>
+            <select id="planner-diet-select" aria-label="Chế độ ăn cho tự xếp lịch" class="px-2.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] text-xs font-bold text-[#231914] focus:outline-none focus:border-[#C83E2B]">
+              <option value="all">Chế độ: Tất cả</option>
+              <option value="vegan">Thuần chay</option>
+              <option value="kidFriendly">Không cay / Có bé</option>
+              <option value="dairyFree">Không sữa &amp; bơ</option>
+              <option value="healthy">Thanh nhẹ (≤ 420 kcal)</option>
+              <option value="express">Nấu nhanh (≤ 15p)</option>
+            </select>
             <button type="button" id="planner-autofill-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#231914] hover:bg-[#3A2D24] text-white text-xs font-bold transition shrink-0">
               <i data-lucide="wand-2" class="w-3.5 h-3.5 text-[#FBBF24]"></i>
               <span>Tự xếp lịch cả tuần</span>
@@ -949,7 +959,7 @@
   </main>
 
   <!-- MODAL 1: CUSTOM RECIPE BUILDER -->
-  <div id="modal-custom-recipe" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-custom-recipe" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1066,7 +1076,7 @@
   </div>
 
   <!-- MODAL 2: BACKUP & RESTORE JSON -->
-  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-backup" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1192,7 +1202,7 @@
   </div>
 
   <!-- MODAL V12.0: SHARE LINK & OFFLINE QR CODE -->
-  <div id="modal-share-qr" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-share-qr" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1229,7 +1239,7 @@
   </div>
 
   <!-- MODAL 3: FULL-SCREEN HANDS-FREE COOKING MODE -->
-  <div id="modal-cook-mode" class="hidden fixed inset-0 z-50 bg-[#18110D] text-white flex flex-col">
+  <div id="modal-cook-mode" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-[#18110D] text-white flex flex-col">
     <!-- Top Bar -->
     <div class="px-4 sm:px-6 py-3 border-b border-white/10 bg-[#231914]/90 backdrop-blur-md flex items-center justify-between gap-2">
       <div class="min-w-0 flex items-center gap-2.5">
@@ -1343,7 +1353,7 @@
   </nav>
 
   <!-- MODAL 4: COOKING HISTORY & STATS -->
-  <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-stats" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div class="flex items-center gap-2.5">
@@ -1395,7 +1405,7 @@
   
 
   <!-- V7.2: POCKET KITCHEN HANDBOOK MODAL (Hẹn giờ nhanh · 8 Sốt quốc dân · Thời gian & Quy đổi) -->
-  <div id="modal-cheat-drawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-cheat-drawer" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#FAF7F2] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col border border-[#E8DFD1] shadow-2xl overflow-hidden">
       <div class="px-5 pt-5 pb-3 border-b border-[#E8DFD1] bg-white space-y-3 shrink-0">
         <div class="flex items-center justify-between gap-2">
@@ -1448,7 +1458,7 @@
           <div class="bg-white rounded-2xl p-4 border border-[#E8DFD1] space-y-3">
             <h4 class="text-xs sm:text-sm font-extrabold text-[#231914]">Hẹn giờ luộc Mì / Miến / Nui chuẩn dai</h4>
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-cheat-timer="nood_mien" data-cheat-label="Trụng miến dong (2p)" data-cheat-sec="120" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E8DFD1] text-xs font-bold text-[#231914] transition">Miến dong · <span class="text-[#C83E2B]">2p</span></button>
+              <button type="button" data-cheat-timer="nood_mien" data-cheat-label="Trụng miến dong đã ngâm (1p)" data-cheat-sec="60" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E8DFD1] text-xs font-bold text-[#231914] transition">Miến dong (đã ngâm) · <span class="text-[#C83E2B]">1p</span></button>
               <button type="button" data-cheat-timer="nood_instant" data-cheat-label="Luộc mì gói dai (2p30)" data-cheat-sec="150" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E8DFD1] text-xs font-bold text-[#231914] transition">Mì gói dai · <span class="text-[#C83E2B]">2p30</span></button>
               <button type="button" data-cheat-timer="nood_udon" data-cheat-label="Luộc mì Udon tươi (3p)" data-cheat-sec="180" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E8DFD1] text-xs font-bold text-[#231914] transition">Mì Udon · <span class="text-[#C83E2B]">3p</span></button>
               <button type="button" data-cheat-timer="nood_spag" data-cheat-label="Luộc Mì Ý Al Dente (8p)" data-cheat-sec="480" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E8DFD1] text-xs font-bold text-[#231914] transition">Mì Ý số 5 · <span class="text-[#C83E2B]">8p</span></button>
@@ -1461,7 +1471,7 @@
         <div id="cheat-panel-sauces" class="cheat-panel hidden space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap bg-white rounded-2xl px-4 py-3 border border-[#E8DFD1]">
             <div>
-              <p class="text-xs sm:text-sm font-extrabold text-[#231914]">Tỷ lệ pha theo thìa (không cần cân)</p>
+              <p class="text-xs sm:text-sm font-extrabold text-[#231914]">Tỷ lệ pha theo muỗng (không cần cân)</p>
               <p class="text-[11px] text-[#6E6158]">Chọn lượng pha bên cạnh để tự nhân tỷ lệ.</p>
             </div>
             <div class="inline-flex items-center gap-1 bg-[#FAF7F2] p-1 rounded-xl border border-[#EAE2D6]" id="sauce-scale-group">
@@ -1518,10 +1528,10 @@
               </div>
               <div class="py-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-[#231914]">Ninh sườn non / bò gân mềm rục</p>
-                  <p class="text-[11px] text-[#6E6158]">Lửa nhỏ (mức 3) · đậy nắp sau khi hớt bọt</p>
+                  <p class="font-bold text-[#231914]">Ninh sườn non mềm rục (nồi thường)</p>
+                  <p class="text-[11px] text-[#6E6158]">Lửa nhỏ (mức 3) · đậy nắp sau khi hớt bọt (bò gân nồi thường cần 60–75p)</p>
                 </div>
-                <button type="button" data-cheat-timer="guide_stew" data-cheat-label="Ninh sườn mềm (25p)" data-cheat-sec="1500" class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF2EA] border border-[#E8DFD1] font-extrabold text-[#C83E2B] shrink-0">25 phút</button>
+                <button type="button" data-cheat-timer="guide_stew" data-cheat-label="Ninh sườn mềm rục (35p)" data-cheat-sec="2100" class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF2EA] border border-[#E8DFD1] font-extrabold text-[#C83E2B] shrink-0">35 phút</button>
               </div>
             </div>
           </div>
@@ -1529,9 +1539,9 @@
           <div class="bg-white rounded-2xl p-4 border border-[#E8DFD1] space-y-2.5">
             <h4 class="text-xs sm:text-sm font-extrabold text-[#231914]">Quy đổi nhanh không cần cân</h4>
             <div class="grid grid-cols-2 gap-2 text-xs text-[#5A4E45]">
-              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 muỗng canh</strong> = 15ml / ~15g</div>
-              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 muỗng cà phê</strong> = 5ml / ~5g</div>
-              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 nắm tay Mì Ý</strong> = ~90–100g</div>
+              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 muỗng canh</strong> = 15ml (~15g nước · ~12g đường)</div>
+              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 muỗng cà phê</strong> = 5ml (~5g nước · ~6g muối)</div>
+              <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 vòng đồng xu 5.000đ Mì Ý</strong> = ~90–100g</div>
               <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DC]"><strong>1 chén cơm đầy</strong> = ~180–200g</div>
             </div>
             <p id="cheat-power-note" class="text-[11px] font-semibold text-[#6E6158] pt-1">Bếp đang hiệu chuẩn: 2000W Chuẩn · Đun sôi nhanh dùng 1600W–2000W, kho/rim giữ 600W–800W.</p>
@@ -1542,11 +1552,11 @@
   </div>
 
   <!-- V3.3 Shareable PNG Card Preview Modal -->
-  <div id="modal-card-preview" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-card-preview" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#FAF7F2] rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-[#E8DFD1] shadow-2xl p-4 sm:p-5 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h3 id="card-preview-title" class="font-editorial text-lg font-semibold text-[#231914]">Thẻ ảnh chia sẻ (PNG)</h3>
-        <button type="button" id="close-card-preview" class="w-8 h-8 rounded-full bg-white border border-[#E8DFD1] flex items-center justify-center text-[#5A4E45] hover:text-[#C83E2B]">
+        <button type="button" id="close-card-preview" aria-label="Đóng xem trước thẻ ảnh" title="Đóng" class="w-8 h-8 rounded-full bg-white border border-[#E8DFD1] flex items-center justify-center text-[#5A4E45] hover:text-[#C83E2B]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1563,7 +1573,7 @@
     </div>
   </div>
 
-  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center sm:justify-end p-3 sm:p-4">
+  <div id="modal-settings" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center sm:justify-end p-3 sm:p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] flex items-center justify-between bg-[#FAF7F2]">
         <div>
@@ -1684,7 +1694,7 @@
               <div class="flex items-center gap-2">
                 <img src="./icons/brand-logo.webp" alt="Bếp 1 Nồi" class="w-7 h-7 rounded-lg object-cover shadow-sm" />
                 <div>
-                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v15.1.0</span></div>
+                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v15.3.6</span></div>
                   <div id="app-update-status" class="text-[11px] text-[#6E6158]">Tự động kiểm tra khi có bản mới</div>
                 </div>
               </div>
@@ -1735,7 +1745,7 @@
   </div>
 
   <!-- V5.3: 3-TAP KITCHEN SETUP WIZARD MODAL -->
-  <div id="modal-kitchen-wizard" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-kitchen-wizard" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E8DFD1] bg-[#FAF7F2] flex items-center justify-between">
         <div>
@@ -1790,7 +1800,7 @@
 
 
   <!-- MODAL: V15.0.0 SMART "HÔM NAY ĂN GÌ?" PICKER -->
-  <div id="modal-smart-picker" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-smart-picker" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl border border-[#E8DFD1] shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="px-5 py-4 border-b border-[#EAE2D6] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -1838,7 +1848,7 @@
     </div>
   </div>
 
-  <!-- Zero-Build Static Modules (v15.1.0) -->
+  <!-- Zero-Build Static Modules (v15.3.6) -->
   <script src="./data/recipes-index.js"></script>
   <script src="./js/boot-shell.js"></script>
   <script defer src="./data/recipes-data.js"></script>

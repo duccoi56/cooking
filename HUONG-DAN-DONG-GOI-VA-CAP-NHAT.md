@@ -1,16 +1,16 @@
-# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v15.1.0)
+# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v15.3.6)
 
 Gói này đã hoàn thiện trọn bộ **3 giai đoạn nâng cấp**: kiến trúc tách mô-đun dữ liệu nhẹ gọn, **True Offline PWA**, lưu trữ **IndexedDB**, điều khiển **Lệnh nói rảnh tay**, **Giải cứu tủ lạnh**, **Chia sẻ Link & Mã QR ngoại tuyến (v1–v10 chuẩn ISO/IEC 18004)** và **Đồng bộ Đám mây Thời gian thực (Đăng nhập Google 1 chạm hoặc Mã đồng bộ gia đình)**.
 
 ## 1. Cấu trúc gói ứng dụng
-- `index.html`: Giao diện & logic ứng dụng (tự hoạt động offline, tự động hợp nhất dữ liệu khi đồng bộ).
+- `index.html`: Giao diện HTML ngữ nghĩa (tự hoạt động offline, tự động hợp nhất dữ liệu khi đồng bộ).
 - `data/recipes-data.js`: Kho dữ liệu 200 công thức, macro dinh dưỡng & tủ lạnh tách riêng.
 - `data/qr-mini.js`: Bộ tạo mã QR chuẩn ISO/IEC 18004 (v1–v10) chạy 100% ngoại tuyến.
 - `data/cloud-config.js`: Cấu hình Firebase Web App (chủ app điền 1 lần duy nhất).
 - `images/`: 200 ảnh món ăn định dạng `.webp` tải lười (`lazy loading`) và cache riêng biệt.
 - `icons/`: Bộ 5 icon chuẩn PWA (`512px`, `192px`, `180px`, `32px`, `brand-logo.webp`).
 - `sw.js`, `manifest.webmanifest`, `version.json`: Cấu hình PWA & tự động cập nhật.
-- `qa-check.js`: Bộ kiểm định tự động **12 cửa** không cần cài thư viện ngoài.
+- `qa-check.js`: Bộ kiểm định tự động **14 cửa** không cần cài thư viện ngoài.
 
 ## 2. Kích hoạt Đồng bộ Google 1 chạm & Mã đồng bộ gia đình (Miễn phí với Firebase Spark)
 1. Vào [Firebase Console](https://console.firebase.google.com/) → **Create project** (gói Spark miễn phí).
@@ -43,15 +43,15 @@ Kéo thả **nguyên thư mục `bep-1-noi-pwa`** lên:
 2. **GitHub Pages**: Tải lên nhánh `main` → **Settings → Pages**.
 3. **Vercel / Cloudflare Pages**: Kéo thả trực tiếp hoặc kết nối Git.
 
-## 4. Kiểm định tự động 12 cửa trước khi phát hành
+## 4. Kiểm định tự động 14 cửa trước khi phát hành
 ```bash
 node qa-check.js
 ```
-Khi màn hình báo **`KẾT QUẢ: ĐẠT 12/12 CỬA (0 LỖI) — SẴN SÀNG PHÁT HÀNH!`**, bản đóng gói đã sẵn sàng phát hành.
+Khi màn hình báo **`KẾT QUẢ: ĐẠT 14/14 CỬA (0 LỖI) — SẴN SÀNG PHÁT HÀNH!`**, bản đóng gói đã sẵn sàng phát hành.
 
 
 ## Kiến trúc mô-đun Web tĩnh Zero-Build (từ v15.1.0)
-- `index.html`: Giao diện HTML thuần ngữ nghĩa (~100 KB), không còn khối `<style>` hay `<script>` lớn nội tuyến.
+- `index.html`: Giao diện HTML thuần ngữ nghĩa (~140 KB), không còn khối `<style>` hay `<script>` lớn nội tuyến.
 - `assets/tailwind-static.css` + `assets/app.css`: Toàn bộ CSS tĩnh cục bộ.
 - `js/boot-shell.js`: Hiển thị khung món ăn tức thì từ `data/recipes-index.js`.
 - `js/core/storage.js`: Lớp lưu trữ IndexedDB (`window.Bep1NoiDB`).

@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v14.0.0 — IndexedDB High-Capacity Storage Engine
+// Bếp 1 Nồi v15.3.6 — IndexedDB High-Capacity Storage Engine
 (function () {
   'use strict';
   // V12.0 IndexedDB Storage Engine (high-capacity mirror for custom photos & history)

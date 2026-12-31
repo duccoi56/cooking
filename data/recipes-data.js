@@ -190,14 +190,14 @@
         'com-noi-ca-hoi-nam-nhat': { p: 32, c: 62, f: 16 },
         'com-chien-ca-ngu-cai-thia': { p: 29, c: 60, f: 13 },
         'com-ga-xao-sa-ot-1-chao': { p: 36, c: 60, f: 15 },
-        'com-suon-bam-trung-op-la': { p: 31, c: 60, f: 21 },
+        'com-thit-bam-trung-op-la': { p: 31, c: 60, f: 21 },
         'uc-ga-sot-mat-ong-mu-tat': { p: 40, c: 20, f: 9 },
         'ca-basa-ap-chao-chanh-day': { p: 31, c: 15, f: 12 },
         // --- v12.2.0 Sprint 1 (Đợt 2: 10 món 120..129 — Thuần chay & Eat Clean) ---
         'dau-hu-mapo-nam-huong-chay': { p: 18, c: 15, f: 13 },
         'nam-dui-ga-rim-tuong-toi-chay': { p: 10, c: 20, f: 10 },
         'ca-tim-kho-tieu-dau-hu-chay': { p: 14, c: 18, f: 12 },
-        'mi-xao-gion-rau-cu-nam-chay': { p: 14, c: 58, f: 12 },
+        'mi-xao-rau-cu-nam-chay': { p: 14, c: 58, f: 12 },
         'dau-hu-non-sot-bong-cai-chay': { p: 15, c: 16, f: 9 },
         'bi-do-kho-dau-phong-chay': { p: 12, c: 34, f: 17 },
         'chao-nam-bao-ngu-dau-xanh-chay': { p: 13, c: 54, f: 6 },
@@ -256,7 +256,7 @@
         'ca-hoi-sot-teriyaki-bong-cai-nhat': { p: 34, c: 16, f: 21 },
         'dau-hu-mapo-thit-bam-tu-xuyen': { p: 24, c: 14, f: 20 },
         'bo-luc-lac-bo-toi-kieu-au': { p: 32, c: 26, f: 20 },
-        'muc-xao-hanh-tay-sa-te-10-phut': { p: 28, c: 10, f: 11 },
+        'ngheu-hap-sa-ot-10-phut': { p: 24, c: 11, f: 6 },
         'trung-hap-thit-bam-nam-1-noi': { p: 24, c: 8, f: 17 },
         'com-tron-bo-xao-kim-chi-10-phut': { p: 27, c: 56, f: 15 },
         // --- v13.0.0 Sprint 1 (Đợt 5: 10 món 180..189 — 6 Breakfast, 4 Vegan) ---
@@ -276,11 +276,11 @@
         'com-chien-trung-cua-thanh-cua-1-chao': { p: 21, c: 60, f: 14 },
         'uc-ga-xao-nam-bap-cai-tim-clean': { p: 34, c: 16, f: 10 },
         'tom-hap-bi-ngoi-toi-chanh-clean': { p: 29, c: 11, f: 7 },
-        'ba-chi-rim-tom-man-ngot-1-chao': { p: 28, c: 14, f: 29 },
-        'ca-nuc-kho-ca-chua-ot-hiem-1-noi': { p: 30, c: 14, f: 15 },
+        'thit-kho-cu-cai-trang-1-noi': { p: 22, c: 18, f: 29 },
+        'ga-kho-nghe-tuoi-sa-1-noi': { p: 34, c: 12, f: 19 },
         'che-bi-do-dau-xanh-cot-dua-1-noi': { p: 7, c: 48, f: 8 },
-        'che-khoai-mon-nep-cam-cot-dua': { p: 5, c: 54, f: 8 },
-        'mi-xao-bo-cai-ngot-10-phut': { p: 26, c: 56, f: 16 },
+        'che-khoai-mon-sap-cot-dua': { p: 5, c: 54, f: 8 },
+        'kho-qua-xao-trung-10-phut': { p: 26, c: 12, f: 15 },
       };
 
       function getRecipeMacros(recipe) {
@@ -479,7 +479,7 @@
                   { id: 'sc-egg2', label: 'Đậy nắp hấp (50 giây)', seconds: 50 }
                 ],
                 instructions: [
-                  `Làm nóng nồi với <strong>1 muỗng canh dầu ăn</strong> ở mức vừa, đổ trứng vào chiên 30–45 giây cho viền xém giòn.`,
+                  `Làm nóng nồi với <strong>${formatQty(1 * n)} muỗng canh dầu ăn</strong> ở mức vừa, đổ trứng vào chiên 30–45 giây cho viền xém giòn.`,
                   `Hạ mức nhỏ nhất, nhỏ <strong>1 muỗng cà phê nước</strong> vào mép nồi rồi đậy nắp 45–50 giây. Xúc nhẹ trứng ra đĩa nhỏ, <strong>giữ lại dầu trong nồi</strong>.`
                 ],
                 warning: 'Chiên trứng trước giúp lòng trắng sạch đẹp, không dính cặn sốt cà chua cháy.'
@@ -798,7 +798,7 @@
                 heat: { level: 'Mức 7–8', watt: '1400–1600W', temp: '180–200°C', ledCount: 8, color: '#DC2626', tag: 'Nhiệt cao' },
                 timers: [{ id: 'bg-sear', label: 'Dàn thịt xém đáy (45 giây)', seconds: 45 }],
                 instructions: [
-                  `Làm nóng nồi với 1 muỗng canh dầu ăn 25 giây, trút <strong>${formatQty(120 * n)}g thịt bò bằm</strong> dàn mỏng đáy nồi, <strong>để yên 45 giây</strong> cho mặt dưới xém thơm.`,
+                  `Làm nóng nồi với ${formatQty(1 * n)} muỗng canh dầu ăn 25 giây, trút <strong>${formatQty(120 * n)}g thịt bò bằm</strong> dàn mỏng đáy nồi, <strong>để yên 45 giây</strong> cho mặt dưới xém thơm.`,
                   `Đảo tơi nhanh tay 2 phút đến khi thịt săn vàng đều.`
                 ],
                 warning: 'Không đảo ngay khi mới cho thịt vào kẻo thịt tiết nước, ăn sẽ bị khô bã.'
@@ -1311,7 +1311,7 @@
               group: 'Nước dùng & Gia vị', icon: 'flame',
               items: [
                 { id: 'chili', name: 'Tương ớt (hoặc ớt bột Hàn)', baseQty: 1, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Tạo màu đỏ đẹp và độ cay ấm.' },
-                { id: 'garlic', name: 'Tỏi băm & hành lá', baseQty: 2, unit: 'tép tỏi', badge: 'Nên có', note: 'Phi thơm tỏi trước khi đổ nước.' },
+                { id: 'garlic', name: 'Tỏi băm & hành lá', baseQty: 2, unit: 'tép', badge: 'Nên có', note: 'Phi thơm tỏi trước khi đổ nước.' },
                 { id: 'oil', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Áp chảo xúc xích và phi tỏi.' }
               ]
             }
@@ -1421,8 +1421,8 @@
               items: [
                 { id: 'chili', name: 'Tương ớt (hoặc sốt Gochujang)', baseQty: 1, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Rưới lên tô cơm để trộn đều.' },
                 { id: 'oil', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chiên trứng và xào bò.' },
-                { id: 'garlic', name: 'Tỏi băm & hành lá', baseQty: 2, unit: 'tép tỏi', badge: 'Nên có', note: 'Tạo mùi thơm đặc trưng.' },
-                { id: 'pepper', name: 'Nước tương, chút đường & tiêu đen', baseQty: 1, unit: 'muỗng canh nước tương', badge: 'Bắt buộc', note: 'Nêm thịt bò đậm đà vừa ăn với cơm.' }
+                { id: 'garlic', name: 'Tỏi băm & hành lá', baseQty: 2, unit: 'tép', badge: 'Nên có', note: 'Tạo mùi thơm đặc trưng.' },
+                { id: 'pepper', name: 'Nước tương, đường & tiêu đen', baseQty: 1, unit: 'muỗng canh nước tương', badge: 'Bắt buộc', note: 'Nêm thịt bò đậm đà vừa ăn với cơm.' }
               ]
             }
           ],
@@ -1435,7 +1435,7 @@
                 { id: 'bb-egg2', label: 'Đậy nắp hấp (50 giây)', seconds: 50 }
               ],
               instructions: [
-                `Làm nóng nồi với <strong>1 muỗng canh dầu ăn</strong> ở mức vừa, chiên <strong>${n} quả trứng</strong> 40 giây cho viền xém giòn.`,
+                `Làm nóng nồi với <strong>${formatQty(1 * n)} muỗng canh dầu ăn</strong> ở mức vừa, chiên <strong>${n} quả trứng</strong> 40 giây cho viền xém giòn.`,
                 `Hạ mức nhỏ nhất, nhỏ 1 muỗng cà phê nước và đậy nắp 50 giây. Xúc nhẹ trứng ra đĩa nhỏ, <strong>giữ lại dầu trong nồi</strong>.`
               ],
               warning: 'Chiên trứng trước giúp mặt lòng trắng sạch đẹp, không bị nhuộm màu nâu của nước tương.'
@@ -1531,8 +1531,10 @@
               icon: 'flame',
               items: [
                 { id: 'csr_soy', name: 'Nước tương (xì dầu)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu hổ phách và vị umami.' },
-                { id: 'csr_oyster', name: 'Dầu hào + 1/2 muỗng đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt gà bóng đẹp, đậm đà.' },
-                { id: 'csr_ginger', name: 'Gừng thái sợi + hành lá', baseQty: 1, unit: 'nhánh nhỏ', badge: 'Nên có', note: 'Khử mùi gà và dậy hương cực thơm.' }
+                { id: 'csr_oyster', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt gà bóng đẹp, đậm đà.' },
+                { id: 'csr_oyster_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'csr_ginger', name: 'Gừng thái sợi', baseQty: 0.5, unit: 'nhánh nhỏ', badge: 'Nên có', note: 'Khử mùi gà và dậy hương cực thơm.' },
+                { id: 'csr_ginger_2', name: 'Hành lá', baseQty: 0.5, unit: 'nhánh nhỏ', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1625,8 +1627,11 @@
               group: 'Gia vị ấm bụng',
               icon: 'flame',
               items: [
-                { id: 'cec_season', name: 'Hạt nêm + 1/2 muỗng nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm sau khi cháo đã sánh.' },
-                { id: 'cec_ginger', name: 'Gừng thái sợi + hành lá + tiêu đen', baseQty: 1, unit: 'ít', badge: 'Nên có', note: 'Rắc lên mặt cháo nóng ngay khi ăn.' }
+                { id: 'cec_season', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm sau khi cháo đã sánh.' },
+                { id: 'cec_season_2', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cec_ginger', name: 'Gừng thái sợi', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Rắc lên mặt cháo nóng ngay khi ăn.' },
+                { id: 'cec_ginger_2', name: 'Hành lá', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'cec_ginger_3', name: 'Tiêu đen', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1668,7 +1673,7 @@
           ],
           rescueCases: [
             { id: 'thick', label: 'Cháo bị quá đặc', icon: 'droplets', cause: 'Nước bay hơi nhanh.', fixes: ['Châm thêm 50–80ml nước sôi, khuấy đều mức 3 trong 1 phút.'], dont: 'Không thêm nước lạnh làm cháo tách nước.' },
-            { id: 'salty', label: 'Cháo hơi mặn', icon: 'salt', cause: 'Nước mắm/hạt nêm hơi quá tay.', fixes: ['Thêm 100ml nước sôi + 1/4 muỗng đường hoặc đập thêm 1 quả trứng gà đánh tan vào.'], dont: 'Không đun cạn thêm.' }
+            { id: 'salty', label: 'Cháo hơi mặn', icon: 'droplets', cause: 'Nước mắm/hạt nêm hơi quá tay.', fixes: ['Thêm 100ml nước sôi + 1/4 muỗng đường hoặc đập thêm 1 quả trứng gà đánh tan vào.'], dont: 'Không đun cạn thêm.' }
           ]
         },
         {
@@ -1707,8 +1712,12 @@
               group: 'Sốt tiêu đen bơ tỏi',
               icon: 'flame',
               items: [
-                { id: 'bpb_sauce', name: 'Hỗn hợp: 1 mcf tiêu đen đập dập + 1 mc dầu hào + 1/2 mc nước tương + 2 mc nước', baseQty: 1, unit: 'chén nhỏ', badge: 'Bắt buộc', note: 'Khuấy sẵn trước khi bật bếp.' },
-                { id: 'bpb_butter', name: 'Bơ lạt + 2 tép tỏi băm', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Cho vào cuối cùng để sốt thơm ngậy.' }
+                { id: 'bpb_sauce', name: 'Tiêu đen đập dập', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Khuấy sẵn trước khi bật bếp.' },
+                { id: 'bpb_sauce_2', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bpb_sauce_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bpb_sauce_4', name: 'Nước', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bpb_butter', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Cho vào cuối cùng để sốt thơm ngậy.' },
+                { id: 'bpb_butter_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1751,7 +1760,7 @@
           ],
           rescueCases: [
             { id: 'spicy', label: 'Tiêu hơi nồng cay', icon: 'flame', cause: 'Cho hơi nhiều tiêu đập dập.', fixes: ['Thêm 1/2 muỗng bơ lạt hoặc 1 muỗng sữa tươi không đường đảo nhanh 15 giây để dịu vị cay nồng.'], dont: 'Không thêm nước lã làm loãng sốt.' },
-            { id: 'salty', label: 'Sốt hơi mặn', icon: 'salt', cause: 'Dầu hào và nước tương cô đặc.', fixes: ['Thêm 2 muỗng nước lọc + 1/3 muỗng đường, đảo sôi nhẹ 20 giây rồi chan lên nhiều cơm trắng.'], dont: 'Không đun cạn thêm.' }
+            { id: 'salty', label: 'Sốt hơi mặn', icon: 'droplets', cause: 'Dầu hào và nước tương cô đặc.', fixes: ['Thêm 2 muỗng nước lọc + 1/3 muỗng đường, đảo sôi nhẹ 20 giây rồi chan lên nhiều cơm trắng.'], dont: 'Không đun cạn thêm.' }
           ]
         },
         {
@@ -1782,8 +1791,14 @@
             {
               group: 'Sốt gừng hành & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'cghn_ging', name: 'Gừng băm + hành lá băm + 1,5 muỗng dầu nóng + 1/3 muỗng muối', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều làm sốt gừng hành ăn kèm siêu bắt cơm.' },
-                { id: 'cghn_cuc', name: 'Dưa leo cắt lát + ngò rí + 2 lá dứa + 1/4 muỗng bột nghệ', baseQty: 60, unit: 'g', badge: 'Nên có', note: 'Lá dứa thả vào nồi giúp cơm thơm dịu.' }
+                { id: 'cghn_ging', name: 'Gừng băm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều làm sốt gừng hành ăn kèm siêu bắt cơm.' },
+                { id: 'cghn_ging_2', name: 'Hành lá băm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cghn_ging_3', name: 'Dầu nóng', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cghn_ging_4', name: 'Muối', baseQty: 0.33, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cghn_cuc', name: 'Dưa leo cắt lát', baseQty: 60, unit: 'g', badge: 'Nên có', note: 'Lá dứa thả vào nồi giúp cơm thơm dịu.' },
+                { id: 'cghn_cuc_2', name: 'Ngò rí', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'cghn_cuc_3', name: 'Lá dứa', baseQty: 2, unit: 'lá', badge: 'Nên có', note: '' },
+                { id: 'cghn_cuc_4', name: 'Bột nghệ', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1803,7 +1818,7 @@
               timers: [{ label: 'Nấu cơm gà 16p', seconds: 960 }],
               instructions: [
                 `Đổ ${formatQty(155*n)}ml nước lọc cùng chút hạt nêm và lá dứa vào gạo, đặt ${formatQty(180*n)}g má đùi gà (úp mặt da lên trên) lên mặt gạo. Bật mức 7 vừa sôi bùng thì hạ ngay mức 2 đậy kín nắp nấu 16 phút.`,
-                `Tắt bếp (0W), để nguyên nắp ủ thêm 5 phút cho cơm ráo dẻo và gà chín mọng. Thái lát gà, xới cơm ra đĩa, xếp dưa leo và rưới sốt gừng hành.`
+                `Tắt bếp (0W), để nguyên nắp ủ thêm 5 phút cho cơm ráo dẻo và gà chín mọng. Pha sốt gừng hành bằng gừng băm, hành lá, xíu muối và dầu nóng; thái lát gà, xới cơm ra đĩa, xếp dưa leo, ngò rí và rưới sốt.`
               ],
               warning: 'Tuyệt đối không mở nắp trong 16 phút nấu để cơm chín đều không bị sống.'
             }
@@ -1838,7 +1853,7 @@
                 { id: 'nxb_nui', name: 'Nui khô (ống hoặc xoắn)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Luộc vừa chín tới 7–8 phút.' },
                 { id: 'nxb_beef', name: 'Thịt bò thái mỏng', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Ướp xíu dầu ăn, tỏi băm và nước tương.' },
                 { id: 'nxb_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chiên ốp la lòng đào.' },
-                { id: 'nxb_water', name: 'Nước luộc nui', baseQty: 1, unit: 'lít', badge: 'Bắt buộc', isWaterMatched: true, note: 'Giữ lại 2 muỗng nước luộc để xào sốt.' }
+                { id: 'nxb_water', name: 'Nước luộc nui', baseQty: 1000, unit: 'ml', badge: 'Bắt buộc', note: 'Giữ lại 2 muỗng nước luộc để xào sốt.', isWaterMatched: true }
               ]
             },
             {
@@ -1847,7 +1862,8 @@
               items: [
                 { id: 'nxb_tomato', name: 'Tương cà (ketchup) / Sốt cà chua', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ bóng và vị chua ngọt.' },
                 { id: 'nxb_chili', name: 'Tương ớt', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', isSpice: true, note: 'Tự động chỉnh theo độ cay.' },
-                { id: 'nxb_butter', name: 'Bơ lạt + hành tây thái múi', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Giúp nui xào thơm nức mũi.' }
+                { id: 'nxb_butter', name: 'Bơ lạt', baseQty: 5, unit: 'g', badge: 'Nên có', note: 'Giúp nui xào thơm nức mũi.' },
+                { id: 'nxb_butter_2', name: 'Hành tây thái múi', baseQty: 40, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1918,16 +1934,20 @@
               items: [
                 { id: 'mtm_noodle', name: 'Mì gói (ưu tiên sợi dai như Indomie/Omachi)', baseQty: 1, unit: 'gói', badge: 'Bắt buộc', note: 'Chỉ dùng gói mì, tự pha sốt ngon hơn gấp đôi.' },
                 { id: 'mtm_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chần lòng đào trực tiếp trong nồi.' },
-                { id: 'mtm_pork', name: 'Tóp mỡ giòn + tỏi phi vàng', baseQty: 25, unit: 'g', badge: 'Nên có', note: 'Rắc sau cùng để giữ độ giòn rụm.' }
+                { id: 'mtm_pork', name: 'Tóp mỡ giòn', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Rắc sau cùng để giữ độ giòn rụm.' },
+                { id: 'mtm_pork_2', name: 'Tỏi phi vàng', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' }
               ]
             },
             {
               group: 'Sốt trộn thần thánh (pha sẵn trong tô)',
               icon: 'flame',
               items: [
-                { id: 'mtm_soy', name: 'Nước tương + dầu hào (mỗi loại 1/2 mc)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nền vị mặn ngọt đậm đà.' },
+                { id: 'mtm_soy', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nền vị mặn ngọt đậm đà.' },
+                { id: 'mtm_soy_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'mtm_chili', name: 'Tương ớt / Sa tế tỏi ớt', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', isSpice: true, note: 'Tự chỉnh theo độ cay.' },
-                { id: 'mtm_sugar', name: 'Đường + 1/2 muỗng nước cốt tắc (quất) + hành lá', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Cân vị béo của tóp mỡ cực bắt miệng.' }
+                { id: 'mtm_sugar', name: 'Đường', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Cân vị béo của tóp mỡ cực bắt miệng.' },
+                { id: 'mtm_sugar_2', name: 'Nước cốt tắc (quất)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Nên có', note: '' },
+                { id: 'mtm_sugar_3', name: 'Hành lá cắt nhỏ', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -1969,7 +1989,7 @@
             { stage: '3. Trụng mì sợi dai', intensity: 78, color: '#EA580C', level: 'Mức 7', watt: '1400W', temp: '185°C', tip: 'Đúng 2 phút vớt ra trộn ngay' }
           ],
           rescueCases: [
-            { id: 'salty', label: 'Mì trộn hơi mặn', icon: 'salt', cause: 'Cho quá tay nước tương.', fixes: ['Vắt thêm vài giọt tắc/chanh và thêm 1 muỗng nước nóng, đánh vỡ lòng đỏ trứng lòng đào trộn đều sẽ dịu mặn ngay.'], dont: 'Không rửa mì lại bằng nước lạnh.' }
+            { id: 'salty', label: 'Mì trộn hơi mặn', icon: 'droplets', cause: 'Cho quá tay nước tương.', fixes: ['Vắt thêm vài giọt tắc/chanh và thêm 1 muỗng nước nóng, đánh vỡ lòng đỏ trứng lòng đào trộn đều sẽ dịu mặn ngay.'], dont: 'Không rửa mì lại bằng nước lạnh.' }
           ]
         },
         {
@@ -1984,7 +2004,7 @@
           flavor: 'Chua cay ấm nóng, giải ngán',
           hasSpiceControl: true,
           image: './images/kimchi-soup.webp',
-          requiredPantry: ['kimchi', 'meat', 'mushroom'],
+          requiredPantry: ['kimchi', 'meat', 'mushroom', 'tofu'],
           optionalPantry: ['veggies'],
           heroDesc: 'Nồi canh kim chi sôi lục bục chua cay đậm đà với ba chỉ mềm béo, đậu hũ non tan trong miệng và nấm kim châm giòn ngọt — ăn cùng cơm trắng hoặc mì gói đều hết sẩy.',
           onePotLogic: 'Áp chảo thịt ba chỉ ra mỡ → xào chín kim chi trong mỡ thịt cho dậy mùi → châm nước ninh 8 phút → thả đậu hũ non và nấm kim châm ở 2 phút cuối.',
@@ -2001,7 +2021,8 @@
                 { id: 'kcs_kimchi', name: 'Kim chi cải thảo (nên dùng loại hơi chua)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giữ lại cả 2 muỗng nước cốt kim chi.' },
                 { id: 'kcs_pork', name: 'Thịt ba chỉ heo thái lát mỏng', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Có chút mỡ sẽ giúp nước canh béo ngọt.' },
                 { id: 'kcs_tofu', name: 'Đậu hũ non (cắt khối vuông)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1/2 hộp đậu hũ non.' },
-                { id: 'kcs_enoki', name: 'Nấm kim châm + hành lá', baseQty: 50, unit: 'g', badge: 'Nên có', note: 'Cắt gốc, rửa sạch.' }
+                { id: 'kcs_enoki', name: 'Nấm kim châm', baseQty: 25, unit: 'g', badge: 'Nên có', note: 'Cắt gốc, rửa sạch.' },
+                { id: 'kcs_enoki_2', name: 'Hành lá', baseQty: 25, unit: 'g', badge: 'Nên có', note: '' }
               ]
             },
             {
@@ -2089,8 +2110,11 @@
               group: 'Bơ tỏi & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'pcs_butter', name: 'Bơ lạt + 2 tép tỏi + 30g hành tây băm', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Nền mùi thơm béo kiểu Âu.' },
-                { id: 'pcs_salt', name: 'Muối tinh + tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút muối làm bật vị ngọt tự nhiên của bí.' }
+                { id: 'pcs_butter', name: 'Bơ lạt', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Nền mùi thơm béo kiểu Âu.' },
+                { id: 'pcs_butter_2', name: 'Tỏi', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'pcs_butter_3', name: 'Hành tây băm', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pcs_salt', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút muối làm bật vị ngọt tự nhiên của bí.' },
+                { id: 'pcs_salt_2', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2171,8 +2195,11 @@
               icon: 'flame',
               items: [
                 { id: 'tkt_coco', name: 'Nước dừa tươi (hoặc nước lọc)', baseQty: 220, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp thịt mềm nhanh và ngọt thanh.' },
-                { id: 'tkt_sauce', name: 'Nước mắm ngon + 1 muỗng cà phê đường thắng màu', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm cân bằng mặn ngọt.' },
-                { id: 'tkt_arom', name: 'Hành tím băm + tiêu xay + hành lá, ớt', baseQty: 1, unit: 'muỗng canh', badge: 'Tùy chọn', note: 'Tăng hương thơm chuẩn cơm nhà.' }
+                { id: 'tkt_sauce', name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm cân bằng mặn ngọt.' },
+                { id: 'tkt_sauce_2', name: 'Đường thắng màu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tkt_arom', name: 'Hành tím băm', baseQty: 0.25, unit: 'muỗng canh', badge: 'Tùy chọn', note: 'Tăng hương thơm chuẩn cơm nhà.' },
+                { id: 'tkt_arom_2', name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: '' },
+                { id: 'tkt_arom_3', name: 'Hành lá, ớt', baseQty: 0.25, unit: 'muỗng canh', badge: 'Tùy chọn', note: '' }
               ]
             }
           ],
@@ -2232,8 +2259,11 @@
               group: 'Sốt mắm tỏi ớt',
               icon: 'flame',
               items: [
-                { id: 'grm_garlic', name: 'Tỏi băm + tỏi cắt lát phi thơm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Linh hồn của món gà rim.' },
-                { id: 'grm_sauce', name: 'Nước mắm + đường + tương ớt (tỷ lệ 1 : 1 : 1)', baseQty: 3, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Pha sẵn cùng 3 muỗng canh nước lọc.' },
+                { id: 'grm_garlic', name: 'Tỏi băm', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Linh hồn của món gà rim.' },
+                { id: 'grm_garlic_2', name: 'Tỏi cắt lát phi thơm', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'grm_sauce', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha sẵn cùng 3 muỗng canh nước lọc.' },
+                { id: 'grm_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'grm_sauce_3', name: 'Tương ớt', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '', isSpice: true },
                 { id: 'grm_herb', name: 'Hành lá, ớt sừng cắt lát', baseQty: 10, unit: 'g', badge: 'Tùy chọn', note: 'Rắc lúc tắt bếp.' }
               ]
             }
@@ -2295,8 +2325,11 @@
               group: 'Gia vị rim',
               icon: 'flame',
               items: [
-                { id: 'trt_sauce', name: 'Nước mắm + đường + tiêu xay + hành tím băm', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ 1,2 mắm : 0,8 đường.' },
-                { id: 'trt_scallion', name: 'Hành lá cắt nhỏ & vài lát ớt', baseQty: 15, unit: 'g', badge: 'Tùy chọn', note: 'Tạo màu xanh nổi bật.' }
+                { id: 'trt_sauce', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ 1,2 mắm : 0,8 đường.' },
+                { id: 'trt_sauce_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trt_sauce_3', name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trt_sauce_4', name: 'Hành tím băm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trt_scallion', name: 'Hành lá cắt nhỏ & 2 lát ớt', baseQty: 15, unit: 'g', badge: 'Tùy chọn', note: 'Tạo màu xanh nổi bật.' }
               ]
             }
           ],
@@ -2317,7 +2350,7 @@
               timers: [{ label: 'Rim tôm thịt 7p', seconds: 420 }],
               instructions: [
                 `Cho ${formatQty(160*n)}g tôm tươi vào đảo lửa vừa (mức 6) 2 phút đến khi tôm chuyển đỏ cong đều.`,
-                `Hạ mức 4, nêm ${formatQty(2*n)} muỗng canh hỗn hợp nước mắm + đường + 2 muỗng canh nước lọc, rim liu riu 7 phút đến khi sốt kẹo bám bóng quanh tôm thịt. Rắc tiêu và hành lá rồi tắt bếp.`
+                `Hạ mức 4, nêm ${formatQty(2*n)} muỗng canh hỗn hợp nước mắm + đường + ${formatQty(2*n)} muỗng canh nước lọc, rim liu riu 7 phút đến khi sốt kẹo bám bóng quanh tôm thịt. Rắc tiêu và hành lá rồi tắt bếp.`
               ],
               warning: 'Tắt bếp ngay khi sốt vừa sánh kẹo để tôm không bị khô cứng.'
             }
@@ -2357,8 +2390,11 @@
               group: 'Sốt cà chua',
               icon: 'flame',
               items: [
-                { id: 'dhc_tom', name: 'Cà chua chín thái hạt lựu (hoặc 4 muỗng sốt cà chua)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Xào kỹ cho ra màu đỏ đẹp.' },
-                { id: 'dhc_season', name: 'Nước mắm + đường + hạt nêm + hành ngò', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa khẩu vị gia đình.' }
+                { id: 'dhc_tom', name: 'Cà chua chín thái hạt lựu (hoặc 4 muỗng canh sốt cà chua)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Xào kỹ cho ra màu đỏ đẹp.' },
+                { id: 'dhc_season', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa khẩu vị gia đình.' },
+                { id: 'dhc_season_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhc_season_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhc_season_4', name: 'Hành ngò', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2368,7 +2404,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo nhanh' },
               timers: [{ label: 'Áp chảo đậu 5p', seconds: 300 }],
               instructions: [
-                `Đun nóng 1 muỗng canh dầu ở mức 6, áp chảo ${formatQty(200*n)}g đậu hũ 5 phút cho vàng nhẹ các mặt rồi gạt gọn sang một bên nồi.`,
+                `Đun nóng ${formatQty(1*n)} muỗng canh dầu ở mức 6, áp chảo ${formatQty(200*n)}g đậu hũ 5 phút cho vàng nhẹ các mặt rồi gạt gọn sang một bên nồi.`,
                 `Cho hành tỏi băm và ${formatQty(80*n)}g thịt bằm vào phần trống của nồi, đảo tơi 2 phút cho thịt săn lại.`
               ],
               warning: 'Lật đậu nhẹ tay bằng phới silicon để giữ khối vuông đẹp mắt.'
@@ -2420,7 +2456,10 @@
               group: 'Gia vị & Ăn kèm',
               icon: 'flame',
               items: [
-                { id: 'shk_sp', name: 'Dầu ô liu/dầu ăn + tỏi băm + tiêu + chút muối', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Có thể thêm bột ớt paprika nếu thích.' },
+                { id: 'shk_sp', name: 'Dầu ô liu/dầu ăn', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Có thể thêm bột ớt paprika nếu thích.' },
+                { id: 'shk_sp_2', name: 'Tỏi băm', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'shk_sp_3', name: 'Tiêu', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'shk_sp_4', name: 'Muối', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'shk_bread', name: 'Bánh mì ăn kèm & rau mùi tây/ngò rí', baseQty: 1, unit: 'ổ', badge: 'Tùy chọn', note: 'Chấm sốt cà chua siêu cuốn.' }
               ]
             }
@@ -2484,7 +2523,10 @@
               icon: 'flame',
               items: [
                 { id: 'cym_water', name: 'Nước lọc (hoặc nước dùng)', baseQty: 380, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ chuẩn cho cháo sánh vừa.' },
-                { id: 'cym_season', name: 'Nước tương + dầu mè + gừng sợi + hành lá, mè rang', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khử mùi yến mạch hoàn hảo.' }
+                { id: 'cym_season', name: 'Nước tương', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khử mùi yến mạch hoàn hảo.' },
+                { id: 'cym_season_2', name: 'Dầu mè', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cym_season_3', name: 'Gừng sợi', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cym_season_4', name: 'Hành lá, mè rang', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2545,7 +2587,9 @@
               icon: 'flame',
               items: [
                 { id: 'mdh_scallion', name: 'Hành lá cắt khúc dài 5cm', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Rửa sạch thấm thật khô nước.' },
-                { id: 'mdh_sauce', name: 'Nước tương + hắc xì dầu (hoặc dầu hào) + đường', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1 muỗng nước tương + 0,5 muỗng tương đen + 0,5 muỗng đường.' }
+                { id: 'mdh_sauce', name: 'Nước tương', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1 muỗng nước tương + 0,5 muỗng tương đen + 0,5 muỗng đường.' },
+                { id: 'mdh_sauce_2', name: 'Hắc xì dầu (hoặc dầu hào)', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mdh_sauce_3', name: 'Đường', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2564,7 +2608,7 @@
               heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Phi hành thơm' },
               timers: [{ label: 'Phi hành 2p30', seconds: 150 }],
               instructions: [
-                `Cho 1,5 muỗng canh dầu ăn vào nồi ở mức 5, ốp la ${formatQty(1*n)} quả trứng viền giòn rồi gắp đặt lên tô mì.`,
+                `Cho ${formatQty(1.5*n)} muỗng canh dầu ăn vào nồi ở mức 5, ốp la ${formatQty(1*n)} quả trứng viền giòn rồi gắp đặt lên tô mì.`,
                 `Hạ mức 4, cho ${formatQty(35*n)}g hành lá cắt khúc vào phi 2 phút đến khi hành xém thơm. Đổ ${formatQty(2*n)} muỗng canh sốt tương đen vào sôi lăn tăn 15 giây rồi rưới toàn bộ lên tô mì trộn đều.`
               ],
               warning: 'Hạ xuống mức 3 hoặc tắt bếp ngay khi đổ nước tương vào dầu nóng để tránh bắn.'
@@ -2606,8 +2650,11 @@
               group: 'Sốt cà chua bơ',
               icon: 'flame',
               items: [
-                { id: 'bmc_tom', name: 'Sốt cà chua + tương ớt + 30ml nước lọc', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trong chén trước.' },
-                { id: 'bmc_but', name: 'Bơ lạt (hoặc pate) + hành ngò, tiêu xay', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Tạo độ béo thơm chuẩn tiệm.' }
+                { id: 'bmc_tom', name: 'Sốt cà chua', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trong chén trước.' },
+                { id: 'bmc_tom_2', name: 'Tương ớt', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bmc_tom_3', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'bmc_but', name: 'Bơ lạt (hoặc pate)', baseQty: 5, unit: 'g', badge: 'Nên có', note: 'Tạo độ béo thơm chuẩn tiệm.' },
+                { id: 'bmc_but_2', name: 'Hành ngò, tiêu xay', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -2667,8 +2714,11 @@
               group: 'Gia vị Eat Clean',
               icon: 'flame',
               items: [
-                { id: 'ugb_gar', name: 'Tỏi đập dập nguyên tép + tiêu đen xay + dầu ô liu', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng tỏi nguyên tép thơm dịu không cháy.' },
-                { id: 'ugb_salt', name: 'Muối hồng/muối tinh + chút lá hương thảo (hoặc chanh)', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giữ vị tươi ngọt tự nhiên.' }
+                { id: 'ugb_gar', name: 'Tỏi đập dập nguyên tép', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng tỏi nguyên tép thơm dịu không cháy.' },
+                { id: 'ugb_gar_2', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ugb_gar_3', name: 'Dầu ô liu', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ugb_salt', name: 'Muối hồng/muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giữ vị tươi ngọt tự nhiên.' },
+                { id: 'ugb_salt_2', name: 'Lá hương thảo (hoặc 1/4 quả chanh)', baseQty: 1, unit: 'nhánh', badge: 'Nên có', note: 'Tạo mùi thơm kiểu Âu, át mùi gà.' }
               ]
             }
           ],
@@ -2731,7 +2781,10 @@
               icon: 'flame',
               items: [
                 { id: 'crb_water', name: 'Nước lọc', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa 1 tô canh lớn.' },
-                { id: 'crb_oil', name: 'Dầu mè + tỏi băm + nước tương + chút muối, gừng', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khử mùi biển và dậy hương thơm.' }
+                { id: 'crb_oil', name: 'Dầu mè', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khử mùi biển và dậy hương thơm.' },
+                { id: 'crb_oil_2', name: 'Tỏi băm', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'crb_oil_3', name: 'Nước tương', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'crb_oil_4', name: 'Muối, gừng', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2786,14 +2839,18 @@
               items: [
                 { id: 'mug_nood', name: 'Miến dong (hoặc miến khoai lang) ngâm mềm', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ số GI thấp, no lâu.' },
                 { id: 'mug_chick', name: 'Ức gà thái sợi mỏng', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thái sợi giúp chín siêu nhanh.' },
-                { id: 'mug_veg', name: 'Nấm đông cô thái lát + cà rốt bào sợi', baseQty: 100, unit: 'g', badge: 'Nên có', note: 'Giòn ngọt và đẹp mắt.' }
+                { id: 'mug_veg', name: 'Nấm đông cô thái lát', baseQty: 50, unit: 'g', badge: 'Nên có', note: 'Giòn ngọt và đẹp mắt.' },
+                { id: 'mug_veg_2', name: 'Cà rốt bào sợi', baseQty: 50, unit: 'g', badge: 'Nên có', note: '' }
               ]
             },
             {
               group: 'Sốt trộn ít calo',
               icon: 'flame',
               items: [
-                { id: 'mug_sauce', name: 'Nước tương + dầu mè + tỏi băm + 1/2 muỗng mật ong', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi xào.' },
+                { id: 'mug_sauce', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi xào.' },
+                { id: 'mug_sauce_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mug_sauce_3', name: 'Tỏi băm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mug_sauce_4', name: 'Mật ong', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'mug_sesame', name: 'Mè trắng rang & hành lá cắt xéo', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: 'Tăng độ bùi thơm.' }
               ]
             }
@@ -2854,8 +2911,10 @@
               group: 'Sốt bơ tỏi chanh',
               icon: 'flame',
               items: [
-                { id: 'chb_but', name: 'Bơ lạt + 2 tép tỏi băm nhỏ', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Tan chảy bằng nhiệt dư để không cháy.' },
-                { id: 'chb_lem', name: 'Nước cốt chanh tươi + chút muối tiêu & rau mùi', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng độ béo của cá hồi.' }
+                { id: 'chb_but', name: 'Bơ lạt', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Tan chảy bằng nhiệt dư để không cháy.' },
+                { id: 'chb_but_2', name: 'Tỏi băm nhỏ', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'chb_lem', name: 'Nước cốt chanh tươi', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng độ béo của cá hồi.' },
+                { id: 'chb_lem_2', name: 'Muối tiêu & rau mùi', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2909,15 +2968,22 @@
               icon: 'utensils',
               items: [
                 { id: 'ccc_fish', name: 'Cá basa (hoặc cá hú) cắt khứa rửa sạch với muối chanh', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Để ráo nước trước khi nấu.' },
-                { id: 'ccc_veg', name: 'Đậu bắp + thơm (dứa) + cà chua bổ múi cau + giá đỗ', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt và độ giòn mát.' }
+                { id: 'ccc_veg', name: 'Đậu bắp', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt và độ giòn mát.' },
+                { id: 'ccc_veg_2', name: 'Thơm (dứa)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_veg_3', name: 'Cà chua bổ múi cau', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_veg_4', name: 'Giá đỗ', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước canh & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'ccc_water', name: 'Nước lọc + 2 muỗng nước cốt me chua', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Cân bằng chua ngọt đậm đà.' },
-                { id: 'ccc_season', name: 'Nước mắm + đường + tỏi băm + ngò gai, rau om, ớt', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1,2 đường : 1 mắm chuẩn vị Nam Bộ.' }
+                { id: 'ccc_water', name: 'Nước lọc', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Cân bằng chua ngọt đậm đà.' },
+                { id: 'ccc_water_2', name: 'Nước cốt me chua', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_season', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1,2 đường : 1 mắm chuẩn vị Nam Bộ.' },
+                { id: 'ccc_season_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_season_3', name: 'Tỏi băm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_season_4', name: 'Ngò gai, rau om, ớt', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -2979,7 +3045,9 @@
               icon: 'flame',
               items: [
                 { id: 'cbd_water', name: 'Nước lọc', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa 1 tô canh lớn.' },
-                { id: 'cbd_herb', name: 'Hành tím băm + hành lá, ngò rí + nước mắm, tiêu', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tăng hương thơm mộc mạc.' }
+                { id: 'cbd_herb', name: 'Hành tím băm', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tăng hương thơm mộc mạc.' },
+                { id: 'cbd_herb_2', name: 'Hành lá, ngò rí', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cbd_herb_3', name: 'Nước mắm, tiêu', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3032,7 +3100,8 @@
               icon: 'utensils',
               items: [
                 { id: 'ltt_shrimp', name: 'Tôm tươi cắt râu, rút chỉ lưng', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Có thể thêm vài khoanh mực hoặc bò.' },
-                { id: 'ltt_tofu', name: 'Đậu hũ non/trắng cắt miếng + nấm rơm/nấm kim châm', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Hút đẫm nước lẩu chua cay.' },
+                { id: 'ltt_tofu', name: 'Đậu hũ non/trắng cắt miếng', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Hút đẫm nước lẩu chua cay.' },
+                { id: 'ltt_tofu_2', name: 'Nấm rơm/nấm kim châm', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'ltt_nood', name: 'Bún tươi hoặc 1 vắt mì gói ăn kèm', baseQty: 100, unit: 'g', badge: 'Tùy chọn', note: 'Nhúng trực tiếp ở mức 3.' }
               ]
             },
@@ -3041,7 +3110,11 @@
               icon: 'flame',
               items: [
                 { id: 'ltt_paste', name: 'Sốt lẩu Thái Tomyum (hoặc sa tế + cốt me)', baseQty: 2, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Linh hồn tạo vị chua cay.' },
-                { id: 'ltt_arom', name: 'Sả đập dập + cà chua + lá chanh + 550ml nước + chanh tươi', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: 'Thơm nức chuẩn quán Thái.' }
+                { id: 'ltt_arom', name: 'Sả đập dập', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: 'Thơm nức chuẩn quán Thái.' },
+                { id: 'ltt_arom_2', name: 'Cà chua', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ltt_arom_3', name: 'Lá chanh', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ltt_arom_4', name: 'Nước', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'ltt_arom_5', name: 'Chanh tươi', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3103,7 +3176,10 @@
               group: 'Nước dùng nấm',
               icon: 'flame',
               items: [
-                { id: 'lnb_broth', name: 'Nước lọc + 1 muỗng nước tương + hạt nêm + vài lát gừng', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dùng trong, thơm gừng nhẹ.' }
+                { id: 'lnb_broth', name: 'Nước lọc', baseQty: 138, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dùng trong, thơm gừng nhẹ.' },
+                { id: 'lnb_broth_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'lnb_broth_3', name: 'Hạt nêm', baseQty: 138, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'lnb_broth_4', name: 'Gừng tươi', baseQty: 2, unit: 'lát', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3156,15 +3232,18 @@
               group: 'Thịt viên & Cải thảo',
               icon: 'utensils',
               items: [
-                { id: 'cct_meat', name: 'Thịt heo bằm (trộn chút hành tím, tiêu, hạt nêm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Múc thành từng viên nhỏ bằng muỗng cà phê.' },
-                { id: 'cct_cab', name: 'Cải thảo cắt khúc 4cm + 3 tai nấm đông cô thái lát', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng cọng và lá.' }
+                { id: 'cct_meat', name: 'Thịt heo bằm (trộn hành tím, tiêu, hạt nêm)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Múc thành từng viên nhỏ bằng muỗng cà phê.' },
+                { id: 'cct_cab', name: 'Cải thảo cắt khúc 4cm', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng cọng và lá.' },
+                { id: 'cct_cab_2', name: 'Nấm đông cô thái lát', baseQty: 3, unit: 'tai', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước canh & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'cct_water', name: 'Nước lọc + 2 lát gừng + hành ngò, tiêu xay', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Vài lát gừng giúp canh thơm ấm.' }
+                { id: 'cct_water', name: 'Nước lọc', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Vài lát gừng giúp canh thơm ấm.' },
+                { id: 'cct_water_2', name: 'Gừng', baseQty: 2, unit: 'lát', badge: 'Bắt buộc', note: '' },
+                { id: 'cct_water_3', name: 'Hành ngò, tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3225,8 +3304,13 @@
               group: 'Nước súp kiểu Hoa',
               icon: 'flame',
               items: [
-                { id: 'sht_water', name: 'Nước lọc + 1 muỗng hạt nêm/nước dùng + 1/2 muỗng nước tương', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Nước súp trong ngọt.' },
-                { id: 'sht_top', name: 'Hành phi + hẹ/hành lá cắt nhỏ + vài giọt dầu mè + tiêu', baseQty: 1, unit: 'muỗng canh', badge: 'Nên có', note: 'Bật mùi thơm chuẩn tiệm Hoa.' }
+                { id: 'sht_water', name: 'Nước lọc', baseQty: 167, unit: 'ml', badge: 'Bắt buộc', note: 'Nước súp trong ngọt.' },
+                { id: 'sht_water_2', name: 'Hạt nêm/nước dùng', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'sht_water_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'sht_top', name: 'Hành phi', baseQty: 0.25, unit: 'muỗng canh', badge: 'Nên có', note: 'Bật mùi thơm chuẩn tiệm Hoa.' },
+                { id: 'sht_top_2', name: 'Hẹ/hành lá cắt nhỏ', baseQty: 0.25, unit: 'muỗng canh', badge: 'Nên có', note: '' },
+                { id: 'sht_top_3', name: 'Dầu mè thơm', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Nên có', note: '' },
+                { id: 'sht_top_4', name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -3287,8 +3371,11 @@
               icon: 'flame',
               items: [
                 { id: 'ctc_tom', name: 'Cà chua chín băm hạt lựu (hoặc sốt cà chua)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Xào nhừ tạo màu đỏ đẹp.' },
-                { id: 'ctc_sauce', name: 'Nước mắm + đường + hành tím băm + 60ml nước', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt.' },
-                { id: 'ctc_dill', name: 'Rau thì là, hành lá & vài lát ớt', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Khử tanh cá tuyệt đối.' }
+                { id: 'ctc_sauce', name: 'Nước mắm', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt.' },
+                { id: 'ctc_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctc_sauce_3', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: '' },
+                { id: 'ctc_sauce_4', name: 'Nước', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'ctc_dill', name: 'Rau thì là, hành lá & 2 lát ớt', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Khử tanh cá tuyệt đối.' }
               ]
             }
           ],
@@ -3298,7 +3385,7 @@
               heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#EA580C', tag: 'Áp chảo vàng đều' },
               timers: [{ label: 'Áp chảo cá 6p', seconds: 360 }],
               instructions: [
-                `Làm nóng 1,5 muỗng canh dầu ở mức 5, đặt ${formatQty(180*n)}g cá thu vào áp chảo mỗi mặt 3 phút đến khi xém vàng săn chắc rồi gạt gọn sang một bên chảo.`
+                `Làm nóng ${formatQty(1.5*n)} muỗng canh dầu ở mức 5, đặt ${formatQty(180*n)}g cá thu vào áp chảo mỗi mặt 3 phút đến khi xém vàng săn chắc rồi gạt gọn sang một bên chảo.`
               ],
               warning: 'Không lật cá quá sớm trước 2,5 phút để mặt cá không bị sát chảo.'
             },
@@ -3341,14 +3428,19 @@
               icon: 'utensils',
               items: [
                 { id: 'bxh_beef', name: 'Thịt bò thăn/bắp thái mỏng ngang thớ', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 5p với tỏi băm, 1 muỗng dầu hào, 1/2 muỗng dầu ăn, tiêu.' },
-                { id: 'bxh_veg', name: 'Hành tây múi cau + cần tây cắt khúc + 1 quả cà chua', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Rau củ giòn ngọt giải ngấy.' }
+                { id: 'bxh_veg', name: 'Hành tây múi cau', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Rau củ giòn ngọt giải ngấy.' },
+                { id: 'bxh_veg_2', name: 'Cần tây cắt khúc', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bxh_veg_3', name: 'Cà chua', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị xào',
               icon: 'flame',
               items: [
-                { id: 'bxh_sauce', name: 'Dầu hào + nước tương + tỏi đập dập + tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nhanh tay trên lửa lớn.' }
+                { id: 'bxh_sauce', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nhanh tay trên lửa lớn.' },
+                { id: 'bxh_sauce_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxh_sauce_3', name: 'Tỏi đập dập', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxh_sauce_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3358,7 +3450,7 @@
               heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#EA580C', tag: 'Lửa lớn khóa nước' },
               timers: [{ label: 'Xào bò 1p30', seconds: 90 }],
               instructions: [
-                `Làm nóng chảo với 1 muỗng canh dầu và tỏi băm ở mức 7, trút ${formatQty(160*n)}g thịt bò đã ướp vào đảo thật nhanh 1,5 phút vừa chuyển màu chín tái 80% thì trút tạm ra bát (giữ nguyên nước sốt trong chảo).`
+                `Làm nóng chảo với ${formatQty(1*n)} muỗng canh dầu và tỏi băm ở mức 7, trút ${formatQty(160*n)}g thịt bò đã ướp vào đảo thật nhanh 1,5 phút vừa chuyển màu chín tái 80% thì trút tạm ra bát (giữ nguyên nước sốt trong chảo).`
               ],
               warning: 'Không xào thịt bò quá 2 phút kẻo thịt bị dai và khô.'
             },
@@ -3401,14 +3493,16 @@
               icon: 'utensils',
               items: [
                 { id: 'tct_egg', name: 'Trứng gà tươi (đánh tan với 3 muỗng canh nước lọc)', baseQty: 3, unit: 'quả', badge: 'Bắt buộc', note: 'Thêm nước giúp trứng mềm xốp.' },
-                { id: 'tct_meat', name: 'Thịt heo bằm (nạc vai có chút mỡ)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Xào chín trước để không bị tanh.' }
+                { id: 'tct_meat', name: 'Thịt heo bằm (nạc vai có mỡ)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Xào chín trước để không bị tanh.' }
               ]
             },
             {
               group: 'Gia vị đậm đà',
               icon: 'flame',
               items: [
-                { id: 'tct_sauce', name: 'Nước mắm ngon (hoặc 1/2 muỗng mắm tép) + tiêu + hành tím', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi đặc trưng cơm nhà.' },
+                { id: 'tct_sauce', name: 'Nước mắm ngon (hoặc 1/2 muỗng canh mắm tép)', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi đặc trưng cơm nhà.' },
+                { id: 'tct_sauce_2', name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tct_sauce_3', name: 'Hành tím', baseQty: 0.25, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'tct_herb', name: 'Hành lá cắt nhỏ & ớt sừng thái lát', baseQty: 15, unit: 'g', badge: 'Tùy chọn', note: 'Rắc lên mặt trứng.' }
               ]
             }
@@ -3468,8 +3562,14 @@
               group: 'Sốt chua ngọt tỷ lệ vàng',
               icon: 'flame',
               items: [
-                { id: 'snc_sauce', name: 'Nước mắm + đường + giấm + tương cà (mỗi thứ 1 muỗng canh)', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan đều trước khi rim.' },
-                { id: 'snc_arom', name: 'Tỏi băm + hành tím + mè rang + hành lá', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Hoàn thiện hương vị.' }
+                { id: 'snc_sauce', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan đều trước khi rim.' },
+                { id: 'snc_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'snc_sauce_3', name: 'Giấm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'snc_sauce_4', name: 'Tương cà (mỗi thứ 1 muỗng canh)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'snc_arom', name: 'Tỏi băm', baseQty: 5, unit: 'g', badge: 'Nên có', note: 'Hoàn thiện hương vị.' },
+                { id: 'snc_arom_2', name: 'Hành tím', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'snc_arom_3', name: 'Mè rang', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'snc_arom_4', name: 'Hành lá', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -3523,14 +3623,18 @@
               icon: 'utensils',
               items: [
                 { id: 'mxs_squid', name: 'Mực ống tươi làm sạch, cắt khoanh hoặc khía vảy rồng', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Thấm ráo sau khi trụng sơ.' },
-                { id: 'mxs_veg', name: 'Hành tây múi cau + ớt chuông xanh/đỏ cắt miếng', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu đẹp và độ giòn ngọt.' }
+                { id: 'mxs_veg', name: 'Hành tây múi cau', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu đẹp và độ giòn ngọt.' },
+                { id: 'mxs_veg_2', name: 'Ớt chuông xanh/đỏ cắt miếng', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt sa tế cay thơm',
               icon: 'flame',
               items: [
-                { id: 'mxs_satay', name: 'Sa tế tôm + dầu hào + tỏi sả băm + hành lá', baseQty: 2, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: '1,2 sa tế : 0,8 dầu hào.' }
+                { id: 'mxs_satay', name: 'Sa tế tôm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1,2 sa tế : 0,8 dầu hào.', isSpice: true },
+                { id: 'mxs_satay_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxs_satay_3', name: 'Tỏi sả băm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxs_satay_4', name: 'Hành lá', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3589,8 +3693,11 @@
               group: 'Nước mắm hành lá',
               icon: 'flame',
               items: [
-                { id: 'trc_sauce', name: 'Nước mắm ngon + đường + hành tím băm + tiêu đen', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1 muỗng mắm + 0,5 muỗng đường.' },
-                { id: 'trc_scal', name: 'Hành lá cắt khúc 3cm & vài lát ớt', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Cho nhiều hành lá sẽ cực kỳ thơm.' }
+                { id: 'trc_sauce', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '1 muỗng mắm + 0,5 muỗng đường.' },
+                { id: 'trc_sauce_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trc_sauce_3', name: 'Hành tím băm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trc_sauce_4', name: 'Tiêu đen', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'trc_scal', name: 'Hành lá cắt khúc 3cm & 2 lát ớt', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Cho nhiều hành lá sẽ cực kỳ thơm.' }
               ]
             }
           ],
@@ -3651,8 +3758,13 @@
               group: 'Sốt kho chay',
               icon: 'flame',
               items: [
-                { id: 'dhn_sauce', name: 'Nước tương + dầu hào chay + đường + 80ml nước', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Kho sệt màu cánh gián.' },
-                { id: 'dhn_pep', name: 'Tiêu xanh tươi (2 nhánh) + hành boa-rô + ớt lát', baseQty: 15, unit: 'g', isSpice: true, badge: 'Nên có', note: 'Tạo mùi cay thơm đặc trưng.' }
+                { id: 'dhn_sauce', name: 'Nước tương', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Kho sệt màu cánh gián.' },
+                { id: 'dhn_sauce_2', name: 'Dầu hào chay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhn_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhn_sauce_4', name: 'Nước', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'dhn_pep', name: 'Tiêu xanh tươi', baseQty: 2, unit: 'nhánh', badge: 'Nên có', note: 'Tạo mùi cay thơm đặc trưng.', isSpice: true },
+                { id: 'dhn_pep_2', name: 'Hành boa-rô', baseQty: 20, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'dhn_pep_3', name: 'Ớt lát', baseQty: 1, unit: 'trái', badge: 'Nên có', note: '', isSpice: true }
               ]
             }
           ],
@@ -3705,7 +3817,8 @@
               group: 'Rau củ & Đậu hũ',
               icon: 'utensils',
               items: [
-                { id: 'crc_veg', name: 'Khoai lang vàng + cà rốt gọt vỏ cắt khúc vừa ăn', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Cắt miếng vừa giúp chín mềm trong 12 phút.' },
+                { id: 'crc_veg', name: 'Khoai lang vàng', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Cắt miếng vừa giúp chín mềm trong 12 phút.' },
+                { id: 'crc_veg_2', name: 'Cà rốt gọt vỏ cắt khúc vừa ăn', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'crc_tofu', name: 'Đậu hũ chiên sẵn (cắt miếng vuông)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Thấm đẫm nước cà ri.' }
               ]
             },
@@ -3713,8 +3826,12 @@
               group: 'Nước cà ri cốt dừa',
               icon: 'flame',
               items: [
-                { id: 'crc_coco', name: 'Nước cốt dừa đóng lon + 280ml nước lọc', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm tự nhiên.' },
-                { id: 'crc_curry', name: 'Bột cà ri (1 muỗng) + sả đập dập + hạt nêm chay + húng quế', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Dậy hương cà ri Việt.' }
+                { id: 'crc_coco', name: 'Nước cốt dừa đóng lon', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm tự nhiên.' },
+                { id: 'crc_coco_2', name: 'Nước lọc', baseQty: 280, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'crc_curry', name: 'Bột cà ri (1 muỗng canh)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy hương cà ri Việt.' },
+                { id: 'crc_curry_2', name: 'Sả đập dập', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'crc_curry_3', name: 'Hạt nêm chay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'crc_curry_4', name: 'Húng quế', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3768,15 +3885,20 @@
               icon: 'utensils',
               items: [
                 { id: 'ccd_rice', name: 'Cơm nguội để ráo tơi', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Trộn trước 1/4 muỗng bột nghệ cho vàng đẹp.' },
-                { id: 'ccd_pine', name: 'Dứa (thơm) tươi cắt hạt lựu + đậu Hà Lan/cà rốt', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt thanh.' },
-                { id: 'ccd_tofu', name: 'Đậu hũ chiên cắt hạt lựu + 25g hạt điều rang', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Bổ sung đạm và độ giòn.' }
+                { id: 'ccd_pine', name: 'Dứa (thơm) tươi cắt hạt lựu', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị chua ngọt thanh.' },
+                { id: 'ccd_pine_2', name: 'Đậu Hà Lan/cà rốt', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccd_tofu', name: 'Đậu hũ chiên cắt hạt lựu', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Bổ sung đạm và độ giòn.' },
+                { id: 'ccd_tofu_2', name: 'Hạt điều rang', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị',
               icon: 'flame',
               items: [
-                { id: 'ccd_season', name: 'Nước tương + hạt nêm chay + tiêu + hành ngò', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm gọn đậm đà.' }
+                { id: 'ccd_season', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm gọn đậm đà.' },
+                { id: 'ccd_season_2', name: 'Hạt nêm chay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ccd_season_3', name: 'Tiêu', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ccd_season_4', name: 'Hành ngò', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3829,15 +3951,20 @@
               icon: 'utensils',
               items: [
                 { id: 'bxn_bun', name: 'Bún tươi (hoặc bún gạo khô đã trụng ráo)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Áo chút bột nghệ và dầu trước khi xào.' },
-                { id: 'bxn_mush', name: 'Nấm đùi gà thái lát mỏng + đậu hũ chiên thái thanh', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt như thịt.' }
+                { id: 'bxn_mush', name: 'Nấm đùi gà thái lát mỏng', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt như thịt.' },
+                { id: 'bxn_mush_2', name: 'Đậu hũ chiên thái thanh', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nghệ & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'bxn_turm', name: 'Bột nghệ (1/2 muỗng cà phê) + nước tương + dầu hào chay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thơm dịu, màu vàng đẹp mắt.' },
-                { id: 'bxn_chive', name: 'Lá hẹ cắt khúc 4cm + ớt lát + tiêu đen', baseQty: 25, unit: 'g', badge: 'Nên có', note: 'Hợp mùi nghệ tuyệt đối.' }
+                { id: 'bxn_turm', name: 'Bột nghệ', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thơm dịu, màu vàng đẹp mắt.' },
+                { id: 'bxn_turm_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxn_turm_3', name: 'Dầu hào chay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxn_chive', name: 'Lá hẹ cắt khúc 4cm', baseQty: 8, unit: 'g', badge: 'Nên có', note: 'Hợp mùi nghệ tuyệt đối.' },
+                { id: 'bxn_chive_2', name: 'Ớt lát', baseQty: 8, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'bxn_chive_3', name: 'Tiêu đen', baseQty: 8, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -3897,7 +4024,11 @@
               group: 'Nước canh',
               icon: 'flame',
               items: [
-                { id: 'cnr_water', name: 'Nước lọc + dầu mè + gừng sợi + hạt nêm chay + mè rang', baseQty: 480, unit: 'ml', badge: 'Bắt buộc', note: 'Thơm dịu không tanh.' }
+                { id: 'cnr_water', name: 'Nước lọc', baseQty: 96, unit: 'ml', badge: 'Bắt buộc', note: 'Thơm dịu không tanh.' },
+                { id: 'cnr_water_2', name: 'Dầu mè', baseQty: 96, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'cnr_water_3', name: 'Gừng sợi', baseQty: 96, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'cnr_water_4', name: 'Hạt nêm chay', baseQty: 96, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'cnr_water_5', name: 'Mè rang', baseQty: 96, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -3955,8 +4086,14 @@
               group: 'Sốt nước tương gừng hành',
               icon: 'flame',
               items: [
-                { id: 'dht_sauce', name: 'Nước tương + dầu mè + chút đường + 2 muỗng nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đun ấm cho sánh vị.' },
-                { id: 'dht_top', name: 'Gừng thái chỉ + hành lá chẻ sợi + ớt chỉ + mè rang', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Xếp đẹp lên mặt đậu.' }
+                { id: 'dht_sauce', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đun ấm cho sánh vị.' },
+                { id: 'dht_sauce_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dht_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dht_sauce_4', name: 'Nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dht_top', name: 'Gừng thái chỉ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Xếp đẹp lên mặt đậu.' },
+                { id: 'dht_top_2', name: 'Hành lá chẻ sợi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dht_top_3', name: 'Ớt chỉ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dht_top_4', name: 'Mè rang', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4009,14 +4146,17 @@
               icon: 'utensils',
               items: [
                 { id: 'ccn_chick', name: 'Thịt đùi gà lọc xương cắt miếng vuông 2,5cm', baseQty: 170, unit: 'g', badge: 'Bắt buộc', note: 'Đùi gà mềm mọng hơn ức gà khi ninh.' },
-                { id: 'ccn_veg', name: 'Khoai tây + cà rốt + hành tây cắt miếng vừa ăn', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây tạo độ ngọt tự nhiên.' }
+                { id: 'ccn_veg', name: 'Khoai tây', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây tạo độ ngọt tự nhiên.' },
+                { id: 'ccn_veg_2', name: 'Cà rốt', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccn_veg_3', name: 'Hành tây cắt miếng vừa ăn', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Viên cà ri Nhật & Ăn kèm',
               icon: 'flame',
               items: [
-                { id: 'ccn_cube', name: 'Viên sốt cà ri Nhật (1,5–2 viên) + 320ml nước lọc', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ sánh mịn chuẩn vị.' },
+                { id: 'ccn_cube', name: 'Viên sốt cà ri Nhật (1,5–2 viên)', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ sánh mịn chuẩn vị.' },
+                { id: 'ccn_cube_2', name: 'Nước lọc', baseQty: 320, unit: 'ml', badge: 'Bắt buộc', note: '' },
                 { id: 'ccn_rice', name: 'Cơm trắng nóng ăn kèm', baseQty: 180, unit: 'g', badge: 'Nên có', note: 'Rưới cà ri ngập một nửa đĩa.' }
               ]
             }
@@ -4071,7 +4211,8 @@
               icon: 'utensils',
               items: [
                 { id: 'pth_nood', name: 'Hủ tiếu dai (hoặc phở khô ngâm nước ấm 10p cho mềm)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Để ráo nước trước khi xào.' },
-                { id: 'pth_shrimp', name: 'Tôm tươi bóc vỏ + 60g đậu hũ chiên cắt hạt lựu', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Đủ đạm hải sản & thực vật.' },
+                { id: 'pth_shrimp', name: 'Tôm tươi bóc vỏ', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Đủ đạm hải sản & thực vật.' },
+                { id: 'pth_shrimp_2', name: 'Đậu hũ chiên cắt hạt lựu', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'pth_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan bác ngay trong chảo.' }
               ]
             },
@@ -4079,8 +4220,11 @@
               group: 'Sốt Pad Thái & Rau ăn kèm',
               icon: 'flame',
               items: [
-                { id: 'pth_sauce', name: 'Sốt me Pad Thái (cốt me + mắm + đường + 2 muỗng nước)', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chua ngọt mặn hài hòa.' },
-                { id: 'pth_top', name: 'Giá đỗ + lá hẹ + đậu phộng rang giã dập + lát chanh', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn tươi đúng điệu.' }
+                { id: 'pth_sauce', name: 'Sốt me Pad Thái (cốt me + mắm + đường + 2 muỗng canh nước)', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chua ngọt mặn hài hòa.' },
+                { id: 'pth_top', name: 'Giá đỗ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn tươi đúng điệu.' },
+                { id: 'pth_top_2', name: 'Lá hẹ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pth_top_3', name: 'Đậu phộng rang giã dập', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pth_top_4', name: 'Lát chanh', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4135,14 +4279,18 @@
               items: [
                 { id: 'gyu_beef', name: 'Ba chỉ bò Mỹ cắt lát mỏng', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Mềm béo, thấm sốt siêu nhanh.' },
                 { id: 'gyu_onion', name: 'Hành tây thái múi mỏng dọc', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Ninh mềm sẽ ngọt lịm.' },
-                { id: 'gyu_rice', name: 'Cơm trắng nóng + 1 trứng lòng đào (tùy chọn)', baseQty: 200, unit: 'g', badge: 'Nên có', note: 'Hấp thụ nước sốt siêu ngon.' }
+                { id: 'gyu_rice', name: 'Cơm trắng nóng', baseQty: 100, unit: 'g', badge: 'Nên có', note: 'Hấp thụ nước sốt siêu ngon.' },
+                { id: 'gyu_rice_2', name: 'Trứng gà lòng đào (tùy chọn)', baseQty: 1, unit: 'quả', badge: 'Nên có', note: '' }
               ]
             },
             {
               group: 'Sốt Gyudon',
               icon: 'flame',
               items: [
-                { id: 'gyu_sauce', name: 'Nước tương + đường + gừng băm + 120ml nước (thêm Mirin nếu có)', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị mặn ngọt dịu kiểu Nhật.' }
+                { id: 'gyu_sauce', name: 'Nước tương', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị mặn ngọt dịu kiểu Nhật.' },
+                { id: 'gyu_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gyu_sauce_3', name: 'Gừng băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gyu_sauce_4', name: 'Nước (thêm Mirin nếu có)', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4195,15 +4343,20 @@
               icon: 'utensils',
               items: [
                 { id: 'tus_chick', name: 'Ức gà phi lê cắt mỏng ~1,5cm (xát muối tiêu)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo nhanh chín mọng.' },
-                { id: 'tus_mush', name: 'Nấm mỡ / nấm đùi gà thái lát + 60g cải bó xôi', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Hấp thụ sốt kem cực ngon.' }
+                { id: 'tus_mush', name: 'Nấm mỡ / nấm đùi gà thái lát', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Hấp thụ sốt kem cực ngon.' },
+                { id: 'tus_mush_2', name: 'Cải bó xôi', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt kem tỏi Ý',
               icon: 'flame',
               items: [
-                { id: 'tus_milk', name: 'Sữa tươi không đường (hoặc kem tươi) + 10g bơ lạt + tỏi băm', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Đun lửa nhỏ để sốt sánh mịn.' },
-                { id: 'tus_cheese', name: 'Bột phô mai lắc / Parmesan + tiêu đen + chút muối', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tạo độ sánh và vị béo mặn.' }
+                { id: 'tus_milk', name: 'Sữa tươi không đường (hoặc kem tươi)', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Đun lửa nhỏ để sốt sánh mịn.' },
+                { id: 'tus_milk_2', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tus_milk_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'tus_cheese', name: 'Bột phô mai lắc / Parmesan', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tạo độ sánh và vị béo mặn.' },
+                { id: 'tus_cheese_2', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: '' },
+                { id: 'tus_cheese_3', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Xát nhẹ ức gà và nêm vừa sốt.' }
               ]
             }
           ],
@@ -4223,7 +4376,7 @@
               heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Sốt kem sánh mịn' },
               timers: [{ label: 'Om sốt kem 4p', seconds: 240 }],
               instructions: [
-                `Hạ mức 3, đổ ${formatQty(150*n)}ml sữa tươi + ${formatQty(15*n)}g phô mai vào khuấy nhẹ cho tan đều, om gà trong sốt 3,5 phút cho sốt hơi sánh lại.`,
+                `Hạ mức 3, đổ ${formatQty(150*n)}ml sữa tươi + ${formatQty(15*n)}g phô mai vào khuấy nhẹ cho tan đều, nêm xíu muối vừa ăn rồi om gà trong sốt 3,5 phút cho sốt hơi sánh lại.`,
                 `Thả cải bó xôi vào đảo 45 giây cho vừa xẹp xanh mướt, rắc thêm tiêu đen xay và tắt bếp.`
               ],
               warning: 'Giữ mức 3 để sữa không bị sôi trào hay tách nước.'
@@ -4256,8 +4409,9 @@
               group: 'Miến, Tôm & Trứng',
               icon: 'utensils',
               items: [
-                { id: 'mxt_nood', name: 'Miến dong (ngâm nước lạnh 10p, cắt khúc, trộn 1 muỗng dầu)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Không luộc trước để sợi không bết.' },
-                { id: 'mxt_shrimp', name: 'Tôm tươi bóc vỏ + 20g nấm mèo thái sợi', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt tự nhiên.' },
+                { id: 'mxt_nood', name: 'Miến dong (ngâm nước lạnh 10p, cắt khúc, trộn 1 muỗng canh dầu)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Không luộc trước để sợi không bết.' },
+                { id: 'mxt_shrimp', name: 'Tôm tươi bóc vỏ', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt tự nhiên.' },
+                { id: 'mxt_shrimp_2', name: 'Nấm mèo thái sợi', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'mxt_egg', name: 'Trứng gà đánh tan', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Bác thành miếng bông vàng.' }
               ]
             },
@@ -4265,7 +4419,10 @@
               group: 'Sốt xào kiểu Hoa',
               icon: 'flame',
               items: [
-                { id: 'mxt_sauce', name: 'Dầu hào + nước tương + chút đường + 40ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới vào miến.' },
+                { id: 'mxt_sauce', name: 'Dầu hào', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới vào miến.' },
+                { id: 'mxt_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxt_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxt_sauce_4', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: '' },
                 { id: 'mxt_herb', name: 'Hành lá, ngò rí, tỏi băm & tiêu đen', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Rắc lúc tắt bếp.' }
               ]
             }
@@ -4306,13 +4463,13 @@
           hasSpiceControl: true,
           image: './images/com-chien-kim-chi-pho-mai.webp',
           requiredPantry: ['rice', 'kimchi', 'egg'],
-          optionalPantry: ['cheese', 'sausage', 'pork'],
-          heroDesc: 'Món Hàn quốc dân "cháy chảo" chỉ 14 phút: xào cháy cạnh kim chi và xúc xích/ba chỉ, chiên cơm tơi đỏ đẹp rồi phủ phô mai kéo sợi và trứng ốp la lòng đào ngay trên chảo.',
-          onePotLogic: 'Xào kim chi cắt nhỏ với chút đường & xúc xích → cho cơm nguội + nước kim chi chiên tơi mức 6 → gạt 1 góc ốp la trứng, rắc phô mai đậy nắp mức 2 tan chảy.',
+          optionalPantry: ['cheese'],
+          heroDesc: 'Món Hàn quốc dân "cháy chảo" chỉ 14 phút: xào cháy cạnh kim chi cùng tương ớt Hàn, chiên cơm tơi đỏ đẹp rồi phủ phô mai kéo sợi và trứng ốp la lòng đào ngay trên chảo.',
+          onePotLogic: 'Xào kim chi cắt nhỏ với tương ớt Hàn cho thơm → cho cơm nguội + nước kim chi chiên tơi mức 6 → gạt 1 góc ốp la trứng, rắc phô mai đậy nắp mức 2 tan chảy.',
           goldenTip: 'Vắt nhẹ nước kim chi để riêng: xào phần xác kim chi trước cho thơm, sau đó mới rưới 2 muỗng nước kim chi vào cơm để cơm đỏ đẹp mà không bị ướt nhão.',
           substitutions: [
             'Không có <strong>phô mai Mozzarella</strong>: dùng phô mai lát burger hoặc rắc bột phô mai lắc vẫn rất béo ngon.',
-            'Không có <strong>xúc xích</strong>: thay bằng thịt ba chỉ, thịt hộp Spam hoặc cá ngừ hộp.'
+            'Muốn thêm đạm: có thể xào kèm 50g xúc xích cắt lát, thịt ba chỉ hoặc cá ngừ hộp ngay bước đầu.'
           ],
           ingredientGroups: [
             {
@@ -4320,15 +4477,18 @@
               icon: 'utensils',
               items: [
                 { id: 'ckp_rice', name: 'Cơm nguội để tơi', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội chiên săn hạt hơn cơm mới.' },
-                { id: 'ckp_kim', name: 'Kim chi cải thảo cắt nhỏ (giữ lại 2 muỗng nước kim chi)', baseQty: 100, unit: 'g', isSpice: true, badge: 'Bắt buộc', note: 'Chọn kim chi chua vừa.' },
-                { id: 'ckp_egg', name: 'Trứng gà + 40g phô mai Mozzarella/phô mai lát', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo độ béo tan chảy.' }
+                { id: 'ckp_kim', name: 'Kim chi cải thảo cắt nhỏ (giữ lại 2 muỗng canh nước kim chi)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Chọn kim chi chua vừa.', isSpice: true },
+                { id: 'ckp_egg', name: 'Trứng gà', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo độ béo tan chảy.' },
+                { id: 'ckp_egg_2', name: 'Phô mai Mozzarella/phô mai lát', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị Hàn',
               icon: 'flame',
               items: [
-                { id: 'ckp_sauce', name: 'Tương ớt Hàn Gochujang (hoặc tương ớt) + dầu mè + rong biển vụn', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi thơm chuẩn quán Hàn.' }
+                { id: 'ckp_sauce', name: 'Tương ớt Hàn Gochujang (hoặc tương ớt)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi thơm chuẩn quán Hàn.' },
+                { id: 'ckp_sauce_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ckp_sauce_3', name: 'Rong biển vụn', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4380,7 +4540,7 @@
               group: '2 nguyên liệu chính',
               icon: 'utensils',
               items: [
-                { id: 'tbc_egg', name: 'Trứng gà tươi (đánh tan với 1 muỗng nước lọc + xíu muối)', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Mềm mượt không khô.' },
+                { id: 'tbc_egg', name: 'Trứng gà tươi (đánh tan với 1 muỗng cà phê nước lọc + muối)', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Mềm mượt không khô.' },
                 { id: 'tbc_tom', name: 'Cà chua chín bổ múi cau', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2 quả vừa.' }
               ]
             },
@@ -4388,7 +4548,9 @@
               group: 'Gia vị',
               icon: 'flame',
               items: [
-                { id: 'tbc_season', name: 'Đường (1 muỗng cà phê) + muối/nước mắm + hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút đường làm dịu vị chua gắt.' }
+                { id: 'tbc_season', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút đường làm dịu vị chua gắt.' },
+                { id: 'tbc_season_2', name: 'Muối/nước mắm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbc_season_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4398,7 +4560,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Bác nhanh mềm mượt' },
               timers: [{ label: 'Bác trứng 45s', seconds: 45 }],
               instructions: [
-                `Làm nóng 1 muỗng canh dầu ở mức 6, đổ ${formatQty(2*n)} quả trứng đánh tan vào, đẩy nhẹ từ viền vào giữa trong 45 giây khi trứng vừa đông 80% thì trút tạm ra bát (hoặc gạt sang bên).`
+                `Làm nóng ${formatQty(1*n)} muỗng canh dầu ở mức 6, đổ ${formatQty(2*n)} quả trứng đánh tan vào, đẩy nhẹ từ viền vào giữa trong 45 giây khi trứng vừa đông 80% thì trút tạm ra bát (hoặc gạt sang bên).`
               ],
               warning: 'Không chiên trứng kỹ quá kẻo bị khô cứng.'
             },
@@ -4448,8 +4610,12 @@
               group: 'Sốt & Topping giòn',
               icon: 'flame',
               items: [
-                { id: 'cnm_mayo', name: 'Sốt Mayonnaise + 1 muỗng nước tương + 1/2 muỗng dầu mè', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bộ ba tạo vị chuẩn quán Hàn.' },
-                { id: 'cnm_top', name: 'Rong biển ăn liền cắt sợi + dưa leo thái lát + mè rang', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Giòn mát cân bằng độ béo.' }
+                { id: 'cnm_mayo', name: 'Sốt Mayonnaise', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bộ ba tạo vị chuẩn quán Hàn.' },
+                { id: 'cnm_mayo_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cnm_mayo_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnm_top', name: 'Rong biển ăn liền cắt sợi', baseQty: 5, unit: 'g', badge: 'Nên có', note: 'Giòn mát cân bằng độ béo.' },
+                { id: 'cnm_top_2', name: 'Dưa leo thái lát', baseQty: 40, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'cnm_top_3', name: 'Mè rang', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -4487,7 +4653,7 @@
           flavor: 'Béo bùi bơ đậu phộng, cay nồng sa tế dầu ớt',
           hasSpiceControl: true,
           image: './images/mi-tron-bo-dau-phong-cay.webp',
-          requiredPantry: ['noodle', 'tuna'],
+          requiredPantry: ['noodle'],
           optionalPantry: ['egg'],
           heroDesc: 'Món mì trộn kiểu Tứ Xuyên phiên bản 7 phút chỉ 20k: pha sốt bơ đậu phộng, nước tương, giấm và dầu ớt trực tiếp trong tô bằng chính nước luộc mì nóng.',
           onePotLogic: 'Luộc 1 vắt mì trong nồi 3 phút → trong lúc luộc khuấy sẵn sốt bơ đậu phộng trong tô → múc 3 muỗng nước luộc mì đánh tan sốt rồi vớt mì trộn đều.',
@@ -4502,7 +4668,9 @@
               icon: 'utensils',
               items: [
                 { id: 'mbd_nood', name: 'Mì gói (bỏ gói nêm) hoặc mì trứng khô', baseQty: 85, unit: 'g', badge: 'Bắt buộc', note: 'Luộc vừa chín dai.' },
-                { id: 'mbd_cuc', name: 'Dưa leo bào sợi + hành lá + đậu phộng rang', baseQty: 50, unit: 'g', badge: 'Nên có', note: 'Giải ngấy cực đỉnh.' }
+                { id: 'mbd_cuc', name: 'Dưa leo bào sợi', baseQty: 17, unit: 'g', badge: 'Nên có', note: 'Giải ngấy cực đỉnh.' },
+                { id: 'mbd_cuc_2', name: 'Hành lá', baseQty: 17, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'mbd_cuc_3', name: 'Đậu phộng rang', baseQty: 17, unit: 'g', badge: 'Nên có', note: '' }
               ]
             },
             {
@@ -4510,7 +4678,10 @@
               icon: 'flame',
               items: [
                 { id: 'mbd_pb', name: 'Bơ đậu phộng mịn (1,5 muỗng canh)', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ béo thơm sánh.' },
-                { id: 'mbd_sauce', name: 'Nước tương + dầu ớt/sa tế + 1/2 muỗng giấm/chanh + tỏi băm', baseQty: 2.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Khuấy sẵn trong tô.' }
+                { id: 'mbd_sauce', name: 'Nước tương', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy sẵn trong tô.' },
+                { id: 'mbd_sauce_2', name: 'Dầu ớt/sa tế', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '', isSpice: true },
+                { id: 'mbd_sauce_3', name: 'Giấm/chanh', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mbd_sauce_4', name: 'Tỏi băm', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4572,8 +4743,13 @@
               group: 'Sốt & Húng quế',
               icon: 'flame',
               items: [
-                { id: 'pkp_sauce', name: 'Dầu hào + nước mắm + hắc xì dầu/nước tương + chút đường', baseQty: 2, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Đậm đà chuẩn vị đường phố Thái.' },
-                { id: 'pkp_basil', name: '1 nắm lớn lá húng quế + tỏi băm + ớt hiểm băm', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Thả vào ngay lúc tắt bếp.' }
+                { id: 'pkp_sauce', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà chuẩn vị đường phố Thái.' },
+                { id: 'pkp_sauce_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'pkp_sauce_3', name: 'Hắc xì dầu/nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'pkp_sauce_4', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'pkp_basil', name: 'Lá húng quế tươi', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Thả vào ngay lúc tắt bếp.' },
+                { id: 'pkp_basil_2', name: 'Tỏi băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pkp_basil_3', name: 'Ớt hiểm băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4634,7 +4810,10 @@
               group: 'Sốt Teriyaki tự pha',
               icon: 'flame',
               items: [
-                { id: 'ter_sauce', name: 'Nước tương + mật ong/đường + chút gừng tỏi + 2 muỗng nước', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan đều.' },
+                { id: 'ter_sauce', name: 'Nước tương', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan đều.' },
+                { id: 'ter_sauce_2', name: 'Mật ong/đường', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ter_sauce_3', name: 'Gừng tỏi', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ter_sauce_4', name: 'Nước', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'ter_ses', name: 'Mè trắng rang & hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: 'Rắc lên mặt bóng đẹp.' }
               ]
             }
@@ -4667,7 +4846,7 @@
           costVnd: 58000,
           title: 'Bò Hầm Rau Củ Cà Chua Kiểu Âu (Meal Prep)',
           shortTitle: 'Bò Hầm Rau Củ Âu',
-          category: 'express',
+          category: 'braise',
           timeMin: 28,
           difficulty: 'Trung bình',
           flavor: 'Đậm sâu, bò mềm rục, sốt cà chua thảo mộc sánh quyện',
@@ -4688,16 +4867,22 @@
               group: 'Thịt bò & Rau củ',
               icon: 'utensils',
               items: [
-                { id: 'bha_beef', name: 'Thịt nạm bò / gầu bò cắt khối vuông 2,5cm (thấm khô)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Ướp muối tiêu 5 phút.' },
-                { id: 'bha_veg', name: 'Khoai tây bi + cà rốt + hành tây cắt miếng vừa', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cắt miếng 2,5cm để mềm đồng đều.' }
+                { id: 'bha_beef', name: 'Thịt vai bò / thăn bò mềm cắt khối vuông 1,8–2cm (thấm khô)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Chọn vai bò hoặc thăn mềm để hầm nhanh 20 phút đã mềm ngọt; nếu dùng nạm/gầu gân hãy tăng thêm 25–30 phút.' },
+                { id: 'bha_veg', name: 'Khoai tây bi', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: 'Cắt miếng 2,5cm để mềm đồng đều.' },
+                { id: 'bha_veg_2', name: 'Cà rốt', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bha_veg_3', name: 'Hành tây cắt miếng vừa', baseQty: 67, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước hầm cà chua thảo mộc',
               icon: 'flame',
               items: [
-                { id: 'bha_tom', name: 'Sốt cà chua (4 muỗng canh) + 320ml nước lọc + tỏi băm', baseQty: 320, unit: 'ml', badge: 'Bắt buộc', note: 'Nền sốt sánh đỏ đậm vị.' },
-                { id: 'bha_herb', name: 'Bơ lạt (10g) + lá xạ hương/nguyệt quế + tiêu đen, muối', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Dậy hương kiểu Âu.' }
+                { id: 'bha_tom', name: 'Sốt cà chua', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nền sốt sánh đỏ đậm vị.' },
+                { id: 'bha_tom_2', name: 'Nước lọc', baseQty: 320, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'bha_tom_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bha_herb', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Dậy hương kiểu Âu.' },
+                { id: 'bha_herb_2', name: 'Lá xạ hương/nguyệt quế', baseQty: 20, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'bha_herb_3', name: 'Tiêu đen, muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -4762,7 +4947,9 @@
             {
               group: 'Gia vị dịu nhẹ', icon: 'flame',
               items: [
-                { id: 'ctb_season', name: 'Nước mắm ngon (1/2 muỗng cà phê) + hành lá băm + dầu ăn dặm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thật nhạt nếu nấu cho bé dưới 2 tuổi.' }
+                { id: 'ctb_season', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thật nhạt nếu nấu cho bé dưới 2 tuổi.' },
+                { id: 'ctb_season_2', name: 'Hành lá băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ctb_season_3', name: 'Dầu ăn dặm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4817,7 +5004,9 @@
               group: 'Gạo & Gia vị dịu', icon: 'utensils',
               items: [
                 { id: 'cch_rice', name: 'Gạo tẻ (hoặc 1 chén cơm nguội nấu siêu nhanh)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Dùng cơm nguội rút ngắn thời gian nấu còn 10 phút.' },
-                { id: 'cch_oil', name: 'Dầu ô liu nguyên chất + 2 lát gừng + chút nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Dầu ô liu rưới sau khi tắt bếp để giữ trọn dưỡng chất.' }
+                { id: 'cch_oil', name: 'Dầu ô liu nguyên chất', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Dầu ô liu rưới sau khi tắt bếp để giữ trọn dưỡng chất.' },
+                { id: 'cch_oil_2', name: 'Gừng', baseQty: 2, unit: 'lát', badge: 'Bắt buộc', note: '' },
+                { id: 'cch_oil_3', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4871,14 +5060,16 @@
             {
               group: 'Gạo & Nấm hương', icon: 'utensils',
               items: [
-                { id: 'cgh_rice', name: 'Gạo tẻ pha chút gạo nếp (tỉ lệ 4:1)', baseQty: 65, unit: 'g', badge: 'Bắt buộc', note: 'Thêm 1 nhúm gạo nếp giúp cháo sánh mượt như ngoài hàng.' },
+                { id: 'cgh_rice', name: 'Gạo tẻ pha gạo nếp (tỉ lệ 4:1)', baseQty: 65, unit: 'g', badge: 'Bắt buộc', note: 'Thêm 1 nhúm gạo nếp giúp cháo sánh mượt như ngoài hàng.' },
                 { id: 'cgh_mush', name: 'Nấm hương tươi (hoặc nấm khô ngâm nở) thái lát', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm ngọt thanh đặc trưng.' }
               ]
             },
             {
               group: 'Gia vị ấm bụng', icon: 'flame',
               items: [
-                { id: 'cgh_ging', name: 'Gừng thái sợi + hành lá, ngò rí + nước mắm, tiêu', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rắc gừng sợi lúc nóng giúp toát mồ hôi nhẹ khi cảm lạnh.' }
+                { id: 'cgh_ging', name: 'Gừng thái sợi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Rắc gừng sợi lúc nóng giúp toát mồ hôi nhẹ khi cảm lạnh.' },
+                { id: 'cgh_ging_2', name: 'Hành lá, ngò rí', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cgh_ging_3', name: 'Nước mắm, tiêu', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4934,7 +5125,9 @@
               group: 'Gạo & Gia vị', icon: 'utensils',
               items: [
                 { id: 'ctr_rice', name: 'Gạo tẻ vo sạch (ngâm 15 phút)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Nấu cùng 550ml nước lọc.' },
-                { id: 'ctr_sea', name: 'Hành tím băm + 1 muỗng dầu ăn + nước mắm ngon', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm vừa nhạt thanh.' }
+                { id: 'ctr_sea', name: 'Hành tím băm', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm vừa nhạt thanh.' },
+                { id: 'ctr_sea_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ctr_sea_3', name: 'Nước mắm ngon', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -4983,14 +5176,18 @@
               items: [
                 { id: 'sgn_chk', name: 'Ức gà (hoặc má đùi gà) rửa sạch', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Luộc vừa chín tới rồi xé sợi mảnh.' },
                 { id: 'sgn_corn', name: 'Hạt ngô ngọt (ngô Mỹ tươi hoặc đóng hộp)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt tự nhiên không cần nhiều đường.' },
-                { id: 'sgn_egg', name: 'Trứng gà (1 quả đánh tan) + Trứng cút luộc bóc vỏ (3 quả)', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Lấy lòng trắng hoặc cả quả đánh tan đều.' }
+                { id: 'sgn_egg', name: 'Trứng gà (đánh tan)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Lấy lòng trắng hoặc cả quả đánh tan đều.' },
+                { id: 'sgn_egg_2', name: 'Trứng cút luộc bóc vỏ', baseQty: 3, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Tạo sánh & Gia vị', icon: 'flame',
               items: [
-                { id: 'sgn_starch', name: 'Bột năng (hoặc bột bắp) hòa tan với 3 muỗng nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi rót để không vón cục.' },
-                { id: 'sgn_sea', name: 'Hạt nêm dịu + chút muối + dầu mè + ngò rí', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 2 giọt dầu mè khi tắt bếp cực thơm.' }
+                { id: 'sgn_starch', name: 'Bột năng (hoặc bột bắp) hòa tan với 3 muỗng canh nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy đều trước khi rót để không vón cục.' },
+                { id: 'sgn_sea', name: 'Hạt nêm dịu', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 2 giọt dầu mè khi tắt bếp cực thơm.' },
+                { id: 'sgn_sea_2', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'sgn_sea_3', name: 'Dầu mè', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'sgn_sea_4', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -5040,14 +5237,18 @@
               items: [
                 { id: 'scn_crab', name: 'Thịt cua biển gỡ sẵn (hoặc ghẹ gỡ)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Kiểm tra kỹ xem còn sót mảnh vỏ cứng không.' },
                 { id: 'scn_fung', name: 'Nấm tuyết khô (ngâm nở, xé nhỏ)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '15g nấm khô nở ra rất nhiều, đủ 1 tô đầy đặn.' },
-                { id: 'scn_egg', name: 'Trứng gà (1 quả) + Trứng cút luộc (2 quả)', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Đánh tan trứng gà trước khi nấu.' }
+                { id: 'scn_egg', name: 'Trứng gà', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan trứng gà trước khi nấu.' },
+                { id: 'scn_egg_2', name: 'Trứng cút luộc', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Tạo sánh & Gia vị', icon: 'flame',
               items: [
-                { id: 'scn_st', name: 'Bột năng hòa tan với 3 muỗng nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp súp bóng mịn.' },
-                { id: 'scn_sea', name: 'Hành tím băm + nước mắm + dầu mè + ngò rí', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 1 chút tiêu xay nếu người lớn ăn.' }
+                { id: 'scn_st', name: 'Bột năng hòa tan với 3 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp súp bóng mịn.' },
+                { id: 'scn_sea', name: 'Hành tím băm', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Thêm 1 chút tiêu xay nếu người lớn ăn.' },
+                { id: 'scn_sea_2', name: 'Nước mắm', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'scn_sea_3', name: 'Dầu mè', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'scn_sea_4', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -5103,7 +5304,8 @@
               group: 'Bơ sữa & Gia vị', icon: 'milk',
               items: [
                 { id: 'sbk_milk', name: 'Sữa tươi không đường (hoặc kem tươi nấu ăn)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng sữa hạt (hạnh nhân/yến mạch) nếu ăn thuần chay.' },
-                { id: 'sbk_but', name: 'Bơ lạt (hoặc dầu ô liu) + 1/3 muỗng cà phê muối', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thêm hạt bí rang nếu thích.' }
+                { id: 'sbk_but', name: 'Bơ lạt (hoặc dầu ô liu)', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thêm hạt bí rang nếu thích.' },
+                { id: 'sbk_but_2', name: 'Muối', baseQty: 0.33, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5158,7 +5360,9 @@
             {
               group: 'Nước ấm & Gia vị', icon: 'flame',
               items: [
-                { id: 'tht_wat', name: 'Nước ấm 40°C + 1 muỗng cà phê nước mắm + hành lá', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng chín đều mịn mượt.' }
+                { id: 'tht_wat', name: 'Nước ấm 40°C', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng chín đều mịn mượt.' },
+                { id: 'tht_wat_2', name: 'Nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tht_wat_3', name: 'Hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5207,13 +5411,17 @@
               group: 'Đậu hũ & Nhân tôm thịt', icon: 'utensils',
               items: [
                 { id: 'dhn_tofu', name: 'Đậu hũ non (1 hộp 250g–300g)', baseQty: 250, unit: 'g', badge: 'Bắt buộc', note: 'Cắt khoanh dày xếp gọn vào đĩa sâu lòng.' },
-                { id: 'dhn_shr', name: 'Tôm tươi bóc vỏ băm nhỏ + Thịt nạc bằm (tỉ lệ 1:1)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều với 1 muỗng dầu hào, chút tiêu và hành tím băm.' }
+                { id: 'dhn_shr', name: 'Tôm tươi bóc vỏ băm nhỏ', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Trộn đều với 1 muỗng dầu hào, chút tiêu và hành tím băm.' },
+                { id: 'dhn_shr_2', name: 'Thịt nạc bằm (tỉ lệ 1:1)', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước tương gừng hành', icon: 'flame',
               items: [
-                { id: 'dhn_soy', name: 'Nước tương ngon (1,5 muỗng canh) + 1/2 muỗng đường + gừng sợi + hành lá', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa tan nước tương với 1 muỗng nước lọc cho vị thanh dịu.' }
+                { id: 'dhn_soy', name: 'Nước tương ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa tan nước tương với 1 muỗng nước lọc cho vị thanh dịu.' },
+                { id: 'dhn_soy_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhn_soy_3', name: 'Gừng sợi', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhn_soy_4', name: 'Hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5267,7 +5475,9 @@
             {
               group: 'Gia vị khử tanh', icon: 'flame',
               items: [
-                { id: 'clb_ging', name: 'Gừng thái sợi (15g) + đầu hành lá + nước mắm ngon (1 muỗng canh)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm 1/2 muỗng hạt nêm dịu và chút tiêu.' }
+                { id: 'clb_ging', name: 'Gừng thái sợi', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Thêm 1/2 muỗng hạt nêm dịu và chút tiêu.' },
+                { id: 'clb_ging_2', name: 'Đầu hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'clb_ging_3', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5326,8 +5536,12 @@
             {
               group: 'Hương liệu Huế', icon: 'flame',
               items: [
-                { id: 'bbh_lem', name: 'Sả cây đập dập (2 cây) + sả băm + hành tím + dầu màu điều', baseQty: 2, unit: 'cây', badge: 'Bắt buộc', note: 'Linh hồn của mùi thơm Bún bò Huế.' },
-                { id: 'bbh_sate', name: 'Sa tế tôm cay (hoặc ớt chưng) + 1/2 muỗng mắm ruốc lọc trong', baseQty: 1, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Điều chỉnh lượng sa tế theo độ cay cả nhà.' }
+                { id: 'bbh_lem', name: 'Sả cây đập dập', baseQty: 2, unit: 'cây', badge: 'Bắt buộc', note: 'Linh hồn của mùi thơm Bún bò Huế.' },
+                { id: 'bbh_lem_2', name: 'Sả băm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bbh_lem_3', name: 'Hành tím', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: '' },
+                { id: 'bbh_lem_4', name: 'Dầu màu điều', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bbh_sate', name: 'Sa tế tôm cay (hoặc ớt chưng)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Điều chỉnh lượng sa tế theo độ cay cả nhà.', isSpice: true },
+                { id: 'bbh_sate_2', name: 'Mắm ruốc lọc trong', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5383,7 +5597,9 @@
               group: 'Cà chua & Vị chua thanh', icon: 'flame',
               items: [
                 { id: 'brc_tom', name: 'Cà chua chín đỏ bổ múi cau', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Xào với hành tím và chút dầu điều cho lên màu.' },
-                { id: 'brc_vin', name: 'Giấm bỗng (hoặc me chua) + 1/2 muỗng mắm tôm (tùy chọn) + hành ngò', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ chua thanh dậy hương Bắc.' }
+                { id: 'brc_vin', name: 'Giấm bỗng (hoặc me chua)', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ chua thanh dậy hương Bắc.' },
+                { id: 'brc_vin_2', name: 'Mắm tôm (tùy chọn)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'brc_vin_3', name: 'Hành ngò', baseQty: 0.75, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5438,8 +5654,13 @@
             {
               group: 'Gia vị & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'mqg_tur', name: 'Bột nghệ (1/2 muỗng cà phê) + dầu phộng + nước mắm + ớt thái', baseQty: 1, unit: 'bộ', isSpice: true, badge: 'Bắt buộc', note: 'Màu vàng nghệ tự nhiên rất đẹp mắt.' },
-                { id: 'mqg_pea', name: 'Đậu phộng rang giã dập + bánh tráng mè nướng + rau sống', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Bẻ nhỏ bánh tráng trộn vào ăn cực cuốn.' }
+                { id: 'mqg_tur', name: 'Bột nghệ', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Màu vàng nghệ tự nhiên rất đẹp mắt.' },
+                { id: 'mqg_tur_2', name: 'Dầu phộng', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mqg_tur_3', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mqg_tur_4', name: 'Ớt thái', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '', isSpice: true },
+                { id: 'mqg_pea', name: 'Đậu phộng rang giã dập', baseQty: 7, unit: 'g', badge: 'Nên có', note: 'Bẻ nhỏ bánh tráng trộn vào ăn cực cuốn.' },
+                { id: 'mqg_pea_2', name: 'Bánh tráng mè nướng', baseQty: 7, unit: 'g', badge: 'Nên có', note: '' },
+                { id: 'mqg_pea_3', name: 'Rau sống', baseQty: 7, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -5486,15 +5707,19 @@
             {
               group: 'Thịt bò & Cà rốt', icon: 'beef',
               items: [
-                { id: 'bkh_beef', name: 'Nạm bò (hoặc bắp bò có chút gân) cắt vuông 3cm', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cắt vuông vừa phải để nhanh mềm trên bếp từ.' },
+                { id: 'bkh_beef', name: 'Nạm bò (hoặc bắp bò có gân) cắt vuông 3cm', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cắt vuông vừa phải để nhanh mềm trên bếp từ.' },
                 { id: 'bkh_car', name: 'Cà rốt gọt vỏ, cắt khoanh dày 1,5cm', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Cho vào 10 phút cuối để cà rốt không bị nát.' }
               ]
             },
             {
               group: 'Gia vị Bò kho & Ăn kèm', icon: 'flame',
               items: [
-                { id: 'bkh_sp', name: 'Gói gia vị bò kho (1 muỗng canh) + 1 cây sả đập dập + 1 hoa hồi + hành tỏi', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Thêm 1 muỗng tương cà giúp sốt đỏ bóng tự nhiên.' },
-                { id: 'bkh_brd', name: 'Bánh mì nóng giòn (hoặc hủ tiếu) + rau quế, ngò gai, muối tiêu chanh', baseQty: 1, unit: 'ổ', badge: 'Nên có', note: 'Chấm bánh mì cực kỳ bắt vị.' }
+                { id: 'bkh_sp', name: 'Gói gia vị bò kho', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm 1 muỗng tương cà giúp sốt đỏ bóng tự nhiên.' },
+                { id: 'bkh_sp_2', name: 'Sả đập dập', baseQty: 1, unit: 'cây', badge: 'Bắt buộc', note: '' },
+                { id: 'bkh_sp_3', name: 'Hoa hồi', baseQty: 1, unit: 'cái', badge: 'Bắt buộc', note: '' },
+                { id: 'bkh_sp_4', name: 'Hành tỏi', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bkh_brd', name: 'Bánh mì nóng giòn (hoặc hủ tiếu)', baseQty: 0.5, unit: 'ổ', badge: 'Nên có', note: 'Chấm bánh mì cực kỳ bắt vị.' },
+                { id: 'bkh_brd_2', name: 'Rau quế, ngò gai, muối tiêu chanh', baseQty: 0.5, unit: 'ổ', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -5548,8 +5773,12 @@
             {
               group: 'Hương vị Phở gà', icon: 'flame',
               items: [
-                { id: 'pgt_aro', name: '1/2 củ hành tây + 1 nhánh gừng đập dập + 1 bông hoa hồi + rễ ngò rí', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Không cho quá nhiều quế hồi kẻo át mùi gà.' },
-                { id: 'pgt_herb', name: 'Hành lá, ngò rí, lá chanh thái chỉ + chanh tươi, ớt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Vài sợi lá chanh làm tô phở gà thơm gấp đôi.' }
+                { id: 'pgt_aro', name: 'Hành tây', baseQty: 0.5, unit: 'củ', badge: 'Bắt buộc', note: 'Không cho quá nhiều quế hồi kẻo át mùi gà.' },
+                { id: 'pgt_aro_2', name: 'Gừng đập dập', baseQty: 1, unit: 'nhánh', badge: 'Bắt buộc', note: '' },
+                { id: 'pgt_aro_3', name: 'Hoa hồi', baseQty: 1, unit: 'bông', badge: 'Bắt buộc', note: '' },
+                { id: 'pgt_aro_4', name: 'Rễ ngò rí', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pgt_herb', name: 'Hành lá, ngò rí, lá chanh thái chỉ', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Vài sợi lá chanh làm tô phở gà thơm gấp đôi.' },
+                { id: 'pgt_herb_2', name: 'Chanh tươi, ớt', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5605,7 +5834,9 @@
               group: 'Lá é & Ớt xiêm xanh', icon: 'flame',
               items: [
                 { id: 'lge_leaf', name: 'Lá é tươi (hoặc húng quế trắng) nhặt lá non', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Chia 1/3 giã dập nấu nước, 2/3 để nhúng tươi.' },
-                { id: 'lge_ch', name: 'Ớt xiêm xanh (2 trái) + 1 cây sả đập dập + bún tươi ăn kèm', baseQty: 2, unit: 'trái', isSpice: true, badge: 'Bắt buộc', note: 'Giảm ớt nếu có trẻ nhỏ ăn cùng.' }
+                { id: 'lge_ch', name: 'Ớt xiêm xanh', baseQty: 2, unit: 'trái', badge: 'Bắt buộc', note: 'Giảm ớt nếu có trẻ nhỏ ăn cùng.', isSpice: true },
+                { id: 'lge_ch_2', name: 'Sả đập dập', baseQty: 1, unit: 'cây', badge: 'Bắt buộc', note: '' },
+                { id: 'lge_ch_3', name: 'Bún tươi ăn kèm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5660,7 +5891,10 @@
               group: 'Sấu & Rau thơm', icon: 'flame',
               items: [
                 { id: 'vos_sau', name: 'Quả sấu xanh cạo vỏ (hoặc sấu đông lạnh)', baseQty: 4, unit: 'quả', badge: 'Bắt buộc', note: 'Dầm 2–3 quả tùy độ chua nhà bạn thích.' },
-                { id: 'vos_herb', name: 'Ngò gai (mùi tàu) + rau ngổ + hành lá + bún tươi ăn kèm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Mùi tàu và rau ngổ là linh hồn của vịt om sấu.' }
+                { id: 'vos_herb', name: 'Ngò gai (mùi tàu)', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Mùi tàu và rau ngổ là linh hồn của vịt om sấu.' },
+                { id: 'vos_herb_2', name: 'Rau ngổ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'vos_herb_3', name: 'Hành lá', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'vos_herb_4', name: 'Bún tươi ăn kèm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5714,8 +5948,12 @@
             {
               group: 'Gia vị kho tộ', icon: 'flame',
               items: [
-                { id: 'ckt_sauce', name: 'Nước mắm ngon (2 muỗng canh) + đường (1,5 muỗng canh) + nước màu dừa', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng nước dừa tươi kho cá sẽ càng sánh ngọt.' },
-                { id: 'ckt_pep', name: 'Tiêu đen đập dập + 1 trái ớt đỏ + hành lá', baseQty: 1, unit: 'muỗng cà phê', isSpice: true, badge: 'Bắt buộc', note: 'Tiêu đập dập thơm hơn tiêu xay mịn.' }
+                { id: 'ckt_sauce', name: 'Nước mắm ngon', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng nước dừa tươi kho cá sẽ càng sánh ngọt.' },
+                { id: 'ckt_sauce_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ckt_sauce_3', name: 'Nước màu dừa', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ckt_pep', name: 'Tiêu đen đập dập', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Tiêu đập dập thơm hơn tiêu xay mịn.' },
+                { id: 'ckt_pep_2', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '', isSpice: true },
+                { id: 'ckt_pep_3', name: 'Hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5763,15 +6001,21 @@
               group: 'Hủ tiếu & Topping', icon: 'utensils',
               items: [
                 { id: 'htnv_nood', name: 'Hủ tiếu dai (khô hoặc tươi đã trụng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Trụng vừa mềm tới rồi trộn vài giọt dầu tỏi phi cho tơi.' },
-                { id: 'htnv_pork', name: 'Thịt nạc thăn (80g thái lát) + Thịt bằm (50g)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thịt bằm xào thơm giúp tô hủ tiếu ngọt đậm đà.' },
-                { id: 'htnv_shr', name: 'Tôm tươi bóc vỏ (4 con) + Trứng cút luộc (3 quả)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Luộc tôm 2 phút cuối để tôm giòn ngọt.' }
+                { id: 'htnv_pork', name: 'Thịt nạc thăn (80g thái lát)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thịt bằm xào thơm giúp tô hủ tiếu ngọt đậm đà.' },
+                { id: 'htnv_pork_2', name: 'Thịt bằm', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htnv_shr', name: 'Tôm tươi bóc vỏ (4 con)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Luộc tôm 2 phút cuối để tôm giòn ngọt.' },
+                { id: 'htnv_shr_2', name: 'Trứng cút luộc', baseQty: 3, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước dùng & Tỏi phi', icon: 'flame',
               items: [
-                { id: 'htnv_rad', name: 'Củ cải trắng cắt khoanh (60g) + 3 tép tỏi băm phi vàng', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi vàng giòn là điểm nhấn không thể thiếu.' },
-                { id: 'htnv_herb', name: 'Cần tàu + lá hẹ cắt khúc + giá đỗ + chanh ớt', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Cho rau cần và hẹ lên mặt khi chan nước nóng.' }
+                { id: 'htnv_rad', name: 'Củ cải trắng cắt khoanh', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi vàng giòn là điểm nhấn không thể thiếu.' },
+                { id: 'htnv_rad_2', name: 'Tỏi băm phi vàng', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'htnv_herb', name: 'Cần tàu', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Cho rau cần và hẹ lên mặt khi chan nước nóng.' },
+                { id: 'htnv_herb_2', name: 'Lá hẹ cắt khúc', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htnv_herb_3', name: 'Giá đỗ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htnv_herb_4', name: 'Chanh ớt', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5819,15 +6063,21 @@
               group: 'Bánh canh & Hải sản', icon: 'fish',
               items: [
                 { id: 'bcc_nood', name: 'Sợi bánh canh bột lọc (hoặc bánh canh gạo)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Trụng sơ 30 giây nếu dùng sợi tươi đóng gói.' },
-                { id: 'bcc_crab', name: 'Thịt cua gỡ (60g) + Tôm tươi bóc vỏ (60g)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Xào thơm với dầu điều cho đẹp màu.' },
-                { id: 'bcc_top', name: 'Chả lụa thái lát (40g) + Trứng cút luộc (3 quả)', baseQty: 1, unit: 'bộ', badge: 'Nên có', note: 'Tạo tô bánh canh chuẩn vị Sài Gòn.' }
+                { id: 'bcc_crab', name: 'Thịt cua gỡ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Xào thơm với dầu điều cho đẹp màu.' },
+                { id: 'bcc_crab_2', name: 'Tôm tươi bóc vỏ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bcc_top', name: 'Chả lụa thái lát', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Tạo tô bánh canh chuẩn vị Sài Gòn.' },
+                { id: 'bcc_top_2', name: 'Trứng cút luộc', baseQty: 3, unit: 'quả', badge: 'Nên có', note: '' }
               ]
             },
             {
               group: 'Tạo màu & Độ sánh', icon: 'flame',
               items: [
-                { id: 'bcc_st', name: 'Dầu màu điều (1 muỗng canh) + Bột năng hòa nước (1,5 muỗng canh)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp nước dùng đỏ cam bóng sánh.' },
-                { id: 'bcc_herb', name: 'Hành phi + hành ngò + tiêu xay + chanh ớt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thật nhiều hành ngò và tiêu xay khi ăn nóng.' }
+                { id: 'bcc_st', name: 'Dầu màu điều', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp nước dùng đỏ cam bóng sánh.' },
+                { id: 'bcc_st_2', name: 'Bột năng hòa nước', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bcc_herb', name: 'Hành phi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Rắc thật nhiều hành ngò và tiêu xay khi ăn nóng.' },
+                { id: 'bcc_herb_2', name: 'Hành ngò', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bcc_herb_3', name: 'Tiêu xay', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bcc_herb_4', name: 'Chanh ớt', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -5878,13 +6128,16 @@
               group: 'Cánh gà & Tỏi bơ', icon: 'drumstick',
               items: [
                 { id: 'cgcm_chk', name: 'Cánh gà chặt khúc vừa ăn (thấm khô hoàn toàn)', baseQty: 260, unit: 'g', badge: 'Bắt buộc', note: 'Ướp xíu muối tiêu 10 phút trước khi chiên.' },
-                { id: 'cgcm_but', name: 'Bơ lạt (15g) + 4 tép tỏi băm nhuyễn', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bơ giúp cánh gà thơm nức như ngoài quán.' }
+                { id: 'cgcm_but', name: 'Bơ lạt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bơ giúp cánh gà thơm nức như ngoài quán.' },
+                { id: 'cgcm_but_2', name: 'Tỏi băm nhuyễn', baseQty: 4, unit: 'tép', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt mắm đường cánh gián', icon: 'flame',
               items: [
-                { id: 'cgcm_sau', name: 'Nước mắm ngon (1,5 muỗng) + Đường (1,5 muỗng) + Tương ớt (1 muỗng)', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Khuấy tan cùng 2 muỗng nước lọc trước khi đổ vào nồi.' }
+                { id: 'cgcm_sau', name: 'Nước mắm ngon (1,5 muỗng canh)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan cùng 2 muỗng nước lọc trước khi đổ vào nồi.' },
+                { id: 'cgcm_sau_2', name: 'Đường (1,5 muỗng canh)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cgcm_sau_3', name: 'Tương ớt (1 muỗng canh)', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '', isSpice: true }
               ]
             }
           ],
@@ -5932,14 +6185,18 @@
               group: 'Thịt bò & Cà rốt', icon: 'beef',
               items: [
                 { id: 'bsv_beef', name: 'Dẻ sườn bò (hoặc gầu bò có mỡ gân) cắt vuông 3cm', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 15 phút với ngũ vị hương (1/3 muỗng), tỏi gừng băm, nước mắm.' },
-                { id: 'bsv_car', name: 'Cà rốt cắt khối vừa ăn + 2 quả cà chua băm nhỏ', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tạo màu đỏ ruby tự nhiên.' }
+                { id: 'bsv_car', name: 'Cà rốt cắt khối vừa ăn', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tạo màu đỏ ruby tự nhiên.' },
+                { id: 'bsv_car_2', name: 'Cà chua băm nhỏ', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Rượu vang & Gia vị', icon: 'flame',
               items: [
-                { id: 'bsv_wine', name: 'Rượu vang đỏ nấu ăn (3 muỗng canh) + 1 cánh hoa hồi + 1 mẩu quế', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ sâu hương vị chuẩn vị Hà Nội.' },
-                { id: 'bsv_brd', name: 'Bánh mì giòn ăn kèm + ngò rí, tiêu xay', baseQty: 1, unit: 'ổ', badge: 'Nên có', note: 'Hoặc ăn cùng cơm trắng nóng.' }
+                { id: 'bsv_wine', name: 'Rượu vang đỏ nấu ăn', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ sâu hương vị chuẩn vị Hà Nội.' },
+                { id: 'bsv_wine_2', name: 'Hoa hồi', baseQty: 1, unit: 'cánh', badge: 'Bắt buộc', note: '' },
+                { id: 'bsv_wine_3', name: 'Quế thanh nhỏ', baseQty: 1, unit: 'mẩu', badge: 'Bắt buộc', note: '' },
+                { id: 'bsv_brd', name: 'Bánh mì giòn ăn kèm', baseQty: 0.5, unit: 'ổ', badge: 'Nên có', note: 'Hoặc ăn cùng cơm trắng nóng.' },
+                { id: 'bsv_brd_2', name: 'Ngò rí, tiêu xay', baseQty: 0.5, unit: 'ổ', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -5994,8 +6251,12 @@
             {
               group: 'Sốt cam bơ tỏi', icon: 'flame',
               items: [
-                { id: 'chsc_org', name: 'Nước cam tươi vắt (100ml) + 1 muỗng mật ong + 1/2 muỗng nước tương', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Thêm chút vỏ cam bào mỏng càng thơm.' },
-                { id: 'chsc_but', name: 'Bơ lạt (15g) + 2 tép tỏi băm + lá xạ hương (tùy chọn)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bơ giúp sốt cam bóng mịn quyến rũ.' }
+                { id: 'chsc_org', name: 'Nước cam tươi vắt', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Thêm chút vỏ cam bào mỏng càng thơm.' },
+                { id: 'chsc_org_2', name: 'Mật ong', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'chsc_org_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'chsc_but', name: 'Bơ lạt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bơ giúp sốt cam bóng mịn quyến rũ.' },
+                { id: 'chsc_but_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'chsc_but_3', name: 'Lá xạ hương (tùy chọn)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6050,8 +6311,12 @@
             {
               group: 'Bơ tỏi & Gia vị', icon: 'flame',
               items: [
-                { id: 'tstm_but', name: 'Bơ lạt (20g) + 2 muỗng sữa tươi không đường + 1 muỗng đường + tỏi băm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút đường cân bằng vị mặn của trứng muối.' },
-                { id: 'tstm_cur', name: 'Lá cà ri tươi (hoặc hành lá) + ớt sừng thái lát', baseQty: 10, unit: 'g', badge: 'Nên có', note: 'Lá cà ri tạo hương thơm chuẩn nhà hàng Hoa.' }
+                { id: 'tstm_but', name: 'Bơ lạt', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút đường cân bằng vị mặn của trứng muối.' },
+                { id: 'tstm_but_2', name: 'Sữa tươi không đường', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'tstm_but_3', name: 'Đường', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'tstm_but_4', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'tstm_cur', name: 'Lá cà ri tươi (hoặc hành lá)', baseQty: 5, unit: 'g', badge: 'Nên có', note: 'Lá cà ri tạo hương thơm chuẩn nhà hàng Hoa.' },
+                { id: 'tstm_cur_2', name: 'Ớt sừng thái lát', baseQty: 5, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -6098,15 +6363,19 @@
             {
               group: 'Gà & Rau củ', icon: 'drumstick',
               items: [
-                { id: 'gntx_chk', name: 'Đùi gà chặt miếng lớn (ướp chút nước tương, tỏi, tiêu xanh đập dập)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 15 phút trước khi nấu.' },
-                { id: 'gntx_pot', name: 'Khoai tây (100g) + Cà rốt (60g) cắt khối vuông + hành tím nguyên củ', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím nguyên củ hầm lên ngọt mềm rất ngon.' }
+                { id: 'gntx_chk', name: 'Đùi gà chặt miếng lớn (ướp nước tương, tỏi, tiêu xanh đập dập)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ướp 15 phút trước khi nấu.' },
+                { id: 'gntx_pot', name: 'Khoai tây', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím nguyên củ hầm lên ngọt mềm rất ngon.' },
+                { id: 'gntx_pot_2', name: 'Cà rốt cắt khối vuông', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gntx_pot_3', name: 'Hành tím nguyên củ', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Tiêu xanh & Nước dùng', icon: 'flame',
               items: [
                 { id: 'gntx_pep', name: 'Tiêu xanh tươi nguyên nhánh (2–3 nhánh)', baseQty: 15, unit: 'g', isSpice: true, badge: 'Bắt buộc', note: 'Rửa sạch, đập dập 1 phần nhỏ.' },
-                { id: 'gntx_coco', name: 'Nước dừa tươi (hoặc nước lọc) + 1 muỗng dầu hào + bánh mì ăn kèm', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dừa giúp nước sốt ngọt thanh tự nhiên.' }
+                { id: 'gntx_coco', name: 'Nước dừa tươi (hoặc nước lọc)', baseQty: 117, unit: 'ml', badge: 'Bắt buộc', note: 'Nước dừa giúp nước sốt ngọt thanh tự nhiên.' },
+                { id: 'gntx_coco_2', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'gntx_coco_3', name: 'Bánh mì ăn kèm', baseQty: 117, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6160,8 +6429,12 @@
             {
               group: 'Thảo mộc bổ dưỡng', icon: 'flame',
               items: [
-                { id: 'cjh_juj', name: 'Táo đỏ khô (4 quả) + Kỷ tử (1 muỗng cà phê) + 3 lát gừng', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Kỷ tử chỉ thả 3 phút cuối để không bị chua nước.' },
-                { id: 'cjh_sea', name: 'Muối hạt + hạt nêm + hành ngò', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ để giữ vị ngọt tự nhiên.' }
+                { id: 'cjh_juj', name: 'Táo đỏ khô', baseQty: 4, unit: 'quả', badge: 'Bắt buộc', note: 'Kỷ tử chỉ thả 3 phút cuối để không bị chua nước.' },
+                { id: 'cjh_juj_2', name: 'Kỷ tử', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cjh_juj_3', name: 'Gừng', baseQty: 3, unit: 'lát', badge: 'Bắt buộc', note: '' },
+                { id: 'cjh_sea', name: 'Muối hạt', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ để giữ vị ngọt tự nhiên.' },
+                { id: 'cjh_sea_2', name: 'Hạt nêm', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cjh_sea_3', name: 'Hành ngò cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -6209,15 +6482,18 @@
             {
               group: 'Riêu cua, Bắp bò & Đậu hũ', icon: 'beef',
               items: [
-                { id: 'lrc_beef', name: 'Bắp bò hoa thái lát mỏng (ướp chút dầu ăn và gừng)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Nhúng tái 15 giây ăn mềm giòn sần sật.' },
+                { id: 'lrc_beef', name: 'Bắp bò hoa thái lát mỏng (ướp dầu ăn và gừng)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Nhúng tái 15 giây ăn mềm giòn sần sật.' },
                 { id: 'lrc_crab', name: 'Riêu cua đồng xay lọc nước (hoặc riêu cua hũ + 1 trứng)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Giúp nồi lẩu có lớp riêu dày béo.' },
-                { id: 'lrc_tofu', name: 'Đậu hũ chiên vàng cắt miếng + 2 quả cà chua bổ múi', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Ăn kèm rau muống chẻ, hoa chuối và bún tươi.' }
+                { id: 'lrc_tofu', name: 'Đậu hũ chiên vàng cắt miếng', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Ăn kèm rau muống chẻ, hoa chuối và bún tươi.' },
+                { id: 'lrc_tofu_2', name: 'Cà chua bổ múi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị chua thanh', icon: 'flame',
               items: [
-                { id: 'lrc_vin', name: 'Giấm bỗng (3 muỗng canh) + hành phi thơm + nước mắm, hạt nêm', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giấm bỗng tạo hương vị lẩu riêu chuẩn Hà Nội.' }
+                { id: 'lrc_vin', name: 'Giấm bỗng', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giấm bỗng tạo hương vị lẩu riêu chuẩn Hà Nội.' },
+                { id: 'lrc_vin_2', name: 'Hành phi thơm', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'lrc_vin_3', name: 'Nước mắm, hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6265,14 +6541,19 @@
               group: 'Thịt bò & Cuốn kèm', icon: 'beef',
               items: [
                 { id: 'bng_beef', name: 'Thăn bò (hoặc bắp hoa bò) thái lát thật mỏng', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Trộn 1 muỗng dầu ăn và vài lát hành tây.' },
-                { id: 'bng_wrap', name: 'Bánh tráng mỏng + rau sống, dưa leo, khế chua, bún tươi', baseQty: 1, unit: 'phần', badge: 'Bắt buộc', note: 'Chấm kèm mắm nêm pha dứa băm là đúng điệu.' }
+                { id: 'bng_wrap', name: 'Bánh tráng mỏng', baseQty: 0.5, unit: 'phần', badge: 'Bắt buộc', note: 'Chấm kèm mắm nêm pha dứa băm là đúng điệu.' },
+                { id: 'bng_wrap_2', name: 'Rau sống, dưa leo, khế chua, bún tươi', baseQty: 0.5, unit: 'phần', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước nhúng giấm dừa', icon: 'flame',
               items: [
-                { id: 'bng_coco', name: 'Nước dừa tươi (400ml) + 200ml nước lọc + 3 muỗng canh giấm gạo', baseQty: 600, unit: 'ml', badge: 'Bắt buộc', note: 'Điều chỉnh giấm và đường phèn cho chua ngọt dịu.' },
-                { id: 'bng_aro', name: '2 cây sả đập dập + 1/4 trái thơm (dứa) cắt lát + 1/2 củ hành tây', baseQty: 1, unit: 'bộ', badge: 'Bắt buộc', note: 'Dứa giúp nước dùng thơm ngọt tự nhiên.' }
+                { id: 'bng_coco', name: 'Nước dừa tươi', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Điều chỉnh giấm và đường phèn cho chua ngọt dịu.' },
+                { id: 'bng_coco_2', name: 'Nước lọc', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'bng_coco_3', name: 'Giấm gạo', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bng_aro', name: 'Sả đập dập', baseQty: 2, unit: 'cây', badge: 'Bắt buộc', note: 'Dứa giúp nước dùng thơm ngọt tự nhiên.' },
+                { id: 'bng_aro_2', name: 'Thơm (dứa) cắt lát', baseQty: 0.25, unit: 'trái', badge: 'Bắt buộc', note: '' },
+                { id: 'bng_aro_3', name: 'Hành tây', baseQty: 0.5, unit: 'củ', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6320,13 +6601,17 @@
               group: 'Bạch tuộc & Rau giòn', icon: 'fish',
               items: [
                 { id: 'btst_oct', name: 'Bạch tuộc baby làm sạch (bỏ mắt, răng, bóp muối chanh)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Nếu con to thì cắt miếng vừa ăn.' },
-                { id: 'btst_veg', name: 'Cần tây cắt khúc + Hành tây bổ múi + Ớt chuông đỏ', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn thanh cân bằng vị cay.' }
+                { id: 'btst_veg', name: 'Cần tây cắt khúc', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn thanh cân bằng vị cay.' },
+                { id: 'btst_veg_2', name: 'Hành tây bổ múi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'btst_veg_3', name: 'Ớt chuông đỏ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt sa tế cay thơm', icon: 'flame',
               items: [
-                { id: 'btst_sate', name: 'Sa tế tôm sả ớt (1,5 muỗng canh) + 1 muỗng dầu hào + 1/2 muỗng đường', baseQty: 1.5, unit: 'muỗng canh', isSpice: true, badge: 'Bắt buộc', note: 'Trộn sẵn thành chén sốt để xào cực nhanh.' }
+                { id: 'btst_sate', name: 'Sa tế tôm sả ớt', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Trộn sẵn thành chén sốt để xào cực nhanh.', isSpice: true },
+                { id: 'btst_sate_2', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'btst_sate_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6374,14 +6659,19 @@
               group: 'Cơm & Hải sản', icon: 'utensils',
               items: [
                 { id: 'cchs_rice', name: 'Cơm nguội hạt ráo (để tủ lạnh qua đêm càng tơi)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Trộn trước với 1 lòng đỏ trứng gà.' },
-                { id: 'cchs_sea', name: 'Tôm tươi bóc vỏ (70g) + Mực cắt miếng (60g)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô để xào không ra nước.' }
+                { id: 'cchs_sea', name: 'Tôm tươi bóc vỏ', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô để xào không ra nước.' },
+                { id: 'cchs_sea_2', name: 'Mực cắt miếng', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Dứa & Topping', icon: 'flame',
               items: [
-                { id: 'cchs_pin', name: 'Dứa (thơm) tươi cắt miếng vuông nhỏ (60g) + Đậu Hà Lan (30g)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Vị chua ngọt của dứa làm món cơm không hề ngán.' },
-                { id: 'cchs_cas', name: 'Hạt điều rang (20g) + nước mắm ngon + 1/4 muỗng bột cà ri + hành ngò', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Cho hạt điều lúc cuối để giữ độ giòn.' }
+                { id: 'cchs_pin', name: 'Dứa (thơm) tươi cắt miếng vuông nhỏ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Vị chua ngọt của dứa làm món cơm không hề ngán.' },
+                { id: 'cchs_pin_2', name: 'Đậu Hà Lan', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cchs_cas', name: 'Hạt điều rang', baseQty: 20, unit: 'g', badge: 'Nên có', note: 'Cho hạt điều lúc cuối để giữ độ giòn.' },
+                { id: 'cchs_cas_2', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Nên có', note: '' },
+                { id: 'cchs_cas_3', name: 'Bột cà ri', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Nên có', note: '' },
+                { id: 'cchs_cas_4', name: 'Hành ngò', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -6439,7 +6729,9 @@
             {
               group: 'Đường phèn & Hương thơm', icon: 'flame',
               items: [
-                { id: 'cdx_sug', name: 'Đường phèn (45g) + 2 lá dứa thắt nút + 1 nhúm muối nhỏ', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' }
+                { id: 'cdx_sug', name: 'Đường phèn', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' },
+                { id: 'cdx_sug_2', name: 'Lá dứa thắt nút', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'cdx_sug_3', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6493,7 +6785,8 @@
             {
               group: 'Nước đường phèn', icon: 'flame',
               items: [
-                { id: 'chsl_sug', name: 'Đường phèn (45g) + 2 lá dứa (hoặc vài bông hoa nhài tươi)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Hoa nhài thả sau khi tắt bếp để nước không đắng.' }
+                { id: 'chsl_sug', name: 'Đường phèn', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Hoa nhài thả sau khi tắt bếp để nước không đắng.' },
+                { id: 'chsl_sug_2', name: 'Lá dứa (hoặc 2 bông hoa nhài tươi)', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6547,8 +6840,12 @@
             {
               group: 'Cốt dừa & Topping', icon: 'flame',
               items: [
-                { id: 'ccc_coco', name: 'Nước cốt dừa lon (150ml) + 40g đường + 2 lá dứa + 1/4 muỗng muối', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Chút muối làm vị béo cốt dừa dậy hẳn lên.' },
-                { id: 'ccc_pea', name: 'Đậu phộng rang giã dập + mè trắng rang thơm', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Rắc đầy mặt chén chè khi thưởng thức.' }
+                { id: 'ccc_coco', name: 'Nước cốt dừa lon', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Chút muối làm vị béo cốt dừa dậy hẳn lên.' },
+                { id: 'ccc_coco_2', name: 'Đường', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_coco_3', name: 'Lá dứa', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_coco_4', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccc_pea', name: 'Đậu phộng rang giã dập', baseQty: 8, unit: 'g', badge: 'Nên có', note: 'Rắc đầy mặt chén chè khi thưởng thức.' },
+                { id: 'ccc_pea_2', name: 'Mè trắng rang thơm', baseQty: 8, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -6595,14 +6892,19 @@
             {
               group: 'Set nguyên liệu dưỡng nhan', icon: 'utensils',
               items: [
-                { id: 'cdn_gum', name: 'Nhựa đào + Tuyết yến (đã ngâm nở qua đêm, nhặt sạch tạp chất)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ cần 5g khô mỗi loại là nở đầy 1 chén lớn.' },
-                { id: 'cdn_juj', name: 'Táo đỏ cắt lát (4 quả) + Hạt sen tươi (30g) + Kỷ tử (1 muỗng) + Hạt chia', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Có thể mua set dưỡng nhan đóng gói sẵn rất tiện.' }
+                { id: 'cdn_gum', name: 'Nhựa đào', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ cần 5g khô mỗi loại là nở đầy 1 chén lớn.' },
+                { id: 'cdn_gum_2', name: 'Tuyết yến (đã ngâm nở qua đêm, nhặt sạch tạp chất)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cdn_juj', name: 'Táo đỏ cắt lát', baseQty: 4, unit: 'quả', badge: 'Bắt buộc', note: 'Có thể mua set dưỡng nhan đóng gói sẵn rất tiện.' },
+                { id: 'cdn_juj_2', name: 'Hạt sen tươi', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cdn_juj_3', name: 'Kỷ tử (1 muỗng canh)', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cdn_juj_4', name: 'Hạt chia', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Đường phèn thanh nhẹ', icon: 'flame',
               items: [
-                { id: 'cdn_sug', name: 'Đường phèn (40g) + 2 lá dứa thắt nút', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Chè dưỡng nhan nấu ngọt thanh nhẹ mới dễ uống.' }
+                { id: 'cdn_sug', name: 'Đường phèn', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Chè dưỡng nhan nấu ngọt thanh nhẹ mới dễ uống.' },
+                { id: 'cdn_sug_2', name: 'Lá dứa thắt nút', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6650,14 +6952,17 @@
               group: 'Vỏ nếp & Nhân đậu xanh', icon: 'utensils',
               items: [
                 { id: 'ctn_flr', name: 'Bột nếp (100g) nhồi nước ấm (hoặc viên trôi nước làm sẵn)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Nặn thành 3–4 viên lớn và vài viên ỷ nhỏ.' },
-                { id: 'ctn_bean', name: 'Nhân đậu xanh hấp chín sên ngọt với chút dừa nạo', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Vo viên tròn nhỏ hơn vỏ bột.' }
+                { id: 'ctn_bean', name: 'Nhân đậu xanh hấp chín sên ngọt với dừa nạo', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Vo viên tròn nhỏ hơn vỏ bột.' }
               ]
             },
             {
               group: 'Nước đường gừng & Cốt dừa', icon: 'flame',
               items: [
-                { id: 'ctn_sug', name: 'Đường thốt nốt / đường nâu (60g) + 1 nhánh gừng thái sợi + lá dứa', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường thốt nốt tạo màu hổ phách rất thơm.' },
-                { id: 'ctn_coco', name: 'Nước cốt dừa rưới mặt (2 muỗng canh) + mè trắng rang', baseQty: 2, unit: 'muỗng canh', badge: 'Nên có', note: 'Rưới lúc nóng cực kỳ hấp dẫn.' }
+                { id: 'ctn_sug', name: 'Đường thốt nốt / đường nâu', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường thốt nốt tạo màu hổ phách rất thơm.' },
+                { id: 'ctn_sug_2', name: 'Gừng thái sợi', baseQty: 1, unit: 'nhánh', badge: 'Bắt buộc', note: '' },
+                { id: 'ctn_sug_3', name: 'Lá dứa', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ctn_coco', name: 'Nước cốt dừa rưới mặt', baseQty: 2, unit: 'muỗng canh', badge: 'Nên có', note: 'Rưới lúc nóng cực kỳ hấp dẫn.' },
+                { id: 'ctn_coco_2', name: 'Mè trắng rang', baseQty: 8, unit: 'g', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -6705,14 +7010,17 @@
               group: 'Bắp nếp & Tạo sánh', icon: 'utensils',
               items: [
                 { id: 'cb_corn', name: 'Bắp nếp tươi (1,5 trái) bào mỏng hạt, giữ lại cùi bắp', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Bắp nếp non dẻo và thơm hơn bắp Mỹ.' },
-                { id: 'cb_st', name: 'Bột năng (hoặc bột sắn dây) hòa tan với 3 muỗng nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ sánh bóng đẹp mắt.' }
+                { id: 'cb_st', name: 'Bột năng (hoặc bột sắn dây) hòa tan với 3 muỗng canh nước lạnh', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ sánh bóng đẹp mắt.' }
               ]
             },
             {
               group: 'Đường & Cốt dừa', icon: 'flame',
               items: [
-                { id: 'cb_sug', name: 'Đường cát/đường phèn (50g) + 2 lá dứa + 1 nhúm muối', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Vị ngọt dịu quyện bắp.' },
-                { id: 'cb_coco', name: 'Nước cốt dừa béo (3 muỗng canh) + mè trắng rang', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới lên mặt chén chè khi ăn.' }
+                { id: 'cb_sug', name: 'Đường cát/đường phèn', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Vị ngọt dịu quyện bắp.' },
+                { id: 'cb_sug_2', name: 'Lá dứa', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'cb_sug_3', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cb_coco', name: 'Nước cốt dừa béo', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới lên mặt chén chè khi ăn.' },
+                { id: 'cb_coco_2', name: 'Mè trắng rang', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6767,8 +7075,11 @@
             {
               group: 'Đường & Cốt dừa', icon: 'flame',
               items: [
-                { id: 'cdd_sug', name: 'Đường cát/đường nâu (60g) + 1/4 muỗng muối + chút vani (tùy chọn)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường nâu làm chè thơm hơn.' },
-                { id: 'cdd_coco', name: 'Nước cốt dừa (3 muỗng canh) + dừa nạo sợi (hoặc đậu phộng)', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm đá bào ăn mùa hè hết ý.' }
+                { id: 'cdd_sug', name: 'Đường cát/đường nâu', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Đường nâu làm chè thơm hơn.' },
+                { id: 'cdd_sug_2', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cdd_sug_3', name: 'Vani (tùy chọn)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cdd_coco', name: 'Nước cốt dừa', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thêm đá bào ăn mùa hè hết ý.' },
+                { id: 'cdd_coco_2', name: 'Dừa nạo sợi (hoặc đậu phộng)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6822,7 +7133,9 @@
             {
               group: 'Nước đường gừng hoa nhài', icon: 'flame',
               items: [
-                { id: 'tp_sug', name: 'Đường vàng/đường thốt nốt (50g) + 4 lát gừng + vài bông hoa nhài', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Thêm 150ml nước lọc nấu thành nước đường thơm.' }
+                { id: 'tp_sug', name: 'Đường vàng/đường thốt nốt', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Thêm 150ml nước lọc nấu thành nước đường thơm.' },
+                { id: 'tp_sug_2', name: 'Gừng', baseQty: 4, unit: 'lát', badge: 'Bắt buộc', note: '' },
+                { id: 'tp_sug_3', name: 'Hoa nhài', baseQty: 2, unit: 'bông', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6870,13 +7183,17 @@
               group: 'Hỗn hợp trứng sữa', icon: 'egg',
               items: [
                 { id: 'bf_egg', name: 'Trứng gà tươi (2 quả nguyên + 1 lòng đỏ cho béo mịn)', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Không đánh bông trứng, chỉ khuấy tan nhẹ.' },
-                { id: 'bf_milk', name: 'Sữa tươi không đường (220ml) + Sữa đặc (2,5 muỗng canh) + chút vani', baseQty: 220, unit: 'ml', badge: 'Bắt buộc', note: 'Đun ấm 50°C giúp hòa quyện với trứng không tanh.' }
+                { id: 'bf_milk', name: 'Sữa tươi không đường', baseQty: 220, unit: 'ml', badge: 'Bắt buộc', note: 'Đun ấm 50°C giúp hòa quyện với trứng không tanh.' },
+                { id: 'bf_milk_2', name: 'Sữa đặc', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bf_milk_3', name: 'Vani', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Lớp Caramel hổ phách', icon: 'flame',
               items: [
-                { id: 'bf_car', name: 'Đường cát (2 muỗng canh) + 2 muỗng nước lọc + 3 giọt nước cốt chanh', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vài giọt chanh giúp caramel không bị lại đường.' }
+                { id: 'bf_car', name: 'Đường cát', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vài giọt chanh giúp caramel không bị lại đường.' },
+                { id: 'bf_car_2', name: 'Nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bf_car_3', name: 'Nước cốt chanh (chống lại đường)', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6924,14 +7241,21 @@
             {
               group: 'Viên khoai dẻo 2 màu', icon: 'utensils',
               items: [
-                { id: 'ckd_pot', name: 'Khoai lang vàng + Khoai lang tím (gọt vỏ cắt khúc)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Hoặc mua viên khoai dẻo đông lạnh để rút gọn còn 10 phút.' },
-                { id: 'ckd_st', name: 'Bột năng (70g) + 2 muỗng đường + Trân châu đen luộc sẵn (40g)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Nhồi lúc khoai còn nóng rồi cắt khúc vuông nhỏ.' }
+                { id: 'ckd_pot', name: 'Khoai lang vàng', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Hoặc mua viên khoai dẻo đông lạnh để rút gọn còn 10 phút.' },
+                { id: 'ckd_pot_2', name: 'Khoai lang tím (gọt vỏ cắt khúc)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ckd_st', name: 'Bột năng', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Nhồi lúc khoai còn nóng rồi cắt khúc vuông nhỏ.' },
+                { id: 'ckd_st_2', name: 'Đường', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ckd_st_3', name: 'Trân châu đen luộc sẵn', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước cốt dừa lá dứa', icon: 'flame',
               items: [
-                { id: 'ckd_coco', name: 'Nước cốt dừa (160ml) + 100ml sữa tươi + 40g đường + 2 lá dứa + xíu muối', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Pha thêm sữa tươi giúp nước chè thơm nhẹ không bị ngấy.' }
+                { id: 'ckd_coco', name: 'Nước cốt dừa', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Pha thêm sữa tươi giúp nước chè thơm nhẹ không bị ngấy.' },
+                { id: 'ckd_coco_2', name: 'Sữa tươi', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'ckd_coco_3', name: 'Đường', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ckd_coco_4', name: 'Lá dứa', baseQty: 2, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'ckd_coco_5', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -6998,7 +7322,8 @@
               icon: 'flame',
               items: [
                 { id: 'cymsc_banana', name: 'Chuối chín (1/2 quả dầm nhuyễn, 1/2 quả cắt lát)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Chuối già hoặc chuối sứ đều ngon.' },
-                { id: 'cymsc_chia', name: 'Hạt chia đen (1 muỗng cà phê) + 1 muỗng cà phê mật ong', baseQty: 1, unit: 'muỗng canh', badge: 'Nên có', note: 'Giàu chất xơ và omega-3 thực vật.' }
+                { id: 'cymsc_chia', name: 'Hạt chia đen', baseQty: 1, unit: 'muỗng cà phê', badge: 'Nên có', note: 'Giàu chất xơ và omega-3 thực vật.' },
+                { id: 'cymsc_chia_2', name: 'Mật ong', baseQty: 1, unit: 'muỗng cà phê', badge: 'Nên có', note: '' }
               ]
             }
           ],
@@ -7080,7 +7405,10 @@
               icon: 'flame',
               items: [
                 { id: 'tcpm_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Quét mỏng đều mặt chảo chống dính.' },
-                { id: 'tcpm_season', name: 'Nước mắm (1/2 muỗng cà phê) + 1/4 muỗng cà phê tiêu xay + 15g hành lá cắt nhỏ + 15ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước lọc giúp trứng cuộn mềm ẩm không bị dai.' }
+                { id: 'tcpm_season', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nước lọc giúp trứng cuộn mềm ẩm không bị dai.' },
+                { id: 'tcpm_season_2', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tcpm_season_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tcpm_season_4', name: 'Nước lọc', baseQty: 15, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7163,8 +7491,14 @@
               icon: 'flame',
               items: [
                 { id: 'bmcn_tom', name: 'Cà chua chín thái hạt lựu', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 2 quả vừa chín đỏ.' },
-                { id: 'bmcn_onion', name: 'Hành tây thái múi mỏng + 2 tép tỏi băm + 1 muỗng cà phê dầu ăn', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Tạo vị ngọt thanh và khử mùi tanh cá.' },
-                { id: 'bmcn_season', name: 'Tương cà (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 50ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm sốt sánh đậm vừa chấm bánh mì.' }
+                { id: 'bmcn_onion', name: 'Hành tây thái múi mỏng', baseQty: 40, unit: 'g', badge: 'Nên có', note: 'Tạo vị ngọt thanh và khử mùi tanh cá.' },
+                { id: 'bmcn_onion_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Nên có', note: '' },
+                { id: 'bmcn_onion_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Nên có', note: '' },
+                { id: 'bmcn_season', name: 'Tương cà', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm sốt sánh đậm vừa chấm bánh mì.' },
+                { id: 'bmcn_season_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcn_season_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcn_season_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcn_season_5', name: 'Nước lọc', baseQty: 50, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7247,8 +7581,13 @@
               icon: 'flame',
               items: [
                 { id: 'cttb_water', name: 'Nước lọc (nên dùng nước nóng)', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Tỉ lệ chuẩn cho cháo sánh mượt.' },
-                { id: 'cttb_ginger', name: 'Gừng tươi thái sợi mỏng (10g) + 1 củ hành tím băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm giải cảm đặc trưng.' },
-                { id: 'cttb_season', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa thanh ngọt dễ tiêu.' }
+                { id: 'cttb_ginger', name: 'Gừng tươi thái sợi mỏng', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm giải cảm đặc trưng.' },
+                { id: 'cttb_ginger_2', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: '' },
+                { id: 'cttb_ginger_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cttb_ginger_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cttb_season', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa thanh ngọt dễ tiêu.' },
+                { id: 'cttb_season_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cttb_season_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7331,7 +7670,10 @@
               icon: 'flame',
               items: [
                 { id: 'mgtc_water', name: 'Nước lọc', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập mì và rau.' },
-                { id: 'mgtc_season', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng canh nước mắm + 10g hành lá cắt khúc + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, không ngấy dầu.' }
+                { id: 'mgtc_season', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, không ngấy dầu.' },
+                { id: 'mgtc_season_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mgtc_season_3', name: 'Hành lá cắt khúc', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mgtc_season_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7414,8 +7756,12 @@
               icon: 'flame',
               items: [
                 { id: 'nntb_water', name: 'Nước lọc', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Bù lượng nước nui hút khi nấu trực tiếp.' },
-                { id: 'nntb_arom', name: 'Hành tím băm (1 củ) + 15g hành lá ngò rí cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Dậy mùi thơm chuẩn vị súp Việt.' },
-                { id: 'nntb_season', name: 'Nước mắm (1 muỗng canh) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh ngọt tự nhiên.' }
+                { id: 'nntb_arom', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Dậy mùi thơm chuẩn vị súp Việt.' },
+                { id: 'nntb_arom_2', name: 'Hành lá ngò rí cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'nntb_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nntb_season', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh ngọt tự nhiên.' },
+                { id: 'nntb_season_2', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nntb_season_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7575,15 +7921,21 @@
                 { id: 'xmlx_rice', name: 'Xôi trắng nấu sẵn (hoặc gạo nếp đã đồ chín)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Mua sẵn hoặc dùng xôi dư bảo quản ngăn mát.' },
                 { id: 'xmlx_saus', name: 'Lạp xưởng tươi (cắt lát xéo mỏng)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 cây vừa.' },
                 { id: 'xmlx_egg', name: 'Trứng cút đã luộc bóc vỏ', baseQty: 4, unit: 'quả', badge: 'Bắt buộc', note: 'Hoặc thay bằng 1 quả trứng gà ốp la.' },
-                { id: 'xmlx_floss', name: 'Chà bông heo (ruốc) + 10g hành phi giòn', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tăng vị đậm đà chuẩn hàng xôi.' }
+                { id: 'xmlx_floss', name: 'Chà bông heo (ruốc)', baseQty: 15, unit: 'g', badge: 'Nên có', note: 'Tăng vị đậm đà chuẩn hàng xôi.' },
+                { id: 'xmlx_floss_2', name: 'Hành phi giòn', baseQty: 10, unit: 'g', badge: 'Nên có', note: '' }
               ]
             },
             {
               group: 'Sốt nước tương & Mỡ hành',
               icon: 'flame',
               items: [
-                { id: 'xmlx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 15g hành lá cắt nhỏ + 30ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Làm dầu hành và áp lạp xưởng.' },
-                { id: 'xmlx_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê dầu hào + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rưới xôi mặn ngọt hài hòa.' }
+                { id: 'xmlx_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Làm dầu hành và áp lạp xưởng.' },
+                { id: 'xmlx_oil_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'xmlx_oil_3', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'xmlx_sauce', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rưới xôi mặn ngọt hài hòa.' },
+                { id: 'xmlx_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'xmlx_sauce_3', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'xmlx_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7665,8 +8017,12 @@
               icon: 'flame',
               items: [
                 { id: 'cctb_garlic', name: 'Tỏi tươi (1/2 thái lát mỏng, 1/2 băm nhỏ)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 4 tép tỏi lớn.' },
-                { id: 'cctb_butter', name: 'Bơ lạt + 1 muỗng cà phê dầu ăn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ăn chống cháy bơ khi chiên lửa lớn.' },
-                { id: 'cctb_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 15g hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi thơm béo đặc trưng.' }
+                { id: 'cctb_butter', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ăn chống cháy bơ khi chiên lửa lớn.' },
+                { id: 'cctb_butter_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctb_season', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dậy mùi thơm béo đặc trưng.' },
+                { id: 'cctb_season_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctb_season_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctb_season_4', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7746,9 +8102,12 @@
               group: 'Hành & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'tctb_arom', name: 'Hành tím băm (1 củ) + 20g hành lá cắt nhỏ + 15ml nước lọc', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh và tạo màu xanh bắt mắt.' },
+                { id: 'tctb_arom', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Khử tanh và tạo màu xanh bắt mắt.' },
+                { id: 'tctb_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tctb_arom_3', name: 'Nước lọc', baseQty: 15, unit: 'ml', badge: 'Bắt buộc', note: '' },
                 { id: 'tctb_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo viền trứng chiên giòn thơm.' },
-                { id: 'tctb_season', name: 'Nước mắm (1 muỗng cà phê) + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm dịu để giữ vị ngọt tự nhiên của tôm.' }
+                { id: 'tctb_season', name: 'Nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm dịu để giữ vị ngọt tự nhiên của tôm.' },
+                { id: 'tctb_season_2', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7827,15 +8186,20 @@
                 { id: 'cttx_rice', name: 'Cơm trắng nóng (hoặc cơm nguội hâm nóng)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1 tô cơm vừa.' },
                 { id: 'cttx_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan cùng 1 muỗng canh nước lọc.' },
                 { id: 'cttx_saus', name: 'Xúc xích tươi (cắt lát xéo mỏng)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Khoảng 1,5 cây xúc xích.' },
-                { id: 'cttx_seaweed', name: 'Rong biển ăn liền cắt sợi + 1/2 muỗng cà phê mè rang', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn thơm kiểu Hàn.' }
+                { id: 'cttx_seaweed', name: 'Rong biển ăn liền cắt sợi', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn thơm kiểu Hàn.' },
+                { id: 'cttx_seaweed_2', name: 'Mè rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt trộn & Dầu áp chảo',
               icon: 'flame',
               items: [
-                { id: 'cttx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 15ml nước lọc + 10g hành lá cắt nhỏ', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nước lọc pha trứng giúp trứng mềm ẩm.' },
-                { id: 'cttx_sauce', name: 'Sốt Mayonnaise (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê dầu mè', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bộ sốt trộn béo đậm không cần nêm thêm.' }
+                { id: 'cttx_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nước lọc pha trứng giúp trứng mềm ẩm.' },
+                { id: 'cttx_oil_2', name: 'Nước lọc', baseQty: 15, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'cttx_oil_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cttx_sauce', name: 'Sốt Mayonnaise', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bộ sốt trộn béo đậm không cần nêm thêm.' },
+                { id: 'cttx_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cttx_sauce_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -7916,8 +8280,13 @@
               group: 'Sốt dầu hào & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'dhtn_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1 muỗng canh dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo đậu và phi thơm nấm.' },
-                { id: 'dhtn_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bóng đậm đà vừa ăn.' },
+                { id: 'dhtn_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Áp chảo đậu và phi thơm nấm.' },
+                { id: 'dhtn_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhtn_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhtn_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bóng đậm đà vừa ăn.' },
+                { id: 'dhtn_sauce_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhtn_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhtn_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhtn_starch', name: 'Nước lọc hòa tan với 1 muỗng cà phê bột năng', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt bám mượt lên mặt đậu.' }
               ]
             }
@@ -8000,8 +8369,14 @@
               group: 'Gia vị sốt cà',
               icon: 'flame',
               items: [
-                { id: 'tbtc_arom', name: 'Hành tím băm (1 củ) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm khử mùi thịt.' },
-                { id: 'tbtc_season', name: 'Nước mắm (1 muỗng canh) + 1 muỗng canh tương cà + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 60ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm cơm.' }
+                { id: 'tbtc_arom', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Phi thơm khử mùi thịt.' },
+                { id: 'tbtc_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tbtc_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbtc_season', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm cơm.' },
+                { id: 'tbtc_season_2', name: 'Tương cà', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'tbtc_season_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbtc_season_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbtc_season_5', name: 'Nước lọc', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8081,8 +8456,12 @@
               group: 'Gia vị xào tỏi tiêu',
               icon: 'flame',
               items: [
-                { id: 'txbc_arom', name: 'Tỏi băm (3 tép) + 1 muỗng cà phê dầu ăn + 45ml nước lọc', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Nước lọc dùng để hấp nhanh bông cải.' },
-                { id: 'txbc_season', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Áo bóng nhẹ, giữ trọn vị ngọt tự nhiên.' }
+                { id: 'txbc_arom', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: 'Nước lọc dùng để hấp nhanh bông cải.' },
+                { id: 'txbc_arom_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'txbc_arom_3', name: 'Nước lọc', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'txbc_season', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Áo bóng nhẹ, giữ trọn vị ngọt tự nhiên.' },
+                { id: 'txbc_season_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'txbc_season_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8164,8 +8543,13 @@
               icon: 'flame',
               items: [
                 { id: 'cnch_water', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Tỉ lệ chuẩn giúp hạt cơm dẻo tơi không nhão.' },
-                { id: 'cnch_arom', name: 'Gừng tươi thái sợi mỏng (8g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi tanh cá hồi hoàn toàn.' },
-                { id: 'cnch_season', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 5g bơ lạt', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm trực tiếp vào nước nấu cơm.' }
+                { id: 'cnch_arom', name: 'Gừng tươi thái sợi mỏng', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi tanh cá hồi hoàn toàn.' },
+                { id: 'cnch_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cnch_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnch_season', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm trực tiếp vào nước nấu cơm.' },
+                { id: 'cnch_season_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnch_season_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnch_season_4', name: 'Bơ lạt', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8248,8 +8632,12 @@
               group: 'Gia vị chiên thơm',
               icon: 'flame',
               items: [
-                { id: 'cccn_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Có thể dùng dầu chắt từ hộp cá ngừ.' },
-                { id: 'cccn_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tiêu đen khử mùi cá ngừ cực chuẩn.' }
+                { id: 'cccn_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Có thể dùng dầu chắt từ hộp cá ngừ.' },
+                { id: 'cccn_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cccn_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cccn_season', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tiêu đen khử mùi cá ngừ cực chuẩn.' },
+                { id: 'cccn_season_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cccn_season_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8330,9 +8718,17 @@
               group: 'Sả ớt & Sốt rim đậm đà',
               icon: 'flame',
               items: [
-                { id: 'cgso_arom', name: 'Sả cây băm nhỏ (25g) + 2 tép tỏi băm + 1 quả ớt sừng/ớt hiểm cắt lát + 15g hành lá cắt khúc', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Điều chỉnh lượng ớt theo mức độ cay đã chọn.' },
-                { id: 'cgso_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu điều (tạo màu đẹp)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giúp gà lên màu vàng cam bắt mắt.' },
-                { id: 'cgso_season', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 40ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rim mặn ngọt kẹo bóng.' }
+                { id: 'cgso_arom', name: 'Sả cây băm nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Điều chỉnh lượng ớt theo mức độ cay đã chọn.' },
+                { id: 'cgso_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_arom_3', name: 'Ớt sừng/ớt hiểm cắt lát', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_arom_4', name: 'Hành lá cắt khúc', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giúp gà lên màu vàng cam bắt mắt.' },
+                { id: 'cgso_oil_2', name: 'Dầu điều (tạo màu đẹp)', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_season', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt rim mặn ngọt kẹo bóng.' },
+                { id: 'cgso_season_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_season_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_season_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cgso_season_5', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8387,7 +8783,7 @@
           }
         },
         {
-          id: 'com-suon-bam-trung-op-la',
+          id: 'com-thit-bam-trung-op-la',
           kcal: 550,
           costVnd: 32000,
           title: 'Cơm Thịt Heo Bằm Rang Tiêu Trứng Ốp La',
@@ -8398,7 +8794,7 @@
           flavor: 'Thịt bằm rang cháy cạnh đậm mặn ngọt, béo lòng đào',
           hasSpiceControl: false,
           mealPrep: true,
-          image: './images/com-suon-bam-trung-op-la.webp',
+          image: './images/com-thit-bam-trung-op-la.webp',
           requiredPantry: ['rice', 'pork', 'egg'],
           optionalPantry: [],
           heroDesc: 'Bữa cơm nhà siêu hao cơm chỉ 32k và 15 phút: chiên trước trứng ốp la viền giòn rồi tận dụng luôn chảo rang thịt heo bằm cháy cạnh thơm nồng nước mắm tiêu đen.',
@@ -8422,8 +8818,15 @@
               group: 'Gia vị rang cháy cạnh',
               icon: 'flame',
               items: [
-                { id: 'csbt_arom', name: 'Hành tím băm (1 củ) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Dùng dầu chiên trứng để phi thơm.' },
-                { id: 'csbt_season', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 30ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp thịt lên màu nâu cánh gián đẹp.' }
+                { id: 'csbt_arom', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Dùng dầu chiên trứng để phi thơm.' },
+                { id: 'csbt_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_arom_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_season', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp thịt lên màu nâu cánh gián đẹp.' },
+                { id: 'csbt_season_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_season_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_season_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'csbt_season_5', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8504,8 +8907,14 @@
               group: 'Sốt mật ong mù tạt',
               icon: 'flame',
               items: [
-                { id: 'ugmo_oil', name: 'Dầu ô liu (hoặc dầu ăn, 1 muỗng cà phê) + 2 tép tỏi băm + 50ml nước lọc', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu, giữ trọn chuẩn Eat Clean.' },
-                { id: 'ugmo_sauce', name: 'Mật ong (1 muỗng canh) + 1 muỗng canh mù tạt vàng + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê nước cốt chanh + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới vào chảo.' }
+                { id: 'ugmo_oil', name: 'Dầu ô liu (hoặc dầu ăn)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu, giữ trọn chuẩn Eat Clean.' },
+                { id: 'ugmo_oil_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'ugmo_oil_3', name: 'Nước lọc', baseQty: 50, unit: 'ml', badge: 'Bắt buộc', note: '' },
+                { id: 'ugmo_sauce', name: 'Mật ong', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới vào chảo.' },
+                { id: 'ugmo_sauce_2', name: 'Mù tạt vàng', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ugmo_sauce_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ugmo_sauce_4', name: 'Nước cốt chanh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ugmo_sauce_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8586,8 +8995,13 @@
               icon: 'flame',
               items: [
                 { id: 'cbcd_pass', name: 'Chanh dây tươi (lọc lấy nước cốt, giữ lại 1/2 muỗng cà phê hạt cho đẹp)', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Tạo mùi thơm nhiệt đới và khử tanh cá hoàn hảo.' },
-                { id: 'cbcd_oil', name: 'Dầu ăn (1 muỗng cà phê) + 5g bơ lạt + 2 tép tỏi băm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Bơ lạt làm sốt chanh dây sánh bóng thơm ngậy.' },
-                { id: 'cbcd_season', name: 'Mật ong (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 40ml nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua thanh của chanh dây.' }
+                { id: 'cbcd_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Bơ lạt làm sốt chanh dây sánh bóng thơm ngậy.' },
+                { id: 'cbcd_oil_2', name: 'Bơ lạt', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cbcd_oil_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cbcd_season', name: 'Mật ong', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua thanh của chanh dây.' },
+                { id: 'cbcd_season_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cbcd_season_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cbcd_season_4', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8672,8 +9086,15 @@
               group: 'Sốt Tứ Xuyên chay & Tạo sánh',
               icon: 'flame',
               items: [
-                { id: 'dhmp_arom', name: 'Gừng băm (5g) + 2 tép tỏi băm + 15g hành lá (hoặc hành boa-rô) + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt.' },
-                { id: 'dhmp_sauce', name: 'Tương đậu Tứ Xuyên (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo khẩu vị.' },
+                { id: 'dhmp_arom', name: 'Gừng băm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt.' },
+                { id: 'dhmp_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_arom_3', name: 'Hành lá (hoặc hành boa-rô)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_arom_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sauce', name: 'Tương đậu Tứ Xuyên', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo khẩu vị.' },
+                { id: 'dhmp_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sauce_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sauce_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhmp_starch', name: 'Nước lọc (hòa tan sẵn với 1 muỗng cà phê bột năng)', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt đỏ sánh bám đều mặt đậu.' }
               ]
             }
@@ -8762,9 +9183,17 @@
               group: 'Sốt rim nước tương tỏi ớt',
               icon: 'flame',
               items: [
-                { id: 'ndgr_arom', name: 'Tỏi băm (3 tép) + 1 quả ớt cắt lát + 15g hành lá cắt nhỏ + 1/2 muỗng cà phê mè rang', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Chỉnh lượng ớt theo mức cay.' },
-                { id: 'ndgr_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Áp vàng nấm và dậy hương.' },
-                { id: 'ndgr_sauce', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay + 50ml nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan sẵn trước khi rưới rim.' }
+                { id: 'ndgr_arom', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: 'Chỉnh lượng ớt theo mức cay.' },
+                { id: 'ndgr_arom_2', name: 'Ớt cắt lát', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_arom_4', name: 'Mè rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Áp vàng nấm và dậy hương.' },
+                { id: 'ndgr_oil_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan sẵn trước khi rưới rim.' },
+                { id: 'ndgr_sauce_2', name: 'Dầu hào chay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ndgr_sauce_5', name: 'Nước lọc', baseQty: 50, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8853,8 +9282,15 @@
               group: 'Nước kho tiêu chay',
               icon: 'flame',
               items: [
-                { id: 'ctkt_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nền kho thơm nức.' },
-                { id: 'ctkt_sauce', name: 'Nước tương (2 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 100ml nước lọc', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Kho sánh màu cánh gián đẹp mắt.' }
+                { id: 'ctkt_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô)', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nền kho thơm nức.' },
+                { id: 'ctkt_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_arom_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_sauce', name: 'Nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Kho sánh màu cánh gián đẹp mắt.' },
+                { id: 'ctkt_sauce_2', name: 'Dầu hào chay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_sauce_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctkt_sauce_5', name: 'Nước lọc', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8902,7 +9338,7 @@
           ]
         },
         {
-          id: 'mi-xao-gion-rau-cu-nam-chay',
+          id: 'mi-xao-rau-cu-nam-chay',
           kcal: 395,
           costVnd: 26000,
           title: 'Mì Xào Rau Củ Nấm Đông Cô Chay 1 Chảo',
@@ -8912,7 +9348,7 @@
           difficulty: 'Rất dễ',
           flavor: 'Sợi mì tơi bóng không bết, rau giòn ngọt nấm đậm đà',
           hasSpiceControl: false,
-          image: './images/mi-xao-gion-rau-cu-nam-chay.webp',
+          image: './images/mi-xao-rau-cu-nam-chay.webp',
           requiredPantry: ['noodle', 'mushroom', 'cabbage'],
           optionalPantry: ['veggies'],
           heroDesc: 'Đĩa mì xào chay đủ rau nấm thơm ngon chuẩn quán chỉ 26k trong 15 phút: trụng nhanh mì chay rồi xào lửa lớn trên chính chiếc chảo đó cùng cải thìa, cà rốt và nấm đông cô.',
@@ -8929,7 +9365,8 @@
               items: [
                 { id: 'mxrc_noodle', name: 'Mì chay khô (loại không trứng)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Trụng chín 80% để sợi còn độ dai.' },
                 { id: 'mxrc_mush', name: 'Nấm đông cô tươi thái lát', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt tự nhiên cho đĩa mì.' },
-                { id: 'mxrc_bok', name: 'Cải thìa (rửa sạch cắt khúc) + 40g cà rốt thái sợi', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Đủ sắc xanh cam, giòn ngọt nhiều xơ.' }
+                { id: 'mxrc_bok', name: 'Cải thìa (rửa sạch cắt khúc)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Đủ sắc xanh cam, giòn ngọt nhiều xơ.' },
+                { id: 'mxrc_bok_2', name: 'Cà rốt thái sợi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
@@ -8937,8 +9374,13 @@
               icon: 'flame',
               items: [
                 { id: 'mxrc_water', name: 'Nước lọc (dùng trụng mì)', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt mì.' },
-                { id: 'mxrc_oil', name: 'Dầu ăn (1,5 muỗng cà phê) + 2 tép tỏi băm (hoặc hành boa-rô) + 1/2 muỗng cà phê dầu mè', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chống dính sợi mì và phi thơm.' },
-                { id: 'mxrc_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh dầu hào chay + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước để áo đều từng sợi mì.' }
+                { id: 'mxrc_oil', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chống dính sợi mì và phi thơm.' },
+                { id: 'mxrc_oil_2', name: 'Tỏi băm (hoặc hành boa-rô)', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mxrc_oil_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxrc_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước để áo đều từng sợi mì.' },
+                { id: 'mxrc_sauce_2', name: 'Dầu hào chay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxrc_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxrc_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -8974,7 +9416,7 @@
               warning: 'Cho phần cuống cải vào trước lá 30 giây để chín đều.'
             },
             {
-              id: 3, shortName: 'Xóc mì quyện sốt', title: 'Thả mì xóc đều sốt tương dầu hào & hoàn thiện', durationLabel: '6 phút',
+              id: 3, shortName: 'Xóc mì quyện sốt', title: 'Thả mì xóc đều sốt tương dầu hào chay & hoàn thiện', durationLabel: '6 phút',
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xóc đều bóng mượt' },
               timers: [{ label: 'Xào mì 3p', seconds: 180 }],
               instructions: [
@@ -9021,8 +9463,14 @@
               group: 'Sốt nấm sánh thanh',
               icon: 'flame',
               items: [
-                { id: 'dhbc_arom', name: 'Gừng thái sợi (5g) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 10g hành lá', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Gừng giúp món chay ấm bụng hơn.' },
-                { id: 'dhbc_sauce', name: 'Dầu hào chay (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Quảng Đông.' },
+                { id: 'dhbc_arom', name: 'Gừng thái sợi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Gừng giúp món chay ấm bụng hơn.' },
+                { id: 'dhbc_arom_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhbc_arom_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhbc_arom_4', name: 'Hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhbc_sauce', name: 'Dầu hào chay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Quảng Đông.' },
+                { id: 'dhbc_sauce_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhbc_sauce_3', name: 'Hạt nêm chay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhbc_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhbc_water', name: 'Nước lọc (dùng hấp bông cải và hòa 1 muỗng cà phê bột năng)', baseQty: 130, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo lớp sốt trong sánh mượt.' }
               ]
             }
@@ -9043,7 +9491,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Hấp giữ xanh giòn' },
               timers: [{ label: 'Hấp bông cải 2p', seconds: 120 }],
               instructions: [
-                `Cho ${formatQty(120*n)}g bông cải xanh và 40ml (trong tổng ${formatQty(130*n)}ml) nước lọc vào chảo ở mức 6, đậy nắp hấp đúng 2 phút rồi vớt bông cải ra đĩa.`
+                `Cho ${formatQty(120*n)}g bông cải xanh và ${formatQty(40*n)}ml (trong tổng ${formatQty(130*n)}ml) nước lọc vào chảo ở mức 6, đậy nắp hấp đúng 2 phút rồi vớt bông cải ra đĩa.`
               ],
               warning: 'Giữ lại phần nước hấp ngọt rau trong chảo (nếu còn ít) để nấu sốt.'
             },
@@ -9053,7 +9501,7 @@
               timers: [{ label: 'Xào nấm 3p', seconds: 180 }],
               instructions: [
                 `Hạ mức 5, cho ${formatQty(1*n)} muỗng cà phê dầu ăn và gừng thái sợi vào phi thơm 15 giây, sau đó thả ${formatQty(60*n)}g nấm đông cô vào đảo 2 phút.`,
-                `Đổ phần nước lọc còn lại (chừa 2 muỗng canh để hòa bột năng), ${formatQty(1*n)} muỗng canh dầu hào chay, 1/2 muỗng canh nước tương và 1/2 muỗng cà phê hạt nêm chay vào đun sôi nhẹ.`
+                `Đổ phần nước lọc còn lại (chừa ${formatQty(2*n)} muỗng canh để hòa bột năng), ${formatQty(1*n)} muỗng canh dầu hào chay, ${formatQty(0.5*n)} muỗng canh nước tương và ${formatQty(0.5*n)} muỗng cà phê hạt nêm chay vào đun sôi nhẹ.`
               ],
               warning: 'Nếm thử nền sốt trước khi thả đậu hũ non.'
             },
@@ -9106,8 +9554,13 @@
               items: [
                 { id: 'bdkd_coco', name: 'Nước cốt dừa đóng hộp (loại nguyên chất)', baseQty: 70, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm đặc trưng miền Nam.' },
                 { id: 'bdkd_water', name: 'Nước lọc (hoặc nước dừa tươi)', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp bí chín mềm trước khi rút sốt.' },
-                { id: 'bdkd_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô) + 15g hành lá + 1 muỗng cà phê dầu ăn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy mùi nồi kho.' },
-                { id: 'bdkd_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm mặn ngọt dịu hài hòa.' }
+                { id: 'bdkd_arom', name: 'Hành tím băm (1 củ, hoặc hành boa-rô)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy mùi nồi kho.' },
+                { id: 'bdkd_arom_2', name: 'Hành lá', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bdkd_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bdkd_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm mặn ngọt dịu hài hòa.' },
+                { id: 'bdkd_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bdkd_sauce_3', name: 'Hạt nêm chay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bdkd_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9191,8 +9644,13 @@
               icon: 'flame',
               items: [
                 { id: 'cnbn_water', name: 'Nước lọc', baseQty: 520, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ độ sánh mượt cho cả gạo và đậu xanh.' },
-                { id: 'cnbn_arom', name: 'Gừng tươi thái sợi (8g) + 15g hành lá ngò rí cắt nhỏ + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Ấm bụng và dậy hương.' },
-                { id: 'cnbn_season', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ thanh mát.' }
+                { id: 'cnbn_arom', name: 'Gừng tươi thái sợi', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Ấm bụng và dậy hương.' },
+                { id: 'cnbn_arom_2', name: 'Hành lá ngò rí cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cnbn_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnbn_arom_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnbn_season', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ thanh mát.' },
+                { id: 'cnbn_season_2', name: 'Hạt nêm chay', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnbn_season_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9266,7 +9724,8 @@
               icon: 'utensils',
               items: [
                 { id: 'bglx_bun', name: 'Bún gạo lứt khô', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Chỉ số đường huyết thấp, no lâu.' },
-                { id: 'bglx_cab', name: 'Cải thảo (thái sợi vừa ăn) + 35g cà rốt thái sợi', baseQty: 135, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cuống trắng và lá cải thảo.' },
+                { id: 'bglx_cab', name: 'Cải thảo (thái sợi vừa ăn)', baseQty: 135, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cuống trắng và lá cải thảo.' },
+                { id: 'bglx_cab_2', name: 'Cà rốt thái sợi', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'bglx_mush', name: 'Nấm kim châm (cắt gốc, tách nhánh nhỏ)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Giòn ngọt tự nhiên, chín rất nhanh.' }
               ]
             },
@@ -9275,8 +9734,14 @@
               icon: 'flame',
               items: [
                 { id: 'bglx_water', name: 'Nước lọc (dùng luộc bún)', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt bún.' },
-                { id: 'bglx_oil', name: 'Dầu ăn (1 muỗng cà phê) + 1/2 muỗng cà phê dầu mè + 15g hành lá + 1/2 muỗng cà phê mè rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu chuẩn Eat Clean.' },
-                { id: 'bglx_sauce', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng canh dầu hào chay + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước khi rưới lên bún.' }
+                { id: 'bglx_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít dầu chuẩn Eat Clean.' },
+                { id: 'bglx_oil_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bglx_oil_3', name: 'Hành lá', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bglx_oil_4', name: 'Mè rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bglx_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha tan trước khi rưới lên bún.' },
+                { id: 'bglx_sauce_2', name: 'Dầu hào chay', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bglx_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bglx_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9358,8 +9823,14 @@
               group: 'Gừng hành & Gia vị thanh đạm',
               icon: 'flame',
               items: [
-                { id: 'ughc_arom', name: 'Gừng tươi thái sợi mỏng (12g) + 20g hành lá cắt khúc + 1/2 muỗng cà phê dầu mè', baseQty: 32, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi gà và tạo mùi thơm ấm bụng.' },
-                { id: 'ughc_season', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 80ml nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ướp nhanh ức gà và tạo nước hấp thanh ngọt.' }
+                { id: 'ughc_arom', name: 'Gừng tươi thái sợi mỏng', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi gà và tạo mùi thơm ấm bụng.' },
+                { id: 'ughc_arom_2', name: 'Hành lá cắt khúc', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ughc_arom_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ughc_season', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ướp nhanh ức gà và tạo nước hấp thanh ngọt.' },
+                { id: 'ughc_season_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ughc_season_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ughc_season_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ughc_season_5', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9440,8 +9911,12 @@
               group: 'Tỏi, Chanh & Gia vị Eat Clean',
               icon: 'flame',
               items: [
-                { id: 'tamt_arom', name: 'Tỏi băm (3 tép) + 1/2 quả chanh tươi (vắt lấy 1 muỗng canh nước cốt) + 1,5 muỗng cà phê dầu ô liu', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm Địa Trung Hải thanh nhẹ.' },
-                { id: 'tamt_season', name: 'Muối (1/2 muỗng cà phê) + 1/2 muỗng cà phê tiêu đen xay + 30ml nước lọc', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít gia vị công nghiệp, giữ trọn vị ngọt hải sản.' }
+                { id: 'tamt_arom', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: 'Tạo mùi thơm Địa Trung Hải thanh nhẹ.' },
+                { id: 'tamt_arom_2', name: 'Chanh tươi (vắt lấy 1 muỗng canh nước cốt)', baseQty: 0.5, unit: 'quả', badge: 'Bắt buộc', note: '' },
+                { id: 'tamt_arom_3', name: 'Dầu ô liu', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tamt_season', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Ít gia vị công nghiệp, giữ trọn vị ngọt hải sản.' },
+                { id: 'tamt_season_2', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tamt_season_3', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9528,8 +10003,13 @@
               group: 'Gia vị ướp nhân & Nấu sốt',
               icon: 'flame',
               items: [
-                { id: 'dhng_arom', name: 'Hành tím băm (10g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và phi sốt.' },
-                { id: 'dhng_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Eat Clean.' },
+                { id: 'dhng_arom', name: 'Hành tím băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và phi sốt.' },
+                { id: 'dhng_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhng_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhng_seas', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu Eat Clean.' },
+                { id: 'dhng_seas_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhng_seas_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhng_seas_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhng_wat', name: 'Nước lọc', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp om nhân gà chín đều bên trong.' }
               ]
             }
@@ -9605,14 +10085,19 @@
               icon: 'utensils',
               items: [
                 { id: 'cthx_fish', name: 'Cá thu cắt lát dày 2cm (rửa sạch bằng nước muối loãng, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm và Omega-3 tốt cho tim mạch.' },
-                { id: 'cthx_ging', name: 'Gừng tươi thái sợi mảnh (15g) + 20g hành lá chẻ sợi dài', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh cá hoàn toàn và tạo mùi thơm.' }
+                { id: 'cthx_ging', name: 'Gừng tươi thái sợi mảnh', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh cá hoàn toàn và tạo mùi thơm.' },
+                { id: 'cthx_ging_2', name: 'Hành lá chẻ sợi dài', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt xì dầu hấp & Nước hấp',
               icon: 'flame',
               items: [
-                { id: 'cthx_soy', name: 'Nước tương (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới lên cá.' },
+                { id: 'cthx_soy', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy tan trước khi rưới lên cá.' },
+                { id: 'cthx_soy_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cthx_soy_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cthx_soy_4', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cthx_soy_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'cthx_wat', name: 'Nước lọc (dùng hấp đáy nồi và 20ml pha loãng sốt)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ tạo hơi mạnh suốt 10 phút hấp.' }
               ]
             }
@@ -9634,7 +10119,7 @@
               timers: [{ label: 'Đun sôi 3p', seconds: 180 }],
               instructions: [
                 `Xếp nửa phần gừng thái sợi xuống đáy đĩa sứ, đặt ${formatQty(160*n)}g cá thu lên trên, phủ tiếp phần gừng sợi còn lại và rắc 1/4 muỗng cà phê tiêu xay.`,
-                `Đổ phần lớn trong ${formatQty(350*n)}ml nước lọc (chừa lại 20ml để pha sốt) vào nồi có xửng hấp, đun ở mức 8 khoảng 3 phút cho nước sôi mạnh bốc hơi.`
+                `Đổ phần lớn trong ${formatQty(350*n)}ml nước lọc (chừa lại ${formatQty(20*n)}ml để pha sốt) vào nồi có xửng hấp, đun ở mức 8 khoảng 3 phút cho nước sôi mạnh bốc hơi.`
               ],
               warning: 'Chỉ đặt đĩa cá vào khi nước đã sôi bùng để khóa ngọt và khử tanh.'
             },
@@ -9644,7 +10129,7 @@
               timers: [{ label: 'Hấp cá 9p', seconds: 540 }],
               instructions: [
                 `Đặt đĩa cá vào xửng, hạ mức 6 và đậy nắp kín hấp đúng 9 phút cho thịt cá thu chuyển trắng đục và săn ngọt.`,
-                `Trong lúc chờ, hòa tan ${formatQty(1.5*n)} muỗng canh nước tương, 20ml nước lọc, 1/2 muỗng cà phê đường, 1/2 muỗng cà phê dầu mè và 1/2 muỗng cà phê dầu ăn.`
+                `Trong lúc chờ, hòa tan ${formatQty(1.5*n)} muỗng canh nước tương, ${formatQty(20*n)}ml nước lọc, ${formatQty(0.5*n)} muỗng cà phê đường, ${formatQty(0.5*n)} muỗng cà phê dầu mè và ${formatQty(0.5*n)} muỗng cà phê dầu ăn.`
               ],
               warning: 'Không hấp quá 12 phút kẻo thớ cá thu bị khô bã.'
             },
@@ -9697,7 +10182,11 @@
               icon: 'flame',
               items: [
                 { id: 'thnk_wat', name: 'Nước lọc ấm (150ml pha trứng + 250ml đổ đáy nồi hấp)', baseQty: 400, unit: 'ml', badge: 'Bắt buộc', note: 'Nước ấm giúp trứng mịn không tách nước.' },
-                { id: 'thnk_seas', name: 'Nước mắm (1/2 muỗng cà phê pha trứng) + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay + 10g hành lá cắt nhỏ', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới nước tương và dầu mè sau khi hấp xong.' }
+                { id: 'thnk_seas', name: 'Nước mắm (1/2 muỗng cà phê pha trứng)', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới nước tương và dầu mè sau khi hấp xong.' },
+                { id: 'thnk_seas_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thnk_seas_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thnk_seas_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thnk_seas_5', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9779,8 +10268,12 @@
               group: 'Gia vị ướp bò & Sốt xào ít dầu',
               icon: 'flame',
               items: [
-                { id: 'bxbc_arom', name: 'Tỏi băm (2 tép) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mượt.' },
-                { id: 'bxbc_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia đôi ướp bò và rưới sốt cuối.' },
+                { id: 'bxbc_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mượt.' },
+                { id: 'bxbc_arom_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxbc_arom_3', name: 'Bột bắp', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxbc_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia đôi ướp bò và rưới sốt cuối.' },
+                { id: 'bxbc_sauce_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxbc_sauce_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'bxbc_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Làm chín xanh bông cải mà không cần luộc nồi riêng.' }
               ]
             }
@@ -9855,7 +10348,9 @@
               icon: 'utensils',
               items: [
                 { id: 'mhgs_sqd', name: 'Mực ống tươi (làm sạch túi mực, cắt khoanh dày 1,5cm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Đạm biển siêu nạc, ngọt tự nhiên.' },
-                { id: 'mhgs_herb', name: 'Sả cây đập dập cắt khúc (2 nhánh) + 15g gừng tươi thái sợi + 4 lá chanh', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh hoàn toàn và tạo mùi thơm nồng ấm.' },
+                { id: 'mhgs_herb', name: 'Sả cây đập dập cắt khúc', baseQty: 2, unit: 'nhánh', badge: 'Bắt buộc', note: 'Khử tanh hoàn toàn và tạo mùi thơm nồng ấm.' },
+                { id: 'mhgs_herb_2', name: 'Gừng tươi thái sợi', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mhgs_herb_3', name: 'Chanh', baseQty: 4, unit: 'lá', badge: 'Bắt buộc', note: '' },
                 { id: 'mhgs_wat', name: 'Nước lọc (dùng tạo hơi sả gừng)', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Đun sôi bùng cùng sả trước khi cho mực.' }
               ]
             },
@@ -9863,7 +10358,12 @@
               group: 'Nước chấm mắm gừng chanh ớt',
               icon: 'flame',
               items: [
-                { id: 'mhgs_dip', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng canh nước cốt chanh + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 1 trái ớt đỏ', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha nhanh trong lúc chờ hấp mực.' }
+                { id: 'mhgs_dip', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Pha nhanh trong lúc chờ hấp mực.' },
+                { id: 'mhgs_dip_2', name: 'Nước cốt chanh', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mhgs_dip_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mhgs_dip_4', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mhgs_dip_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mhgs_dip_6', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -9952,8 +10452,11 @@
               group: 'Gừng khử tanh & Sốt rưới kiểu Nhật',
               icon: 'flame',
               items: [
-                { id: 'chhb_arom', name: 'Gừng tươi thái sợi (10g) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi cá hồi và làm dậy vị béo.' },
-                { id: 'chhb_soy', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê dầu mè', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới cuối cùng sau khi cá chín.' },
+                { id: 'chhb_arom', name: 'Gừng tươi thái sợi', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi cá hồi và làm dậy vị béo.' },
+                { id: 'chhb_arom_2', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chhb_arom_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chhb_soy', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới cuối cùng sau khi cá chín.' },
+                { id: 'chhb_soy_2', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'chhb_wat', name: 'Nước lọc (dùng hấp đáy nồi)', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ hơi suốt 15 phút hấp.' }
               ]
             }
@@ -10038,8 +10541,13 @@
               group: 'Sốt chanh dầu ô liu & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'saug_oil', name: 'Dầu ô liu (1,5 muỗng cà phê) + 1 tép tỏi băm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Dùng 1 nửa áp chảo, 1 nửa pha sốt.' },
-                { id: 'saug_dress', name: 'Nước cốt chanh (1 muỗng cà phê) + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê mè trắng rang', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới trộn ấm sau khi tắt bếp.' }
+                { id: 'saug_oil', name: 'Dầu ô liu', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Dùng 1 nửa áp chảo, 1 nửa pha sốt.' },
+                { id: 'saug_oil_2', name: 'Tỏi băm', baseQty: 1, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'saug_oil_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'saug_oil_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'saug_dress', name: 'Nước cốt chanh', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rưới trộn ấm sau khi tắt bếp.' },
+                { id: 'saug_dress_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'saug_dress_3', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -10115,7 +10623,8 @@
               icon: 'utensils',
               items: [
                 { id: 'dhmr_tofu', name: 'Đậu hũ trắng cứng (cắt lát chữ nhật dày 1,5cm, thấm khô)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm thực vật, dễ áp chảo không vỡ.' },
-                { id: 'dhmr_oil', name: 'Dầu ăn thực vật (1 muỗng cà phê) + 10g hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo ít dầu vẫn vàng đẹp.' }
+                { id: 'dhmr_oil', name: 'Dầu ăn thực vật', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Áp chảo ít dầu vẫn vàng đẹp.' },
+                { id: 'dhmr_oil_2', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
@@ -10123,7 +10632,10 @@
               icon: 'flame',
               items: [
                 { id: 'dhmr_ses', name: 'Mè trắng rang vàng (giã mịn 3/4, chừa 1/4 rắc mặt)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ béo thơm tự nhiên không cần sữa hay trứng.' },
-                { id: 'dhmr_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê giấm gạo + 1 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng mặn ngọt chua dịu.' },
+                { id: 'dhmr_sauce', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng mặn ngọt chua dịu.' },
+                { id: 'dhmr_sauce_2', name: 'Giấm gạo', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmr_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmr_sauce_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhmr_wat', name: 'Nước lọc ấm', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp đánh sốt mè sánh mịn dễ bám đậu.' }
               ]
             }
@@ -10199,15 +10711,19 @@
               items: [
                 { id: 'cglg_rice', name: 'Gạo lứt dẻo (vo sạch, ngâm nước ấm 20 phút rồi để ráo)', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Tinh bột chậm no lâu, giàu chất xơ.' },
                 { id: 'cglg_chk', name: 'Ức gà phi lê (cắt khối vuông 2cm)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Giàu đạm sạch giúp giữ cơ.' },
-                { id: 'cglg_mush', name: 'Nấm hương tươi (thái lát dày) + 60g bông cải xanh tách nhánh nhỏ', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Bông cải cho vào cuối cùng để giữ màu xanh.' }
+                { id: 'cglg_mush', name: 'Nấm hương tươi (thái lát dày)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Bông cải cho vào cuối cùng để giữ màu xanh.' },
+                { id: 'cglg_mush_2', name: 'Bông cải xanh tách nhánh nhỏ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt tiêu đen & Nước nấu cơm',
               icon: 'flame',
               items: [
-                { id: 'cglg_arom', name: 'Tỏi băm (2 tép) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu đen xay thô thơm nồng khi xào.' },
-                { id: 'cglg_sauce', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu đẹp và vị đậm đà cho hạt cơm.' },
+                { id: 'cglg_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Tiêu đen xay thô thơm nồng khi xào.' },
+                { id: 'cglg_arom_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cglg_arom_3', name: 'Tiêu đen xay thô', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cglg_sauce', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu đẹp và vị đậm đà cho hạt cơm.' },
+                { id: 'cglg_sauce_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'cglg_wat', name: 'Nước lọc', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ nước chuẩn giúp gạo lứt chín dẻo không nhão.' }
               ]
             }
@@ -10228,7 +10744,7 @@
               heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Xào dậy hương' },
               timers: [{ label: 'Xào gà nấm 4p', seconds: 240 }],
               instructions: [
-                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong nồi đáy dày ở mức 6, phi thơm tỏi băm rồi cho ${formatQty(130*n)}g ức gà cắt khối và phần nấm hương (50g/khẩu phần) vào đảo 3 phút cho săn mặt.`,
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn trong nồi đáy dày ở mức 6, phi thơm tỏi băm rồi cho ${formatQty(130*n)}g ức gà cắt khối và ${formatQty(50*n)}g nấm hương vào đảo 3 phút cho săn mặt.`,
                 `Nêm ${formatQty(1*n)} muỗng canh nước tương, ${formatQty(0.5*n)} muỗng canh dầu hào và 1/2 muỗng cà phê tiêu đen xay thô, đảo đều 1 phút.`
               ],
               warning: 'Dùng nồi chống dính hoặc inox đáy dày để nấu cơm không bị bén đáy.'
@@ -10248,7 +10764,7 @@
               heat: { level: 'Mức 2', watt: '400W', temp: '95°C', ledCount: 2, isOffHighlight: false, color: '#16A34A', tag: 'Ủ chín xanh rau' },
               timers: [{ label: 'Ủ bông cải 4p', seconds: 240 }],
               instructions: [
-                `Mở nắp nhanh tay xếp phần bông cải xanh (60g/khẩu phần) lên mặt cơm, hạ mức 2 đậy kín nắp ủ 4 phút cho bông cải chín xanh giòn và cơm ráo mặt.`,
+                `Mở nắp nhanh tay xếp ${formatQty(60*n)}g bông cải xanh lên mặt cơm, hạ mức 2 đậy kín nắp ủ 4 phút cho bông cải chín xanh giòn và cơm ráo mặt.`,
                 `Tắt bếp, dùng muôi xới tơi cơm gà nấm tiêu đen và thưởng thức nóng.`
               ],
               warning: 'Nếu làm Meal Prep, để cơm nguội hoàn toàn mới đóng hộp giữ độ tơi.'
@@ -10283,15 +10799,23 @@
               items: [
                 { id: 'ctrc_rice', name: 'Cơm trắng nguội hoặc cơm gạo lứt nấu sẵn', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội tơi hạt áp chảo sẽ giòn thơm.' },
                 { id: 'ctrc_tofu', name: 'Đậu hũ trắng cứng (cắt khối vuông 1,5cm, thấm khô)', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Nguồn đạm thực vật chính của món.' },
-                { id: 'ctrc_veg', name: 'Cải thìa (60g cắt đôi) + 40g cà rốt thái sợi + 40g nấm hương thái lát', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Đủ chất xơ và màu sắc bắt mắt.' }
+                { id: 'ctrc_veg', name: 'Cải thìa (60g cắt đôi)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Đủ chất xơ và màu sắc bắt mắt.' },
+                { id: 'ctrc_veg_2', name: 'Cà rốt thái sợi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_veg_3', name: 'Nấm hương thái lát', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt trộn Bibimbap chay & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'ctrc_arom', name: 'Tỏi băm (2 tép) + 1,5 muỗng cà phê dầu ăn + 1/2 muỗng cà phê mè trắng rang', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Dùng áp chảo đậu và xào rau củ.' },
-                { id: 'ctrc_sauce', name: 'Tương ớt Hàn Quốc chay (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1/2 muỗng cà phê giấm gạo', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo sở thích.' },
+                { id: 'ctrc_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Dùng áp chảo đậu và xào rau củ.' },
+                { id: 'ctrc_arom_2', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_arom_3', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_sauce', name: 'Tương ớt Hàn Quốc chay', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh độ cay theo sở thích.' },
+                { id: 'ctrc_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_sauce_4', name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctrc_sauce_5', name: 'Giấm gạo', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'ctrc_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Pha loãng sốt để dễ trộn đều vào cơm.' }
               ]
             }
@@ -10377,14 +10901,19 @@
               icon: 'utensils',
               items: [
                 { id: 'tbrt_pork', name: 'Thịt nạc vai heo bằm (có xen vân mỡ cho mềm ngọt)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Chọn nạc vai giúp rang xong vẫn mọng không khô.' },
-                { id: 'tbrt_arom', name: 'Hành tím thái lát mỏng (15g) + 25g hành lá cắt khúc nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím phi thơm tạo mùi đặc trưng cơm nhà.' }
+                { id: 'tbrt_arom', name: 'Hành tím thái lát mỏng', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím phi thơm tạo mùi đặc trưng cơm nhà.' },
+                { id: 'tbrt_arom_2', name: 'Hành lá cắt khúc nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tbrt_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Nước sốt rang mặn ngọt',
               icon: 'flame',
               items: [
-                { id: 'tbrt_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp lên màu cánh gián đẹp mắt.' },
+                { id: 'tbrt_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp lên màu cánh gián đẹp mắt.' },
+                { id: 'tbrt_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbrt_sauce_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tbrt_sauce_4', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'tbrt_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp gia vị tan đều thấm sâu vào từng hạt thịt.' }
               ]
             }
@@ -10459,15 +10988,22 @@
               icon: 'utensils',
               items: [
                 { id: 'gxso_chk', name: 'Thịt đùi gà lọc xương (cắt miếng vuông 3cm, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Thịt đùi săn mọng, không bị khô bở.' },
-                { id: 'gxso_lem', name: 'Sả băm nhỏ (25g) + 2 tép tỏi băm + 5 lá chanh thái chỉ mỏng + 1 trái ớt đỏ thái lát', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Tạo tầng hương đặc trưng không thể thiếu.' }
+                { id: 'gxso_lem', name: 'Sả băm nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tạo tầng hương đặc trưng không thể thiếu.' },
+                { id: 'gxso_lem_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'gxso_lem_3', name: 'Chanh thái chỉ mỏng', baseQty: 5, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'gxso_lem_4', name: 'Ớt đỏ thái lát', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị xào rim đậm đà',
               icon: 'flame',
               items: [
-                { id: 'gxso_oil', name: 'Dầu ăn (1,5 muỗng cà phê)', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo săn mặt gà và phi sả.' },
-                { id: 'gxso_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu vàng nâu bóng đẹp.' },
+                { id: 'gxso_oil', name: 'Dầu ăn', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo săn mặt gà và phi sả.' },
+                { id: 'gxso_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu vàng nâu bóng đẹp.' },
+                { id: 'gxso_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxso_sauce_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxso_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxso_sauce_5', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'gxso_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp thịt gà chín đều bên trong và thấm sốt sả.' }
               ]
             }
@@ -10547,15 +11083,22 @@
               icon: 'utensils',
               items: [
                 { id: 'mxdc_sqd', name: 'Mực ống tươi (làm sạch, khứa vảy rồng cắt miếng vừa ăn)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Khứa nhẹ giúp mực nở hoa đẹp và thấm sốt.' },
-                { id: 'mxdc_pine', name: 'Dứa (thơm) gọt mắt thái lát (80g) + 80g cà chua bổ múi cau + 40g cần tây cắt khúc', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt thanh dịu.' }
+                { id: 'mxdc_pine', name: 'Dứa (thơm) gọt mắt thái lát', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt thanh dịu.' },
+                { id: 'mxdc_pine_2', name: 'Cà chua bổ múi cau', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mxdc_pine_3', name: 'Cần tây cắt khúc', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gừng tỏi & Gia vị xào',
               icon: 'flame',
               items: [
-                { id: 'mxdc_arom', name: 'Gừng thái lát (5g để chần mực) + 2 tép tỏi băm + 1,5 muỗng cà phê dầu ăn', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Gừng khử sạch mùi tanh hải sản.' },
-                { id: 'mxdc_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa tôn vị ngọt tự nhiên của mực và dứa.' },
+                { id: 'mxdc_arom', name: 'Gừng thái lát (5g để chần mực)', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Gừng khử sạch mùi tanh hải sản.' },
+                { id: 'mxdc_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mxdc_arom_3', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxdc_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa tôn vị ngọt tự nhiên của mực và dứa.' },
+                { id: 'mxdc_sauce_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxdc_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxdc_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mxdc_wat', name: 'Nước lọc (dùng chần sơ mực)', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi chần 45 giây.' }
               ]
             }
@@ -10638,8 +11181,15 @@
               group: 'Gia vị kho đậm đà',
               icon: 'flame',
               items: [
-                { id: 'cnkc_arom', name: 'Hành tím băm (15g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn + 1 trái ớt đỏ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt cà chua.' },
-                { id: 'cnkc_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê hạt nêm', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà chuẩn vị kho ăn cơm.' },
+                { id: 'cnkc_arom', name: 'Hành tím băm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm dậy nền sốt cà chua.' },
+                { id: 'cnkc_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_arom_4', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_arom_5', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà chuẩn vị kho ăn cơm.' },
+                { id: 'cnkc_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_sauce_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnkc_sauce_4', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'cnkc_wat', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập xâm xấp thân cá khi kho 15 phút.' }
               ]
             }
@@ -10721,14 +11271,21 @@
               icon: 'utensils',
               items: [
                 { id: 'tktx_pork', name: 'Thịt ba chỉ heo (cắt miếng dày 1,2cm vừa ăn)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Chọn miếng có 3 lớp nạc mỡ xen kẽ đều.' },
-                { id: 'tktx_pep', name: 'Tiêu xanh tươi (2 nhánh đập nhẹ một nửa) + 15g hành tím băm + 2 tép tỏi băm + 15g hành lá + 1 trái ớt đỏ', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu xanh thơm nồng, cay thanh không gắt.' }
+                { id: 'tktx_pep', name: 'Tiêu xanh tươi (2 nhánh đập nhẹ một nửa)', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu xanh thơm nồng, cay thanh không gắt.' },
+                { id: 'tktx_pep_2', name: 'Hành tím băm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tktx_pep_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'tktx_pep_4', name: 'Hành lá', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tktx_pep_5', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị kho keo cánh gián',
               icon: 'flame',
               items: [
-                { id: 'tktx_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thắng 1 phần đường lấy màu cánh gián tự nhiên.' },
+                { id: 'tktx_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Thắng 1 phần đường lấy màu cánh gián tự nhiên.' },
+                { id: 'tktx_sauce_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tktx_sauce_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tktx_sauce_4', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'tktx_wat', name: 'Nước lọc', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Kho sệt quẹt cơm hoặc chấm rau luộc.' }
               ]
             }
@@ -10810,15 +11367,21 @@
               icon: 'utensils',
               items: [
                 { id: 'gkgs_chk', name: 'Đùi gà hoặc má đùi gà (chặt miếng vừa ăn 3–4cm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Thịt chắc ngọt, kho lâu không bở.' },
-                { id: 'gkgs_ging', name: 'Gừng tươi thái sợi (25g) + 15g sả băm + 10g hành tím băm + 15g hành lá cắt nhỏ', baseQty: 65, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sả làm ấm bụng và khử mùi gà tuyệt đối.' }
+                { id: 'gkgs_ging', name: 'Gừng tươi thái sợi', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sả làm ấm bụng và khử mùi gà tuyệt đối.' },
+                { id: 'gkgs_ging_2', name: 'Sả băm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gkgs_ging_3', name: 'Hành tím băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gkgs_ging_4', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị kho mặn ngọt',
               icon: 'flame',
               items: [
-                { id: 'gkgs_oil', name: 'Dầu ăn (1 muỗng cà phê)', baseQty: 5, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng thắng đường và phi thơm gừng sả.' },
-                { id: 'gkgs_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa chuẩn cơm nhà.' },
+                { id: 'gkgs_oil', name: 'Dầu ăn', baseQty: 5, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng thắng đường và phi thơm gừng sả.' },
+                { id: 'gkgs_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa chuẩn cơm nhà.' },
+                { id: 'gkgs_sauce_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gkgs_sauce_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gkgs_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'gkgs_wat', name: 'Nước lọc', baseQty: 130, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ kho mềm thịt gà trong 14 phút.' }
               ]
             }
@@ -10894,14 +11457,20 @@
               items: [
                 { id: 'bcxc_pork', name: 'Thịt ba chỉ heo (thái lát mỏng 3mm vừa ăn)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp xào nhanh chín và xém cạnh ngon.' },
                 { id: 'bcxc_kim', name: 'Kim chi cải thảo cắt khúc (kèm 2 muỗng canh nước kim chi)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Nước kim chi giúp món xào đậm vị và lên màu đỏ đẹp.' },
-                { id: 'bcxc_oni', name: 'Hành tây thái múi cau mỏng (40g) + 2 tép tỏi băm + 15g hành lá cắt khúc', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây tạo vị ngọt tự nhiên cân bằng vị chua.' }
+                { id: 'bcxc_oni', name: 'Hành tây thái múi cau mỏng', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây tạo vị ngọt tự nhiên cân bằng vị chua.' },
+                { id: 'bcxc_oni_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bcxc_oni_3', name: 'Hành lá cắt khúc', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị xào đậm vị',
               icon: 'flame',
               items: [
-                { id: 'bcxc_sauce', name: 'Nước tương (1 muỗng canh) + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1/2 muỗng cà phê mè trắng rang + 1/2 muỗng canh tương ớt Hàn Quốc', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường cân bằng độ chua của kim chi.' },
+                { id: 'bcxc_sauce', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường cân bằng độ chua của kim chi.' },
+                { id: 'bcxc_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bcxc_sauce_3', name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bcxc_sauce_4', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bcxc_sauce_5', name: 'Tương ớt Hàn Quốc', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'bcxc_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt kim chi thấm mềm vào từng lát thịt.' }
               ]
             }
@@ -10982,15 +11551,22 @@
               icon: 'utensils',
               items: [
                 { id: 'bll_beef', name: 'Thịt thăn bò hoặc vai bò mềm (cắt khối vuông 2cm, thấm khô)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô mặt bò là bí quyết để áp chảo xém cạnh.' },
-                { id: 'bll_veg', name: 'Ớt chuông đỏ và xanh cắt vuông (70g) + 50g hành tây cắt vuông', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Giữ độ giòn ngọt và màu sắc rực rỡ.' }
+                { id: 'bll_veg', name: 'Ớt chuông đỏ và xanh cắt vuông', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Giữ độ giòn ngọt và màu sắc rực rỡ.' },
+                { id: 'bll_veg_2', name: 'Hành tây cắt vuông', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt lúc lắc & Bơ tỏi',
               icon: 'flame',
               items: [
-                { id: 'bll_fat', name: 'Dầu ăn (1,5 muỗng cà phê) + 10g bơ lạt + 3 tép tỏi băm + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Bơ lạt cho vào phút cuối giúp thịt thơm béo.' },
-                { id: 'bll_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị sốt thanh không ngấy.' }
+                { id: 'bll_fat', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Bơ lạt cho vào phút cuối giúp thịt thơm béo.' },
+                { id: 'bll_fat_2', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bll_fat_3', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bll_fat_4', name: 'Tiêu đen xay thô', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bll_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị sốt thanh không ngấy.' },
+                { id: 'bll_sauce_2', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bll_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bll_sauce_4', name: 'Giấm gạo', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -11071,8 +11647,14 @@
               group: 'Gia vị kho đậm vị',
               icon: 'flame',
               items: [
-                { id: 'snkd_arom', name: 'Hành tím thái lát (15g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm trước khi áp săn sườn.' },
-                { id: 'snkd_sauce', name: 'Nước mắm (1,5 muỗng canh) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hài hòa với vị ngọt sẵn của nước dừa.' },
+                { id: 'snkd_arom', name: 'Hành tím thái lát', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm trước khi áp săn sườn.' },
+                { id: 'snkd_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'snkd_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'snkd_arom_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'snkd_sauce', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hài hòa với vị ngọt sẵn của nước dừa.' },
+                { id: 'snkd_sauce_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'snkd_sauce_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'snkd_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'snkd_wat', name: 'Nước lọc (dùng chần sơ khử hôi sườn)', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi chần 3 phút.' }
               ]
             }
@@ -11155,8 +11737,13 @@
               group: 'Tỏi phi & Gia vị xào thanh',
               icon: 'flame',
               items: [
-                { id: 'txdq_arom', name: 'Tỏi băm (3 tép) + 1,5 muỗng cà phê dầu ăn + 10g hành lá cắt khúc', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi nhiều một chút sẽ rất dậy mùi đậu que.' },
-                { id: 'txdq_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng cà phê nước mắm + 1/4 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ tôn vị ngọt của tôm.' },
+                { id: 'txdq_arom', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: 'Tỏi phi nhiều một chút sẽ rất dậy mùi đậu que.' },
+                { id: 'txdq_arom_2', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'txdq_arom_3', name: 'Hành lá cắt khúc', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'txdq_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ tôn vị ngọt của tôm.' },
+                { id: 'txdq_sauce_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'txdq_sauce_3', name: 'Đường', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'txdq_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'txdq_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp hấp chín đều đậu que trong chảo.' }
               ]
             }
@@ -11231,7 +11818,8 @@
               group: 'Thịt bò & Bánh phở',
               icon: 'utensils',
               items: [
-                { id: 'pbtn_beef', name: 'Thịt bò thăn thái mỏng (80g ăn tái) + 60g bò nạm thái lát mỏng', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng ngang thớ giúp bò tái mềm tan.' },
+                { id: 'pbtn_beef', name: 'Thịt bò thăn thái mỏng (80g ăn tái)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng ngang thớ giúp bò tái mềm tan.' },
+                { id: 'pbtn_beef_2', name: 'Bò nạm thái lát mỏng', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'pbtn_nood', name: 'Bánh phở tươi (hoặc bánh phở khô đã ngâm mềm)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Trụng nhanh 30 giây trong nước sôi trước khi chan.' }
               ]
             },
@@ -11239,8 +11827,18 @@
               group: 'Thảo mộc nướng & Nước dùng phở',
               icon: 'flame',
               items: [
-                { id: 'pbtn_herb', name: 'Gừng tươi đập dập (15g) + 40g hành tây bổ đôi + 1 hoa hồi + 1 thanh quế nhỏ + 20g hành lá và ngò rí + 1 miếng chanh + 1 trái ớt đỏ', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo khô cho thơm nồng như nướng than.' },
-                { id: 'pbtn_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1 muỗng cà phê đường phèn + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường phèn giúp nước phở ngọt thanh không gắt.' },
+                { id: 'pbtn_herb', name: 'Gừng tươi đập dập', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo khô cho thơm nồng như nướng than.' },
+                { id: 'pbtn_herb_2', name: 'Hành tây bổ đôi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_herb_3', name: 'Hoa hồi', baseQty: 1, unit: 'cái', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_herb_4', name: 'Quế thanh nhỏ', baseQty: 1, unit: 'thanh', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_herb_5', name: 'Hành lá và ngò rí', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_herb_6', name: 'Chanh', baseQty: 1, unit: 'miếng', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_herb_7', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_seas', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đường phèn giúp nước phở ngọt thanh không gắt.' },
+                { id: 'pbtn_seas_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_seas_3', name: 'Đường phèn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_seas_4', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'pbtn_seas_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'pbtn_wat', name: 'Nước lọc', baseQty: 550, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập tô phở nóng hổi cho 1 người ăn no.' }
               ]
             }
@@ -11276,7 +11874,7 @@
                 heat: { level: 'Mức 4', watt: '800W', temp: '130°C', ledCount: 4, isOffHighlight: false, color: '#D97706', tag: 'Hầm trong ngọt thanh' },
                 timers: [{ label: 'Hầm nước phở 16p', seconds: 960 }],
                 instructions: [
-                  `Đổ ${formatQty(550*n)}ml nước lọc và phần bò nạm (60g/khẩu phần) vào nồi đun sôi, hớt sạch bọt rồi hạ mức 4 đậy nắp hé hầm 16 phút.`,
+                  `Đổ ${formatQty(550*n)}ml nước lọc và ${formatQty(60*n)}g bò nạm vào nồi đun sôi, hớt sạch bọt rồi hạ mức 4 đậy nắp hé hầm 16 phút.`,
                   `Nêm ${formatQty(1*n)} muỗng canh nước mắm, 1/2 muỗng cà phê muối, ${formatQty(1*n)} muỗng cà phê đường phèn và 1/2 muỗng cà phê hạt nêm, vớt bỏ bã gừng, hoa hồi và quế.`
                 ],
                 warning: 'Hớt bọt kỹ sau khi sôi giúp nước phở trong veo như ngoài tiệm.'
@@ -11287,7 +11885,7 @@
                 timers: [{ label: 'Đun sôi chan 2p', seconds: 120 }],
                 instructions: [
                   `Tăng bếp lên mức 7 cho nước dùng sôi bùng, nhúng nhanh ${formatQty(150*n)}g bánh phở qua rây trong 30 giây rồi cho ra tô.`,
-                  `Xếp thịt bò nạm đã hầm mềm và thịt bò thăn thái mỏng (80g/khẩu phần) lên mặt bánh phở, rắc hành tây thái mỏng, hành lá ngò rí và tiêu xay rồi chan ngập nước dùng đang sôi bùng. ${spiceLine}`
+                  `Xếp thịt bò nạm đã hầm mềm và ${formatQty(80*n)}g thịt bò thăn thái mỏng lên mặt bánh phở, rắc hành tây thái mỏng, hành lá ngò rí và tiêu xay rồi chan ngập nước dùng đang sôi bùng. ${spiceLine}`
                 ],
                 warning: 'Ăn nóng ngay khi thịt bò tái vừa chuyển màu hồng mềm ngọt.'
               }
@@ -11322,15 +11920,26 @@
               items: [
                 { id: 'btn_pork', name: 'Thịt nạc vai heo (thái lát mỏng 3mm bản rộng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Nạc vai có vân mỡ giúp thịt mềm mọng khi áp chảo.' },
                 { id: 'btn_bun', name: 'Bún tươi (hoặc bún khô đã trụng mềm ráo nước)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Nguồn tinh bột nhẹ bụng dễ ăn.' },
-                { id: 'btn_veg', name: 'Dưa leo thái sợi (40g) + 30g cà rốt thái sợi + 40g xà lách rau thơm + 10g đậu phộng rang giã dập', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn mát giải ngán tuyệt vời.' }
+                { id: 'btn_veg', name: 'Dưa leo thái sợi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn mát giải ngán tuyệt vời.' },
+                { id: 'btn_veg_2', name: 'Cà rốt thái sợi', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_veg_3', name: 'Xà lách rau thơm', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_veg_4', name: 'Đậu phộng rang giã dập', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị ướp kiểu nướng & Mắm chua ngọt',
               icon: 'flame',
               items: [
-                { id: 'btn_mar', name: 'Sả băm nhỏ (15g) + 2 tép tỏi băm + 1 muỗng cà phê mè trắng rang + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê nước tương', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm sả mè đặc trưng bún thịt nướng.' },
-                { id: 'btn_dip', name: 'Nước mắm (2 muỗng canh) + 1,5 muỗng canh đường + 1 muỗng canh nước cốt chanh + 1 trái ớt đỏ', baseQty: 4, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia 1/3 ướp thịt, 2/3 pha nước mắm chan bún.' },
+                { id: 'btn_mar', name: 'Sả băm nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tạo mùi thơm sả mè đặc trưng bún thịt nướng.' },
+                { id: 'btn_mar_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_mar_3', name: 'Mè trắng rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_mar_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_mar_5', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_mar_6', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_dip', name: 'Nước mắm', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chia 1/3 ướp thịt, 2/3 pha nước mắm chan bún.' },
+                { id: 'btn_dip_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_dip_3', name: 'Nước cốt chanh', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'btn_dip_4', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' },
                 { id: 'btn_wat', name: 'Nước lọc ấm (dùng pha nước mắm chua ngọt)', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ pha mắm chan bún thanh vừa không mặn gắt.' }
               ]
             }
@@ -11413,7 +12022,8 @@
               icon: 'utensils',
               items: [
                 { id: 'bmsn_ribs', name: 'Sườn non heo (chặt khúc ngắn 3cm)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Tạo vị ngọt thanh tự nhiên cho nước dùng.' },
-                { id: 'bmsn_moc', name: 'Giò sống (70g trộn 10g nấm mèo băm nhỏ) + 30g nấm hương tươi', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Viên mọc dai giòn quyện mùi thơm nấm hương.' },
+                { id: 'bmsn_moc', name: 'Giò sống (70g trộn 10g nấm mèo băm nhỏ)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Viên mọc dai giòn quyện mùi thơm nấm hương.' },
+                { id: 'bmsn_moc_2', name: 'Nấm hương tươi', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'bmsn_bun', name: 'Bún tươi sợi nhỏ', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Trụng nhanh nước sôi cho nóng tơi.' }
               ]
             },
@@ -11421,8 +12031,14 @@
               group: 'Hành thơm & Gia vị nước dùng',
               icon: 'flame',
               items: [
-                { id: 'bmsn_arom', name: 'Hành tím đập dập (15g) + 20g hành lá và rau mùi cắt nhỏ + 1 muỗng cà phê hành phi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím giúp nước dùng thơm ngọt không hôi.' },
-                { id: 'bmsn_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu bún mọc Bắc.' },
+                { id: 'bmsn_arom', name: 'Hành tím đập dập', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím giúp nước dùng thơm ngọt không hôi.' },
+                { id: 'bmsn_arom_2', name: 'Hành lá và rau mùi cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bmsn_arom_3', name: 'Hành phi', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmsn_seas', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ kiểu bún mọc Bắc.' },
+                { id: 'bmsn_seas_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmsn_seas_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmsn_seas_4', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmsn_seas_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'bmsn_wat', name: 'Nước lọc (250ml chần sườn + 550ml nấu nước dùng)', baseQty: 800, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ nước chần để nước dùng trong veo.' }
               ]
             }
@@ -11498,15 +12114,22 @@
               items: [
                 { id: 'mxbc_nood', name: 'Mì trứng khô (1 vắt lớn)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Sợi mì vàng dai thơm, xào không nát.' },
                 { id: 'mxbc_beef', name: 'Thịt bò thăn (thái lát mỏng ngang thớ)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn nhanh tay để bò mềm ngọt.' },
-                { id: 'mxbc_veg', name: 'Rau cải ngọt (rửa sạch, cắt khúc 4cm, để riêng cọng và lá) + 30g hành tây thái múi mỏng', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Xào cọng cải trước lá giúp chín đều giòn ngọt.' }
+                { id: 'mxbc_veg', name: 'Rau cải ngọt (rửa sạch, cắt khúc 4cm, để riêng cọng và lá)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Xào cọng cải trước lá giúp chín đều giòn ngọt.' },
+                { id: 'mxbc_veg_2', name: 'Hành tây thái múi mỏng', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt xào tiệm Hoa & Nước trụng',
               icon: 'flame',
               items: [
-                { id: 'mxbc_arom', name: 'Tỏi băm (2 tép) + 2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp (ướp bò)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mọng không chảy nước.' },
-                { id: 'mxbc_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/2 muỗng cà phê tiêu đen xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy sẵn trong bát để rưới đều khi xào.' },
+                { id: 'mxbc_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Bột bắp giúp thịt bò mềm mọng không chảy nước.' },
+                { id: 'mxbc_arom_2', name: 'Dầu ăn', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxbc_arom_3', name: 'Bột bắp (ướp bò)', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxbc_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Khuấy sẵn trong bát để rưới đều khi xào.' },
+                { id: 'mxbc_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mxbc_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxbc_sauce_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mxbc_sauce_5', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mxbc_wat', name: 'Nước lọc (dùng trụng mì trứng)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt mì.' }
               ]
             }
@@ -11580,16 +12203,24 @@
               icon: 'utensils',
               items: [
                 { id: 'htxh_nood', name: 'Hủ tiếu dai khô (hoặc hủ tiếu tươi sợi vừa)', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Sợi dai mềm, thấm sốt xào rất ngon.' },
-                { id: 'htxh_sea', name: 'Tôm tươi bóc vỏ (70g) + 60g mực ống cắt khoanh khứa nhẹ', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Thấm thật khô trước khi xào để không ra nước.' },
-                { id: 'htxh_veg', name: 'Giá đỗ tươi (60g) + 30g lá hẹ cắt khúc 4cm + 1 muỗng cà phê hành phi', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Cho vào 30 giây cuối giữ nguyên độ giòn ngọt.' }
+                { id: 'htxh_sea', name: 'Tôm tươi bóc vỏ', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Thấm thật khô trước khi xào để không ra nước.' },
+                { id: 'htxh_sea_2', name: 'Mực ống cắt khoanh khứa nhẹ', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_veg', name: 'Giá đỗ tươi', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: 'Cho vào 30 giây cuối giữ nguyên độ giòn ngọt.' },
+                { id: 'htxh_veg_2', name: 'Lá hẹ cắt khúc 4cm', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_veg_3', name: 'Hành phi', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt xào Sài Gòn & Nước trụng',
               icon: 'flame',
               items: [
-                { id: 'htxh_arom', name: 'Tỏi băm (2 tép) + 2 muỗng cà phê dầu ăn', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm tỏi trước khi xào hải sản.' },
-                { id: 'htxh_sauce', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh dầu hào + 1 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo + 1/4 muỗng cà phê tiêu xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo tạo vị thanh chuẩn quán xào.' },
+                { id: 'htxh_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Phi thơm tỏi trước khi xào hải sản.' },
+                { id: 'htxh_arom_2', name: 'Dầu ăn', baseQty: 2, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo tạo vị thanh chuẩn quán xào.' },
+                { id: 'htxh_sauce_2', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_sauce_4', name: 'Giấm gạo', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htxh_sauce_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'htxh_wat', name: 'Nước lọc (dùng trụng sơ hủ tiếu)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Đổ bỏ sau khi vớt hủ tiếu.' }
               ]
             }
@@ -11672,8 +12303,14 @@
               group: 'Gừng hành thơm & Gia vị nước dùng',
               icon: 'flame',
               items: [
-                { id: 'mgnh_arom', name: 'Gừng tươi đập dập (10g) + 15g hành tím đập dập + 20g hành lá và rau răm cắt nhỏ + 1 muỗng cà phê hành phi', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Rau răm và hành phi là linh hồn của bát miến gà.' },
-                { id: 'mgnh_seas', name: 'Nước mắm (1 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa để tôn vị ngọt tự nhiên của gà.' },
+                { id: 'mgnh_arom', name: 'Gừng tươi đập dập', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Rau răm và hành phi là linh hồn của bát miến gà.' },
+                { id: 'mgnh_arom_2', name: 'Hành tím đập dập', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mgnh_arom_3', name: 'Hành lá và rau răm cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mgnh_arom_4', name: 'Hành phi', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mgnh_seas', name: 'Nước mắm', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm vừa để tôn vị ngọt tự nhiên của gà.' },
+                { id: 'mgnh_seas_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mgnh_seas_3', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mgnh_seas_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mgnh_wat', name: 'Nước lọc', baseQty: 600, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu nước dùng trong ngọt đủ 1 tô lớn.' }
               ]
             }
@@ -11749,15 +12386,21 @@
               icon: 'utensils',
               items: [
                 { id: 'ccnt_tom', name: 'Cà chua chín đỏ tròn đều (2–3 quả, cắt chóp khoét ruột giữ lại ruột)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Ruột cà chua băm nhỏ làm sốt tự nhiên không bỏ phí.' },
-                { id: 'ccnt_pork', name: 'Thịt nạc vai heo bằm (110g) + 15g nấm mèo ngâm nở băm nhỏ', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Nấm mèo tạo độ giòn sần sật bên trong nhân.' }
+                { id: 'ccnt_pork', name: 'Thịt nạc vai heo bằm', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Nấm mèo tạo độ giòn sần sật bên trong nhân.' },
+                { id: 'ccnt_pork_2', name: 'Nấm mèo ngâm nở băm nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị ướp nhân & Nấu sốt',
               icon: 'flame',
               items: [
-                { id: 'ccnt_arom', name: 'Hành tím băm (10g) + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và xào sốt.' },
-                { id: 'ccnt_seas', name: 'Nước mắm (1,5 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm đà.' },
+                { id: 'ccnt_arom', name: 'Hành tím băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Chia đôi để ướp nhân và xào sốt.' },
+                { id: 'ccnt_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccnt_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccnt_seas', name: 'Nước mắm', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua ngọt đậm đà.' },
+                { id: 'ccnt_seas_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccnt_seas_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccnt_seas_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'ccnt_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp om nhân thịt chín đều bên trong trái cà chua.' }
               ]
             }
@@ -11841,8 +12484,13 @@
               group: 'Sốt dầu hào hành lá & Tạo sánh',
               icon: 'flame',
               items: [
-                { id: 'dhst_arom', name: 'Hành tím băm (10g) + 20g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Hành lá cho vào cuối cùng để thơm xanh.' },
-                { id: 'dhst_sauce', name: 'Dầu hào (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà mặn ngọt, không cay phù hợp cả nhà.' },
+                { id: 'dhst_arom', name: 'Hành tím băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Hành lá cho vào cuối cùng để thơm xanh.' },
+                { id: 'dhst_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhst_arom_3', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhst_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Đậm đà mặn ngọt, không cay phù hợp cả nhà.' },
+                { id: 'dhst_sauce_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhst_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhst_sauce_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhst_wat', name: 'Nước lọc (hòa tan sẵn với 1/2 muỗng cà phê bột năng)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ sánh nhẹ bám đều quanh miếng đậu.' }
               ]
             }
@@ -11917,15 +12565,22 @@
               items: [
                 { id: 'ccdc_rice', name: 'Cơm nguội để mát (tơi hạt, không bị nhão)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Cơm nguội qua đêm chiên sẽ săn tơi ngon nhất.' },
                 { id: 'ccdc_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Áo vàng từng hạt cơm tạo màu đẹp mắt.' },
-                { id: 'ccdc_top', name: 'Tôm tươi bóc vỏ cắt hạt lựu (50g) + 40g lạp xưởng cắt hạt lựu + 40g cà rốt và đậu Hà Lan hạt lựu', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Đủ màu sắc đỏ, hồng, cam, xanh chuẩn Dương Châu.' }
+                { id: 'ccdc_top', name: 'Tôm tươi bóc vỏ cắt hạt lựu', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Đủ màu sắc đỏ, hồng, cam, xanh chuẩn Dương Châu.' },
+                { id: 'ccdc_top_2', name: 'Lạp xưởng cắt hạt lựu', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccdc_top_3', name: 'Cà rốt và đậu Hà Lan hạt lựu', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Gia vị chiên cơm thơm tơi',
               icon: 'flame',
               items: [
-                { id: 'ccdc_arom', name: 'Tỏi băm (2 tép) + 15g hành lá cắt nhỏ + 1,5 muỗng cà phê dầu ăn', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Lạp xưởng tiết thêm mỡ thơm khi áp chảo.' },
-                { id: 'ccdc_seas', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nước tương vào thành chảo nóng sẽ dậy mùi thơm.' }
+                { id: 'ccdc_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Lạp xưởng tiết thêm mỡ thơm khi áp chảo.' },
+                { id: 'ccdc_arom_2', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ccdc_arom_3', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccdc_seas', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nước tương vào thành chảo nóng sẽ dậy mùi thơm.' },
+                { id: 'ccdc_seas_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccdc_seas_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ccdc_seas_4', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -12000,15 +12655,23 @@
               items: [
                 { id: 'cnsn_rice', name: 'Gạo tẻ dẻo (vo sạch, ngâm 10 phút rồi để ráo)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Ngâm sơ 10 phút giúp gạo chín đều và dẻo hạt.' },
                 { id: 'cnsn_ribs', name: 'Sườn non heo (chặt khúc ngắn 2,5–3cm, rửa sạch thấm khô)', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Chặt nhỏ giúp sườn nhanh mềm trong nồi cơm.' },
-                { id: 'cnsn_mush', name: 'Nấm đông cô tươi (50g thái đôi) + 30g cà rốt cắt hạt lựu to', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Tăng vị ngọt umami và màu sắc cho nồi cơm.' }
+                { id: 'cnsn_mush', name: 'Nấm đông cô tươi (50g thái đôi)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Tăng vị ngọt umami và màu sắc cho nồi cơm.' },
+                { id: 'cnsn_mush_2', name: 'Cà rốt cắt hạt lựu to', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt ướp sườn & Nước nấu cơm',
               icon: 'flame',
               items: [
-                { id: 'cnsn_arom', name: 'Gừng thái sợi (5g) + 2 tép tỏi băm + 15g hành lá cắt nhỏ + 1 muỗng cà phê dầu ăn', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sợi khử mùi sườn và làm thơm cơm kiểu Hoa.' },
-                { id: 'cnsn_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu hổ phách óng ả cho sườn và hạt cơm.' },
+                { id: 'cnsn_arom', name: 'Gừng thái sợi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Gừng sợi khử mùi sườn và làm thơm cơm kiểu Hoa.' },
+                { id: 'cnsn_arom_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_arom_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_arom_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu nâu hổ phách óng ả cho sườn và hạt cơm.' },
+                { id: 'cnsn_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_sauce_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_sauce_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cnsn_sauce_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'cnsn_wat', name: 'Nước lọc', baseQty: 135, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ nước chuẩn để cơm chín tơi ráo không nhão.' }
               ]
             }
@@ -12093,8 +12756,13 @@
               group: 'Sốt bơ tỏi chanh & Nước nấu mì',
               icon: 'flame',
               items: [
-                { id: 'mytb_fat', name: 'Bơ lạt (15g chia đôi) + 1 muỗng cà phê dầu ô liu + 3 tép tỏi băm + 10g ngò tây hoặc hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ô liu giúp bơ không cháy khi áp chảo.' },
-                { id: 'mytb_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị béo của bơ lạt rất thanh miệng.' },
+                { id: 'mytb_fat', name: 'Bơ lạt (15g chia đôi)', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Dầu ô liu giúp bơ không cháy khi áp chảo.' },
+                { id: 'mytb_fat_2', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mytb_fat_3', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mytb_fat_4', name: 'Ngò tây hoặc hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mytb_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị béo của bơ lạt rất thanh miệng.' },
+                { id: 'mytb_lem_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mytb_lem_3', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mytb_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa cạn sánh sau 9 phút nấu mì.' }
               ]
             }
@@ -12178,7 +12846,11 @@
               icon: 'flame',
               items: [
                 { id: 'mych_milk', name: 'Sữa tươi không đường (hoặc pha 1/2 kem tươi)', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo nền sốt kem dịu nhẹ không ngấy.' },
-                { id: 'mych_chz', name: 'Phô mai Parmesan bào (hoặc 1 lát phô mai Cheddar, 15g) + 2 tép tỏi băm + 1 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phô mai giúp sốt sánh mịn và đậm vị umami.' },
+                { id: 'mych_chz', name: 'Phô mai Parmesan bào (hoặc 1–2 lát phô mai Cheddar)', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phô mai giúp sốt sánh mịn và đậm vị umami.' },
+                { id: 'mych_chz_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_chz_3', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_chz_4', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_chz_5', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mych_wat', name: 'Nước lọc', baseQty: 260, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng nấu chín mì Ý trực tiếp trong chảo.' }
               ]
             }
@@ -12261,8 +12933,13 @@
               icon: 'flame',
               items: [
                 { id: 'mynk_milk', name: 'Sữa tươi không đường', baseQty: 110, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo sốt kem mịn nhẹ không gây ngấy.' },
-                { id: 'mynk_fat', name: 'Bơ lạt (10g) + 15g phô mai Parmesan bào + 2 tép tỏi băm + 10g ngò tây hoặc hành lá', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Bơ và phô mai kết dính sốt cực thơm.' },
-                { id: 'mynk_seas', name: 'Nước tương (1/2 muỗng canh) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê tiêu đen xay thô', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút nước tương đẩy vị ngọt nấm lên gấp đôi.' },
+                { id: 'mynk_fat', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Bơ và phô mai kết dính sốt cực thơm.' },
+                { id: 'mynk_fat_2', name: 'Phô mai Parmesan bào', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mynk_fat_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mynk_fat_4', name: 'Ngò tây hoặc hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mynk_seas', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút nước tương đẩy vị ngọt nấm lên gấp đôi.' },
+                { id: 'mynk_seas_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mynk_seas_3', name: 'Tiêu đen xay thô', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mynk_wat', name: 'Nước lọc', baseQty: 260, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu chín mềm sợi mì Ý trong 9 phút.' }
               ]
             }
@@ -12346,7 +13023,10 @@
               items: [
                 { id: 'mac_chz', name: 'Phô mai Cheddar bào hoặc phô mai lát (xé nhỏ)', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu vàng óng và vị béo mặn chuẩn Mac & Cheese.' },
                 { id: 'mac_milk', name: 'Sữa tươi không đường', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Kết hợp nước lọc để sữa không bị trào hay cháy đáy.' },
-                { id: 'mac_seas', name: 'Bơ lạt (8g) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Chút tiêu đen giúp món phô mai thơm không ngấy.' },
+                { id: 'mac_seas', name: 'Bơ lạt', baseQty: 8, unit: 'g', badge: 'Bắt buộc', note: 'Chút tiêu đen giúp món phô mai thơm không ngấy.' },
+                { id: 'mac_seas_2', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mac_seas_3', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mac_seas_4', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'mac_wat', name: 'Nước lọc', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp nui chín mềm hoàn toàn trước khi trộn phô mai.' }
               ]
             }
@@ -12428,8 +13108,13 @@
               group: 'Sốt húng quế tỏi tự làm & Nước nấu mì',
               icon: 'flame',
               items: [
-                { id: 'mygp_bas', name: 'Lá húng quế tươi băm thật nhuyễn (20g) + 10g hạt điều hoặc đậu phộng rang giã mịn + 2 tép tỏi băm nhỏ', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Băm nhuyễn trộn dầu thành sốt Pesto thơm lừng.' },
-                { id: 'mygp_oil', name: 'Dầu ô liu (2,5 muỗng cà phê) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê nước cốt chanh', baseQty: 15, unit: 'ml', badge: 'Bắt buộc', note: 'Chanh giúp giữ lá húng quế xanh tươi không thâm.' },
+                { id: 'mygp_bas', name: 'Lá húng quế tươi băm thật nhuyễn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Băm nhuyễn trộn dầu thành sốt Pesto thơm lừng.' },
+                { id: 'mygp_bas_2', name: 'Hạt điều hoặc đậu phộng rang giã mịn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mygp_bas_3', name: 'Tỏi băm nhỏ', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mygp_oil', name: 'Dầu ô liu', baseQty: 2.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chanh giúp giữ lá húng quế xanh tươi không thâm.' },
+                { id: 'mygp_oil_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mygp_oil_3', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mygp_oil_4', name: 'Nước cốt chanh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mygp_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mì Ý trực tiếp trong chảo.' }
               ]
             }
@@ -12512,8 +13197,13 @@
               group: 'Tỏi ớt Địa Trung Hải & Nước nấu mì',
               icon: 'flame',
               items: [
-                { id: 'mycn_arom', name: 'Tỏi thái lát mỏng (3 tép) + 1,5 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê ớt khô mảnh + 10g ngò tây hoặc hành lá', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm ngọt hơn tỏi băm.' },
-                { id: 'mycn_seas', name: 'Muối (1/2 muỗng cà phê) + 1/2 muỗng cà phê đường + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút đường giúp cân bằng vị chua cà chua.' },
+                { id: 'mycn_arom', name: 'Tỏi thái lát mỏng', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm ngọt hơn tỏi băm.' },
+                { id: 'mycn_arom_2', name: 'Dầu ô liu', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mycn_arom_3', name: 'Ớt khô mảnh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mycn_arom_4', name: 'Ngò tây hoặc hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mycn_seas', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Chút đường giúp cân bằng vị chua cà chua.' },
+                { id: 'mycn_seas_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mycn_seas_3', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mycn_wat', name: 'Nước lọc', baseQty: 290, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu chín sợi mì Ý thấm đỏ sốt cà.' }
               ]
             }
@@ -12594,15 +13284,23 @@
               icon: 'utensils',
               items: [
                 { id: 'gbth_chk', name: 'Thịt đùi gà lọc xương còn da (cắt miếng 3cm, thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Mặt da áp chảo sẽ giòn rụm không cần nhiều dầu.' },
-                { id: 'gbth_coat', name: 'Bột bắp (1/2 muỗng cà phê áo mặt gà) + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu xay + 1 muỗng cà phê dầu ăn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Giúp lớp vỏ vàng giòn và bám sốt bóng.' }
+                { id: 'gbth_coat', name: 'Bột bắp (áo mỏng mặt gà)', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Giúp lớp vỏ vàng giòn và bám sốt bóng.' },
+                { id: 'gbth_coat_2', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_coat_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_coat_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt bơ tỏi mật ong kiểu Hàn',
               icon: 'flame',
               items: [
-                { id: 'gbth_but', name: 'Bơ lạt (12g) + 3 tép tỏi băm nhỏ + 1/2 muỗng cà phê mè trắng rang + 15g hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi băm phi trong bơ lạt dậy mùi thơm lừng.' },
-                { id: 'gbth_sauce', name: 'Mật ong nguyên chất (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị mật ong thanh không gắt.' },
+                { id: 'gbth_but', name: 'Bơ lạt', baseQty: 12, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi băm phi trong bơ lạt dậy mùi thơm lừng.' },
+                { id: 'gbth_but_2', name: 'Tỏi băm nhỏ', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_but_3', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_but_4', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_sauce', name: 'Mật ong nguyên chất', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chút giấm gạo giúp vị mật ong thanh không gắt.' },
+                { id: 'gbth_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'gbth_sauce_3', name: 'Giấm gạo', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'gbth_wat', name: 'Nước lọc', baseQty: 25, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt mật ong không cháy khi rim sệt.' }
               ]
             }
@@ -12676,15 +13374,23 @@
               icon: 'utensils',
               items: [
                 { id: 'bxtd_beef', name: 'Thịt bò thăn hoặc vai mềm (thái lát bản to ngang thớ)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Ướp bột bắp giúp thịt mềm mọng chuẩn vị Hoa.' },
-                { id: 'bxtd_veg', name: 'Hành tây cắt múi cau (50g) + 60g ớt chuông đỏ xanh cắt vuông + 15g đầu hành lá cắt khúc', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị tiêu đen.' }
+                { id: 'bxtd_veg', name: 'Hành tây cắt múi cau', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị tiêu đen.' },
+                { id: 'bxtd_veg_2', name: 'Ớt chuông đỏ xanh cắt vuông', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_veg_3', name: 'Đầu hành lá cắt khúc', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt tiêu đen Hồng Kông & Tạo sánh',
               icon: 'flame',
               items: [
-                { id: 'bxtd_arom', name: 'Tỏi băm (2 tép) + 1,5 muỗng cà phê dầu ăn + 1 muỗng cà phê bột bắp (chia đôi ướp bò và làm sánh sốt)', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Giúp sốt đen sánh bóng bám chặt vào lát bò.' },
-                { id: 'bxtd_sauce', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê tiêu đen đập dập thô + 1/2 muỗng cà phê dầu mè', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ vàng tạo sốt tiêu đen đậm đà.' },
+                { id: 'bxtd_arom', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Giúp sốt đen sánh bóng bám chặt vào lát bò.' },
+                { id: 'bxtd_arom_2', name: 'Dầu ăn', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_arom_3', name: 'Bột bắp (chia đôi ướp bò và làm sánh sốt)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ vàng tạo sốt tiêu đen đậm đà.' },
+                { id: 'bxtd_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_sauce_4', name: 'Tiêu đen đập dập thô', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bxtd_sauce_5', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'bxtd_wat', name: 'Nước lọc', baseQty: 60, unit: 'ml', badge: 'Bắt buộc', note: 'Hòa tan sốt tiêu đen và nửa phần bột bắp.' }
               ]
             }
@@ -12767,15 +13473,22 @@
               items: [
                 { id: 'tstc_shr', name: 'Tôm sú hoặc tôm thẻ tươi (bóc vỏ chừa đuôi, rút chỉ lưng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Chừa đuôi giúp món rim trông hấp dẫn hơn.' },
                 { id: 'tstc_mush', name: 'Nấm mỡ hoặc nấm rơm (bổ đôi)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Hút trọn vị chua cay của sốt Tomyum.' },
-                { id: 'tstc_herb', name: 'Sả cây thái lát xéo mỏng (15g) + 4 lá chanh vò nhẹ + 2 tép tỏi băm + 10g ngò rí + 1 trái ớt đỏ', baseQty: 35, unit: 'g', badge: 'Bắt buộc', note: 'Lá chanh và sả tạo mùi thơm Thái chuẩn vị.' }
+                { id: 'tstc_herb', name: 'Sả cây thái lát xéo mỏng', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Lá chanh và sả tạo mùi thơm Thái chuẩn vị.' },
+                { id: 'tstc_herb_2', name: 'Chanh vò nhẹ', baseQty: 4, unit: 'lá', badge: 'Bắt buộc', note: '' },
+                { id: 'tstc_herb_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'tstc_herb_4', name: 'Ngò rí', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tstc_herb_5', name: 'Ớt đỏ', baseQty: 1, unit: 'trái', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt Tomyum chua cay & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'tstc_oil', name: 'Dầu ăn (1,5 muỗng cà phê)', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo tôm và phi sả tỏi.' },
-                { id: 'tstc_sauce', name: 'Sốt Tomyum Thái (1 muỗng canh) + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1/2 muỗng canh nước cốt chanh tươi', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng 4 vị chua – cay – mặn – ngọt.' },
+                { id: 'tstc_oil', name: 'Dầu ăn', baseQty: 8, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ áp chảo tôm và phi sả tỏi.' },
+                { id: 'tstc_sauce', name: 'Sốt Tomyum Thái', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng 4 vị chua – cay – mặn – ngọt.' },
+                { id: 'tstc_sauce_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'tstc_sauce_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tstc_sauce_4', name: 'Nước cốt chanh tươi', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'tstc_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp rim tôm và nấm thấm sốt đỏ sánh.' }
               ]
             }
@@ -12857,15 +13570,21 @@
               icon: 'utensils',
               items: [
                 { id: 'shog_pork', name: 'Thịt nạc vai heo (thái lát thật mỏng 2–3mm bản rộng)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thái mỏng giúp thịt chín nhanh và mềm ngọt.' },
-                { id: 'shog_veg', name: 'Hành tây thái múi cau mỏng (50g) + 60g bắp cải trắng thái sợi thật mỏng ăn kèm', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải sống thái sợi giúp cân bằng vị sốt cực kỳ thanh mát.' }
+                { id: 'shog_veg', name: 'Hành tây thái múi cau mỏng', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải sống thái sợi giúp cân bằng vị sốt cực kỳ thanh mát.' },
+                { id: 'shog_veg_2', name: 'Bắp cải trắng thái sợi thật mỏng ăn kèm', baseQty: 60, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt gừng Shogayaki kiểu Nhật',
               icon: 'flame',
               items: [
-                { id: 'shog_ging', name: 'Gừng tươi mài nhuyễn hoặc băm siêu nhỏ (15g) + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê bột bắp + 1/2 muỗng cà phê mè trắng rang', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp sốt bám bóng quanh từng lát thịt.' },
-                { id: 'shog_sauce', name: 'Nước tương (1,5 muỗng canh) + 1,5 muỗng cà phê đường + 1/2 muỗng cà phê giấm gạo', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo vị mặn ngọt thanh tao chuẩn vị Nhật.' },
+                { id: 'shog_ging', name: 'Gừng tươi mài nhuyễn hoặc băm siêu nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Bột bắp giúp sốt bám bóng quanh từng lát thịt.' },
+                { id: 'shog_ging_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'shog_ging_3', name: 'Bột bắp', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'shog_ging_4', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'shog_sauce', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo vị mặn ngọt thanh tao chuẩn vị Nhật.' },
+                { id: 'shog_sauce_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'shog_sauce_3', name: 'Giấm gạo', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'shog_wat', name: 'Nước lọc', baseQty: 30, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp hòa tan sốt gừng mài thấm đều thịt.' }
               ]
             }
@@ -12887,7 +13606,7 @@
               timers: [{ label: 'Xào hành tây 2p', seconds: 120 }],
               instructions: [
                 `Khuấy đều trong bát gừng tươi mài nhuyễn, ${formatQty(1.5*n)} muỗng canh nước tương, ${formatQty(1.5*n)} muỗng cà phê đường, 1/2 muỗng cà phê giấm gạo và ${formatQty(30*n)}ml nước lọc. Áo nhẹ 1/2 muỗng cà phê bột bắp lên ${formatQty(140*n)}g thịt heo thái mỏng.`,
-                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, xào hành tây múi cau (50g/khẩu phần) 2 phút cho vừa trong ngọt rồi gạt sang góc chảo.`
+                `Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, xào ${formatQty(50*n)}g hành tây múi cau 2 phút cho vừa trong ngọt rồi gạt sang góc chảo.`
               ],
               warning: 'Thái sợi thật mỏng bắp cải trắng và ngâm nước lạnh 3 phút rồi vớt ráo để ăn kèm thật giòn.'
             },
@@ -12951,8 +13670,16 @@
               group: 'Sốt cà chua & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'nxbc_tom', name: 'Cà chua chín bằm nhỏ (1 quả 100g) + 40g hành tây thái múi cau + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 155, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tươi tạo vị chua ngọt thanh tự nhiên.' },
-                { id: 'nxbc_sau', name: 'Tương cà (1,5 muỗng canh) + 1 muỗng canh dầu hào + 1/2 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị đậm đà kiểu Việt–Âu.' },
+                { id: 'nxbc_tom', name: 'Cà chua chín bằm nhỏ (khoảng 1,5 quả)', baseQty: 155, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua tươi tạo vị chua ngọt thanh tự nhiên.' },
+                { id: 'nxbc_tom_2', name: 'Hành tây thái múi cau', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_tom_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_tom_4', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_sau', name: 'Tương cà', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị đậm đà kiểu Việt–Âu.' },
+                { id: 'nxbc_sau_2', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_sau_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_sau_4', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_sau_5', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nxbc_sau_6', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
                 { id: 'nxbc_wat', name: 'Nước lọc', baseQty: 280, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu nui chín dẻo và còn sốt sánh bám đều.' }
               ]
             }
@@ -13033,8 +13760,14 @@
               group: 'Sốt bơ tỏi tiêu chanh & Nước nấu',
               icon: 'flame',
               items: [
-                { id: 'mymt_fat', name: 'Bơ lạt (15g) + 1 muỗng cà phê dầu ô liu + 3 tép tỏi thái lát mỏng + 10g ngò tây cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm mà không bị đắng.' },
-                { id: 'mymt_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào) + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê ớt khô vảy', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh lượng tiêu và ớt vảy theo độ cay mong muốn.' },
+                { id: 'mymt_fat', name: 'Bơ lạt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi thái lát phi vàng thơm mà không bị đắng.' },
+                { id: 'mymt_fat_2', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mymt_fat_3', name: 'Tỏi thái lát mỏng', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mymt_fat_4', name: 'Ngò tây cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mymt_lem', name: 'Nước cốt chanh tươi (1 muỗng canh kèm 1/2 muỗng cà phê vỏ chanh bào)', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉnh lượng tiêu và ớt vảy theo độ cay mong muốn.' },
+                { id: 'mymt_lem_2', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mymt_lem_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mymt_lem_4', name: 'Ớt khô vảy', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mymt_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa đủ cạn sánh sau 9 phút nấu mì.' }
               ]
             }
@@ -13126,7 +13859,12 @@
               items: [
                 { id: 'nskb_mlk', name: 'Sữa tươi không đường', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo mịn thanh nhẹ thay thế kem tươi đặc.' },
                 { id: 'nskb_wat', name: 'Nước lọc', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mềm bí đỏ và nui ống trong 1 nồi.' },
-                { id: 'nskb_sea', name: 'Bơ lạt (10g) + 2 tép tỏi băm + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu đen xay + 5g ngò rí cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ, giữ trọn vị ngọt tự nhiên của bí đỏ.' }
+                { id: 'nskb_sea', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Nêm dịu nhẹ, giữ trọn vị ngọt tự nhiên của bí đỏ.' },
+                { id: 'nskb_sea_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'nskb_sea_3', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nskb_sea_4', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nskb_sea_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'nskb_sea_6', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -13199,7 +13937,8 @@
               icon: 'utensils',
               items: [
                 { id: 'gxdk_chk', name: 'Thịt má đùi gà rút xương cắt miếng vuông 3cm', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Thịt má đùi mọng nước, xào sốt rất đậm vị.' },
-                { id: 'gxdk_cab', name: 'Bắp cải trắng cắt miếng vuông (100g) + 40g hành tây thái múi cau', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải tiết vị ngọt dịu làm cân bằng sốt cay.' },
+                { id: 'gxdk_cab', name: 'Bắp cải trắng cắt miếng vuông', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Bắp cải tiết vị ngọt dịu làm cân bằng sốt cay.' },
+                { id: 'gxdk_cab_2', name: 'Hành tây thái múi cau', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'gxdk_chs', name: 'Phô mai Mozzarella bào sợi', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Đặt riêng một góc chảo để chấm gà kéo sợi cực ngon.' }
               ]
             },
@@ -13207,8 +13946,16 @@
               group: 'Sốt Dakgalbi kiểu Hàn',
               icon: 'flame',
               items: [
-                { id: 'gxdk_sau', name: 'Tương ớt Hàn Gochujang (1,5 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê ớt bột Hàn', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ bóng đẹp và hương thơm đặc trưng.' },
-                { id: 'gxdk_aro', name: 'Tỏi băm (2 tép) + 5g gừng băm + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và tỏi khử mùi gà, tăng hương vị chuẩn quán Hàn.' },
+                { id: 'gxdk_sau', name: 'Tương ớt Hàn Gochujang', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ bóng đẹp và hương thơm đặc trưng.' },
+                { id: 'gxdk_sau_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_sau_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_sau_4', name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_sau_5', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_sau_6', name: 'Ớt bột Hàn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_aro', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Gừng và tỏi khử mùi gà, tăng hương vị chuẩn quán Hàn.' },
+                { id: 'gxdk_aro_2', name: 'Gừng băm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_aro_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'gxdk_aro_4', name: 'Mè rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'gxdk_wat', name: 'Nước lọc', baseQty: 50, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt dễ hòa tan và không cháy đường khi xào.' }
               ]
             }
@@ -13298,8 +14045,16 @@
               group: 'Sốt Teriyaki chuẩn Nhật',
               icon: 'flame',
               items: [
-                { id: 'chts_sau', name: 'Nước tương Nhật (1,5 muỗng canh) + 1 muỗng cà phê đường + 1 muỗng cà phê mật ong + 1 muỗng cà phê giấm gạo + 1/2 muỗng cà phê dầu ăn', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, tự sánh bóng khi rim.' },
-                { id: 'chts_aro', name: 'Gừng tươi bào nhỏ (5g) + 1 tép tỏi băm + 1 muỗng cà phê mè trắng rang + 5g hành lá cắt nhỏ + 1/4 muỗng cà phê tiêu đen xay', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Gừng tươi giúp cá hồi thơm dịu, không tanh.' },
+                { id: 'chts_sau', name: 'Nước tương Nhật', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, tự sánh bóng khi rim.' },
+                { id: 'chts_sau_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_sau_3', name: 'Mật ong', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_sau_4', name: 'Giấm gạo', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_sau_5', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_aro', name: 'Gừng tươi bào nhỏ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Gừng tươi giúp cá hồi thơm dịu, không tanh.' },
+                { id: 'chts_aro_2', name: 'Tỏi băm', baseQty: 1, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_aro_3', name: 'Mè trắng rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_aro_4', name: 'Hành lá cắt nhỏ', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'chts_aro_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'chts_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Dùng hòa sốt Teriyaki và tạo hơi chín bông cải.' }
               ]
             }
@@ -13381,8 +14136,16 @@
               group: 'Sốt Mapo cay tê & Tạo sánh',
               icon: 'flame',
               items: [
-                { id: 'dhmp_sau', name: 'Nước tương (1,5 muỗng canh) + 1 muỗng canh sa tế ớt hoặc tương đậu bản + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê đường + 1 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Linh hồn tạo sắc đỏ bóng và vị cay nồng đặc trưng.' },
-                { id: 'dhmp_aro', name: 'Tỏi băm (2 tép) + 5g gừng băm + 15g hành lá cắt nhỏ + 1/2 muỗng cà phê tiêu đen xay', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Tiêu xay tăng hương cay tê nhẹ rất đưa cơm.' },
+                { id: 'dhmp_sau', name: 'Nước tương', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Linh hồn tạo sắc đỏ bóng và vị cay nồng đặc trưng.' },
+                { id: 'dhmp_sau_2', name: 'Sa tế ớt hoặc tương đậu bản', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sau_3', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sau_4', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sau_5', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_sau_6', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_aro', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Tiêu xay tăng hương cay tê nhẹ rất đưa cơm.' },
+                { id: 'dhmp_aro_2', name: 'Gừng băm', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_aro_3', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'dhmp_aro_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhmp_str', name: 'Bột năng hoặc bột bắp (1 muỗng cà phê hòa tan với 20ml nước lọc)', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Giúp nước sốt ôm mượt lấy từng miếng đậu hũ.' },
                 { id: 'dhmp_wat', name: 'Nước lọc', baseQty: 140, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước vừa ngập nửa miếng đậu khi om.' }
               ]
@@ -13466,15 +14229,23 @@
               items: [
                 { id: 'bllb_bef', name: 'Thịt thăn bò hoặc vai bò mềm cắt khối vuông 2cm (thấm khô)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô mặt thịt giúp bò xém cạnh đẹp không ra nước.' },
                 { id: 'bllb_pot', name: 'Khoai tây gọt vỏ cắt khối vuông 1,5cm (rửa sạch tinh bột, thấm khô)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Cắt nhỏ 1,5cm giúp khoai chín bở vàng cạnh chỉ trong 8 phút.' },
-                { id: 'bllb_veg', name: 'Ớt chuông đỏ cắt miếng vuông (50g) + 40g hành tây cắt múi cau', baseQty: 90, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu sắc rực rỡ và độ giòn ngọt cân bằng vị béo.' }
+                { id: 'bllb_veg', name: 'Ớt chuông đỏ cắt miếng vuông', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu sắc rực rỡ và độ giòn ngọt cân bằng vị béo.' },
+                { id: 'bllb_veg_2', name: 'Hành tây cắt múi cau', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt ướp bò & Bơ tỏi xóc chảo',
               icon: 'flame',
               items: [
-                { id: 'bllb_sau', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt bò đậm vị bóng mượt kiểu bò lúc lắc.' },
-                { id: 'bllb_but', name: 'Bơ lạt (15g) + 3 tép tỏi băm + 1/2 muỗng cà phê nước cốt chanh tươi + 5g ngò rí', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Cho bơ lạt phút cuối giúp thơm lừng không bị cháy.' }
+                { id: 'bllb_sau', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giúp thịt bò đậm vị bóng mượt kiểu bò lúc lắc.' },
+                { id: 'bllb_sau_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_sau_3', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_sau_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_sau_5', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_but', name: 'Bơ lạt', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Cho bơ lạt phút cuối giúp thơm lừng không bị cháy.' },
+                { id: 'bllb_but_2', name: 'Tỏi băm', baseQty: 3, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_but_3', name: 'Nước cốt chanh tươi', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bllb_but_4', name: 'Ngò rí', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -13521,89 +14292,94 @@
           ]
         },
         {
-          id: 'muc-xao-hanh-tay-sa-te-10-phut',
-          kcal: 250,
-          costVnd: 46000,
-          title: 'Mực Xào Hành Tây Sa Tế 10 Phút',
-          shortTitle: 'Mực Xào Sa Tế 10p',
+          id: 'ngheu-hap-sa-ot-10-phut',
+          kcal: 195,
+          costVnd: 36000,
+          title: 'Nghêu Hấp Sả Ớt Lá Chanh 10 Phút',
+          shortTitle: 'Nghêu Hấp Sả Ớt',
           category: 'express',
           timeMin: 10,
-          difficulty: 'Dễ',
-          flavor: 'Mực tươi giòn sần sật áo sốt sa tế sả ớt đỏ bóng, hành tây ngọt giòn cực kỳ đưa cơm',
+          difficulty: 'Rất dễ',
+          flavor: 'Nước nghêu ngọt thanh thơm nồng sả gừng, lá chanh & ớt cay dịu cực đã',
           hasSpiceControl: true,
-          image: './images/muc-xao-hanh-tay-sa-te-10-phut.webp',
-          requiredPantry: ['squid'],
+          image: './images/ngheu-hap-sa-ot-10-phut.webp',
+          requiredPantry: [],
           optionalPantry: ['veggies'],
-          heroDesc: 'Món mặn siêu tốc 10 phút giàu đạm ít tinh bột (Low-Carb chỉ 10g carb): xào lửa lớn trên bếp từ giúp mực săn giòn không tanh, quyện hương sả tỏi sa tế cay thơm ăn cùng cơm nóng hết sạch nồi.',
-          onePotLogic: '<strong>Phi thơm tỏi, hành tím và sa tế lửa vừa 2 phút</strong> → <strong>Xào mực tươi lửa lớn mức 8 trong 3 phút cho săn giòn</strong> → <strong>Đảo nhanh hành tây và hành lá 2 phút giữ độ giòn ngọt</strong>.',
-          goldenTip: 'Khứa vảy rồng nhẹ trên thân mực hoặc cắt khoanh dày 1cm rồi thấm thật khô trước khi xào lửa lớn mức 8 giúp mực không bị ra nước và bám sốt sa tế rất đẹp.',
+          heroDesc: 'Nồi nghêu hấp sả ớt nóng hổi chỉ 10 phút và 36.000đ: nghêu mở miệng mọng nước, nước hấp ngọt lịm quyện hương sả đập dập, gừng sợi và lá chanh xé nhỏ — ăn kèm bún hay húp nóng đều tuyệt vời.',
+          onePotLogic: '<strong>Phi nhẹ sả đập dập, gừng & tỏi băm lửa vừa 2 phút</strong> → <strong>Đổ nước, gia vị & đun sôi mạnh mức 8</strong> → <strong>Thả nghêu đậy kín nắp 4 phút đến khi hé miệng đồng loạt</strong>.',
+          goldenTip: 'Ngâm nghêu trong nước vo gạo có vài lát ớt 20–30 phút trước khi nấu để nghêu nhả sạch cát. Khi hấp chỉ mở nắp đúng 1 lần lúc hết giờ kẻo nghêu bị teo dai.',
           substitutions: [
-            'Không có <strong>mực ống tươi</strong>: thay bằng bạch tuộc cắt khúc hoặc tôm sú bóc vỏ.',
-            'Không có <strong>sa tế sả ớt</strong>: thay bằng 1 muỗng cà phê ớt băm phi thơm với 1 muỗng canh sả băm và 1 muỗng cà phê dầu điều.'
+            'Không có <strong>nghêu tươi</strong>: thay bằng ngao hai cùi hoặc sò lụa, thời gian hấp giữ nguyên 4 phút.',
+            'Không có <strong>lá chanh</strong>: thay bằng vài lá quế hoặc ngò gai thả vào lúc tắt bếp vẫn rất thơm.'
           ],
           ingredientGroups: [
             {
-              group: 'Mực tươi & Hành tây',
+              group: 'Nghêu tươi & Thảo mộc khử tanh',
               icon: 'utensils',
               items: [
-                { id: 'mxst_sqd', name: 'Mực ống tươi làm sạch, cắt khoanh dày 1cm (thấm khô)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Mực thấm khô xào lửa lớn sẽ rất giòn ngọt.' },
-                { id: 'mxst_oni', name: 'Hành tây cắt múi cau (60g) + 15g hành lá cắt khúc 4cm', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Cho hành tây sau cùng để giữ độ giòn thanh.' }
+                { id: 'nhso_clm', name: 'Nghêu tươi (đã ngâm nhả sạch cát, chà vỏ)', baseQty: 350, unit: 'g', badge: 'Bắt buộc', note: 'Chọn con vỏ khép chặt, cầm nặng tay.' },
+                { id: 'nhso_lem', name: 'Sả tươi đập dập cắt khúc', baseQty: 2, unit: 'cây', badge: 'Bắt buộc', note: 'Đập dập đầu sả giúp tinh dầu tiết ra thơm lừng.' },
+                { id: 'nhso_gin', name: 'Gừng tươi thái sợi', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Khử tanh hải sản và làm ấm bụng.' },
+                { id: 'nhso_lfl', name: 'Lá chanh tươi (xé đôi bỏ gân)', baseQty: 4, unit: 'lá', badge: 'Bắt buộc', note: 'Thả vào phút cuối cho dậy mùi thanh.' },
+                { id: 'nhso_chl', name: 'Ớt hiểm đỏ thái lát (tùy mức cay)', baseQty: 1, unit: 'trái', badge: 'Tùy chọn', note: 'Giảm hoặc bỏ qua nếu nấu cho bé.' }
               ]
             },
             {
-              group: 'Sốt sa tế sả ớt đậm đà',
+              group: 'Nước hấp thanh ngọt',
               icon: 'flame',
               items: [
-                { id: 'mxst_sau', name: 'Sa tế sả ớt (1 muỗng canh) + 1 muỗng canh dầu hào + 1/2 muỗng canh nước mắm + 1 muỗng cà phê đường + 1 muỗng cà phê dầu ăn', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bám đỏ đẹp và thơm nồng mùi sả.' },
-                { id: 'mxst_aro', name: 'Tỏi băm (2 tép) + 1 củ hành tím băm + 1/2 muỗng cà phê tiêu đen xay', baseQty: 18, unit: 'g', badge: 'Bắt buộc', note: 'Khử mùi tanh hải sản triệt để.' }
+                { id: 'nhso_wat', name: 'Nước lọc', baseQty: 250, unit: 'ml', badge: 'Bắt buộc', note: 'Nghêu còn tự tiết nước ngọt khi mở miệng.' },
+                { id: 'nhso_sea', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Chỉ nêm nhẹ vì bản thân nghêu đã có vị mặn biển.' },
+                { id: 'nhso_sug', name: 'Đường cát trắng', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Cân vị ngọt thanh cho nước nghêu.' }
               ]
             }
           ],
           inductionRows: [
-            { stage: '1. Phi thơm tỏi hành & sa tế', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Phi vừa dậy mùi thơm để sa tế không bị cháy đen' },
-            { stage: '2. Xào mực lửa lớn săn giòn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Đảo nhanh tay đúng 3 phút để mực giòn sần sật' },
-            { stage: '3. Đảo hành tây & hành lá', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo 2 phút hành tây vừa trong cạnh là tắt bếp ngay' }
+            { stage: '1. Đun sôi nước sả gừng thơm nồng', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '100°C', tip: 'Đun sôi bùng để tinh dầu sả và gừng tỏa đều' },
+            { stage: '2. Hấp nghêu đậy kín nắp', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '100°C', tip: 'Hấp đúng 4 phút, thấy nghêu mở miệng đều là đạt' },
+            { stage: '3. Thả lá chanh & ủ nhiệt dư', intensity: 0, color: '#64748B', level: 'Tắt', watt: '0W', temp: 'Nhiệt dư', tip: 'Tắt bếp ngay để thịt nghêu căng mọng không bị teo' }
           ],
           rescueCases: [
-            { id: 'mxst-watery', label: 'Chảo mực bị ra nhiều nước lõng bõng', icon: 'droplets', cause: 'Mực chưa thấm khô hoặc xào ở lửa nhỏ mức 4–5.', fixes: ['Tăng ngay lên mức 8 mở nắp đảo nhanh 90 giây cho nước cạn bớt rồi trút hành tây vào.'], dont: 'Không đậy nắp khi xào mực.' },
-            { id: 'mxst-spicy', label: 'Sa tế quá cay so với khẩu vị', icon: 'flame', cause: 'Dùng sa tế ớt hiểm độ cay cao.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh dầu hào đảo đều để làm dịu vị cay.'], dont: 'Không đổ nước lọc làm trôi lớp sốt bóng.' },
-            { id: 'mxst-soggy', label: 'Hành tây bị mềm nhũn kém giòn', icon: 'alert-triangle', cause: 'Cho hành tây vào xào quá sớm trước khi mực săn.', fixes: ['Luôn chỉ cho hành tây vào ở 2 phút cuối khi mực đã gần chín.'], dont: 'Không để món trên chảo nóng quá lâu sau khi tắt bếp.' }
+            { id: 'nhso-grit', label: 'Nghêu vẫn còn sạn cát bên trong', icon: 'alert-triangle', cause: 'Chưa ngâm nghêu đủ lâu trước khi hấp.', fixes: ['Lần sau ngâm nước vo gạo pha 1 nhúm muối + 2 lát ớt ít nhất 20 phút rồi chà sạch vỏ.', 'Để yên nồi 1 phút sau khi tắt bếp để cát lắng xuống đáy trước khi múc nước.'], dont: 'Không trút thẳng phần cặn nước cuối nồi vào tô.' },
+            { id: 'nhso-salty', label: 'Nước hấp bị mặn quá', icon: 'droplets', cause: 'Nghêu biển tiết thêm nước mặn khi mở miệng.', fixes: ['Châm thêm 80–100ml nước sôi nóng, nêm thêm 1/2 muỗng cà phê đường và vắt vài giọt chanh.'], dont: 'Không nêm muối ngay từ đầu khi chưa thử nước nghêu.' },
+            { id: 'nhso-tough', label: 'Thịt nghêu bị teo nhỏ, dai', icon: 'flame', cause: 'Hấp quá lâu sau khi nghêu đã hé miệng.', fixes: ['Tắt bếp ngay lập tức và vớt nghêu ra tô nóng kèm nước dùng ấm.'], dont: 'Không đun sôi liu riu thêm 5–10 phút sau khi mở nắp.' }
           ],
           buildSteps: (n, spice) => {
             const spiceNote = spice === 'mild'
-              ? `Giảm còn ${formatQty(1*n)} muỗng cà phê sa tế (ưu tiên phần dầu màu và sả, bỏ bớt hạt ớt) cho vị thơm cay rất nhẹ.`
+              ? `Bỏ hạt ớt, chỉ thả ${formatQty(0.5*n)} trái ớt sừng lấy màu thơm nhẹ.`
               : spice === 'hot'
-              ? `Dùng ${formatQty(1.5*n)} muỗng canh sa tế sả ớt cùng ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay nồng đã miệng.`
-              : `Dùng ${formatQty(1*n)} muỗng canh sa tế sả ớt và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay thơm cân bằng.`;
+              ? `Thêm ${formatQty(2*n)} trái ớt hiểm đập dập để nước nghêu cay nồng ấm bụng.`
+              : `Thả ${formatQty(1*n)} trái ớt hiểm thái lát cho vị cay thơm vừa miệng.`;
             return [
               {
-                id: 1, shortName: 'Phi thơm sa tế', title: 'Phi thơm hành tỏi và đánh dậy mùi sa tế sả ớt', durationLabel: '2 phút',
-                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm gia vị' },
-                timers: [{ label: 'Phi tỏi sa tế 2p', seconds: 120 }],
+                id: 1, shortName: 'Nấu nước sả gừng', title: 'Đun sôi nước sả đập dập & gừng thái sợi', durationLabel: '3 phút',
+                heat: { level: 'Mức 8', watt: '1600W', temp: '100°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Sôi bùng sả gừng' },
+                timers: [{ label: 'Đun nước sả 3p', seconds: 180 }],
                 instructions: [
-                  `Khuấy sẵn chén gia vị gồm dầu hào, nước mắm và đường. Làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 5, phi thơm tỏi băm và hành tím băm 1 phút.`,
-                  `${spiceNote} Đảo đều 30 giây cho dậy mùi sả ớt thơm nức.`
+                  `Cho ${formatQty(250*n)}ml nước lọc, ${formatQty(2*n)} cây sả đập dập, ${formatQty(15*n)}g gừng thái sợi, nước mắm và đường vào nồi.`,
+                  `Bật bếp mức 8 đun sôi mạnh 3 phút cho dậy mùi sả gừng thơm nức. ${spiceNote}`
                 ],
-                warning: 'Giữ mức 5 khi phi sa tế để màu đỏ đẹp không bị sậm đen.'
+                warning: 'Chỉ nêm nhẹ nước mắm vì nghêu sẽ tiết thêm nước mặn tự nhiên.'
               },
               {
-                id: 2, shortName: 'Xào mực lửa lớn', title: 'Xào nhanh mực tươi lửa lớn giữ trọn độ giòn', durationLabel: '4 phút',
-                heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Xào mực lửa lớn' },
-                timers: [{ label: 'Xào mực 3p', seconds: 180 }],
+                id: 2, shortName: 'Hấp nghêu mở miệng', title: 'Thả nghêu đậy kín nắp hấp đúng 4 phút', durationLabel: '4 phút',
+                heat: { level: 'Mức 7', watt: '1400W', temp: '100°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Hấp kín hơi' },
+                timers: [{ label: 'Hấp nghêu 4p', seconds: 240 }],
                 instructions: [
-                  `Tăng bếp lên mức 8, cho ${formatQty(160*n)}g mực đã thấm khô và chén gia vị vào đảo liên tục 3 phút đến khi khoanh mực săn trắng và áo đều màu đỏ bóng.`
+                  `Đổ ${formatQty(350*n)}g nghêu đã rửa sạch vào nồi, hạ nhẹ mức 7 rồi đậy kín nắp hấp đúng 4 phút.`,
+                  `Không mở nắp sớm để hơi nóng giữ kín giúp nghêu mở miệng đồng loạt.`
                 ],
-                warning: 'Mở nắp hoàn toàn và xào nhanh tay để mực không bị ra nước.'
+                warning: 'Bỏ riêng những con nghêu không mở miệng sau khi hấp.'
               },
               {
-                id: 3, shortName: 'Đảo hành tây', title: 'Xào nhanh hành tây, hành lá & tiêu đen hoàn thiện', durationLabel: '3 phút',
-                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Giòn ngọt hành tây' },
-                timers: [{ label: 'Đảo hành tây 2p', seconds: 120 }],
+                id: 3, shortName: 'Thả lá chanh', title: 'Tắt bếp thả lá chanh & thưởng thức nóng', durationLabel: '1 phút',
+                heat: { level: 'Tắt bếp', watt: '0W', temp: 'Nhiệt dư', ledCount: 0, isOffHighlight: true, color: '#64748B', tag: 'Giữ thịt mọng' },
+                timers: [{ label: 'Ủ lá chanh 30s', seconds: 30 }],
                 instructions: [
-                  `Hạ về mức 6, cho ${formatQty(60*n)}g hành tây cắt múi cau vào đảo đều 2 phút cho hành vừa chín tái giòn ngọt.`,
-                  `Tắt bếp, thả hành lá cắt khúc và tiêu đen xay vào đảo thêm vài vòng rồi trút ngay ra đĩa dùng nóng.`
+                  `Tắt bếp, mở nắp đảo nhẹ 1 vòng rồi rắc ${formatQty(4*n)} lá chanh xé đôi lên mặt nồi, đậy nắp ủ 30 giây.`,
+                  `Dọn ăn nóng ngay, chấm kèm nước mắm chanh ớt hoặc sốt chấm hải sản.`
                 ],
-                warning: 'Trút ra đĩa ngay khi tắt bếp để mực không chín quá do nhiệt dư.'
+                warning: 'Tắt bếp ngay khi nghêu mở miệng để thịt căng mọng, ngọt nước.'
               }
             ];
           }
@@ -13645,8 +14421,14 @@
               items: [
                 { id: 'thtn_prk', name: 'Thịt heo nạc vai bằm nhuyễn', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Xào thơm làm lớp topping đậm đà trên mặt trứng.' },
                 { id: 'thtn_msh', name: 'Nấm hương tươi cắt lát mỏng hoặc hạt lựu', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm dịu và vị ngọt umami tự nhiên.' },
-                { id: 'thtn_sea', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Muối nêm nhẹ vào trứng, nước tương và dầu hào xào nhân.' },
-                { id: 'thtn_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tăng hương thơm hấp dẫn khi rưới nóng.' }
+                { id: 'thtn_sea', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Muối nêm nhẹ vào trứng, nước tương và dầu hào xào nhân.' },
+                { id: 'thtn_sea_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'thtn_sea_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thtn_sea_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thtn_sea_5', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thtn_sea_6', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thtn_aro', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Tăng hương thơm hấp dẫn khi rưới nóng.' },
+                { id: 'thtn_aro_2', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -13667,7 +14449,7 @@
               timers: [{ label: 'Hấp trứng 8p', seconds: 480 }],
               instructions: [
                 `Đánh tan ${formatQty(2*n)} quả trứng gà với ${formatQty(120*n)}ml nước lọc ấm và 1/4 muỗng cà phê muối, hớt sạch bọt khí rồi rót vào tô nông lòng.`,
-                `Đổ 250ml nước lọc vào nồi đun sôi, đặt tô trứng vào (có thể lót đĩa nhỏ hoặc vòng kê), hạ ngay xuống mức 3, đậy nắp hé nhẹ hấp 8 phút đến khi trứng đông mịn núng nính thì nhấc tô trứng ra.`
+                `Đổ ${formatQty(250*n)}ml nước lọc vào nồi đun sôi, đặt tô trứng vào (có thể lót đĩa nhỏ hoặc vòng kê), hạ ngay xuống mức 3, đậy nắp hé nhẹ hấp 8 phút đến khi trứng đông mịn núng nính thì nhấc tô trứng ra.`
               ],
               warning: 'Giữ mức 3 sôi lăn tăn nhẹ là bí quyết giúp mặt trứng phẳng mịn như lụa.'
             },
@@ -13677,7 +14459,7 @@
               timers: [{ label: 'Xào nhân 3p', seconds: 180 }],
               instructions: [
                 `Đổ bỏ nước hấp, lau nhanh lòng nồi cho khô rồi làm nóng ${formatQty(1*n)} muỗng cà phê dầu ăn ở mức 6, phi thơm hành tím băm 30 giây.`,
-                `Cho ${formatQty(70*n)}g thịt heo bằm và ${formatQty(40*n)}g nấm hương vào đảo đều 2 phút cùng nước tương, dầu hào và 2 muỗng canh nước lọc cho nhân săn thơm bóng sốt.`
+                `Cho ${formatQty(70*n)}g thịt heo bằm và ${formatQty(40*n)}g nấm hương vào đảo đều 2 phút cùng nước tương, dầu hào và ${formatQty(2*n)} muỗng canh nước lọc cho nhân săn thơm bóng sốt.`
               ],
               warning: 'Không cần rửa nồi giữa 2 bước, chỉ cần tráng khô nhanh.'
             },
@@ -13722,15 +14504,23 @@
                 { id: 'ctbk_ric', name: 'Cơm trắng nấu sẵn (cơm nóng hoặc cơm nguội quay ấm)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Dùng cơm nóng giúp trộn trứng lòng đào cực quyện.' },
                 { id: 'ctbk_bef', name: 'Thịt bò thái lát mỏng', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn 2 phút giữ độ mềm ngọt.' },
                 { id: 'ctbk_kim', name: 'Kim chi cải thảo cắt nhỏ (vắt nhẹ bớt nước)', baseQty: 75, unit: 'g', badge: 'Bắt buộc', note: 'Vị chua cay giòn giúp bữa ăn cực bắt miệng.' },
-                { id: 'ctbk_egg', name: 'Trứng gà tươi (1 quả) + 5g rong biển vụn ăn liền', baseQty: 60, unit: 'g', badge: 'Tùy chọn', note: 'Lòng đào tan chảy hòa cùng sốt kim chi siêu béo.' }
+                { id: 'ctbk_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Tùy chọn', note: 'Lòng đào tan chảy hòa cùng sốt kim chi siêu béo.' },
+                { id: 'ctbk_egg_2', name: 'Rong biển vụn ăn liền', baseQty: 5, unit: 'g', badge: 'Tùy chọn', note: '' }
               ]
             },
             {
               group: 'Gia vị xào kiểu Hàn',
               icon: 'flame',
               items: [
-                { id: 'ctbk_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh tương ớt Hàn Gochujang + 1/2 muỗng cà phê đường + 1 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua của kim chi rất hài hòa.' },
-                { id: 'ctbk_aro', name: 'Tỏi băm (2 tép) + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang + 1/4 muỗng cà phê tiêu đen xay', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tăng hương thơm chuẩn tô Bibimbap nhanh.' }
+                { id: 'ctbk_sau', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Cân bằng vị chua của kim chi rất hài hòa.' },
+                { id: 'ctbk_sau_2', name: 'Tương ớt Hàn Gochujang', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_sau_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_sau_4', name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_sau_5', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_aro', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Tăng hương thơm chuẩn tô Bibimbap nhanh.' },
+                { id: 'ctbk_aro_2', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_aro_3', name: 'Mè rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ctbk_aro_4', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -13814,15 +14604,24 @@
               items: [
                 { id: 'bmcb_bef', name: 'Thịt bò thái lát mỏng (ướp nhẹ dầu hào và tiêu)', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Thái ngang thớ để áp chảo nhanh mềm ngọt.' },
                 { id: 'bmcb_egg', name: 'Trứng gà tươi', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: 'Ốp lòng đào chấm sốt cà chua cực béo.' },
-                { id: 'bmcb_pat', name: 'Pate gan hộp (30g) + 1 ổ bánh mì giòn ăn kèm (80g)', baseQty: 110, unit: 'g', badge: 'Bắt buộc', note: 'Áp nóng pate trực tiếp trong chảo dậy mùi thơm.' }
+                { id: 'bmcb_pat', name: 'Pate gan hộp', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Áp nóng pate trực tiếp trong chảo dậy mùi thơm.' },
+                { id: 'bmcb_pat_2', name: 'Bánh mì giòn ăn kèm (80g)', baseQty: 1, unit: 'ổ', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt cà chua chấm bánh mì',
               icon: 'flame',
               items: [
-                { id: 'bmcb_tom', name: 'Cà chua chín bằm nhỏ (80g) + 30g hành tây thái múi cau + 2 tép tỏi băm + 10g ngò rí và hành lá', baseQty: 125, unit: 'g', badge: 'Bắt buộc', note: 'Sốt cà chua tươi sánh quyện rất vừa miệng.' },
-                { id: 'bmcb_sau', name: 'Tương cà (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 10g bơ lạt', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bơ lạt tạo hương thơm đặc trưng của bánh mì chảo.' },
+                { id: 'bmcb_tom', name: 'Cà chua chín bằm nhỏ', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Sốt cà chua tươi sánh quyện rất vừa miệng.' },
+                { id: 'bmcb_tom_2', name: 'Hành tây thái múi cau', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_tom_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_tom_4', name: 'Ngò rí và hành lá', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_sau', name: 'Tương cà', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Bơ lạt tạo hương thơm đặc trưng của bánh mì chảo.' },
+                { id: 'bmcb_sau_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_sau_3', name: 'Nước tương', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_sau_4', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_sau_5', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmcb_sau_6', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'bmcb_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp sốt có độ sánh vừa để chấm hết ổ bánh mì.' }
               ]
             }
@@ -13905,8 +14704,13 @@
               icon: 'flame',
               items: [
                 { id: 'cymt_wat', name: 'Nước lọc', baseQty: 380, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa sánh mịn cho 45g yến mạch và bí đỏ.' },
-                { id: 'cymt_sea', name: 'Nước mắm (1 muỗng cà phê) + 1/2 muỗng cà phê hạt nêm + 1/2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, dậy vị ngọt tự nhiên của tôm và bí.' },
-                { id: 'cymt_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm ấm áp cho bữa sáng.' }
+                { id: 'cymt_sea', name: 'Nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm thanh nhẹ, dậy vị ngọt tự nhiên của tôm và bí.' },
+                { id: 'cymt_sea_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cymt_sea_3', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cymt_sea_4', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cymt_sea_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cymt_aro', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Tạo hương thơm ấm áp cho bữa sáng.' },
+                { id: 'cymt_aro_2', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -13986,8 +14790,14 @@
               group: 'Rau củ tươi & Gia vị',
               icon: 'flame',
               items: [
-                { id: 'tcrc_veg', name: 'Nấm mỡ cắt lát (50g) + 40g cà chua bi bổ đôi + 40g cải bó xôi cắt khúc', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Xào ráo nước nấm trước để trứng chiên không bị ướt.' },
-                { id: 'tcrc_sea', name: 'Dầu ô liu hoặc dầu ăn (1 muỗng canh) + 1 tép tỏi băm + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 5g lá húng quế hoặc hành lá', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Gia vị tối giản tôn lên vị ngọt tự nhiên của trứng và rau.' }
+                { id: 'tcrc_veg', name: 'Nấm mỡ cắt lát', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Xào ráo nước nấm trước để trứng chiên không bị ướt.' },
+                { id: 'tcrc_veg_2', name: 'Cà chua bi bổ đôi', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tcrc_veg_3', name: 'Cải bó xôi cắt khúc', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'tcrc_sea', name: 'Dầu ô liu hoặc dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Gia vị tối giản tôn lên vị ngọt tự nhiên của trứng và rau.' },
+                { id: 'tcrc_sea_2', name: 'Tỏi băm', baseQty: 1, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'tcrc_sea_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tcrc_sea_4', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'tcrc_sea_5', name: 'Lá húng quế hoặc hành lá', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14071,8 +14881,15 @@
               icon: 'flame',
               items: [
                 { id: 'htnc_wat', name: 'Nước lọc', baseQty: 450, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước dùng vừa đủ ngập tô hoành thánh nóng.' },
-                { id: 'htnc_sea', name: 'Nước mắm (1 muỗng cà phê) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê dầu ăn + 1/2 muỗng cà phê dầu mè', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị nước dùng trong thanh chuẩn hàng dimsum.' },
-                { id: 'htnc_aro', name: 'Hành tím thái lát (1 củ) + 15g hành lá và ngò rí cắt nhỏ + 1/4 muỗng cà phê tiêu đen xay', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Hành tím phi nhẹ làm nước súp thơm nức mũi.' }
+                { id: 'htnc_sea', name: 'Nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Vị nước dùng trong thanh chuẩn hàng dimsum.' },
+                { id: 'htnc_sea_2', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_sea_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_sea_4', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_sea_5', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_sea_6', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_aro', name: 'Hành tím thái lát', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Hành tím phi nhẹ làm nước súp thơm nức mũi.' },
+                { id: 'htnc_aro_2', name: 'Hành lá và ngò rí cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'htnc_aro_3', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14154,8 +14971,11 @@
               group: 'Bơ áp chảo & Topping ngọt dịu',
               icon: 'flame',
               items: [
-                { id: 'bmfp_but', name: 'Bơ lạt (10g) + 1 muỗng cà phê đường + 1/8 muỗng cà phê muối', baseQty: 16, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm dậy vị béo thơm của bơ và trứng.' },
-                { id: 'bmfp_top', name: 'Chuối chín cắt khoanh (60g) + 1 muỗng cà phê mật ong', baseQty: 65, unit: 'g', badge: 'Tùy chọn', note: 'Tăng năng lượng tự nhiên cho buổi sáng năng động.' }
+                { id: 'bmfp_but', name: 'Bơ lạt', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm dậy vị béo thơm của bơ và trứng.' },
+                { id: 'bmfp_but_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmfp_but_3', name: 'Muối', baseQty: 0.13, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'bmfp_top', name: 'Chuối chín cắt khoanh', baseQty: 60, unit: 'g', badge: 'Tùy chọn', note: 'Tăng năng lượng tự nhiên cho buổi sáng năng động.' },
+                { id: 'bmfp_top_2', name: 'Mật ong', baseQty: 1, unit: 'muỗng cà phê', badge: 'Tùy chọn', note: '' }
               ]
             }
           ],
@@ -14238,8 +15058,15 @@
               icon: 'flame',
               items: [
                 { id: 'mngx_wat', name: 'Nước lọc', baseQty: 480, unit: 'ml', badge: 'Bắt buộc', note: 'Vừa đủ 1 tô miến gà đầy đặn nóng hổi.' },
-                { id: 'mngx_sea', name: 'Nước mắm (1 muỗng cà phê) + 1 muỗng cà phê hạt nêm + 1/4 muỗng cà phê muối + 1/2 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Giữ nước dùng trong veo, vị mặn ngọt thanh nhẹ.' },
-                { id: 'mngx_aro', name: 'Gừng tươi đập dập (5g) + 1 củ hành tím đập dập + 15g hành lá và ngò rí cắt nhỏ + 1/2 muỗng cà phê nước cốt chanh', baseQty: 28, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và hành tím làm nước dùng thơm nồng ấm bụng.' }
+                { id: 'mngx_sea', name: 'Nước mắm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Giữ nước dùng trong veo, vị mặn ngọt thanh nhẹ.' },
+                { id: 'mngx_sea_2', name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_sea_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_sea_4', name: 'Dầu ăn', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_sea_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_aro', name: 'Gừng tươi đập dập', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và hành tím làm nước dùng thơm nồng ấm bụng.' },
+                { id: 'mngx_aro_2', name: 'Hành tím đập dập', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_aro_3', name: 'Hành lá và ngò rí cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mngx_aro_4', name: 'Nước cốt chanh', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14319,8 +15146,16 @@
               group: 'Sốt cà chua & Gia vị chay',
               icon: 'flame',
               items: [
-                { id: 'mych_tom', name: 'Cà chua chín bằm nhuyễn (120g) + 40g hành tây băm nhỏ + 2 tép tỏi băm + 10g lá húng quế tươi', baseQty: 175, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua chín kỹ giúp sốt đỏ bóng tự nhiên.' },
-                { id: 'mych_sau', name: 'Tương cà (1,5 muỗng canh) + 1 muỗng canh nước tương + 1 muỗng canh dầu ô liu + 1 muỗng cà phê đường + 1/4 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp tăng độ sâu vị umami thuần chay.' },
+                { id: 'mych_tom', name: 'Cà chua chín bằm nhuyễn', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Cà chua chín kỹ giúp sốt đỏ bóng tự nhiên.' },
+                { id: 'mych_tom_2', name: 'Hành tây băm nhỏ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_tom_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_tom_4', name: 'Lá húng quế tươi', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_sau', name: 'Tương cà', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nước tương giúp tăng độ sâu vị umami thuần chay.' },
+                { id: 'mych_sau_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_sau_3', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_sau_4', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_sau_5', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'mych_sau_6', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'mych_wat', name: 'Nước lọc', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ nấu chín mềm mì Spaghetti trong 1 chảo.' }
               ]
             }
@@ -14394,14 +15229,21 @@
               icon: 'utensils',
               items: [
                 { id: 'dhrs_tof', name: 'Đậu hũ trắng chắc cắt khối vuông 2,5cm (thấm khô)', baseQty: 220, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo ít dầu vẫn vàng giòn.' },
-                { id: 'dhrs_lem', name: 'Sả băm nhuyễn (20g) + 2 tép tỏi băm + 1 quả ớt đỏ cắt lát + 10g hành lá cắt nhỏ', baseQty: 38, unit: 'g', badge: 'Bắt buộc', note: 'Sả băm tạo mùi thơm nức đặc trưng của món rim.' }
+                { id: 'dhrs_lem', name: 'Sả băm nhuyễn', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Sả băm tạo mùi thơm nức đặc trưng của món rim.' },
+                { id: 'dhrs_lem_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'dhrs_lem_3', name: 'Ớt đỏ cắt lát', baseQty: 1, unit: 'quả', badge: 'Bắt buộc', note: '' },
+                { id: 'dhrs_lem_4', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
               group: 'Sốt rim thuần chay',
               icon: 'flame',
               items: [
-                { id: 'dhrs_sau', name: 'Nước tương (2 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng canh tương ớt + 1 muỗng canh dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, lên màu cánh gián đẹp.' },
+                { id: 'dhrs_sau', name: 'Nước tương', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ mặn ngọt hài hòa, lên màu cánh gián đẹp.' },
+                { id: 'dhrs_sau_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'dhrs_sau_3', name: 'Tương ớt', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhrs_sau_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'dhrs_sau_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'dhrs_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Hòa tan nước tương để sốt thấm sâu vào lõi đậu.' }
               ]
             }
@@ -14491,7 +15333,12 @@
               icon: 'flame',
               items: [
                 { id: 'sbds_wat', name: 'Nước lọc', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: 'Nấu mềm nhừ bí đỏ nhanh trong 8 phút.' },
-                { id: 'sbds_sea', name: 'Dầu ô liu (1 muỗng canh) + 30g hành tây băm nhỏ + 2 tép tỏi băm + 1/2 muỗng cà phê muối + 1/2 muỗng cà phê hạt nêm chay + 1/4 muỗng cà phê tiêu đen xay', baseQty: 45, unit: 'g', badge: 'Bắt buộc', note: 'Hành tây xào ngọt giúp súp bí đỏ thơm chuẩn nhà hàng.' }
+                { id: 'sbds_sea', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hành tây xào ngọt giúp súp bí đỏ thơm chuẩn nhà hàng.' },
+                { id: 'sbds_sea_2', name: 'Hành tây băm nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'sbds_sea_3', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'sbds_sea_4', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'sbds_sea_5', name: 'Hạt nêm chay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'sbds_sea_6', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14571,8 +15418,15 @@
               group: 'Gia vị chiên & Topping rong biển',
               icon: 'flame',
               items: [
-                { id: 'cckc_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh tương ớt Hàn Gochujang + 1/2 muỗng cà phê đường + 1 muỗng canh dầu ăn + 1 muỗng cà phê dầu mè', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ cam bắt mắt và hương thơm đặc trưng.' },
-                { id: 'cckc_top', name: 'Tỏi băm (2 tép) + 5g rong biển vụn ăn liền + 10g hành lá cắt nhỏ + 1 muỗng cà phê mè rang', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Rắc lên mặt sau khi tắt bếp giữ độ giòn của rong biển.' }
+                { id: 'cckc_sau', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo màu đỏ cam bắt mắt và hương thơm đặc trưng.' },
+                { id: 'cckc_sau_2', name: 'Tương ớt Hàn Gochujang', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_sau_3', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_sau_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_sau_5', name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_top', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Rắc lên mặt sau khi tắt bếp giữ độ giòn của rong biển.' },
+                { id: 'cckc_top_2', name: 'Rong biển vụn ăn liền', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_top_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cckc_top_4', name: 'Mè rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14663,8 +15517,13 @@
               group: 'Rau giòn & Gia vị chiên',
               icon: 'flame',
               items: [
-                { id: 'cccm_veg', name: 'Cọng cải ngọt hoặc cải rổ cắt khoanh nhỏ (40g) + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 55, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị mặn thơm của cá.' },
-                { id: 'cccm_sau', name: 'Nước tương (1 muỗng cà phê) + 1/2 muỗng cà phê đường + 1/2 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Nêm nhẹ nước tương vì khô cá đã có sẵn vị mặn.' }
+                { id: 'cccm_veg', name: 'Cọng cải ngọt hoặc cải rổ cắt khoanh nhỏ', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Tạo độ giòn ngọt cân bằng vị mặn thơm của cá.' },
+                { id: 'cccm_veg_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cccm_veg_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cccm_sau', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm nhẹ nước tương vì khô cá đã có sẵn vị mặn.' },
+                { id: 'cccm_sau_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cccm_sau_3', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cccm_sau_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14738,7 +15597,8 @@
               items: [
                 { id: 'cntb_ric', name: 'Gạo tẻ thơm (vo sạch, để ráo nước 5 phút)', baseQty: 85, unit: 'g', badge: 'Bắt buộc', note: 'Gạo dẻo vừa giúp hạt cơm bóng tơi không nhão.' },
                 { id: 'cntb_shr', name: 'Tôm tươi bóc vỏ, rút chỉ lưng (ướp nhẹ tiêu)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Hấp trên mặt cơm 5 phút cuối giữ trọn vị ngọt.' },
-                { id: 'cntb_pum', name: 'Bí đỏ gọt vỏ cắt khối vuông 1,5cm (80g) + 40g nấm hương tươi cắt lát', baseQty: 120, unit: 'g', badge: 'Bắt buộc', note: 'Bí đỏ chín bùi tạo màu vàng đẹp và vị ngọt thanh.' }
+                { id: 'cntb_pum', name: 'Bí đỏ gọt vỏ cắt khối vuông 1,5cm', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Bí đỏ chín bùi tạo màu vàng đẹp và vị ngọt thanh.' },
+                { id: 'cntb_pum_2', name: 'Nấm hương tươi cắt lát', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             },
             {
@@ -14746,8 +15606,13 @@
               icon: 'flame',
               items: [
                 { id: 'cntb_wat', name: 'Nước lọc', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Tỷ lệ vừa đủ nấu 85g gạo dẻo mềm không nát.' },
-                { id: 'cntb_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1/2 muỗng cà phê dầu mè + 1 muỗng cà phê dầu ăn + 1/4 muỗng cà phê tiêu đen xay', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa cùng nước nấu cơm cho hạt cơm đậm vị đều.' },
-                { id: 'cntb_aro', name: 'Hành tím băm (1 củ) + 10g hành lá cắt nhỏ', baseQty: 20, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm hành tím bước đầu giúp nồi cơm thơm nức.' }
+                { id: 'cntb_sau', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Hòa cùng nước nấu cơm cho hạt cơm đậm vị đều.' },
+                { id: 'cntb_sau_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'cntb_sau_3', name: 'Dầu mè', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cntb_sau_4', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cntb_sau_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cntb_aro', name: 'Hành tím băm', baseQty: 1, unit: 'củ', badge: 'Bắt buộc', note: 'Phi thơm hành tím bước đầu giúp nồi cơm thơm nức.' },
+                { id: 'cntb_aro_2', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14829,7 +15694,13 @@
               icon: 'flame',
               items: [
                 { id: 'cctc_veg', name: 'Đậu Hà Lan và hạt bắp Mỹ ngọt (đã chần chín sẵn hoặc đóng hộp để ráo)', baseQty: 50, unit: 'g', badge: 'Bắt buộc', note: 'Tạo sắc xanh vàng bắt mắt và vị ngọt tự nhiên.' },
-                { id: 'cctc_sea', name: 'Dầu ăn (1 muỗng cà phê) + 5g bơ lạt + 1 muỗng cà phê nước tương + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu đen xay + 1 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Nêm dịu ngọt thanh, rất hợp khẩu vị trẻ em.' }
+                { id: 'cctc_sea', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Nêm dịu ngọt thanh, rất hợp khẩu vị trẻ em.' },
+                { id: 'cctc_sea_2', name: 'Bơ lạt', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cctc_sea_3', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctc_sea_4', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctc_sea_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cctc_sea_6', name: 'Tỏi băm', baseQty: 1, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'cctc_sea_7', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' }
               ]
             }
           ],
@@ -14912,8 +15783,14 @@
               group: 'Gia vị Eat Clean ít dầu',
               icon: 'flame',
               items: [
-                { id: 'ugbc_sau', name: 'Nước tương (1 muỗng canh) + 1/2 muỗng canh dầu hào + 1 muỗng cà phê dầu ô liu + 1/2 muỗng cà phê tiêu đen xay + 1/2 muỗng cà phê bột năng', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ít dầu, ít đường, giữ trọn dưỡng chất.' },
-                { id: 'ugbc_aro', name: 'Tỏi băm (2 tép) + 5g gừng thái sợi + 10g hành lá cắt nhỏ', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Gừng và tỏi giúp ức gà thơm nồng không ngán.' },
+                { id: 'ugbc_sau', name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ít dầu, ít đường, giữ trọn dưỡng chất.' },
+                { id: 'ugbc_sau_2', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: '' },
+                { id: 'ugbc_sau_3', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ugbc_sau_4', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ugbc_sau_5', name: 'Bột năng', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ugbc_aro', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: 'Gừng và tỏi giúp ức gà thơm nồng không ngán.' },
+                { id: 'ugbc_aro_2', name: 'Gừng thái sợi', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'ugbc_aro_3', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'ugbc_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo hơi xào chín bắp cải thay cho dầu mỡ.' }
               ]
             }
@@ -14994,7 +15871,12 @@
               group: 'Sốt tỏi chanh & Nước hấp',
               icon: 'flame',
               items: [
-                { id: 'thbn_sau', name: 'Dầu ô liu (1 muỗng cà phê) + 2 tép tỏi băm + 1 muỗng cà phê nước cốt chanh tươi (kèm 2 lát chanh mỏng) + 1/2 muỗng cà phê muối + 1/4 muỗng cà phê tiêu đen xay + 5g ngò rí', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Tạo hương thơm Địa Trung Hải cực thanh nhẹ.' },
+                { id: 'thbn_sau', name: 'Dầu ô liu', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Tạo hương thơm Địa Trung Hải cực thanh nhẹ.' },
+                { id: 'thbn_sau_2', name: 'Tỏi băm', baseQty: 2, unit: 'tép', badge: 'Bắt buộc', note: '' },
+                { id: 'thbn_sau_3', name: 'Nước cốt chanh tươi (kèm 2 lát chanh mỏng)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thbn_sau_4', name: 'Muối', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thbn_sau_5', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'thbn_sau_6', name: 'Ngò rí', baseQty: 5, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'thbn_wat', name: 'Nước lọc (đổ đáy nồi hấp)', baseQty: 300, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ tạo hơi sôi mạnh trong 7 phút hấp.' }
               ]
             }
@@ -15016,7 +15898,7 @@
               timers: [{ label: 'Đun sôi nước 3p', seconds: 180 }],
               instructions: [
                 `Xếp ${formatQty(160*n)}g bí ngòi cắt khoanh đều xuống đĩa chịu nhiệt, đặt ${formatQty(140*n)}g tôm tươi lên trên. Rưới dầu ô liu, tỏi băm, muối, tiêu đen xay và đặt 2 lát chanh mỏng lên mặt.`,
-                `Đổ 300ml nước lọc vào nồi cùng xửng hấp, đun sôi mạnh ở mức 8 khoảng 3 phút.`
+                `Đổ ${formatQty(300*n)}ml nước lọc vào nồi cùng xửng hấp, đun sôi mạnh ở mức 8 khoảng 3 phút.`
               ],
               warning: 'Nước phải sôi bốc hơi mạnh trước khi đặt đĩa tôm vào.'
             },
@@ -15041,173 +15923,182 @@
           ]
         },
         {
-          id: 'ba-chi-rim-tom-man-ngot-1-chao',
-          kcal: 430,
-          costVnd: 48000,
-          title: 'Ba Chỉ Rim Tôm Mặn Ngọt Cơm Nhà',
-          shortTitle: 'Ba Chỉ Rim Tôm',
+          id: 'thit-kho-cu-cai-trang-1-noi',
+          kcal: 420,
+          costVnd: 38000,
+          title: 'Thịt Ba Chỉ Kho Củ Cải Trắng 1 Nồi',
+          shortTitle: 'Thịt Kho Củ Cải',
           category: 'home',
-          timeMin: 18,
+          timeMin: 24,
           difficulty: 'Dễ',
-          flavor: 'Thịt ba chỉ xém cạnh béo ngậy, tôm tươi giòn vỏ áo nước sốt mắm đường cánh gián cực kỳ hao cơm',
+          flavor: 'Thịt ba chỉ mềm béo không ngán, củ cải trắng thấm đẫm nước kho mặn ngọt hổ phách',
           hasSpiceControl: false,
           mealPrep: true,
-          image: './images/ba-chi-rim-tom-man-ngot-1-chao.webp',
-          requiredPantry: ['pork', 'shrimp'],
+          image: './images/thit-kho-cu-cai-trang-1-noi.webp',
+          requiredPantry: ['pork', 'veggies'],
           optionalPantry: [],
-          heroDesc: 'Món mặn quốc dân của mâm cơm gia đình Việt nấu gọn 1 chảo chỉ 18 phút (Low-Carb 14g carb): thắng mỡ trực tiếp từ thịt ba chỉ để rim tôm, không cần thêm dầu ăn mà vẫn bóng bẩy màu cánh gián đẹp mắt.',
-          onePotLogic: '<strong>Áp chảo thịt ba chỉ cắt mỏng 7 phút cho vàng cạnh tiết mỡ</strong> → <strong>Gạn bớt mỡ thừa, phi hành tỏi và đảo tôm tươi săn đỏ 3 phút</strong> → <strong>Rưới nước mắm đường rim lửa nhỏ 6 phút đến khi sệt bóng</strong>.',
-          goldenTip: 'Chắt bớt phần mỡ thừa sau khi áp chảo ba chỉ (chỉ giữ lại khoảng 1 muỗng cà phê mỡ) giúp đĩa tôm rim thịt bóng mượt thơm ngậy mà không hề bị ngán.',
+          heroDesc: 'Món cơm nhà thanh béo cực kỳ đưa cơm trong 1 nồi 24 phút (38.000đ): củ cải trắng ngọt mát hút trọn vị béo từ thịt ba chỉ và nước mắm đường cánh gián, càng hâm lại ngày hôm sau càng ngon.',
+          onePotLogic: '<strong>Chần nhanh thịt ba chỉ 2 phút khử hôi</strong> → <strong>Áp vàng nhẹ thịt với hành tỏi & thắng màu cánh gián</strong> → <strong>Kho liu riu củ cải trắng 14 phút cho mềm trong thấm vị</strong>.',
+          goldenTip: 'Cắt củ cải trắng thành khối hơi dày 2,5cm để khi kho 14 phút vẫn giữ nguyên miếng, mềm mọng bên trong mà không bị nát vụn.',
           substitutions: [
-            'Không có <strong>thịt ba chỉ</strong>: thay bằng thịt nạc dăm (nạc vai có xen vân mỡ) thái mỏng.',
-            'Không có <strong>tôm sú cỡ vừa</strong>: thay bằng tôm đất nguyên vỏ cắt râu rim cực giòn.'
+            'Không có <strong>thịt ba chỉ</strong>: thay bằng thịt nạc vai hoặc sườn non chặt miếng nhỏ.',
+            'Không có <strong>củ cải trắng</strong>: thay bằng su hào hoặc cà rốt cắt khối dày tương tự.'
           ],
           ingredientGroups: [
             {
-              group: 'Thịt ba chỉ & Tôm tươi',
+              group: 'Thịt ba chỉ & Củ cải trắng',
               icon: 'utensils',
               items: [
-                { id: 'bcrt_prk', name: 'Thịt ba chỉ heo thái lát vừa ăn dày 0,5cm', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Áp chảo tự tiết mỡ thơm mà không cần thêm dầu ăn.' },
-                { id: 'bcrt_shr', name: 'Tôm tươi cắt râu, rút chỉ lưng (để nguyên vỏ mỏng hoặc bóc vỏ)', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Rim cùng thịt ba chỉ cho vị ngọt đậm hài hòa.' }
+                { id: 'tkcc_prk', name: 'Thịt ba chỉ heo (cắt khối vuông vừa ăn 2,5cm)', baseQty: 140, unit: 'g', badge: 'Bắt buộc', note: 'Chọn miếng có nạc mỡ xen kẽ đều.' },
+                { id: 'tkcc_rad', name: 'Củ cải trắng (gọt vỏ, cắt khối dày 2,5cm)', baseQty: 160, unit: 'g', badge: 'Bắt buộc', note: 'Nên gọt sâu chút vỏ để củ cải không bị hăng đắng.' },
+                { id: 'tkcc_aro', name: 'Hành tím băm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Ướp trực tiếp vào thịt cho thơm sâu.' },
+                { id: 'tkcc_sca', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Tùy chọn', note: 'Rắc lúc tắt bếp tạo mùi thơm.' }
               ]
             },
             {
-              group: 'Sốt mắm đường cánh gián',
+              group: 'Gia vị kho hổ phách',
               icon: 'flame',
               items: [
-                { id: 'bcrt_sau', name: 'Nước mắm ngon (1,5 muỗng canh) + 1 muỗng canh đường + 1/2 muỗng cà phê nước màu dừa (hoặc dầu điều) + 1/2 muỗng cà phê tiêu đen xay', baseQty: 2.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tỷ lệ vàng mặn ngọt chuẩn cơm nhà Việt.' },
-                { id: 'bcrt_aro', name: 'Hành tím băm (2 củ) + 2 tép tỏi băm + 10g hành lá cắt nhỏ', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm bằng chính mỡ ba chỉ cực dậy mùi.' },
-                { id: 'bcrt_wat', name: 'Nước lọc', baseQty: 40, unit: 'ml', badge: 'Bắt buộc', note: 'Giúp thịt ba chỉ mềm và sốt keo sánh đều.' }
+                { id: 'tkcc_fs', name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Tạo độ đậm đà chuẩn cơm nhà Bắc – Trung – Nam.' },
+                { id: 'tkcc_sug', name: 'Đường cát trắng (hoặc đường vàng)', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng thắng màu cánh gián đẹp mắt.' },
+                { id: 'tkcc_pep', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Dậy mùi thơm ấm cho nồi kho.' },
+                { id: 'tkcc_wat', name: 'Nước lọc', baseQty: 260, unit: 'ml', badge: 'Bắt buộc', note: 'Xâm xấp mặt thịt và củ cải.' }
               ]
             }
           ],
           inductionRows: [
-            { stage: '1. Áp chảo ba chỉ vàng cạnh tiết mỡ', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Áp cho hai mặt thịt xém vàng nhẹ rồi chắt bớt mỡ thừa' },
-            { stage: '2. Xào săn tôm tươi với hành tỏi', intensity: 67, color: '#D97706', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo tôm 3 phút chuyển đỏ cam dậy mùi thơm' },
-            { stage: '3. Rim mắm đường sánh bóng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Rim lửa nhỏ 6 phút đảo đều cho sốt keo bóng cánh gián' }
+            { stage: '1. Chần sơ ba chỉ & thắng nước màu', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chần 2 phút rồi xả sạch; thắng đường vừa vàng cánh gián' },
+            { stage: '2. Xào săn thịt với hành tím & mắm', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Đảo đều cho thịt săn bóng màu hổ phách' },
+            { stage: '3. Kho liu riu cùng củ cải trắng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '105°C', tip: 'Đậy hờ nắp kho 14 phút cho củ cải trong mềm' }
           ],
           rescueCases: [
-            { id: 'bcrt-greasy', label: 'Đĩa thịt rim bị nhiều mỡ gây ngán', icon: 'droplets', cause: 'Ba chỉ nhiều mỡ mà quên gạn bớt sau bước 1.', fixes: ['Nghiêng chảo dùng muỗng múc bớt mỡ lỏng ra chén trước khi cho hành tỏi và tôm vào.'], dont: 'Không đổ thêm dầu ăn ở bước 1.' },
-            { id: 'bcrt-hard', label: 'Nước đường rim bị keo cứng đáy chảo', icon: 'flame', cause: 'Rim ở lửa mức 6–7 làm đường cạn quá nhanh.', fixes: ['Hạ mức 2, thêm 2 muỗng canh nước lọc khuấy tan lớp sốt keo rồi tắt bếp ngay.'], dont: 'Không rim quá cạn khô không còn sốt.' },
-            { id: 'bcrt-salty', label: 'Món rim hơi mặn', icon: 'alert-triangle', cause: 'Dùng nước mắm độ đạm cao.', fixes: ['Thêm 1/2 muỗng cà phê đường và 2 muỗng canh nước lọc rim thêm 1 phút cho dịu lại.'], dont: 'Không nêm thêm muối hoặc hạt nêm.' }
+            { id: 'tkcc-bitter', label: 'Nước kho hơi có vị hăng đắng', icon: 'alert-triangle', cause: 'Củ cải gọt vỏ mỏng hoặc nước màu thắng quá sậm.', fixes: ['Thêm 1/2 muỗng cà phê đường và mở nắp kho thêm 2 phút cho bay mùi hăng.'], dont: 'Không để đường sẫm đen trước khi cho thịt.' },
+            { id: 'tkcc-salty', label: 'Món kho bị mặn quá', icon: 'droplets', cause: 'Cạn nước quá sâu hoặc nước mắm mặn.', fixes: ['Châm thêm 80ml nước sôi nóng cùng 1/2 muỗng cà phê đường đun lại 2 phút.'], dont: 'Không nêm thêm hạt nêm hoặc muối.' },
+            { id: 'tkcc-tough', label: 'Thịt hoặc củ cải chưa đủ mềm', icon: 'flame', cause: 'Kho lửa lớn làm cạn nước sớm.', fixes: ['Thêm 100ml nước sôi, hạ mức 2 đậy kín nắp om thêm 5 phút.'], dont: 'Không đổ nước lạnh vào nồi đang nóng.' }
           ],
           buildSteps: (n) => [
             {
-              id: 1, shortName: 'Áp chảo ba chỉ', title: 'Áp chảo thịt ba chỉ vàng cạnh tiết mỡ thơm', durationLabel: '7 phút',
-              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Vàng cạnh ba chỉ' },
-              timers: [{ label: 'Áp ba chỉ 7p', seconds: 420 }],
+              id: 1, shortName: 'Chần thịt & tạo màu', title: 'Chần nhanh thịt ba chỉ và thắng nước màu cánh gián', durationLabel: '5 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Khử hôi & tạo màu' },
+              timers: [{ label: 'Chần thịt 2p', seconds: 120 }],
               instructions: [
-                `Khuấy tan chén sốt gồm nước mắm, đường, nước màu dừa và ${formatQty(40*n)}ml nước lọc.`,
-                `Cho ${formatQty(100*n)}g thịt ba chỉ vào chảo khô ở mức 6 áp đều 7 phút cho thịt xém vàng hai mặt và tiết mỡ, sau đó chắt bớt mỡ thừa chỉ chừa lại khoảng 1 muỗng cà phê mỡ trong chảo.`
+                `Chần nhanh ${formatQty(140*n)}g thịt ba chỉ trong nước sôi 2 phút, vớt ra rửa sạch bọt và để ráo.`,
+                `Lau khô nồi, cho ${formatQty(1*n)} muỗng canh đường cùng 1 muỗng cà phê nước vào đun mức 4–5 đến khi chuyển màu cánh gián thì cho thịt vào đảo săn ngay.`
               ],
-              warning: 'Áp chảo không cần thêm dầu giúp thịt giòn cạnh và không bắn.'
+              warning: 'Vừa thấy đường chuyển màu hổ phách là hạ lửa ngay, không chờ sẫm đen kẻo đắng.'
             },
             {
-              id: 2, shortName: 'Đảo săn tôm tươi', title: 'Phi hành tỏi và đảo tôm tươi chuyển màu đỏ cam', durationLabel: '4 phút',
-              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#D97706', tag: 'Săn đỏ tôm tươi' },
-              timers: [{ label: 'Xào tôm 3p', seconds: 180 }],
+              id: 2, shortName: 'Xào săn & thấm mắm', title: 'Phi hành tím, nêm nước mắm và đảo củ cải trắng', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Thấm vị thịt' },
+              timers: [{ label: 'Đảo săn 3p', seconds: 180 }],
               instructions: [
-                `Cho hành tím băm và tỏi băm vào phi thơm 30 giây cùng thịt ba chỉ, sau đó cho ${formatQty(100*n)}g tôm tươi vào đảo đều 3 phút đến khi tôm săn đỏ.`
+                `Cho ${formatQty(15*n)}g hành tím băm, nước mắm ngon và nửa lượng tiêu đen vào đảo đều cùng thịt trong 2 phút cho dậy mùi thơm.`,
+                `Thêm ${formatQty(160*n)}g củ cải trắng cắt khối vào đảo nhẹ tay thêm 1 phút cho áo đều màu.`
               ],
-              warning: 'Đảo đều tay để tôm áo mùi hành tỏi phi thơm nức.'
+              warning: 'Đảo nhẹ tay tránh làm dập cạnh củ cải.'
             },
             {
-              id: 3, shortName: 'Rim mắm đường', title: 'Rim lửa nhỏ đến khi sốt keo bóng cánh gián', durationLabel: '7 phút',
-              heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Sốt cánh gián bóng' },
-              timers: [{ label: 'Rim mặn ngọt 6p', seconds: 360 }],
+              id: 3, shortName: 'Kho liu riu', title: 'Châm nước kho mềm củ cải & thịt trong 14 phút', durationLabel: '14 phút',
+              heat: { level: 'Mức 3', watt: '600W', temp: '105°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Kho mềm hổ phách' },
+              timers: [{ label: 'Kho mềm 14p', seconds: 840 }],
               instructions: [
-                `Hạ bếp xuống mức 3, rưới chén sốt mắm đường vào chảo rim mở nắp 6 phút, đảo đều mỗi 2 phút đến khi sốt cạn sánh keo bóng bám chặt miếng ba chỉ và tôm.`,
-                `Tắt bếp, rắc hành lá cắt nhỏ và tiêu đen xay rồi dọn ăn nóng với cơm trắng.`
+                `Châm ${formatQty(260*n)}ml nước lọc nóng xâm xấp mặt nguyên liệu, đun sôi nhẹ rồi hạ bếp mức 3 đậy hờ nắp kho 14 phút.`,
+                `Khi củ cải chuyển trong mềm, nước kho sánh vàng thì tắt bếp, rắc hành lá cắt nhỏ và tiêu đen còn lại.`
               ],
-              warning: 'Giữ lại một ít nước sốt sánh dưới đáy chảo để chan cơm rất ngon.'
+              warning: 'Nước kho củ cải ăn với cơm trắng nóng và rau luộc rất bắt vị.'
             }
           ]
         },
         {
-          id: 'ca-nuc-kho-ca-chua-ot-hiem-1-noi',
-          kcal: 315,
-          costVnd: 34000,
-          title: 'Cá Nục Kho Cà Chua Ớt Hiểm 1 Nồi',
-          shortTitle: 'Cá Nục Kho Ớt Hiểm',
+          id: 'ga-kho-nghe-tuoi-sa-1-noi',
+          kcal: 360,
+          costVnd: 42000,
+          title: 'Gà Kho Nghệ Tươi Sả Thơm 1 Nồi',
+          shortTitle: 'Gà Kho Nghệ Sả',
           category: 'home',
-          timeMin: 26,
+          timeMin: 22,
           difficulty: 'Dễ',
-          flavor: 'Cá nục chắc thịt thấm đẫm sốt cà chua chua ngọt mặn đậm, thơm nồng hành tỏi tiêu và ớt hiểm',
+          flavor: 'Thịt gà vàng óng màu nghệ tươi, thơm lừng sả băm mặn ngọt ấm bụng chuẩn vị miền Trung',
           hasSpiceControl: true,
           mealPrep: true,
-          image: './images/ca-nuc-kho-ca-chua-ot-hiem-1-noi.webp',
-          requiredPantry: ['fish', 'tomato'],
-          optionalPantry: [],
-          heroDesc: 'Món cá kho cơm nhà cực tiết kiệm (34.000đ) và hợp Meal Prep để ăn 2 bữa: chiên sơ cá nục cho chắc thịt không tanh ngay trong nồi, rồi kho liu riu cùng cà chua tươi chín mọng đến khi sốt sánh đỏ rực.',
-          onePotLogic: '<strong>Chiên áp chảo cá nục sơ 6 phút cho vàng da chắc thịt rồi gạt sang bên</strong> → <strong>Xào nhuyễn cà chua với hành tỏi và gia vị 4 phút</strong> → <strong>Đổ nước lọc kho liu riu mức 3 trong 14 phút cho cá thấm đậm sốt đỏ</strong>.',
-          goldenTip: 'Chiên áp chảo cá nục vàng nhẹ hai mặt trước khi đổ sốt cà chua giúp thịt cá săn chắc, khử hoàn toàn mùi tanh biển và không bị nát khi kho.',
+          image: './images/ga-kho-nghe-tuoi-sa-1-noi.webp',
+          requiredPantry: ['chicken'],
+          optionalPantry: ['veggies'],
+          heroDesc: 'Đĩa gà kho nghệ tươi vàng rộm cực kỳ ấm bụng cho ngày trở gió: thịt gà săn ngọt, nước kho sánh óng vị nghệ tươi, sả băm và nước mắm đậm đà — nấu gọn trong 1 nồi đúng 22 phút.',
+          onePotLogic: '<strong>Ướp gà với nghệ tươi, hành tỏi & nước mắm</strong> → <strong>Phi thơm sả băm và đảo gà săn vàng cạnh</strong> → <strong>Kho nhỏ lửa mức 3 trong 12 phút đến khi sốt sánh óng</strong>.',
+          goldenTip: 'Dùng nghệ tươi giã nhỏ (hoặc bào sợi mỏng) thay vì bột nghệ khô giúp màu vàng tươi tắn và thơm dịu hơn rất nhiều; nên đeo găng tay nilon khi sơ chế nghệ.',
           substitutions: [
-            'Không có <strong>cá nục tươi</strong>: thay bằng cá saba (cá thu Nhật) cắt khúc hoặc cá bạc má.',
-            'Không có <strong>cà chua tươi</strong>: thay bằng 3 muỗng canh sốt cà chua đóng hộp pha thêm nước lọc.'
+            'Không có <strong>nghệ tươi</strong>: thay bằng 1/2 muỗng cà phê bột nghệ nguyên chất hòa cùng nước mắm.',
+            'Không có <strong>đùi gà chặt miếng</strong>: thay bằng ức gà hoặc má đùi lọc xương cắt khối dày, rút thời gian kho còn 9 phút.'
           ],
           ingredientGroups: [
             {
-              group: 'Cá nục & Cà chua tươi',
+              group: 'Thịt gà & Nghệ sả tươi',
               icon: 'utensils',
               items: [
-                { id: 'cnkc_fsh', name: 'Cá nục tươi làm sạch, bỏ ruột, khứa nhẹ thân (thấm thật khô)', baseQty: 180, unit: 'g', badge: 'Bắt buộc', note: 'Thấm khô giúp áp chảo không bắn dầu và cá chắc thịt.' },
-                { id: 'cnkc_tom', name: 'Cà chua chín đỏ bằm nhỏ hoặc cắt múi cau', baseQty: 130, unit: 'g', badge: 'Bắt buộc', note: 'Tạo nước sốt đỏ bóng vị chua thanh dịu mùi cá biển.' }
+                { id: 'gknt_chk', name: 'Thịt gà chặt miếng vừa ăn (đùi hoặc má đùi)', baseQty: 200, unit: 'g', badge: 'Bắt buộc', note: 'Chà muối loãng, thấm khô để gà sạch mùi và thấm vị.' },
+                { id: 'gknt_tur', name: 'Nghệ tươi (cạo vỏ, giã dập hoặc thái lát mỏng)', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Tạo màu vàng óng tự nhiên và mùi thơm đặc trưng.' },
+                { id: 'gknt_lem', name: 'Sả băm nhỏ', baseQty: 2, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Phi thơm trước khi cho gà vào đảo săn.' },
+                { id: 'gknt_aro', name: 'Hành tím băm', baseQty: 15, unit: 'g', badge: 'Bắt buộc', note: 'Giúp thịt gà dậy hương thơm sâu.' }
               ]
             },
             {
-              group: 'Gia vị kho đậm đà & Nước kho',
+              group: 'Gia vị kho đậm đà',
               icon: 'flame',
               items: [
-                { id: 'cnkc_sau', name: 'Nước mắm ngon (1,5 muỗng canh) + 1 muỗng cà phê đường + 1/2 muỗng cà phê hạt nêm + 1 muỗng canh dầu ăn + 1/2 muỗng cà phê tiêu đen xay', baseQty: 3, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Vị mặn ngọt hài hòa cực bắt cơm trắng.' },
-                { id: 'cnkc_aro', name: 'Hành tím băm (2 củ) + 2 tép tỏi băm + 1 quả ớt hiểm đỏ + 15g hành lá cắt nhỏ', baseQty: 30, unit: 'g', badge: 'Bắt buộc', note: 'Ớt hiểm nguyên quả thơm cay giúp khử tanh rất tốt.' },
-                { id: 'cnkc_wat', name: 'Nước lọc', baseQty: 120, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ ngập xâm xấp thân cá trong 14 phút kho.' }
+                { id: 'gknt_fs', name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Ướp cùng gà để thấm tận thớ thịt.' },
+                { id: 'gknt_sug', name: 'Đường cát trắng', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Dịu vị mặn và tạo độ bóng nhẹ cho sốt.' },
+                { id: 'gknt_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Dùng phi thơm sả hành và đảo săn gà.' },
+                { id: 'gknt_pep', name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rắc thêm lúc tắt bếp cho thơm nồng.' },
+                { id: 'gknt_wat', name: 'Nước lọc', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ xâm xấp để kho mềm gà.' }
               ]
             }
           ],
           inductionRows: [
-            { stage: '1. Chiên sơ cá nục vàng hai mặt', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Chiên mỗi mặt 3 phút đến khi da cá vàng se mới lật' },
-            { stage: '2. Xào nhuyễn cà chua tạo sốt đỏ', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Dầm mềm cà chua cho ra màu đỏ đẹp trước khi châm nước' },
-            { stage: '3. Kho cá liu riu thấm sốt', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '110°C', tip: 'Kho đậy hé nắp 14 phút, rưới sốt lên mặt cá giữa chừng' }
+            { stage: '1. Phi thơm sả hành & ớt', intensity: 56, color: '#D97706', level: '5', watt: '1000W', temp: '150°C', tip: 'Phi sả vừa vàng nhạt dậy mùi thơm, tránh bị khét' },
+            { stage: '2. Xào săn gà áo màu nghệ vàng', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo đều 4 phút để da gà se lại không ra nước' },
+            { stage: '3. Kho liu riu sánh óng', intensity: 33, color: '#16A34A', level: '3', watt: '600W', temp: '105°C', tip: 'Kho mở hờ nắp 12 phút đến khi sốt sệt vàng bóng' }
           ],
           rescueCases: [
-            { id: 'cnkc-broken', label: 'Thân cá bị dính hoặc tróc da khi chiên', icon: 'alert-triangle', cause: 'Cá chưa thấm khô hoặc lật khi da chưa vàng.', fixes: ['Rắc chút muối lên đáy chảo nóng trước khi chiên và đợi đủ 3 phút mỗi mặt rồi mới lật nhẹ.'], dont: 'Không lật cá nhiều lần trong khi kho.' },
-            { id: 'cnkc-sour', label: 'Nước kho bị chua gắt mùi cà chua', icon: 'flame', cause: 'Cà chua chưa chín kỹ hoặc thiếu đường.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh nước mắm kho thêm 2 phút cho vị tròn đậm.'], dont: 'Không thêm giấm hoặc chanh vào cá kho cà chua.' },
-            { id: 'cnkc-dry', label: 'Nước sốt cạn nhanh trước khi cá thấm', icon: 'droplets', cause: 'Kho lửa mức 5–6 quá cao.', fixes: ['Châm thêm 50ml nước nóng và hạ ngay xuống mức 2–3 để kho tiếp.'], dont: 'Không châm nước lạnh vào nồi cá đang kho nóng kẻo bị tanh.' }
+            { id: 'gknt-burn', label: 'Sả băm bị xém đen đáy nồi', icon: 'flame', cause: 'Phi sả ở mức nhiệt quá cao 7–8.', fixes: ['Hạ ngay xuống mức 3, gạt bớt sả cháy rồi đổ nước lọc vào đun nhẹ cho không bám đắng.'], dont: 'Không tiếp tục xào gà chung với sả đã cháy đen.' },
+            { id: 'gknt-salty', label: 'Nước kho nghệ hơi mặn', icon: 'droplets', cause: 'Kho cạn nước quá kỹ.', fixes: ['Thêm 3 muỗng canh nước sôi và 1/2 muỗng cà phê đường đảo đều 1 phút.'], dont: 'Không thêm muối hoặc hạt nêm.' },
+            { id: 'gknt-raw', label: 'Miếng gà dày còn đỏ gần xương', icon: 'alert-triangle', cause: 'Kho quá nhanh hoặc miếng gà chặt quá lớn.', fixes: ['Châm thêm 50ml nước sôi, đậy kín nắp om mức 3 thêm 5 phút rồi mới mở nắp hong sốt.'], dont: 'Không tắt bếp khi phần thịt sát xương chưa chín hẳn.' }
           ],
           buildSteps: (n, spice) => {
             const spiceNote = spice === 'mild'
-              ? 'Bỏ ớt hiểm, chỉ rắc 1/4 muỗng cà phê tiêu đen xay cho vị thơm dịu hợp cả trẻ nhỏ.'
+              ? `Chỉ rắc ${formatQty(0.25*n)} muỗng cà phê tiêu xay, bỏ ớt để vị dịu ấm cho bé.`
               : spice === 'hot'
-              ? `Cắt lát ${formatQty(1.5*n)} quả ớt hiểm đỏ cho vào kho cùng cá và rắc ${formatQty(1*n)} muỗng cà phê tiêu đen xay cay nồng ấm bụng.`
-              : `Thả nguyên ${formatQty(1*n)} quả ớt hiểm đỏ và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cho thơm cay dịu nhẹ.`;
+              ? `Thêm ${formatQty(2*n)} lát ớt hiểm đỏ và ${formatQty(0.75*n)} muỗng cà phê tiêu đen cho vị cay nồng chuẩn miền Trung.`
+              : `Thêm 1 lát ớt đỏ (tùy chọn) và ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay thơm ấm.`;
             return [
               {
-                id: 1, shortName: 'Chiên sơ cá nục', title: 'Áp chảo vàng hai mặt cá nục cho chắc thịt không tanh', durationLabel: '6 phút',
-                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Săn chắc thịt cá' },
-                timers: [{ label: 'Chiên sơ cá 6p', seconds: 360 }],
+                id: 1, shortName: 'Phi thơm sả hành', title: 'Ướp nhanh gà nghệ & phi thơm sả băm', durationLabel: '4 phút',
+                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Phi thơm sả' },
+                timers: [{ label: 'Phi sả hành 2p', seconds: 120 }],
                 instructions: [
-                  `Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, xếp ${formatQty(180*n)}g cá nục thấm khô vào chiên sơ 3 phút mỗi mặt cho vàng da rồi gắp tạm ra đĩa hoặc gạt gọn sang bên.`
+                  `Trộn đều ${formatQty(200*n)}g thịt gà với ${formatQty(15*n)}g nghệ tươi, nước mắm ngon và đường cho áo màu vàng đẹp.`,
+                  `Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 5, phi thơm ${formatQty(2*n)} muỗng canh sả băm và hành tím băm 2 phút.`
                 ],
-                warning: 'Thấm thật khô thân cá bằng khăn giấy trước khi thả vào dầu.'
+                warning: 'Giữ mức 5 đảo đều tay để sả thơm vàng không bị cháy.'
               },
               {
-                id: 2, shortName: 'Xào sốt cà chua', title: 'Phi hành tỏi và xào nhuyễn cà chua chín đỏ', durationLabel: '5 phút',
-                heat: { level: 'Mức 5', watt: '1000W', temp: '150°C', ledCount: 5, isOffHighlight: false, color: '#D97706', tag: 'Sốt cà chua đỏ' },
-                timers: [{ label: 'Xào cà chua 4p', seconds: 240 }],
+                id: 2, shortName: 'Xào săn gà nghệ', title: 'Đảo săn thịt gà cho dậy mùi nghệ tươi', durationLabel: '5 phút',
+                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Săn vàng thịt gà' },
+                timers: [{ label: 'Đảo săn gà 4p', seconds: 240 }],
                 instructions: [
-                  `Hạ mức 5, phi thơm hành tím và tỏi băm 30 giây trong dầu còn lại, sau đó cho ${formatQty(130*n)}g cà chua vào đảo dầm nhuyễn 4 phút cùng nước mắm, đường và hạt nêm đến khi lên sốt đỏ sánh.`
+                  `Tăng nhẹ lên mức 6, trút gà đã ướp vào đảo đều 4 phút đến khi miếng gà săn chắc, da chuyển vàng óng và dậy hương nghệ sả.`
                 ],
-                warning: 'Xào cà chua thật nhuyễn giúp nước kho sánh đẹp mà không cần bột.'
+                warning: 'Đảo săn trước khi đổ nước giúp thịt gà chắc ngọt, không bở.'
               },
               {
-                id: 3, shortName: 'Kho liu riu 14p', title: 'Kho liu riu cá nục thấm đẫm sốt cà chua ớt hiểm', durationLabel: '15 phút',
-                heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Kho thấm đậm đà' },
-                timers: [{ label: 'Kho cá 14p', seconds: 840 }],
+                id: 3, shortName: 'Kho sánh vàng óng', title: 'Châm nước kho liu riu 12 phút', durationLabel: '13 phút',
+                heat: { level: 'Mức 3', watt: '600W', temp: '105°C', ledCount: 3, isOffHighlight: false, color: '#16A34A', tag: 'Sốt nghệ sánh bóng' },
+                timers: [{ label: 'Kho gà 12p', seconds: 720 }],
                 instructions: [
-                  `Đổ ${formatQty(120*n)}ml nước lọc vào nồi đun sôi, xếp cá nục lại vào nồi, hạ xuống mức 3. ${spiceNote}`,
-                  `Đậy hé nắp kho liu riu 14 phút (giữa chừng múc sốt rưới lên mặt cá) đến khi sốt sánh đỏ quyện đều. Tắt bếp, rắc hành lá cắt nhỏ rồi dùng nóng cùng cơm trắng.`
+                  `Châm ${formatQty(100*n)}ml nước lọc nóng vào nồi, hạ mức 3 đậy hờ nắp kho 12 phút đến khi gà chín mềm và nước sốt cạn sánh vàng bóng.`,
+                  `Tắt bếp, ${spiceNote} Dọn ăn nóng cùng cơm trắng.`
                 ],
-                warning: 'Cá nục kho cà chua để qua bữa hâm lại càng thấm ngon đậm đà.'
+                warning: 'Chừa lại chút nước kho sánh vàng để chan cơm cực ngon.'
               }
             ];
           }
@@ -15248,7 +16139,10 @@
               icon: 'flame',
               items: [
                 { id: 'cbdx_coc', name: 'Nước cốt dừa đóng lon', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo độ béo thơm sánh mịn cho bát chè.' },
-                { id: 'cbdx_sug', name: 'Đường phèn hoặc đường vàng (25g) + 1/8 muỗng cà phê muối + 10g lá dứa rửa sạch bó gọn + 1 muỗng cà phê mè trắng rang', baseQty: 40, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm vị ngọt đường và cốt dừa đậm đà sâu hơn.' },
+                { id: 'cbdx_sug', name: 'Đường phèn hoặc đường vàng', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Hạt muối nhỏ làm vị ngọt đường và cốt dừa đậm đà sâu hơn.' },
+                { id: 'cbdx_sug_2', name: 'Muối', baseQty: 0.13, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'cbdx_sug_3', name: 'Lá dứa rửa sạch bó gọn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
+                { id: 'cbdx_sug_4', name: 'Mè trắng rang', baseQty: 1, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
                 { id: 'cbdx_wat', name: 'Nước lọc', baseQty: 360, unit: 'ml', badge: 'Bắt buộc', note: 'Lượng nước vừa sánh đẹp sau 20 phút nấu.' }
               ]
             }
@@ -15296,7 +16190,7 @@
           ]
         },
         {
-          id: 'che-khoai-mon-nep-cam-cot-dua',
+          id: 'che-khoai-mon-sap-cot-dua',
           kcal: 310,
           costVnd: 22000,
           title: 'Chè Khoai Môn Sáp Nước Cốt Dừa Lá Dứa',
@@ -15307,7 +16201,7 @@
           flavor: 'Khoai môn sáp dẻo bùi thơm lừng quyện hạt nếp mềm sánh, nước cốt dừa béo ngậy và hương lá dứa',
           hasSpiceControl: false,
           softDigest: true,
-          image: './images/che-khoai-mon-nep-cam-cot-dua.webp',
+          image: './images/che-khoai-mon-sap-cot-dua.webp',
           requiredPantry: ['rice'],
           optionalPantry: [],
           heroDesc: 'Chén chè khoai môn dẻo quánh kiểu miền Tây làm siêu gọn trong 1 nồi 22 phút (22.000đ): nấu gạo nếp sánh tự nhiên cùng khoai môn sáp cắt khối vuông, không cần bột năng mà vẫn sánh mượt béo thơm.',
@@ -15331,7 +16225,9 @@
               icon: 'flame',
               items: [
                 { id: 'ckmn_coc', name: 'Nước cốt dừa đóng lon', baseQty: 45, unit: 'ml', badge: 'Bắt buộc', note: 'Tạo lớp kem dừa béo ngậy phủ mặt chè.' },
-                { id: 'ckmn_sug', name: 'Đường cát trắng hoặc đường phèn (25g) + 1/8 muỗng cà phê muối + 10g lá dứa rửa sạch bó gọn', baseQty: 36, unit: 'g', badge: 'Bắt buộc', note: 'Muối làm dịu ngọt gắt và tôn vị béo khoai môn.' },
+                { id: 'ckmn_sug', name: 'Đường cát trắng hoặc đường phèn', baseQty: 25, unit: 'g', badge: 'Bắt buộc', note: 'Muối làm dịu ngọt gắt và tôn vị béo khoai môn.' },
+                { id: 'ckmn_sug_2', name: 'Muối', baseQty: 0.13, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: '' },
+                { id: 'ckmn_sug_3', name: 'Lá dứa rửa sạch bó gọn', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: '' },
                 { id: 'ckmn_wat', name: 'Nước lọc', baseQty: 380, unit: 'ml', badge: 'Bắt buộc', note: 'Đủ nấu gạo nếp nở sánh và khoai môn chín bở.' }
               ]
             }
@@ -15379,94 +16275,90 @@
           ]
         },
         {
-          id: 'mi-xao-bo-cai-ngot-10-phut',
-          kcal: 470,
-          costVnd: 42000,
-          title: 'Mì Xào Bò Cải Ngọt Tỏi Tiêu 10 Phút',
-          shortTitle: 'Mì Xào Bò 10 Phút',
+          id: 'kho-qua-xao-trung-10-phut',
+          kcal: 290,
+          costVnd: 36000,
+          title: 'Khổ Qua Xào Trứng Bò Bằm 10 Phút',
+          shortTitle: 'Khổ Qua Xào Trứng',
           category: 'express',
           timeMin: 10,
           difficulty: 'Dễ',
-          flavor: 'Sợi mì trứng dai bóng sốt dầu hào tỏi phi, thịt bò xào mềm ngọt và cải ngọt xanh giòn cực đã miệng',
-          hasSpiceControl: true,
-          image: './images/mi-xao-bo-cai-ngot-10-phut.webp',
-          requiredPantry: ['noodle', 'meat', 'veggies'],
+          flavor: 'Khổ qua giòn xanh dịu đắng quyện trứng tơi béo & thịt bò bằm đậm đà cực đưa cơm',
+          hasSpiceControl: false,
+          image: './images/kho-qua-xao-trung-10-phut.webp',
+          requiredPantry: ['egg', 'meat', 'veggies'],
           optionalPantry: [],
-          heroDesc: 'Món mì xào bò kiểu quán đêm làm siêu tốc trọn gói 1 chảo chỉ đúng 10 phút: chần nhanh mì trứng trong chảo, đổ bỏ nước rồi áp chảo thịt bò lửa lớn, xào cải ngọt xanh giòn và đảo bóng sốt dầu hào tỏi tiêu.',
-          onePotLogic: '<strong>Chần nhanh mì trứng 2 phút trong chảo rồi đổ ráo nước</strong> → <strong>Áp chảo thịt bò lát mỏng lửa lớn 2 phút rồi gắp ra đĩa</strong> → <strong>Xào cải ngọt, trút mì cùng sốt dầu hào và đảo thịt bò 3 phút</strong>.',
-          goldenTip: 'Chần mì trứng vừa chín tới 80% (khoảng 90 giây trong nước sôi) rồi để ráo giúp khi xào lửa lớn sợi mì dai bóng, thấm sốt mà không bao giờ bị bở nát.',
+          heroDesc: 'Món xào siêu tốc giải nhiệt 10 phút chỉ 36.000đ (Low-Carb giàu đạm): khổ qua thái mỏng giòn xanh không bị đắng gắt, xào lửa lớn trên 1 chảo cùng thịt bò bằm và trứng gà tơi béo thơm lừng tiêu đen.',
+          onePotLogic: '<strong>Xào săn thịt bò bằm với hành tỏi lửa lớn 2 phút</strong> → <strong>Đảo khổ qua thái mỏng 3 phút giữ màu xanh giòn</strong> → <strong>Rưới trứng gà đánh tan đảo nhanh 2 phút rồi tắt bếp</strong>.',
+          goldenTip: 'Nạo thật sạch phần ruột trắng bên trong quả khổ qua và thái mỏng đều 2–3mm, xào lửa lớn mở nắp giúp khổ qua giữ màu xanh mướt và giảm hẳn vị đắng gắt.',
           substitutions: [
-            'Không có <strong>mì trứng khô</strong>: thay bằng 1 gói mì ăn liền (bỏ gói gia vị, chỉ trụng 60 giây).',
-            'Không có <strong>cải ngọt</strong>: thay bằng cải thìa chẻ đôi hoặc rau muống cọng giòn.'
+            'Không có <strong>thịt bò bằm</strong>: thay bằng thịt heo bằm hoặc tôm băm nhỏ đều rất ngọt.',
+            'Không có <strong>khổ qua</strong>: thay bằng mướp hương hoặc bí ngòi thái lát mỏng xào trứng.'
           ],
           ingredientGroups: [
             {
-              group: 'Mì trứng, Thịt bò & Cải ngọt',
+              group: 'Khổ qua, Bò bằm & Trứng',
               icon: 'utensils',
               items: [
-                { id: 'mxbc_nod', name: 'Mì trứng khô (1 vắt cỡ vừa)', baseQty: 70, unit: 'g', badge: 'Bắt buộc', note: 'Chần sơ 90 giây giữ sợi dai tơi khi xào.' },
-                { id: 'mxbc_bef', name: 'Thịt bò thái lát mỏng (ướp nhẹ dầu hào và tiêu)', baseQty: 95, unit: 'g', badge: 'Bắt buộc', note: 'Xào lửa lớn 2 phút giữ độ mềm ngọt không dai.' },
-                { id: 'mxbc_veg', name: 'Cải ngọt rửa sạch cắt khúc 5cm', baseQty: 100, unit: 'g', badge: 'Bắt buộc', note: 'Tách riêng phần cọng và lá để xào chín đều giòn xanh.' }
+                { id: 'kqxt_bm', name: 'Khổ qua (mướp đắng, bỏ ruột, thái lát mỏng 2–3mm)', baseQty: 150, unit: 'g', badge: 'Bắt buộc', note: 'Nạo sạch lõi trắng để dịu vị đắng.' },
+                { id: 'kqxt_bf', name: 'Thịt bò bằm', baseQty: 80, unit: 'g', badge: 'Bắt buộc', note: 'Giúp món xào đậm vị và giàu đạm hơn.' },
+                { id: 'kqxt_egg', name: 'Trứng gà tươi', baseQty: 2, unit: 'quả', badge: 'Bắt buộc', note: 'Đánh tan cùng chút tiêu trước khi đổ vào chảo.' },
+                { id: 'kqxt_aro', name: 'Tỏi băm', baseQty: 10, unit: 'g', badge: 'Bắt buộc', note: 'Phi thơm trước khi xào bò.' },
+                { id: 'kqxt_sca', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g', badge: 'Tùy chọn', note: 'Rắc cuối cho dậy mùi thơm.' }
               ]
             },
             {
-              group: 'Sốt xào tỏi tiêu & Nước chần',
+              group: 'Gia vị xào giòn',
               icon: 'flame',
               items: [
-                { id: 'mxbc_sau', name: 'Dầu hào (1 muỗng canh) + 1 muỗng canh nước tương + 1/2 muỗng cà phê đường + 1 muỗng canh dầu ăn + 1/2 muỗng cà phê tương ớt + 1/2 muỗng cà phê tiêu đen xay', baseQty: 3.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Sốt bóng đậm vị chuẩn hàng mì xào bò.' },
-                { id: 'mxbc_aro', name: 'Tỏi băm (3 tép) + 10g hành lá cắt khúc', baseQty: 22, unit: 'g', badge: 'Bắt buộc', note: 'Tỏi phi vàng thơm làm linh hồn cho đĩa mì xào.' },
-                { id: 'mxbc_wat', name: 'Nước lọc (dùng chần mì trứng)', baseQty: 350, unit: 'ml', badge: 'Bắt buộc', note: 'Chần nhanh rồi đổ bỏ trước khi xào.' }
+                { id: 'kqxt_fs', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Rưới sau cùng giúp trứng cực thơm.' },
+                { id: 'kqxt_oys', name: 'Dầu hào', baseQty: 0.5, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Làm dịu vị đắng của khổ qua rất hiệu quả.' },
+                { id: 'kqxt_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Xào lửa lớn không bị dính chảo.' },
+                { id: 'kqxt_pep', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Bắt buộc', note: 'Rắc lúc tắt bếp.' }
               ]
             }
           ],
           inductionRows: [
-            { stage: '1. Chần nhanh mì trứng 90 giây', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '190°C', tip: 'Trụng vừa tơi sợi rồi đổ ráo nước ngay để mì không nát' },
-            { stage: '2. Áp chảo thịt bò lửa lớn', intensity: 89, color: '#EA580C', level: '8', watt: '1600W', temp: '210°C', tip: 'Đảo nhanh đúng 90 giây bò vừa tái hồng thì gắp ra' },
-            { stage: '3. Xào cải ngọt, mì & trút bò', intensity: 67, color: '#16A34A', level: '6', watt: '1200W', temp: '170°C', tip: 'Đảo đều tay 3 phút cho sợi mì săn bóng và cải xanh giòn' }
+            { stage: '1. Phi tỏi & xào săn bò bằm', intensity: 67, color: '#EA580C', level: '6', watt: '1200W', temp: '170°C', tip: 'Xào tơi bò nhanh tay 2 phút rồi không để khô' },
+            { stage: '2. Xào khổ qua lửa lớn xanh giòn', intensity: 78, color: '#D97706', level: '7', watt: '1400W', temp: '185°C', tip: 'Mở nắp đảo đều 3 phút để khổ qua chín tới không úa' },
+            { stage: '3. Rưới trứng gà & tắt bếp', intensity: 56, color: '#16A34A', level: '5', watt: '1000W', temp: '145°C', tip: 'Chờ trứng se đáy 20 giây mới đảo tơi béo' }
           ],
           rescueCases: [
-            { id: 'mxbc-mushy', label: 'Sợi mì xào bị dính bết thành cục', icon: 'droplets', cause: 'Chần mì quá lâu hoặc chưa trộn chút dầu sau khi ráo.', fixes: ['Sau khi chần ráo nước, trộn 1/2 muỗng cà phê dầu ăn vào mì trước khi cho vào chảo xào.'], dont: 'Không luộc mì trứng quá 2 phút.' },
-            { id: 'mxbc-tough', label: 'Thịt bò bị dai khô', icon: 'flame', cause: 'Xào chung thịt bò từ đầu cùng rau và mì quá lâu.', fixes: ['Luôn áp chảo bò riêng ở mức 8 đúng 90 giây rồi chỉ trút lại đảo 30 giây cuối.'], dont: 'Không xào thịt bò ở lửa nhỏ mức 4–5.' },
-            { id: 'mxbc-salty', label: 'Sợi mì bị thấm sốt không đều chỗ mặn chỗ nhạt', icon: 'alert-triangle', cause: 'Đổ trực tiếp dầu hào đặc lên mì.', fixes: ['Khuấy tan dầu hào, nước tương, đường và tương ớt với 1 muỗng canh nước lọc trước khi rưới đều quanh chảo.'], dont: 'Không rót dầu hào đặc trực tiếp vào một điểm.' }
+            { id: 'kqxt-bitter', label: 'Khổ qua bị đắng gắt khó ăn', icon: 'alert-triangle', cause: 'Thái lát quá dày hoặc còn sót phần màng trắng bên trong.', fixes: ['Thêm 1/2 muỗng cà phê đường và 1/2 muỗng canh dầu hào đảo đều để làm dịu vị đắng ngay.'], dont: 'Không xào quá mềm nát vì vị đắng càng tan nhiều vào trứng.' },
+            { id: 'kqxt-watery', label: 'Đĩa xào ra nước, trứng bị nát', icon: 'droplets', cause: 'Khổ qua còn ướt hoặc đảo trứng quá sớm khi vừa đổ vào.', fixes: ['Tăng mức 7 mở nắp cho bay bớt nước trước khi tắt bếp.'], dont: 'Không đậy nắp chảo khi xào khổ qua.' },
+            { id: 'kqxt-dry', label: 'Thịt bò bằm hơi khô', icon: 'flame', cause: 'Xào bò quá lâu ở nhiệt cao trước khi cho khổ qua.', fixes: ['Rưới thêm 1 muỗng cà phê dầu ăn hoặc nước nóng rồi tắt bếp ngay.'], dont: 'Không đun tiếp trên lửa lớn sau khi trứng đã chín.' }
           ],
-          buildSteps: (n, spice) => {
-            const spiceNote = spice === 'mild'
-              ? 'Bỏ tương ớt, chỉ rắc 1/4 muỗng cà phê tiêu đen xay cho vị mặn ngọt dịu nhẹ.'
-              : spice === 'hot'
-              ? `Tăng lên ${formatQty(1*n)} muỗng canh tương ớt trộn cùng sốt và rắc ${formatQty(1*n)} muỗng cà phê tiêu đen xay cay nồng đã miệng.`
-              : `Trộn ${formatQty(0.5*n)} muỗng cà phê tương ớt vào sốt và rắc ${formatQty(0.5*n)} muỗng cà phê tiêu đen xay cay thơm vừa ăn.`;
-            return [
-              {
-                id: 1, shortName: 'Chần sơ mì trứng', title: 'Chần nhanh mì trứng 90 giây trong chảo rồi để ráo', durationLabel: '3 phút',
-                heat: { level: 'Mức 7', watt: '1400W', temp: '190°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Trụng mì dai tơi' },
-                timers: [{ label: 'Chần mì 1p30', seconds: 90 }],
-                instructions: [
-                  `Đun sôi 350ml nước lọc trong chảo ở mức 7, thả ${formatQty(70*n)}g mì trứng vào chần đúng 90 giây cho vừa tơi sợi rồi đổ ra rổ cho ráo nước (trộn nhẹ 1/2 muỗng cà phê dầu ăn cho tơi).`,
-                  `Khuấy sẵn chén sốt gồm nước tương, nửa phần dầu hào, đường và 1 muỗng canh nước lọc. ${spiceNote}`
-                ],
-                warning: 'Chỉ chần mì chín 80% để khi xào sợi mì dai bóng không bở.'
-              },
-              {
-                id: 2, shortName: 'Áp chảo thịt bò', title: 'Áp chảo nhanh thịt bò lửa lớn giữ mềm ngọt', durationLabel: '3 phút',
-                heat: { level: 'Mức 8', watt: '1600W', temp: '210°C', ledCount: 8, isOffHighlight: false, color: '#EA580C', tag: 'Áp bò lửa lớn' },
-                timers: [{ label: 'Áp chảo bò 1p30', seconds: 90 }],
-                instructions: [
-                  `Lau khô chảo, làm nóng nửa phần dầu ăn ở mức 8, phi thơm nửa phần tỏi băm rồi cho ${formatQty(95*n)}g thịt bò (đã ướp phần dầu hào còn lại) vào đảo nhanh đúng 90 giây vừa tái hồng thì gắp ra đĩa.`
-                ],
-                warning: 'Chảo thật nóng ở mức 8 giúp thịt bò mềm mọng không ra nước.'
-              },
-              {
-                id: 3, shortName: 'Xào cải, mì & bò', title: 'Xào giòn cải ngọt, đảo mì thấm sốt & trút thịt bò', durationLabel: '4 phút',
-                heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#16A34A', tag: 'Mì bóng cải giòn' },
-                timers: [{ label: 'Xào hoàn thiện 3p', seconds: 180 }],
-                instructions: [
-                  `Hạ về mức 6, thêm phần dầu ăn còn lại phi thơm tỏi băm, cho ${formatQty(100*n)}g cải ngọt vào xào nhanh 1 phút cho xanh giòn, tiếp theo trút mì trứng và rưới chén sốt đảo đều 2 phút.`,
-                  `Trút thịt bò đã áp chảo cùng hành lá cắt khúc vào đảo nhanh 30 giây, tắt bếp rắc tiêu đen xay rồi dọn dùng nóng.`
-                ],
-                warning: 'Đảo bằng đũa tơi tay để sợi mì bám đều sốt nâu bóng đẹp mắt.'
-              }
-            ];
-          }
+          buildSteps: (n) => [
+            {
+              id: 1, shortName: 'Xào săn bò bằm', title: 'Phi thơm tỏi và xào tơi thịt bò bằm', durationLabel: '3 phút',
+              heat: { level: 'Mức 6', watt: '1200W', temp: '170°C', ledCount: 6, isOffHighlight: false, color: '#EA580C', tag: 'Săn tơi bò bằm' },
+              timers: [{ label: 'Xào bò 2p', seconds: 120 }],
+              instructions: [
+                `Đánh tan ${formatQty(2*n)} quả trứng gà với chút tiêu đen xay. Làm nóng ${formatQty(1*n)} muỗng canh dầu ăn ở mức 6, phi thơm ${formatQty(10*n)}g tỏi băm 30 giây.`,
+                `Cho ${formatQty(80*n)}g thịt bò bằm vào đảo tơi 2 phút cho vừa tái thơm.`
+              ],
+              warning: 'Không xào bò quá khô cứng vì sẽ còn đảo chung với khổ qua và trứng.'
+            },
+            {
+              id: 2, shortName: 'Xào khổ qua giòn', title: 'Xào khổ qua thái mỏng lửa lớn giữ màu xanh', durationLabel: '4 phút',
+              heat: { level: 'Mức 7', watt: '1400W', temp: '185°C', ledCount: 7, isOffHighlight: false, color: '#D97706', tag: 'Xanh giòn khổ qua' },
+              timers: [{ label: 'Xào khổ qua 3p', seconds: 180 }],
+              instructions: [
+                `Tăng bếp mức 7, cho ${formatQty(150*n)}g khổ qua thái mỏng và dầu hào vào đảo đều mở nắp 3 phút đến khi khổ qua chuyển xanh mướt chín tới.`
+              ],
+              warning: 'Mở nắp hoàn toàn giúp khổ qua không bị ngả vàng.'
+            },
+            {
+              id: 3, shortName: 'Đổ trứng hoàn thiện', title: 'Rưới trứng gà, nêm nước mắm & tắt bếp', durationLabel: '3 phút',
+              heat: { level: 'Mức 5', watt: '1000W', temp: '145°C', ledCount: 5, isOffHighlight: false, color: '#16A34A', tag: 'Trứng tơi béo' },
+              timers: [{ label: 'Áo trứng 2p', seconds: 120 }],
+              instructions: [
+                `Hạ bếp mức 5, rưới đều chén trứng đã đánh vào chảo. Chờ 20 giây cho đáy trứng se lại rồi mới đảo nhẹ tay thành mảng tơi béo ôm lấy khổ qua và bò bằm.`,
+                `Rưới nước mắm ngon, đảo nhanh 10 giây rồi tắt bếp, rắc hành lá và tiêu đen xay.`
+              ],
+              warning: 'Tắt bếp khi trứng còn hơi ẩm mềm sẽ béo ngon hơn rất nhiều.'
+            }
+          ]
         }
       ];
 
@@ -15946,7 +16838,7 @@
             heat: { level: 'Mức 3', watt: '600W', temp: '110°C', ledCount: 3, isOffHighlight: false, color: '#E8961E', tag: 'Nhúng lá é tươi' },
             timers: [{ label: 'Thưởng thức 5p', seconds: 300 }],
             instructions: [
-              `Hạ bếp về Mức 3 giữ sôi nhẹ, thả phần lá é tươi còn lại vào nhúng vừa chín tới là ăn ngay cùng bún tươi và muối tiêu chanh ớt xiêm xanh.`
+              `Hạ bếp về Mức 3 giữ sôi nhẹ, thả lá é tươi vào nhúng vừa chín tới là ăn ngay cùng bún tươi và muối tiêu chanh ớt xiêm xanh.`
             ],
             warning: 'Chỉ nhúng lá é khoảng 15–20 giây để giữ trọn hương thơm the mát và màu xanh.'
           }
@@ -16299,7 +17191,7 @@
             timers: [{ label: 'Nấu thấm đường 6p', seconds: 360 }],
             instructions: [
               `Hạ Mức 2, cho ${formatQty(60 * n)}g đường và trân châu bột lọc vào nấu thêm 6 phút cho hạt đậu thấm ngọt.`,
-              `Tắt bếp, múc ra ly rưới nước cốt dừa béo, dừa nạo sợi và thêm đá bào nếu thích.`
+              `Tắt bếp, nhỏ thêm chút tinh chất vani (nếu dùng) cho dậy mùi, múc ra ly rưới nước cốt dừa béo, dừa nạo sợi và thêm đá bào nếu thích.`
             ],
             warning: 'Chè đậu đen sẽ ngọt đậm hơn khi nguội và thơm nhất khi ăn kèm đá bào.'
           }
@@ -16427,8 +17319,8 @@
       // Differentiate sup-bi-do-kem-tuoi from pumpkin-cream-soup cleanly
       const supBiDo = RECIPES.find(r => r.id === 'sup-bi-do-kem-tuoi');
       if (supBiDo) {
-        supBiDo.title = 'Súp Bí Đỏ Kem Sữa Mịn Dịu (Không Tỏi – Dễ Tiêu)';
-        supBiDo.shortTitle = 'Súp Bí Đỏ Kem Sữa Dịu';
+        supBiDo.title = 'Súp Bí Đỏ Sữa Tươi Mịn Dịu (Không Tỏi – Dễ Tiêu)';
+        supBiDo.shortTitle = 'Súp Bí Đỏ Sữa Tươi';
         supBiDo.heroDesc = 'Phiên bản súp bí đỏ kem sữa thanh dịu, không tỏi – lý tưởng cho bữa tối nhẹ bụng, người mới ốm dậy hoặc bé tập ăn.';
       }
 
@@ -17197,10 +18089,10 @@
       };
 
       const V10_PREP_BADGES = {
-        'che-dau-den-nuoc-cot-dua-1-noi': 'Ngâm đậu 6–8h',
-        'che-dau-xanh-nha-dam-1-noi': 'Ngâm đậu 2h',
+        'che-dau-den-nuoc-cot-dua-1-noi': 'Ngâm đậu 4–8h',
+        'che-dau-xanh-nha-dam-1-noi': 'Ngâm đậu 1–2h',
         'che-hat-sen-long-nhan-1-noi': 'Ngâm sen khô 2h',
-        'che-duong-nhan-tuyet-yen-1-noi': 'Ngâm tuyết yến 8h',
+        'che-duong-nhan-tuyet-yen-1-noi': 'Ngâm tuyết yến 8–12h',
         'banh-flan-caramel-hap-1-noi': 'Làm lạnh 2h',
         'tao-pho-duong-hoa-nhai-1-noi': 'Làm mát đông 1–2h',
         'bo-kho-banh-mi-1-noi': 'Hầm nồi thường ~40p',
@@ -17209,12 +18101,28 @@
         'chan-gio-ham-nam-dong-co-1-noi': 'Hầm nồi thường ~45p'
       };
 
+      const V152_PREP_NOTES = {
+        'che-dau-den-nuoc-cot-dua-1-noi': 'Cần ngâm đậu đen 4–8 tiếng (hoặc qua đêm) với chút muối loãng rồi rửa sạch để đậu nhanh bở mà không sượng; thời gian hiển thị chỉ tính lúc đứng bếp.',
+        'che-dau-xanh-nha-dam-1-noi': 'Cần ngâm đậu xanh cà vỏ trong nước ấm 1–2 tiếng trước khi nấu để hạt nở đều; nha đam gọt sạch vỏ xanh và bóp muối loãng khử nhớt.',
+        'che-hat-sen-long-nhan-1-noi': 'Nếu dùng hạt sen khô, cần ngâm nước ấm khoảng 2 tiếng và bỏ tâm sen để chè bở bùi không đắng (sen tươi chỉ cần rửa sạch).',
+        'che-duong-nhan-tuyet-yen-1-noi': 'Tuyết yến, nhựa đào và bồ mễ cần ngâm nước lạnh ngập sâu 8–12 tiếng (qua đêm) cho nở bung gấp 5–10 lần rồi nhặt sạch tạp chất trước khi nấu.',
+        'banh-flan-caramel-hap-1-noi': 'Sau khi hấp chín, để nguội hẳn rồi ủ ngăn mát tủ lạnh tối thiểu 2 tiếng để bánh định hình mịn mượt và dễ úp khuôn.',
+        'tao-pho-duong-hoa-nhai-1-noi': 'Sau khi khuấy tan rau câu/gelatin với sữa đậu nành, cần làm mát 1–2 tiếng trong ngăn mát để tào phớ đông mềm núng nính.',
+        'bo-kho-banh-mi-1-noi': 'Nồi bếp từ thường cần hầm 40–50 phút (nếu dùng gân bò có thể tới 60–75 phút) để thịt mềm rục; thái miếng 3cm đều nhau.',
+        'bo-sot-vang-ruou-do-1-noi': 'Ướp thịt bò với rượu vang và ngũ vị hương trước 20 phút; hầm nồi thường khoảng 45–60 phút ở mức lửa nhỏ liu riu.',
+        'bo-ham-rau-cu-kieu-au': 'Thái thịt bò khối vuông 2cm để rút ngắn thời gian hầm mềm trên nồi thường.',
+        'chan-gio-ham-nam-dong-co-1-noi': 'Chần sơ chân giò với gừng rượu 3 phút rồi rửa sạch bọt trước khi hầm 45–55 phút cho da mềm dẻo.'
+      };
+
       RECIPES.forEach((r) => {
         if (V10_SUBSTITUTIONS[r.id]) {
           r.substitutions = V10_SUBSTITUTIONS[r.id];
         }
         if (V10_PREP_BADGES[r.id]) {
           r.prepBadge = V10_PREP_BADGES[r.id];
+        }
+        if (V152_PREP_NOTES[r.id]) {
+          r.prepNote = V152_PREP_NOTES[r.id];
         }
       });
 
@@ -17412,8 +18320,11 @@
         },
         'bo-xao-hanh-can': {
           'bxh_sauce': [
-            { id: 'bxh_sauce', name: 'Dầu hào + 1 muỗng cà phê nước tương', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm nhanh tay trên lửa lớn.' },
-            { id: 'v102_bxh_arom', name: 'Tỏi đập dập + 1/4 muỗng cà phê tiêu đen xay + 1 muỗng canh dầu ăn', baseQty: 3, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm trước khi xào bò.' }
+            { id: 'bxh_sauce', name: 'Dầu hào', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nêm nhanh tay trên lửa lớn.' },
+            { id: 'bxh_sauce_2', name: 'Nước tương', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'v102_bxh_arom', name: 'Tỏi đập dập', baseQty: 3, unit: 'tép', badge: 'Gia vị', note: 'Phi thơm trước khi xào bò.' },
+            { id: 'v102_bxh_arom_2', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'v102_bxh_arom_3', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: '' }
           ]
         },
         'trung-chung-thit-mam-tep': {
@@ -17424,7 +18335,9 @@
         },
         'thit-rang-chay-canh': {
           'trc_sauce': [
-            { id: 'trc_sauce', name: 'Nước mắm ngon + 1/2 muỗng canh đường + 1/4 muỗng cà phê tiêu đen', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Tỷ lệ 1 mắm : 0,5 đường giúp thịt bóng đẹp.' },
+            { id: 'trc_sauce', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Tỷ lệ 1 mắm : 0,5 đường giúp thịt bóng đẹp.' },
+            { id: 'trc_sauce_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
+            { id: 'trc_sauce_3', name: 'Tiêu đen', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
             { id: 'v102_trc_shl', name: 'Hành tím băm nhỏ', baseQty: 2, unit: 'củ', badge: 'Gia vị', note: 'Phi thơm cùng mỡ thịt tiết ra.' }
           ],
           'trc_scal': { name: 'Hành lá cắt khúc 3cm + 2 lát ớt tươi' }
@@ -17446,7 +18359,9 @@
         },
         'dau-hu-non-hap-tuong-gung': {
           'dht_sauce': [
-            { id: 'dht_sauce', name: 'Nước tương ngon + 1 muỗng cà phê đường + 2 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Đun ấm cho sánh vị trước khi rưới.' },
+            { id: 'dht_sauce', name: 'Nước tương ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Đun ấm cho sánh vị trước khi rưới.' },
+            { id: 'dht_sauce_2', name: 'Đường', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'dht_sauce_3', name: 'Nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
             { id: 'v102_dht_oil', name: 'Dầu mè thơm', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Rưới sau cùng để dậy mùi thơm.' }
           ]
         },
@@ -17468,26 +18383,39 @@
         'trung-bac-ca-chua-kieu-hoa': {
           'tbc_egg': { name: 'Trứng gà tươi (đánh tan với 1 muỗng canh nước lọc + 1/4 muỗng cà phê muối)' },
           'tbc_season': [
-            { id: 'tbc_season', name: 'Đường cát + 1/2 muỗng cà phê nước mắm + 1/4 muỗng cà phê muối', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Đường giúp dịu vị chua gắt của cà chua.' },
-            { id: 'v102_tbc_scal', name: 'Hành lá cắt nhỏ + 1 muỗng canh dầu ăn', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Phi đầu hành và rắc hoàn thiện.' }
+            { id: 'tbc_season', name: 'Đường cát', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: 'Đường giúp dịu vị chua gắt của cà chua.' },
+            { id: 'tbc_season_2', name: 'Nước mắm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'tbc_season_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'v102_tbc_scal', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Phi đầu hành và rắc hoàn thiện.' },
+            { id: 'v102_tbc_scal_2', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: '' }
           ]
         },
         'dau-hu-non-hap-tom-thit': {
           'dhn_soy': [
-            { id: 'dhn_soy', name: 'Nước tương ngon + 1/2 muỗng cà phê đường + 1 muỗng canh nước lọc', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Hòa tan cho vị thanh dịu rồi rưới lên đậu.' },
-            { id: 'v102_dhn_arom', name: 'Gừng thái sợi + hành lá chẻ sợi + 1 muỗng cà phê dầu hào (ướp nhân)', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Khử tanh và tăng hương thơm khi hấp.' }
+            { id: 'dhn_soy', name: 'Nước tương ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Hòa tan cho vị thanh dịu rồi rưới lên đậu.' },
+            { id: 'dhn_soy_2', name: 'Đường', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'dhn_soy_3', name: 'Nước lọc', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
+            { id: 'v102_dhn_arom', name: 'Gừng thái sợi', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Khử tanh và tăng hương thơm khi hấp.' },
+            { id: 'v102_dhn_arom_2', name: 'Hành lá chẻ sợi', baseQty: 10, unit: 'g', badge: 'Gia vị', note: '' },
+            { id: 'v102_dhn_arom_3', name: 'Dầu hào (ướp nhân)', baseQty: 1, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' }
           ]
         },
         'ca-loc-hap-bau-gung-hanh': {
           'clb_ging': [
-            { id: 'clb_ging', name: 'Gừng thái sợi + 2 nhánh đầu hành lá', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Xếp lên mình cá khử tanh hiệu quả.' },
-            { id: 'v102_clb_sea', name: 'Nước mắm ngon + 1/2 muỗng cà phê hạt nêm + 1/4 muỗng cà phê tiêu xay', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Ướp cá 10 phút trước khi hấp.' }
+            { id: 'clb_ging', name: 'Gừng thái sợi', baseQty: 15, unit: 'g', badge: 'Gia vị', note: 'Xếp lên mình cá khử tanh hiệu quả.' },
+            { id: 'clb_ging_2', name: 'Đầu hành lá', baseQty: 2, unit: 'nhánh', badge: 'Gia vị', note: '' },
+            { id: 'v102_clb_sea', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: 'Ướp cá 10 phút trước khi hấp.' },
+            { id: 'v102_clb_sea_2', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
+            { id: 'v102_clb_sea_3', name: 'Tiêu xay', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' }
           ]
         },
         'canh-ga-chien-nuoc-mam-1-noi': {
           'cgcm_sau': [
-            { id: 'cgcm_sau', name: 'Nước mắm ngon + 1,5 muỗng canh đường + 1 muỗng canh tương ớt', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Khuấy tan trước khi đổ vào nồi rim.' },
-            { id: 'v102_cgcm_oil', name: 'Nước lọc (pha sốt) + 2 muỗng canh dầu ăn (chiên gà)', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: 'Giúp cánh gà vàng giòn và sốt không cháy.' }
+            { id: 'cgcm_sau', name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: 'Khuấy tan trước khi đổ vào nồi rim.' },
+            { id: 'cgcm_sau_2', name: 'Đường', baseQty: 1.5, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
+            { id: 'cgcm_sau_3', name: 'Tương ớt', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
+            { id: 'v102_cgcm_oil', name: 'Nước lọc (pha sốt)', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: 'Giúp cánh gà vàng giòn và sốt không cháy.' },
+            { id: 'v102_cgcm_oil_2', name: 'Dầu ăn (chiên gà)', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: '' }
           ]
         },
         'mi-tron-bo-dau-phong-cay': {
@@ -17543,13 +18471,16 @@
         },
         'che-dau-xanh-nha-dam-1-noi': {
           'cdx_sug': [
-            { id: 'cdx_sug', name: 'Đường phèn + 2 lá dứa thắt nút + 1/4 muỗng cà phê muối', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' },
+            { id: 'cdx_sug', name: 'Đường phèn', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Đường phèn giúp chè ngọt thanh không gắt cổ.' },
+            { id: 'cdx_sug_2', name: 'Lá dứa thắt nút', baseQty: 2, unit: 'lá', badge: 'Gia vị', note: '' },
+            { id: 'cdx_sug_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' },
             { id: 'v102_cdx_w', name: 'Nước lọc (nấu chè)', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Đun sôi nhẹ cho đậu xanh nở mềm.' }
           ]
         },
         'che-hat-sen-long-nhan-1-noi': {
           'chsl_sug': [
-            { id: 'chsl_sug', name: 'Đường phèn + 2 lá dứa (hoặc 5 bông hoa nhài tươi)', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Hoa nhài thả sau khi tắt bếp để nước không đắng.' },
+            { id: 'chsl_sug', name: 'Đường phèn', baseQty: 45, unit: 'g', badge: 'Gia vị', note: 'Hoa nhài thả sau khi tắt bếp để nước không đắng.' },
+            { id: 'chsl_sug_2', name: 'Dứa (hoặc 5 bông hoa nhài tươi)', baseQty: 2, unit: 'lá', badge: 'Gia vị', note: '' },
             { id: 'v102_chsl_w', name: 'Nước lọc (nấu chè)', baseQty: 500, unit: 'ml', badge: 'Bắt buộc', note: 'Hầm hạt sen chín bở rồi hòa đường phèn.' }
           ]
         },
@@ -17561,21 +18492,28 @@
         },
         'tao-pho-duong-hoa-nhai-1-noi': {
           'tp_sug': [
-            { id: 'tp_sug', name: 'Đường vàng/đường thốt nốt + 4 lát gừng + 5 bông hoa nhài tươi', baseQty: 50, unit: 'g', badge: 'Gia vị', note: 'Nấu thành nước đường gừng thơm dịu.' },
+            { id: 'tp_sug', name: 'Đường vàng/đường thốt nốt', baseQty: 50, unit: 'g', badge: 'Gia vị', note: 'Nấu thành nước đường gừng thơm dịu.' },
+            { id: 'tp_sug_2', name: 'Gừng', baseQty: 4, unit: 'lát', badge: 'Gia vị', note: '' },
+            { id: 'tp_sug_3', name: 'Hoa nhài tươi', baseQty: 5, unit: 'bông', badge: 'Gia vị', note: '' },
             { id: 'v102_tp_w', name: 'Nước lọc (nấu nước đường)', baseQty: 150, unit: 'ml', badge: 'Bắt buộc', note: 'Đun tan đường cùng gừng thái lát.' }
           ]
         },
         'banh-flan-caramel-hap-1-noi': {
           'bf_milk': { name: 'Sữa tươi không đường + 2,5 muỗng canh sữa đặc + 1/2 muỗng cà phê vani' },
           'bf_car': [
-            { id: 'bf_car', name: 'Đường cát + 2 muỗng canh nước lọc + 3 giọt nước cốt chanh', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nước cốt chanh giúp caramel không bị lại đường.' },
+            { id: 'bf_car', name: 'Đường cát', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: 'Nước cốt chanh giúp caramel không bị lại đường.' },
+            { id: 'bf_car_2', name: 'Nước lọc', baseQty: 2, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
+            { id: 'bf_car_3', name: '3 giọt nước cốt chanh', baseQty: 1, unit: 'muỗng canh', badge: 'Gia vị', note: '' },
             { id: 'v102_bf_w', name: 'Nước lọc (đổ đáy nồi hấp cách thủy)', baseQty: 200, unit: 'ml', badge: 'Bắt buộc', note: 'Giữ nước sôi lăn tăn Mức 2 để mặt bánh mịn không rỗ.' }
           ]
         },
         'che-khoai-deo-cot-dua-1-noi': {
           'ckd_coco': [
-            { id: 'ckd_coco', name: 'Nước cốt dừa + 100ml sữa tươi không đường', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Pha thêm sữa tươi giúp nước chè thơm nhẹ không bị ngấy.' },
-            { id: 'v102_ckd_sug', name: 'Đường cát + 2 lá dứa thắt nút + 1/4 muỗng cà phê muối', baseQty: 40, unit: 'g', badge: 'Gia vị', note: 'Hòa tan ở lửa nhỏ để nước cốt dừa không tách dầu.' }
+            { id: 'ckd_coco', name: 'Nước cốt dừa', baseQty: 160, unit: 'ml', badge: 'Bắt buộc', note: 'Pha thêm sữa tươi giúp nước chè thơm nhẹ không bị ngấy.' },
+            { id: 'ckd_coco_2', name: 'Sữa tươi không đường', baseQty: 100, unit: 'ml', badge: 'Bắt buộc', note: '' },
+            { id: 'v102_ckd_sug', name: 'Đường cát', baseQty: 40, unit: 'g', badge: 'Gia vị', note: 'Hòa tan ở lửa nhỏ để nước cốt dừa không tách dầu.' },
+            { id: 'v102_ckd_sug_2', name: 'Lá dứa thắt nút', baseQty: 2, unit: 'lá', badge: 'Gia vị', note: '' },
+            { id: 'v102_ckd_sug_3', name: 'Muối', baseQty: 0.25, unit: 'muỗng cà phê', badge: 'Gia vị', note: '' }
           ]
         }
       };
@@ -17591,9 +18529,20 @@
             if (!upd) {
               nextItems.push(it);
             } else if (Array.isArray(upd)) {
-              nextItems.push(...upd);
+              // Phase 2: inline split already created *_2, *_3 items; keep original + append only non-duplicate v102_* extras
+              nextItems.push(it);
+              const existingIds = new Set(g.items.map(x => x.id));
+              const existingNames = new Set(g.items.map(x => String(x.name || '').toLowerCase().replace(/\s*\([^)]*\)/g, '').trim()));
+              upd.forEach(u => {
+                const uNorm = String(u.name || '').toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+                if (u.id && !existingIds.has(u.id) && !existingNames.has(uNorm)) nextItems.push(u);
+              });
             } else {
-              nextItems.push({ ...it, ...upd });
+              const cleanUpd = { ...upd };
+              if (typeof cleanUpd.name === 'string' && /\+/.test(cleanUpd.name.replace(/\([^)]*\)/g, ''))) {
+                delete cleanUpd.name;
+              }
+              nextItems.push({ ...it, ...cleanUpd });
             }
           });
           g.items = nextItems;
@@ -17644,7 +18593,7 @@
           'cb_st': { name: 'Bột năng (hoặc bột sắn dây) hòa tan với 3 muỗng canh nước lạnh' }
         },
         'tao-pho-duong-hoa-nhai-1-noi': {
-          'tp_jel': { name: 'Bột rau câu dẻo (khoảng 1/3 muỗng cà phê) hoặc 1,5 lá gelatin' }
+          'tp_jel': { name: 'Bột rau câu dẻo (agar thực vật, khoảng 1/3 muỗng cà phê)' }
         },
         'che-khoai-deo-cot-dua-1-noi': {
           'ckd_st': { name: 'Bột năng + 2 muỗng canh đường + 40g trân châu đen luộc sẵn' }
@@ -17733,7 +18682,11 @@
         r.ingredientGroups.forEach((g) => {
           if (!Array.isArray(g.items)) return;
           g.items = g.items.map((it) => {
-            const patched = fixes[it.id] ? { ...it, ...fixes[it.id] } : { ...it };
+            const rawFix = fixes[it.id] ? { ...fixes[it.id] } : null;
+            if (rawFix && typeof rawFix.name === 'string' && /\+/.test(rawFix.name.replace(/\([^)]*\)/g, ''))) {
+              delete rawFix.name;
+            }
+            const patched = rawFix ? { ...it, ...rawFix } : { ...it };
             // Standardize spoon units across entire app: thìa cà phê -> muỗng cà phê, thìa canh -> muỗng canh
             if (patched.unit === 'thìa cà phê') patched.unit = 'muỗng cà phê';
             if (patched.unit === 'thìa canh') patched.unit = 'muỗng canh';
@@ -18019,7 +18972,7 @@
         const n = Number(servings) || 1;
         if (!name || n === 1) return name;
         // Scale standalone fractions (1/2, 1/3, 1/4, 2/3, 3/4) or numbers directly followed by culinary units
-        const rx = /(\d+\/\d+|\d+(?:[.,]\d+)?)(\s*)(g|gr|kg|ml|lít|l|thìa|muỗng|quả|trứng|hũ|củ|nhánh|tép|lá|miếng|khúc|lát|chén|bát|trái|cánh|viên|lòng đỏ|khoanh|túi|gói|hộp|lon|cây|que|bó)(?![a-zA-ZÀ-ỹ])/gi;
+        const rx = /(\d+\/\d+|\d+(?:[.,]\d+)?)(\s*)(g|gr|kg|ml|lít|l|thìa|muỗng|quả|trứng|hũ|củ|nhánh|tép|lá|miếng|khúc|lát|chén|bát|trái|cánh|viên|lòng đỏ|khoanh|túi|gói|hộp|lon|cây|que|bó|tai|bông)(?![a-zA-ZÀ-ỹ])/gi;
         return name.replace(rx, (match, numStr, sp, unit, offset, fullStr) => {
           // Do not scale percentages, temperatures, or package-size specs like "loại hộp 300g"
           const prevChar = offset > 0 ? fullStr[offset - 1] : '';
@@ -18039,6 +18992,570 @@
         });
       }
 
+
+
+  // --- V15.3.0: FINAL DETERMINISTIC INGREDIENT AUDIT & CLEANUP PASS ---
+  (function applyV153IngredientFixes() {
+    const byId = {};
+    for (let i = 0; i < RECIPES.length; i++) byId[RECIPES[i].id] = RECIPES[i];
+
+    function findItem(r, itemId) {
+      if (!r || !r.ingredientGroups) return null;
+      for (const g of r.ingredientGroups) {
+        for (let i = 0; i < g.items.length; i++) {
+          if (g.items[i].id === itemId) return { g, i, item: g.items[i] };
+        }
+      }
+      return null;
+    }
+    function update(recipeId, itemId, patch) {
+      const hit = findItem(byId[recipeId], itemId);
+      if (hit) Object.assign(hit.item, patch);
+    }
+    function remove(recipeId, itemId) {
+      const hit = findItem(byId[recipeId], itemId);
+      if (hit) hit.g.items.splice(hit.i, 1);
+    }
+    function add(recipeId, groupIdx, item) {
+      const r = byId[recipeId];
+      if (!r || !r.ingredientGroups || !r.ingredientGroups[groupIdx]) return;
+      if (findItem(r, item.id)) return;
+      r.ingredientGroups[groupIdx].items.push(item);
+    }
+
+    // 1. Corrupted split units/quantities
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water', { name: 'Nước lọc', baseQty: 480, unit: 'ml' });
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water_2', { name: 'Dầu mè', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water_3', { name: 'Gừng thái sợi', baseQty: 5, unit: 'g' });
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water_4', { name: 'Hạt nêm chay', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water_5', { name: 'Mè rang', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+
+    update('lau-thai-tomyum-mini', 'ltt_arom', { name: 'Sả đập dập', baseQty: 1, unit: 'cây' });
+    update('lau-nam-bo-my-mini', 'lnb_broth', { name: 'Nước lọc', baseQty: 550, unit: 'ml' });
+    update('lau-nam-bo-my-mini', 'lnb_broth_3', { name: 'Hạt nêm', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+
+    update('ga-nau-tieu-xanh-banh-mi-1-noi', 'gntx_coco', { name: 'Nước dừa tươi (hoặc nước lọc)', baseQty: 350, unit: 'ml' });
+    update('ga-nau-tieu-xanh-banh-mi-1-noi', 'gntx_coco_3', { name: 'Bánh mì ăn kèm', baseQty: 1, unit: 'ổ' });
+
+    update('bo-kho-banh-mi-1-noi', 'bkh_brd', { name: 'Bánh mì nóng giòn (hoặc hủ tiếu)', baseQty: 1, unit: 'ổ' });
+    update('bo-kho-banh-mi-1-noi', 'bkh_brd_2', { name: 'Rau quế, ngò gai ăn kèm', baseQty: 15, unit: 'g' });
+
+    update('bo-sot-vang-ruou-do-1-noi', 'bsv_brd', { name: 'Bánh mì giòn ăn kèm', baseQty: 1, unit: 'ổ' });
+    update('bo-sot-vang-ruou-do-1-noi', 'bsv_brd_2', { name: 'Ngò rí cắt nhỏ', baseQty: 10, unit: 'g' });
+    add('bo-sot-vang-ruou-do-1-noi', 1, { id: 'v153_bsv_wat', name: 'Nước lọc nóng', baseQty: 400, unit: 'ml' });
+
+    update('vit-om-sau-khoai-mon-1-noi', 'vos_herb_4', { name: 'Bún tươi ăn kèm', baseQty: 150, unit: 'g' });
+    add('vit-om-sau-khoai-mon-1-noi', 1, { id: 'v153_vos_wat', name: 'Nước dừa tươi (hoặc nước lọc)', baseQty: 450, unit: 'ml' });
+    add('vit-om-sau-khoai-mon-1-noi', 1, { id: 'v153_vos_nm', name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', isSpiceOrOil: true });
+    add('vit-om-sau-khoai-mon-1-noi', 1, { id: 'v153_vos_arom', name: 'Gừng, sả đập dập & hành tỏi băm', baseQty: 20, unit: 'g' });
+
+    update('lau-ga-la-e-1-noi', 'lge_ch_3', { name: 'Bún tươi ăn kèm', baseQty: 150, unit: 'g' });
+    add('lau-ga-la-e-1-noi', 1, { id: 'v153_lge_wat', name: 'Nước lọc', baseQty: 650, unit: 'ml' });
+
+    update('bun-xao-nghe-nam-chay', 'bxn_chive', { name: 'Lá hẹ cắt khúc 4cm', baseQty: 20, unit: 'g' });
+    update('bun-xao-nghe-nam-chay', 'bxn_chive_2', { name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' });
+    update('bun-xao-nghe-nam-chay', 'bxn_chive_3', { name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true });
+
+    update('banh-flan-caramel-hap-1-noi', 'bf_milk_3', { name: 'Tinh chất vani', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('che-dau-den-nuoc-cot-dua-1-noi', 'cdd_sug_3', { name: 'Tinh chất vani (tùy chọn)', baseQty: 0.5, unit: 'muỗng cà phê', badge: 'Tùy chọn', isSpiceOrOil: true });
+    add('che-dau-den-nuoc-cot-dua-1-noi', 1, { id: 'v153_cdd_wat', name: 'Nước lọc', baseQty: 650, unit: 'ml' });
+
+    update('bo-ham-rau-cu-kieu-au', 'bha_herb_2', { name: 'Lá xạ hương / nguyệt quế', baseQty: 2, unit: 'nhánh' });
+    update('ca-hoi-sot-cam-bo-toi-1-noi', 'chsc_but_3', { name: 'Lá xạ hương (tùy chọn)', baseQty: 2, unit: 'nhánh' });
+
+    // 2. Excessive pepper & split seasoning fixes
+    update('tom-rim-thit-ba-chi', 'trt_sauce_3', { name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('bo-xao-hanh-can', 'bxh_sauce_3', { name: 'Tỏi đập dập', baseQty: 2, unit: 'tép' });
+    update('bo-xao-hanh-can', 'bxh_sauce_4', { name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    remove('thit-rang-chay-canh', 'trc_sauce_3'); // duplicate of v102_trc_shl
+    update('thit-rang-chay-canh', 'trc_sauce_4', { name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('com-chien-dua-hat-dieu-chay', 'ccd_season_3', { name: 'Tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('com-chien-dua-hat-dieu-chay', 'ccd_season_4', { name: 'Hành lá, ngò rí cắt nhỏ', baseQty: 10, unit: 'g' });
+
+    update('canh-ga-chien-nuoc-mam-1-noi', 'cgcm_sau', { name: 'Nước mắm ngon', baseQty: 1.5, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('canh-ga-chien-nuoc-mam-1-noi', 'cgcm_sau_2', { name: 'Đường cát', baseQty: 1.5, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('canh-ga-chien-nuoc-mam-1-noi', 'cgcm_sau_3', { name: 'Tương ớt', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+
+    update('ca-ri-rau-cu-cot-dua-chay', 'crc_curry', { name: 'Bột cà ri', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('ca-ri-rau-cu-cot-dua-chay', 'crc_curry_2', { name: 'Sả đập dập', baseQty: 1, unit: 'cây' });
+    update('ca-ri-rau-cu-cot-dua-chay', 'crc_curry_3', { name: 'Hạt nêm chay', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('ca-ri-rau-cu-cot-dua-chay', 'crc_curry_4', { name: 'Lá húng quế tươi', baseQty: 10, unit: 'g' });
+
+    update('mi-quang-ga-1-noi', 'mqg_tur_2', { name: 'Dầu phộng (hoặc dầu ăn)', baseQty: 1.5, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('mi-quang-ga-1-noi', 'mqg_pea', { name: 'Đậu phộng rang giã dập', baseQty: 15, unit: 'g' });
+    update('mi-quang-ga-1-noi', 'mqg_pea_2', { name: 'Bánh tráng mè nướng', baseQty: 1, unit: 'cái' });
+    update('mi-quang-ga-1-noi', 'mqg_pea_3', { name: 'Rau sống ăn kèm', baseQty: 50, unit: 'g' });
+    remove('mi-quang-ga-1-noi', 'v101_mqg_da');
+
+    // 3. Deduplicate v102 overrides
+    update('che-khoai-deo-cot-dua-1-noi', 'ckd_st_2', { name: 'Đường cát nhồi khoai', baseQty: 2, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('che-khoai-deo-cot-dua-1-noi', 'v102_ckd_sug', { name: 'Đường cát nấu nước cốt dừa', baseQty: 40, unit: 'g', isSpiceOrOil: true });
+    remove('che-khoai-deo-cot-dua-1-noi', 'ckd_coco_3');
+    remove('che-khoai-deo-cot-dua-1-noi', 'ckd_coco_4');
+
+    remove('dau-hu-non-hap-tom-thit', 'dhn_soy_3');
+    remove('dau-hu-non-hap-tom-thit', 'dhn_soy_4');
+
+    // 4. Parenthetical quantity conflicts
+    update('trung-hap-nam-kim-cham-tom', 'thnk_seas', { name: 'Nước mắm (pha trứng)', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('hu-tieu-nam-vang-1-noi', 'htnv_pork', { name: 'Thịt nạc thăn (thái lát)', baseQty: 80, unit: 'g' });
+    update('hu-tieu-nam-vang-1-noi', 'htnv_herb_4', { name: 'Chanh tươi', baseQty: 1, unit: 'miếng' });
+    add('hu-tieu-nam-vang-1-noi', 1, { id: 'v153_htnv_ot', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' });
+    update('pho-bo-tai-nam-1-noi', 'pbtn_beef', { name: 'Thịt bò thăn thái mỏng (ăn tái)', baseQty: 80, unit: 'g' });
+    update('bun-moc-suon-non-1-noi', 'bmsn_moc', { name: 'Giò sống (trộn nấm mèo băm nhỏ)', baseQty: 80, unit: 'g' });
+    update('com-noi-suon-non-nam-dong-co', 'cnsn_mush', { name: 'Nấm đông cô tươi (thái đôi)', baseQty: 50, unit: 'g' });
+    update('mi-y-tom-sot-bo-toi-chanh', 'mytb_fat', { name: 'Bơ lạt (chia đôi)', baseQty: 15, unit: 'g' });
+    update('com-tron-rau-cu-dau-hu-chay', 'ctrc_veg', { name: 'Cải thìa (cắt đôi)', baseQty: 60, unit: 'g' });
+    update('muc-xao-dua-ca-chua-1-chao', 'mxdc_arom', { name: 'Gừng thái lát (chần mực & xào)', baseQty: 10, unit: 'g' });
+    update('suon-non-rim-chua-ngot', 'snc_sauce_4', { name: 'Tương cà (ketchup)', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+
+    // 5. Split remaining combined "&" items & fix Shakshuka seasoning quantities
+    update('rose-korean', 'pepper', { name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('rose-korean', 1, { id: 'v153_rk_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+
+    update('fried-rice', 'pepper', { name: 'Tiêu đen xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('fried-rice', 1, { id: 'v153_fr_sca', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' });
+
+    update('korean-ramen', 'garlic', { name: 'Tỏi băm', baseQty: 2, unit: 'tép' });
+    add('korean-ramen', 1, { id: 'v153_kr_sca', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' });
+
+    update('bibimbap', 'garlic', { name: 'Tỏi băm', baseQty: 2, unit: 'tép' });
+    add('bibimbap', 1, { id: 'v153_bb_sca', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' });
+    update('bibimbap', 'pepper', { name: 'Nước tương', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    add('bibimbap', 1, { id: 'v153_bb_sug', name: 'Đường cát', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('bibimbap', 1, { id: 'v153_bb_pep', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true });
+
+    update('trung-chan-shakshuka', 'shk_sp', { name: 'Dầu ô liu (hoặc dầu ăn)', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    update('trung-chan-shakshuka', 'shk_sp_2', { name: 'Tỏi băm', baseQty: 2, unit: 'tép' });
+    update('trung-chan-shakshuka', 'shk_sp_3', { name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('trung-chan-shakshuka', 'shk_sp_4', { name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    update('trung-chan-shakshuka', 'shk_bread', { name: 'Bánh mì ăn kèm', baseQty: 1, unit: 'ổ' });
+    add('trung-chan-shakshuka', 1, { id: 'v153_shk_herb', name: 'Rau mùi tây (hoặc ngò rí)', baseQty: 10, unit: 'g' });
+
+    update('ca-hoi-sot-bo-chanh', 'chb_lem_2', { name: 'Muối tinh & tiêu xay', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('ca-hoi-sot-bo-chanh', 1, { id: 'v153_chb_herb', name: 'Rau mùi tây (hoặc ngò rí)', baseQty: 10, unit: 'g' });
+
+    // 6. Add missing water/broth to 10 liquid dishes (exact quantities from step instructions)
+    const missingWater = [
+      ['chao-thit-bam-bi-do', 550, 'Nước lọc (nấu cháo)'],
+      ['chao-ca-hoi-cai-bo-xoi', 500, 'Nước lọc (nấu cháo)'],
+      ['chao-ga-hat-sen-nam-huong', 700, 'Nước lọc (nấu cháo)'],
+      ['chao-tom-rau-ngot', 550, 'Nước lọc (nấu cháo)'],
+      ['sup-ga-ngo-non-trung-cut', 450, 'Nước lọc (nấu súp)'],
+      ['bun-rieu-cua-1-noi', 650, 'Nước lọc (nấu nước dùng)'],
+      ['hu-tieu-nam-vang-1-noi', 650, 'Nước lọc (nấu nước dùng)'],
+      ['banh-canh-cua-gio-heo-1-noi', 600, 'Nước lọc (nấu nước dùng)'],
+      ['chan-gio-ham-nam-dong-co-1-noi', 750, 'Nước lọc (hầm chân giò)'],
+      ['lau-rieu-cua-bap-bo-1-noi', 750, 'Nước lọc (nấu nước lẩu)']
+    ];
+    for (const [rid, ml, label] of missingWater) {
+      add(rid, 1, { id: 'v153_wat_' + rid.replace(/[^a-z0-9]/g, '').slice(0, 10), name: label, baseQty: ml, unit: 'ml' });
+    }
+  })();
+
+
+  // --- V15.3.1: DEEP CONTENT, SPICE CONTROL, STEP-INGREDIENT SYNC & CLEAN SINGLE-ITEM SPLIT ---
+  (function applyV1531DeepContentFixes() {
+    const byId = {};
+    for (let i = 0; i < RECIPES.length; i++) byId[RECIPES[i].id] = RECIPES[i];
+
+    function findItem(r, itemId) {
+      if (!r || !r.ingredientGroups) return null;
+      for (const g of r.ingredientGroups) {
+        for (let i = 0; i < g.items.length; i++) {
+          if (g.items[i].id === itemId) return { g, i, item: g.items[i] };
+        }
+      }
+      return null;
+    }
+    function update(recipeId, itemId, patch) {
+      const hit = findItem(byId[recipeId], itemId);
+      if (hit) Object.assign(hit.item, patch);
+    }
+    function add(recipeId, groupIdx, item) {
+      const r = byId[recipeId];
+      if (!r || !r.ingredientGroups) return;
+      const gi = Math.min(groupIdx, r.ingredientGroups.length - 1);
+      if (findItem(r, item.id)) return;
+      r.ingredientGroups[gi].items.push(item);
+    }
+    function splitItem(recipeId, itemId, replacements) {
+      const hit = findItem(byId[recipeId], itemId);
+      if (!hit) return;
+      hit.g.items.splice(hit.i, 1, ...replacements);
+    }
+
+    // 1. Enable isSpice: true on all 24 hasSpiceControl=true recipes so spice slider actually scales chili/sa tế/gochujang/pepper
+    const spiceFlags = [
+      ['ca-ri-rau-cu-cot-dua-chay', 'crc_curry'],
+      ['pad-kra-pao-thit-bam', 'pkp_basil_3'],
+      ['com-ga-xao-sa-ot-1-chao', 'cgso_arom_3'],
+      ['dau-hu-mapo-nam-huong-chay', 'dhmp_sauce'],
+      ['nam-dui-ga-rim-tuong-toi-chay', 'ndgr_arom_2'],
+      ['muc-hap-gung-sa-1-noi', 'mhgs_dip_6'],
+      ['com-tron-rau-cu-dau-hu-chay', 'ctrc_sauce'],
+      ['ga-xao-sa-ot-la-chanh-1-chao', 'gxso_lem_4'],
+      ['ca-nuc-kho-ca-chua-1-noi', 'cnkc_arom_5'],
+      ['thit-kho-tieu-xanh-1-noi', 'tktx_pep_5'],
+      ['ba-chi-xao-kim-chi-1-chao', 'bcxc_sauce_5'],
+      ['pho-bo-tai-nam-1-noi', 'pbtn_herb_7'],
+      ['bun-thit-nuong-ap-chao-1-chao', 'btn_dip_4'],
+      ['mi-y-ca-ngu-ca-chua-o-liu', 'mycn_arom_3'],
+      ['bo-xao-tieu-den-kieu-hong-kong', 'bxtd_sauce_4'],
+      ['tom-sot-thai-chua-cay-1-chao', 'tstc_sauce'],
+      ['tom-sot-thai-chua-cay-1-chao', 'tstc_herb_5'],
+      ['mi-y-muc-sot-tieu-chanh-bo-toi', 'mymt_lem_4'],
+      ['ga-xao-cay-pho-mai-dakgalbi-1-chao', 'gxdk_sau'],
+      ['ga-xao-cay-pho-mai-dakgalbi-1-chao', 'gxdk_sau_6'],
+      ['dau-hu-mapo-thit-bam-tu-xuyen', 'dhmp_sau_2'],
+      ['ngheu-hap-sa-ot-10-phut', 'nhso_chl'],
+      ['com-tron-bo-xao-kim-chi-10-phut', 'ctbk_sau_2'],
+      ['dau-hu-rim-sa-ot-chay-1-chao', 'dhrs_lem_3'],
+      ['dau-hu-rim-sa-ot-chay-1-chao', 'dhrs_sau_3'],
+      ['com-chien-kim-chi-dau-hu-chay', 'cckc_sau_2'],
+      ['ga-kho-nghe-tuoi-sa-1-noi', 'gknt_pep']
+    ];
+    for (const [rid, iid] of spiceFlags) update(rid, iid, { isSpice: true });
+
+    // 2. Fix 3 "Chanh" (4-5 lá) typos -> "Lá chanh..."
+    update('muc-hap-gung-sa-1-noi', 'mhgs_herb_3', { name: 'Lá chanh tươi' });
+    update('ga-xao-sa-ot-la-chanh-1-chao', 'gxso_lem_3', { name: 'Lá chanh thái chỉ mỏng' });
+    update('tom-sot-thai-chua-cay-1-chao', 'tstc_herb_2', { name: 'Lá chanh vò nhẹ' });
+
+    // 3. Add missing ingredients explicitly used in buildSteps()
+    add('com-chien-hai-san-trai-thom-1-noi', 0, { id: 'v1531_cchs_egg', name: 'Trứng gà tươi (lấy lòng đỏ trộn cơm)', baseQty: 1, unit: 'quả', badge: 'Nên có' });
+    add('bo-sot-vang-ruou-do-1-noi', 0, { id: 'v1531_bsv_pot', name: 'Khoai tây cắt khối vuông (tùy chọn)', baseQty: 80, unit: 'g', badge: 'Nên có' });
+    add('bo-sot-vang-ruou-do-1-noi', 1, { id: 'v1531_bsv_oil', name: 'Dầu ăn (hoặc bơ lạt)', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    add('bo-sot-vang-ruou-do-1-noi', 1, { id: 'v1531_bsv_gar', name: 'Tỏi băm', baseQty: 2, unit: 'tép' });
+    add('bo-sot-vang-ruou-do-1-noi', 1, { id: 'v1531_bsv_gin', name: 'Gừng đập dập', baseQty: 10, unit: 'g' });
+    add('bo-sot-vang-ruou-do-1-noi', 1, { id: 'v1531_bsv_5sp', name: 'Ngũ vị hương', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('tom-sot-bo-toi-trung-muoi-1-noi', 1, { id: 'v1531_tstm_oil', name: 'Dầu ăn (áp chảo tôm)', baseQty: 1.5, unit: 'muỗng canh', isSpiceOrOil: true });
+    add('tom-sot-bo-toi-trung-muoi-1-noi', 1, { id: 'v1531_tstm_str', name: 'Bột bắp (áo mỏng tôm)', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    add('pho-ga-ta-1-noi', 1, { id: 'v1531_pgt_cin', name: 'Quế thanh nhỏ', baseQty: 1, unit: 'thanh', isSpiceOrOil: true });
+    add('pho-ga-ta-1-noi', 1, { id: 'v1531_pgt_car', name: 'Thảo quả nướng thơm', baseQty: 1, unit: 'quả', isSpiceOrOil: true });
+    add('bun-bo-hue-1-noi', 1, { id: 'v1531_bbh_oni', name: 'Hành tây thái lát mỏng', baseQty: 30, unit: 'g' });
+    add('mi-quang-ga-1-noi', 1, { id: 'v1531_mqg_coco', name: 'Nước dừa tươi (hoặc nước lọc)', baseQty: 250, unit: 'ml' });
+    add('che-khoai-deo-cot-dua-1-noi', 1, { id: 'v1531_ckd_ses', name: 'Mè trắng rang (rắc mặt)', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('aglio-olio', 1, { id: 'v1531_ao_chs', name: 'Phô mai Parmesan bào (tùy chọn rắc mặt)', baseQty: 1, unit: 'muỗng canh', badge: 'Nên có' });
+    add('trung-chan-shakshuka', 1, { id: 'v1531_shk_chs', name: 'Phô mai bào (tùy chọn rắc mặt)', baseQty: 15, unit: 'g', badge: 'Nên có' });
+    add('bo-ham-rau-cu-kieu-au', 1, { id: 'v1531_bha_cor', name: 'Ngò rí cắt nhỏ (rắc mặt)', baseQty: 5, unit: 'g' });
+    add('dau-hu-non-hap-tom-thit', 1, { id: 'v1531_dhn_cor', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' });
+    add('dau-hu-non-hap-tom-thit', 1, { id: 'v1531_dhn_pep', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true });
+    add('banh-mi-chao-ca-ngu-sot-ca', 1, { id: 'v1531_bmcn_cor', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' });
+
+    const missingOilIds = [
+      'com-ga-hai-nam-1-noi', 'chao-yen-mach-trung-nam', 'mien-tron-uc-ga-nam',
+      'canh-bi-do-thit-bam', 'lau-nam-bo-my-mini', 'ca-thu-sot-ca-chua',
+      'muc-xao-sa-te-hanh-tay', 'dau-hu-kho-nam-rom-tieu-xanh', 'com-chien-dua-hat-dieu-chay',
+      'bun-xao-nghe-nam-chay', 'pad-thai-tom-trung-1-chao', 'com-chien-kim-chi-pho-mai',
+      'pad-kra-pao-thit-bam', 'uc-ga-sot-teriyaki-meal-prep', 'sup-cua-nam-tuyet'
+    ];
+    for (const rid of missingOilIds) {
+      add(rid, 1, { id: 'v1531_oil_' + rid.replace(/[^a-z0-9]/g, '').slice(0, 10), name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true });
+    }
+
+    // 4. Split remaining multi-ingredient lines containing "," or "&" cleanly into single items
+    splitItem('thit-kho-trung-cut', 'tkt_arom_3', [
+      { id: 'tkt_arom_3a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'tkt_arom_3b', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('ga-rim-mam-toi', 'grm_herb', [
+      { id: 'grm_herb_a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'grm_herb_b', name: 'Ớt sừng cắt lát', baseQty: 1, unit: 'trái', isSpice: true }
+    ]);
+    splitItem('tom-rim-thit-ba-chi', 'trt_scallion', [
+      { id: 'trt_scallion_a', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g' },
+      { id: 'trt_scallion_b', name: 'Ớt tươi thái lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('trung-chan-shakshuka', 'shk_veg', [
+      { id: 'shk_veg_a', name: 'Hành tây cắt hạt lựu', baseQty: 30, unit: 'g' },
+      { id: 'shk_veg_b', name: 'Ớt chuông cắt hạt lựu', baseQty: 30, unit: 'g' }
+    ]);
+    splitItem('chao-yen-mach-trung-nam', 'cym_season_4', [
+      { id: 'cym_season_4a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'cym_season_4b', name: 'Mè trắng rang', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('banh-mi-chao-trung-xuc-xich', 'bmc_but_2', [
+      { id: 'bmc_but_2a', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' },
+      { id: 'bmc_but_2b', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('canh-rong-bien-dau-hu-tom', 'crb_oil_4', [
+      { id: 'crb_oil_4a', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true },
+      { id: 'crb_oil_4b', name: 'Gừng thái sợi', baseQty: 5, unit: 'g' }
+    ]);
+    splitItem('mien-tron-uc-ga-nam', 'mug_sesame', [
+      { id: 'mug_sesame_a', name: 'Mè trắng rang', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true },
+      { id: 'mug_sesame_b', name: 'Hành lá cắt xéo', baseQty: 10, unit: 'g' }
+    ]);
+    splitItem('ca-hoi-sot-bo-chanh', 'chb_lem_2', [
+      { id: 'chb_lem_2a', name: 'Muối tinh', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true },
+      { id: 'chb_lem_2b', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('canh-chua-ca-basa', 'ccc_season_4', [
+      { id: 'ccc_season_4a', name: 'Ngò gai cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'ccc_season_4b', name: 'Rau om (ngổ) cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'ccc_season_4c', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('canh-bi-do-thit-bam', 'cbd_herb_2', [
+      { id: 'cbd_herb_2a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'cbd_herb_2b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' }
+    ]);
+    splitItem('canh-bi-do-thit-bam', 'cbd_herb_3', [
+      { id: 'cbd_herb_3a', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', isSpiceOrOil: true },
+      { id: 'cbd_herb_3b', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('canh-cai-thao-thit-bam', 'cct_water_3', [
+      { id: 'cct_water_3a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'cct_water_3b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' },
+      { id: 'cct_water_3c', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('ca-thu-sot-ca-chua', 'ctc_dill', [
+      { id: 'ctc_dill_a', name: 'Rau thì là cắt khúc', baseQty: 10, unit: 'g' },
+      { id: 'ctc_dill_b', name: 'Hành lá cắt khúc', baseQty: 10, unit: 'g' },
+      { id: 'ctc_dill_c', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('trung-chung-thit-mam-tep', 'tct_herb', [
+      { id: 'tct_herb_a', name: 'Hành lá cắt nhỏ', baseQty: 15, unit: 'g' },
+      { id: 'tct_herb_b', name: 'Ớt sừng thái lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('thit-rang-chay-canh', 'trc_scallion', [
+      { id: 'trc_scallion_a', name: 'Hành lá cắt khúc 3cm', baseQty: 20, unit: 'g' },
+      { id: 'trc_scallion_b', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('com-chien-dua-hat-dieu-chay', 'ccd_season_4', [
+      { id: 'ccd_season_4a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'ccd_season_4b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' }
+    ]);
+    splitItem('mien-xao-tom-kieu-hoa', 'mxt_herb', [
+      { id: 'mxt_herb_a', name: 'Hành lá cắt khúc', baseQty: 10, unit: 'g' },
+      { id: 'mxt_herb_b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' },
+      { id: 'mxt_herb_c', name: 'Tỏi băm', baseQty: 2, unit: 'tép' },
+      { id: 'mxt_herb_d', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('uc-ga-sot-teriyaki-meal-prep', 'ter_ses', [
+      { id: 'ter_ses_a', name: 'Mè trắng rang', baseQty: 1, unit: 'muỗng cà phê', isSpiceOrOil: true },
+      { id: 'ter_ses_b', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' }
+    ]);
+    splitItem('bo-ham-rau-cu-kieu-au', 'bha_herb_3', [
+      { id: 'bha_herb_3a', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true },
+      { id: 'bha_herb_3b', name: 'Muối tinh', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('chao-ga-hat-sen-nam-huong', 'cgh_ging_2', [
+      { id: 'cgh_ging_2a', name: 'Hành lá cắt nhỏ', baseQty: 5, unit: 'g' },
+      { id: 'cgh_ging_2b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' }
+    ]);
+    splitItem('chao-ga-hat-sen-nam-huong', 'cgh_ging_3', [
+      { id: 'cgh_ging_3a', name: 'Nước mắm ngon', baseQty: 0.5, unit: 'muỗng canh', isSpiceOrOil: true },
+      { id: 'cgh_ging_3b', name: 'Tiêu đen xay', baseQty: 0.25, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('bo-kho-banh-mi-1-noi', 'bkh_brd_2', [
+      { id: 'bkh_brd_2a', name: 'Rau húng quế ăn kèm', baseQty: 10, unit: 'g' },
+      { id: 'bkh_brd_2b', name: 'Ngò gai ăn kèm', baseQty: 5, unit: 'g' }
+    ]);
+    splitItem('pho-ga-ta-1-noi', 'pgt_herb', [
+      { id: 'pgt_herb_a', name: 'Hành lá cắt nhỏ', baseQty: 10, unit: 'g' },
+      { id: 'pgt_herb_b', name: 'Ngò rí cắt nhỏ', baseQty: 5, unit: 'g' },
+      { id: 'pgt_herb_c', name: 'Lá chanh thái chỉ', baseQty: 3, unit: 'lá' }
+    ]);
+    splitItem('pho-ga-ta-1-noi', 'pgt_herb_2', [
+      { id: 'pgt_herb_2a', name: 'Chanh tươi', baseQty: 1, unit: 'miếng' },
+      { id: 'pgt_herb_2b', name: 'Ớt tươi cắt lát', baseQty: 1, unit: 'trái' }
+    ]);
+    splitItem('vit-om-sau-khoai-mon-1-noi', 'v153_vos_arom', [
+      { id: 'v1531_vos_gin', name: 'Gừng đập dập', baseQty: 10, unit: 'g' },
+      { id: 'v1531_vos_lem', name: 'Sả đập dập', baseQty: 1, unit: 'cây' },
+      { id: 'v1531_vos_gar', name: 'Hành tỏi băm', baseQty: 10, unit: 'g' }
+    ]);
+    splitItem('lau-rieu-cua-bap-bo-1-noi', 'lrc_vin_3', [
+      { id: 'lrc_vin_3a', name: 'Nước mắm ngon', baseQty: 1, unit: 'muỗng canh', isSpiceOrOil: true },
+      { id: 'lrc_vin_3b', name: 'Hạt nêm', baseQty: 0.5, unit: 'muỗng cà phê', isSpiceOrOil: true }
+    ]);
+    splitItem('bo-nhung-giam-nuoc-dua-1-noi', 'bng_wrap_2', [
+      { id: 'bng_wrap_2a', name: 'Rau sống ăn kèm (xà lách, rau thơm)', baseQty: 60, unit: 'g' },
+      { id: 'bng_wrap_2b', name: 'Dưa leo thái thanh', baseQty: 40, unit: 'g' },
+      { id: 'bng_wrap_2c', name: 'Bún tươi ăn kèm', baseQty: 100, unit: 'g' }
+    ]);
+
+    // 5. Patch step instructions where a listed ingredient was omitted in buildSteps()
+    function patchStep(recipeId, stepIndex, appendSentence) {
+      const r = byId[recipeId];
+      if (!r || typeof r.buildSteps !== 'function') return;
+      const orig = r.buildSteps;
+      r.buildSteps = function (n, spice) {
+        const steps = orig.call(this, n, spice);
+        const target = steps[stepIndex];
+        if (target) {
+          const arr = target.instructions || target.bullets;
+          if (Array.isArray(arr) && arr.length > 0) {
+            const text = typeof appendSentence === 'function' ? appendSentence(n, spice) : appendSentence;
+            if (!arr[arr.length - 1].includes(text.slice(0, 18))) {
+              arr[arr.length - 1] = arr[arr.length - 1].trim() + ' ' + text;
+            }
+          }
+        }
+        return steps;
+      };
+    }
+
+    patchStep('ca-hoi-sot-cam-bo-toi-1-noi', 0, 'Tận dụng dầu cá hồi vừa áp chảo, đảo nhanh măng tây xanh (hoặc đậu que) 90 giây cho giòn ngọt rồi bày ra đĩa.');
+    patchStep('ca-hoi-sot-cam-bo-toi-1-noi', 1, 'Thả thêm nhánh lá xạ hương (nếu có) để sốt cam dậy mùi thơm kiểu Âu.');
+    patchStep('com-chien-hai-san-trai-thom-1-noi', 2, 'Thả thêm đậu Hà Lan đảo chung cho cơm chiên đẹp mắt và ngọt bùi.');
+    patchStep('bo-sot-vang-ruou-do-1-noi', 0, 'Thả kèm hoa hồi và quế thanh nhỏ vào đảo thơm trước khi châm nước hầm.');
+    patchStep('ga-nau-tieu-xanh-banh-mi-1-noi', 2, 'Thêm hành tím nguyên củ và 1 chút dầu hào để nước sốt đậm đà, thơm ngọt.');
+    patchStep('che-hat-sen-long-nhan-1-noi', 1, 'Thả bó lá dứa (hoặc vài bông hoa nhài ở bước cuối) để nồi chè dậy hương thanh mát.');
+    patchStep('pho-ga-ta-1-noi', 1, 'Thả thêm rễ ngò rí rửa sạch vào nồi nước dùng cho phở gà dậy mùi thơm chuẩn vị.');
+    patchStep('uc-ga-sot-teriyaki-meal-prep', 1, 'Pha sẵn sốt Teriyaki từ nước tương, mật ong/đường, gừng tỏi và nước lọc; có thể chần nhanh bông cải xanh trong chảo trước khi áp chảo gà.');
+    patchStep('tom-sot-bo-toi-trung-muoi-1-noi', 2, 'Rắc thêm vài lát ớt sừng thái lát lên mặt cho đẹp mắt và dậy vị.');
+    patchStep('dau-hu-non-hap-tom-thit', 0, 'Trộn nhân tôm thịt với chút dầu hào, đường, gừng sợi và tiêu đen cho đậm đà trước khi phết lên đậu.');
+    patchStep('mi-xao-bo-cai-ngot-1-chao', 2, 'Hòa chút đường vào bát sốt dầu hào nước tương và rưới vài giọt dầu mè ngay lúc tắt bếp cho mì bóng thơm.');
+
+    // v15.3.2: Patch omitted ingredients in steps & clarify rib blanching
+    patchStep('bo-ham-rau-cu-kieu-au', 1, 'Thả kèm lá xạ hương hoặc lá nguyệt quế vào nồi hầm để sốt cà chua dậy hương thảo mộc kiểu Âu.');
+    patchStep('banh-mi-chao-trung-xuc-xich', 1, 'Khuấy sẵn sốt cà chua cùng tương ớt và nước lọc trước khi rưới viền chảo để sốt sôi sánh đều, không cháy đáy.');
+    patchStep('com-chien-dua-hat-dieu-chay', 1, 'Rắc thêm hành lá cắt nhỏ cùng ngò rí ngay lúc tắt bếp cho đĩa cơm dậy mùi thơm.');
+    patchStep('hu-tieu-nam-vang-1-noi', 1, 'Vắt thêm chút chanh tươi và vài lát ớt khi thưởng thức nóng để nước dùng tròn vị.');
+    patchStep('banh-canh-cua-gio-heo-1-noi', 1, 'Dọn kèm chanh ớt tươi và chút tiêu xay rắc mặt cho đậm đà.');
+    patchStep('chicken-soy-rice', 0, 'Hòa tan thêm chút đường vào hỗn hợp nước tương ướp/nấu để màu cơm gà bóng đẹp và dịu vị mặn.');
+    patchStep('black-pepper-beef-rice', 1, 'Hòa nước tương với nước lọc theo định lượng trong bảng nguyên liệu để sốt tiêu đen sánh quyện, không bị mặn gắt.');
+    patchStep('com-noi-suon-non-nam-dong-co', 0, 'Mẹo: chặt sườn khúc nhỏ 2cm và chần sơ 2 phút với nước sôi lát gừng rồi rửa sạch bọt trước khi áp săn để sườn chín mềm và thơm hơn.');
+  })();
+
+  // v15.3.4: Deep Audit Fixes — quantity sync (ingredients <-> steps), clean rounding, notes, missing items & scaling
+  (function applyV1534DeepAuditFixes() {
+    const byId = {};
+    for (const r of RECIPES) byId[r.id] = r;
+
+    function findItem(r, itemId) {
+      if (!r || !Array.isArray(r.ingredientGroups)) return null;
+      for (const g of r.ingredientGroups) {
+        if (!Array.isArray(g.items)) continue;
+        const found = g.items.find(it => it.id === itemId);
+        if (found) return found;
+      }
+      return null;
+    }
+    function update(recipeId, itemId, patch) {
+      const it = findItem(byId[recipeId], itemId);
+      if (it) Object.assign(it, patch);
+    }
+    function add(recipeId, groupIdx, item) {
+      const r = byId[recipeId];
+      if (!r || !Array.isArray(r.ingredientGroups) || !r.ingredientGroups.length) return;
+      const gi = Math.min(groupIdx, r.ingredientGroups.length - 1);
+      const grp = r.ingredientGroups[gi];
+      if (!grp.items.some(it => it.id === item.id)) grp.items.push(item);
+    }
+    function replaceInSteps(recipeId, replacerFn) {
+      const r = byId[recipeId];
+      if (!r || typeof r.buildSteps !== 'function') return;
+      const orig = r.buildSteps;
+      r.buildSteps = function (n, spice) {
+        const steps = orig.call(this, n, spice);
+        if (Array.isArray(steps)) {
+          for (const st of steps) {
+            if (Array.isArray(st.instructions)) {
+              st.instructions = st.instructions.map(line => replacerFn(line, n, spice));
+            }
+          }
+        }
+        return steps;
+      };
+    }
+
+    // 1. Align baseQty with steps & fix odd mechanical rounding (167ml, 67g, 0.13)
+    update('nui-xao-bo', 'nxb_butter', { baseQty: 10 });
+    update('kimchi-soup', 'kcs_enoki', { baseQty: 50 });
+    update('kimchi-soup', 'kcs_enoki_2', { baseQty: 15 });
+    update('banh-mi-chao-trung-xuc-xich', 'bmc_but', { baseQty: 10 });
+    update('canh-rong-bien-dau-hu-tom', 'crb_water', { baseQty: 500 });
+    update('canh-chua-ca-basa', 'ccc_water', { baseQty: 500 });
+    update('sup-hoanh-thanh-tom-thit', 'sht_water', { baseQty: 500 });
+    update('bun-xao-nghe-nam-chay', 'bxn_chive', { baseQty: 25 });
+    update('canh-nam-rong-bien-dau-hu-chay', 'cnr_water', { baseQty: 500 });
+    update('com-ca-ri-ga-nhat', 'ccn_chick', { baseQty: 180 });
+    update('com-ca-ri-ga-nhat', 'ccn_veg', { baseQty: 70, note: 'Cắt miếng vừa ăn, ngâm nước muối loãng cho khỏi thâm.' });
+    update('com-ca-ri-ga-nhat', 'ccn_veg_2', { baseQty: 65 });
+    update('com-ca-ri-ga-nhat', 'ccn_veg_3', { baseQty: 65, note: 'Hành tây tạo độ ngọt tự nhiên.' });
+    update('com-ca-ri-ga-nhat', 'ccn_cube_2', { baseQty: 350 });
+    update('bo-ham-rau-cu-kieu-au', 'bha_veg', { baseQty: 70 });
+    update('bo-ham-rau-cu-kieu-au', 'bha_veg_2', { baseQty: 65 });
+    update('bo-ham-rau-cu-kieu-au', 'bha_veg_3', { baseQty: 65 });
+    update('chao-ca-hoi-cai-bo-xoi', 'cch_sal', { baseQty: 100 });
+    update('mi-quang-ga-1-noi', 'v1531_mqg_coco', { baseQty: 300 });
+    update('lau-ga-la-e-1-noi', 'lge_chk', { baseQty: 220 });
+    update('vit-om-sau-khoai-mon-1-noi', 'vos_duck', { baseQty: 250 });
+    update('ga-nau-tieu-xanh-banh-mi-1-noi', 'gntx_coco', { baseQty: 400 });
+    update('che-duong-nhan-tuyet-yen-1-noi', 'v101_cdn_nl', { baseQty: 550 });
+    update('com-chien-hai-san-trai-thom-1-noi', 'cchs_sea_2', { baseQty: 70 });
+
+    // Fix 0.13 muỗng cà phê -> 0.25 muỗng cà phê (matches formatQty 1/4) and align step text
+    update('banh-mi-nuong-bo-sua-trung-kieu-phap', 'bmfp_but_3', { baseQty: 0.25 });
+    update('che-bi-do-dau-xanh-cot-dua-1-noi', 'cbdx_sug_2', { baseQty: 0.25 });
+    update('che-khoai-mon-sap-cot-dua', 'ckmn_sug_2', { baseQty: 0.25 });
+    for (const rid of ['banh-mi-nuong-bo-sua-trung-kieu-phap', 'che-bi-do-dau-xanh-cot-dua-1-noi', 'che-khoai-mon-sap-cot-dua']) {
+      replaceInSteps(rid, (line) => line.split('1/8 muỗng cà phê muối').join('1/4 muỗng cà phê muối'));
+    }
+
+    // 2. Fix misaligned ingredient note in com-chien-kim-chi-dau-hu-chay
+    update('com-chien-kim-chi-dau-hu-chay', 'cckc_top', { note: 'Phi thơm trước khi xào kim chi.' });
+    update('com-chien-kim-chi-dau-hu-chay', 'cckc_top_2', { note: 'Rắc lên mặt sau khi tắt bếp giữ độ giòn của rong biển.' });
+
+    // 3. Add missing Dầu ăn & Nước lọc in dau-hu-sot-ca-chua
+    add('dau-hu-sot-ca-chua', 1, { id: 'v1534_dhs_oil', name: 'Dầu ăn', baseQty: 1, unit: 'muỗng canh', badge: 'Bắt buộc', note: 'Áp chảo đậu hũ vàng nhẹ.' });
+    add('dau-hu-sot-ca-chua', 1, { id: 'v1534_dhs_wat', name: 'Nước lọc', baseQty: 80, unit: 'ml', badge: 'Bắt buộc', note: 'Om sốt cà chua thấm vào đậu.' });
+
+    // 4. Align step texts with split/updated baseQty & fix hardcoded non-scaling quantity
+    replaceInSteps('thit-kho-trung-cut', (line, n) => line.replace(new RegExp(formatQty(180 * n) + 'g thịt ba chỉ', 'g'), formatQty(220 * n) + 'g thịt ba chỉ'));
+    replaceInSteps('mi-tron-top-mo', (line, n) => line.replace(new RegExp(formatQty(25 * n) + 'g tóp mỡ, tỏi phi', 'g'), formatQty(15 * n) + 'g tóp mỡ và ' + formatQty(10 * n) + 'g tỏi phi'));
+    replaceInSteps('trung-chan-shakshuka', (line, n) => line.replace(new RegExp(formatQty(60 * n) + 'g hành tây, ớt chuông', 'g'), formatQty(30 * n) + 'g hành tây, ' + formatQty(30 * n) + 'g ớt chuông'));
+    replaceInSteps('mien-tron-uc-ga-nam', (line, n) => line.split(formatQty(100 * n) + 'g nấm + cà rốt').join(formatQty(50 * n) + 'g nấm + ' + formatQty(50 * n) + 'g cà rốt'));
+    replaceInSteps('muc-xao-sa-te-hanh-tay', (line, n) => line.replace(new RegExp(formatQty(140 * n) + 'g hành tây, ớt chuông', 'g'), formatQty(70 * n) + 'g hành tây, ' + formatQty(70 * n) + 'g ớt chuông'));
+    replaceInSteps('com-chien-dua-hat-dieu-chay', (line, n) => line.replace(new RegExp(formatQty(120 * n) + 'g dứa, cà rốt/đậu Hà Lan', 'g'), formatQty(60 * n) + 'g dứa, ' + formatQty(60 * n) + 'g cà rốt/đậu Hà Lan'));
+    replaceInSteps('bun-xao-nghe-nam-chay', (line, n) => line.replace(new RegExp(formatQty(150 * n) + 'g nấm đùi gà và đậu hũ', 'g'), formatQty(75 * n) + 'g nấm đùi gà và ' + formatQty(75 * n) + 'g đậu hũ'));
+    replaceInSteps('com-chien-hai-san-trai-thom-1-noi', (line, n) =>
+      line.replace(new RegExp(formatQty(180 * n) + 'g cơm nguội', 'g'), formatQty(220 * n) + 'g cơm nguội')
+    );
+    replaceInSteps('che-dau-xanh-nha-dam-1-noi', (line, n) =>
+      line.replace(new RegExp(formatQty(90 * n) + 'g đậu xanh', 'g'), formatQty(80 * n) + 'g đậu xanh')
+          .replace(new RegExp(formatQty(600 * n) + 'ml nước', 'g'), formatQty(500 * n) + 'ml nước')
+    );
+    replaceInSteps('che-hat-sen-long-nhan-1-noi', (line, n) =>
+      line.replace(new RegExp(formatQty(650 * n) + 'ml nước', 'g'), formatQty(500 * n) + 'ml nước')
+    );
+    replaceInSteps('pho-bo-tai-nam-1-noi', (line, n) =>
+      line.replace(/chừa 10g thái lát mỏng ăn sống/g, 'chừa ' + formatQty(10 * n) + 'g thái lát mỏng ăn sống')
+    );
+
+    // v15.3.5: Deep Audit Fixes — pepper qty, pantry accuracy & explicit seasoning mentions in steps
+    update('thit-kho-tieu-xanh-1-noi', 'tktx_pep', { baseQty: 15 });
+    const bunRieu = RECIPES.find(x => x.id === 'bun-rieu-cua-1-noi');
+    if (bunRieu) {
+      bunRieu.requiredPantry = (bunRieu.requiredPantry || []).filter(p => p !== 'egg');
+      if (!Array.isArray(bunRieu.optionalPantry)) bunRieu.optionalPantry = [];
+      if (!bunRieu.optionalPantry.includes('egg')) bunRieu.optionalPantry.push('egg');
+    }
+    replaceInSteps('dau-hu-sot-ca-chua', (line, n) =>
+      line.replace(/gia vị vào/g, 'gia vị (nước mắm, ' + formatQty(0.5 * n) + ' muỗng canh đường, ' + formatQty(0.5 * n) + ' muỗng canh hạt nêm) vào')
+    );
+    replaceInSteps('mi-trung-dau-hanh', (line, n) =>
+      line.replace(/sốt tương đen vào/g, 'sốt tương đen (đã khuấy tan ' + formatQty(0.75 * n) + ' muỗng canh đường) vào')
+    );
+    replaceInSteps('canh-rong-bien-dau-hu-tom', (line, n) =>
+      line.replace(/nêm lại vừa thanh/g, 'nêm ' + formatQty(0.5 * n) + ' muỗng cà phê muối tinh vừa thanh')
+    );
+    replaceInSteps('mien-xao-tom-kieu-hoa', (line, n) =>
+      line.replace(/sốt dầu hào pha nước/g, 'sốt dầu hào pha nước và ' + formatQty(1 * n) + ' muỗng cà phê đường')
+    );
+    replaceInSteps('sup-ga-ngo-non-trung-cut', (line, n) =>
+      line.replace(/nêm gia vị vừa ăn/g, 'nêm ' + formatQty(0.25 * n) + ' muỗng cà phê muối và hạt nêm vừa ăn')
+    );
+    replaceInSteps('ca-loc-hap-bau-gung-hanh', (line) =>
+      line.replace(/rắc hành lá cắt khúc lên trên/g, 'rắc tiêu xay và hành lá cắt khúc lên trên')
+    );
+    replaceInSteps('bach-tuoc-xao-sa-te-1-noi', (line, n) =>
+      line.replace(/trút chén sốt sa tế vào/g, 'trút chén sốt sa tế (đã trộn ' + formatQty(0.5 * n) + ' muỗng canh đường và gia vị) vào')
+    );
+  })();
 
   root.BEP_DATA = {
     PANTRY_GROUPS,

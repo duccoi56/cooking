@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.1.0 — Main Application Runtime (Zero-Build Static PWA)
+// Bếp 1 Nồi v15.3.5 — Main Application Runtime (Zero-Build Static PWA)
 (function () {
   'use strict';
   function __bootBepApp() {
@@ -56,6 +56,7 @@
     cooktopProfile: 'scale9', // 'scale9' | 'scale8' | 'scale10' | 'watt_only'
     shoppingCart: {}, // { recipeId: servingsCount }
     plannerDays: 5, // 3 | 5 | 7
+    plannerDiet: 'all', // 'all' | 'vegan' | 'kidFriendly' | 'dairyFree' | 'healthy' | 'express'
     weeklyBudgetVnd: 250000,
     mealPlan: {}, // { dayIndex: { recipeId, servings } }
     darkMode: false,
@@ -218,9 +219,9 @@
   function hydrateCustomRecipe(raw) {
     const items = (raw.rawIngredients || []).map((it, idx) => ({
       id: 'cust_' + raw.id + '_' + idx,
-      name: escapeHtml(it.name),
+      name: String(it.name || ''),
       baseQty: Number(it.qty) || 1,
-      unit: escapeHtml(it.unit || 'phần'),
+      unit: String(it.unit || 'phần'),
       badge: 'Bắt buộc',
       note: 'Nguyên liệu từ công thức tự thêm.'
     }));
@@ -229,8 +230,8 @@
       id: raw.id,
       isCustom: true,
       raw: raw,
-      title: raw.title,
-      shortTitle: raw.title.length > 24 ? raw.title.slice(0, 23) + '…' : raw.title,
+      title: String(raw.title || 'Món tự thêm'),
+      shortTitle: String(raw.title || 'Món tự thêm').length > 24 ? String(raw.title || 'Món tự thêm').slice(0, 23) + '…' : String(raw.title || 'Món tự thêm'),
       category: raw.category || 'pasta',
       timeMin: Number(raw.timeMin) || 15,
       difficulty: raw.difficulty || 'Dễ',
@@ -263,7 +264,7 @@
       }),
       inductionRows: stepsRaw.map((st, idx) => {
         const h = levelToInduction(st.level);
-        return { stage: (idx + 1) + '. ' + st.title, intensity: h.intensity, color: h.color, level: h.level, watt: h.watt, temp: h.temp, tip: st.detail.slice(0, 60) };
+        return { stage: (idx + 1) + '. ' + String(st.title || ('Bước ' + (idx + 1))), intensity: h.intensity, color: h.color, level: h.level, watt: h.watt, temp: h.temp, tip: String(st.detail || '').slice(0, 60) };
       }),
       rescueCases: (typeof CATEGORY_RESCUE_MAP !== 'undefined' && CATEGORY_RESCUE_MAP[raw.category]) || COMMON_PASTA_RESCUE
     };
@@ -1074,8 +1075,9 @@
 
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
             <div class="space-y-1.5">
-              <p class="text-xs font-semibold text-[#6E6158] tabular-nums">
-                ${recipe.timeMin} phút · <span class="text-[#15803D] font-bold">${formatK(recipe.costVnd || 32000)}</span>${match.hasFilter && match.pct < 100 ? ` · Đủ ${match.pct}% đồ` : ''}
+              <p class="text-xs font-semibold text-[#6E6158] tabular-nums flex items-center gap-1.5 flex-wrap">
+                <span>${recipe.timeMin} phút · <span class="text-[#15803D] font-bold">${formatK(recipe.costVnd || 32000)}</span>${match.hasFilter && match.pct < 100 ? ` · Đủ ${match.pct}% đồ` : ''}</span>
+                ${recipe.prepBadge ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10px] font-extrabold">⏳ ${escapeHtml(recipe.prepBadge)}</span>` : ''}
               </p>
               <h3 class="font-editorial text-lg sm:text-[21px] font-semibold text-[#231914] leading-snug">${escapeHtml(recipe.title)}</h3>
               <p class="text-xs sm:text-[13px] text-[#6E6158] leading-relaxed line-clamp-2">${escapeHtml(recipe.heroDesc)}</p>
@@ -1237,6 +1239,18 @@
         dietEl.classList.add('hidden');
       }
     }
+    const prepAlertEl = document.getElementById('recipe-prep-alert');
+    if (prepAlertEl) {
+      if (recipe.prepNote || recipe.prepBadge) {
+        const badgePart = recipe.prepBadge ? `<strong class="font-extrabold">⏳ Chuẩn bị trước (${escapeHtml(recipe.prepBadge)}):</strong> ` : `<strong class="font-extrabold">⏳ Lưu ý chuẩn bị:</strong> `;
+        const notePart = recipe.prepNote ? escapeHtml(recipe.prepNote) : 'Cần chuẩn bị hoặc sơ chế trước khi bắt đầu đứng bếp.';
+        prepAlertEl.innerHTML = badgePart + notePart;
+        prepAlertEl.classList.remove('hidden');
+      } else {
+        prepAlertEl.innerHTML = '';
+        prepAlertEl.classList.add('hidden');
+      }
+    }
     document.querySelectorAll('.pot-btn').forEach(btn => {
       const active = btn.dataset.pot === state.potType;
       btn.classList.toggle('bg-[#231914]', active);
@@ -1276,12 +1290,12 @@
             <div class="ing-content flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <strong class="ing-title text-sm text-[#231914] font-bold">${scaleEmbeddedQuantitiesInName(item.name, state.servings)}</strong>
-                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeClass}">${item.badge}</span>
+                  <strong class="ing-title text-sm text-[#231914] font-bold">${escapeHtml(scaleEmbeddedQuantitiesInName(item.name, state.servings))}</strong>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHtml(item.badge)}</span>
                 </div>
-                <span class="ing-qty text-sm font-extrabold text-[#C83E2B] shrink-0">${qtyText}</span>
+                <span class="ing-qty text-sm font-extrabold text-[#C83E2B] shrink-0">${escapeHtml(qtyText)}</span>
               </div>
-              <p class="ing-note text-xs text-[#6E6158] mt-1 leading-relaxed">${item.note}</p>
+              <p class="ing-note text-xs text-[#6E6158] mt-1 leading-relaxed">${escapeHtml(item.note)}</p>
             </div>
           </label>
         `;
@@ -1617,6 +1631,63 @@
     `;
   }
 
+  function canonicalizeShoppingName(rawName) {
+    const clean = String(rawName || '')
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const low = clean.toLowerCase();
+    const rules = [
+      // Gia vị & rau thơm cơ bản
+      [/^nước mắm(\s+(ngon|cốt|nhỉ))?$/i, 'nước mắm', 'Nước mắm'],
+      [/^nước tương(\s+(ngon|đậm đặc))?$/i, 'nước tương', 'Nước tương'],
+      [/^dầu hào$/i, 'dầu hào', 'Dầu hào'],
+      [/^dầu hào chay$/i, 'dầu hào chay', 'Dầu hào chay'],
+      [/^dầu ăn(\s+thực vật)?$/i, 'dầu ăn', 'Dầu ăn'],
+      [/^dầu mè(\s+thơm)?$/i, 'dầu mè', 'Dầu mè'],
+      [/^đường(\s+(cát|cát trắng|trắng))?$/i, 'đường cát', 'Đường cát'],
+      [/^muối(\s+(tinh|ăn|trắng))?$/i, 'muối tinh', 'Muối tinh'],
+      [/^(tiêu|tiêu đen|tiêu xay|tiêu đen xay|hạt tiêu xay)$/i, 'tiêu đen xay', 'Tiêu đen xay'],
+      [/^hạt nêm(\s+dịu)?$/i, 'hạt nêm', 'Hạt nêm'],
+      [/^hạt nêm chay$/i, 'hạt nêm chay', 'Hạt nêm chay'],
+      [/^tỏi(\s+(tươi|băm|băm nhỏ|băm nhuyễn|đập dập|thái lát|thái lát mỏng|lát))?$/i, 'tỏi tươi', 'Tỏi tươi'],
+      [/^hành tím(\s+(băm|băm nhỏ|thái lát|cắt lát|tươi|nguyên củ))?$/i, 'hành tím', 'Hành tím'],
+      [/^hành lá(\s+(cắt nhỏ|cắt khúc.*|chẻ sợi|băm|thái nhỏ))?$/i, 'hành lá', 'Hành lá'],
+      [/^gừng(\s+(tươi|thái sợi|đập dập|băm|lát|thái lát).*)?$/i, 'gừng tươi', 'Gừng tươi'],
+      [/^ớt(\s+(tươi|lát|thái lát|cắt lát|đỏ|hiểm|sừng|chỉ|băm).*)?$/i, 'ớt tươi', 'Ớt tươi'],
+      [/^lá dứa(\s+thắt nút)?$/i, 'lá dứa', 'Lá dứa'],
+      [/^(ngò rí|rau mùi)(\s+(cắt nhỏ|thái nhỏ))?$/i, 'ngò rí', 'Ngò rí (rau mùi)'],
+      [/^mè(\s+(trắng|rang|trắng rang|giã).*)?$/i, 'mè trắng rang', 'Mè trắng rang'],
+      // Đạm chính & Trứng (V15.3.1: gộp thông minh khi chọn Combo 3 món / Thực đơn tuần)
+      [/^thịt ba chỉ(\s+(heo|cắt|thái).*)?$/i, 'thịt ba chỉ', 'Thịt ba chỉ'],
+      [/^ức gà(\s+(phi lê|cắt|thái).*)?$/i, 'ức gà phi lê', 'Ức gà phi lê'],
+      [/^thịt đùi gà(\s+(lọc xương|cắt|thái).*)?$/i, 'thịt đùi gà lọc xương', 'Thịt đùi gà lọc xương'],
+      [/^thịt heo(\s+nạc vai)?\s+bằm(\s+nhuyễn)?$/i, 'thịt heo bằm', 'Thịt heo bằm'],
+      [/^thịt bò(\s+(thăn|vai|mềm|thái|cắt).*)?$/i, 'thịt bò tươi', 'Thịt bò tươi'],
+      [/^tôm(\s+(tươi|sú|thẻ|đất))?(\s+(tươi|bóc vỏ|cắt râu|rút chỉ).*)?$/i, 'tôm tươi', 'Tôm tươi'],
+      [/^trứng gà(\s+(tươi|đánh tan|ốp la.*|luộc.*))?$/i, 'trứng gà', 'Trứng gà'],
+      [/^trứng cút(\s+(đã luộc|luộc).*)?$/i, 'trứng cút', 'Trứng cút'],
+      // Đậu hũ & Rau củ dùng chung phổ biến
+      [/^đậu hũ non(\s+(cắt|thái).*)?$/i, 'đậu hũ non', 'Đậu hũ non'],
+      [/^đậu hũ chiên(\s+(sẵn|cắt|thái).*)?$/i, 'đậu hũ chiên', 'Đậu hũ chiên'],
+      [/^đậu hũ trắng(\s+(chắc|mềm|cứng|cắt|thái).*)?$/i, 'đậu hũ trắng', 'Đậu hũ trắng'],
+      [/^cà chua(\s+(chín|đỏ|bổ|thái|cắt|băm).*)?$/i, 'cà chua chín', 'Cà chua chín'],
+      [/^bông cải xanh(\s+(tách|cắt).*)?$/i, 'bông cải xanh', 'Bông cải xanh'],
+      [/^hành tây(\s+(bổ|thái|cắt).*)?$/i, 'hành tây', 'Hành tây'],
+      [/^cà rốt(\s+(gọt vỏ|cắt|thái).*)?$/i, 'cà rốt', 'Cà rốt'],
+      [/^khoai tây(\s+(gọt vỏ|cắt|thái).*)?$/i, 'khoai tây', 'Khoai tây'],
+      [/^bí đỏ(\s+(gọt vỏ|cắt|thái).*)?$/i, 'bí đỏ', 'Bí đỏ'],
+      [/^cải thìa(\s+(cắt|rửa|chẻ).*)?$/i, 'cải thìa', 'Cải thìa'],
+      [/^cải thảo(\s+(cắt|rửa).*)?$/i, 'cải thảo', 'Cải thảo'],
+      [/^cải ngọt(\s+(cắt|rửa).*)?$/i, 'cải ngọt', 'Cải ngọt'],
+      [/^cải bó xôi(\s+(rửa|băm|cắt).*)?$/i, 'cải bó xôi', 'Cải bó xôi'],
+    ];
+    for (const [re, keyName, displayName] of rules) {
+      if (re.test(low)) return { canonicalName: keyName, displayName };
+    }
+    return { canonicalName: low, displayName: clean || rawName };
+  }
+
   function buildAggregatedShopping() {
     const cartIds = Object.keys(state.shoppingCart || {});
     const map = {};
@@ -1632,38 +1703,73 @@
           else qty = item.baseQty * srv;
 
           const rawNameLow = String(item.name || '').toLowerCase().trim();
-          // Bỏ qua nước lọc thông thường khỏi danh sách cần mua
-          if (/^nước lọc\b|^nước ấm\b|^nước sôi\b|^nước lạnh\b/.test(rawNameLow) && !/\+/.test(rawNameLow)) {
+          // Bỏ qua nước lọc/nước luộc thông thường khỏi danh sách cần mua
+          if (/^(nước(\s*\([^)]*\))?$|nước lọc\b|nước ấm\b|nước sôi\b|nước lạnh\b|nước luộc\b)/.test(rawNameLow) && !/\+/.test(rawNameLow)) {
             return;
           }
-          const canonicalName = rawNameLow
-            .replace(/\s*\([^)]*\)/g, '')
-            .replace(/\s+/g, ' ')
-            .trim();
+          const normInfo = canonicalizeShoppingName(item.name);
+          const canonicalName = normInfo.canonicalName;
+          const displayName = normInfo.displayName;
           const normUnit = String(item.unit || '').toLowerCase().trim();
-          const key = canonicalName + '||' + normUnit;
+          // Gộp thông minh muỗng canh/cà phê (1 mc = 3 mcp), ml/lít (1 lít = 1000 ml), g/kg (1 kg = 1000 g)
+          const isSpoon = normUnit === 'muỗng canh' || normUnit === 'muỗng cà phê';
+          const isLiquid = normUnit === 'ml' || normUnit === 'lít' || normUnit === 'l';
+          const isWeight = normUnit === 'g' || normUnit === 'kg';
+          const unitBucket = isSpoon ? '__spoon__' : (isLiquid ? '__ml__' : (isWeight ? '__g__' : normUnit));
+          const addQty = isSpoon
+            ? (normUnit === 'muỗng canh' ? qty * 3 : qty)
+            : (isLiquid ? ((normUnit === 'lít' || normUnit === 'l') ? qty * 1000 : qty)
+              : (isWeight ? (normUnit === 'kg' ? qty * 1000 : qty) : qty));
+          const key = canonicalName + '||' + unitBucket;
           if (!map[key]) {
             const pantryIds = inferPantryIdsFromText(item.name, item.id);
             map[key] = {
               key,
               id: item.id,
-              name: item.name,
-              unit: item.unit,
+              name: displayName,
+              unit: isSpoon ? 'muỗng cà phê' : (isLiquid ? 'ml' : (isWeight ? 'g' : item.unit)),
+              _isSpoon: isSpoon,
+              _isLiquid: isLiquid,
+              _isWeight: isWeight,
               totalQty: 0,
+              totalServings: 0,
               dishes: [],
               pantryIds,
               inPantry: pantryIds.some(pid => state.pantry.includes(pid)),
-              isSpiceOrOil: ['chili', 'oil', 'garlic', 'butter', 'salt', 'pepper'].includes(item.id) || /^(dầu ăn|dầu mè|muối|đường|tiêu|hạt nêm|nước mắm|nước tương|tỏi|hành tím|gừng)/.test(canonicalName)
+              isSpiceOrOil: ['chili', 'oil', 'garlic', 'butter', 'salt', 'pepper'].includes(item.id) || /^(dầu ăn|dầu mè|dầu hào|muối|đường|tiêu|hạt nêm|nước mắm|nước tương|tỏi|hành tím|gừng|ớt tươi)/.test(canonicalName)
             };
           }
-          map[key].totalQty += qty;
+          map[key].totalQty += addQty;
+          map[key].totalServings += srv;
           if (!map[key].dishes.includes(recipe.shortTitle)) {
             map[key].dishes.push(recipe.shortTitle);
           }
         });
       });
     });
-    return Object.values(map);
+    return Object.values(map).map(entry => {
+      if (entry._isSpoon) {
+        if (entry.totalQty >= 3) {
+          entry.totalQty = Math.round((entry.totalQty / 3) * 4) / 4; // làm tròn 1/4 muỗng canh
+          entry.unit = 'muỗng canh';
+        } else {
+          entry.totalQty = Math.round(entry.totalQty * 4) / 4;
+          entry.unit = 'muỗng cà phê';
+        }
+      } else if (entry._isLiquid && entry.totalQty >= 1000) {
+        entry.totalQty = Math.round((entry.totalQty / 1000) * 100) / 100;
+        entry.unit = 'lít';
+      } else if (entry._isWeight && entry.totalQty >= 1000) {
+        entry.totalQty = Math.round((entry.totalQty / 1000) * 100) / 100;
+        entry.unit = 'kg';
+      } else {
+        entry.totalQty = Math.round(entry.totalQty * 100) / 100;
+      }
+      delete entry._isSpoon;
+      delete entry._isLiquid;
+      delete entry._isWeight;
+      return entry;
+    });
   }
 
   function renderShopping() {
@@ -1691,10 +1797,10 @@
         extraListEl.innerHTML = extras.map(ex => `
           <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#EAE2D6]">
             <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-              <input type="checkbox" data-extra-toggle="${ex.id}" ${ex.bought ? 'checked' : ''} class="w-5 h-5 rounded accent-[#16A34A] cursor-pointer shrink-0" />
+              <input type="checkbox" data-extra-toggle="${escapeHtml(ex.id)}" ${ex.bought ? 'checked' : ''} class="w-5 h-5 rounded accent-[#16A34A] cursor-pointer shrink-0" />
               <span class="text-sm font-semibold truncate ${ex.bought ? 'line-through text-[#9A8E85]' : 'text-[#231914]'}">${escapeHtml(ex.text)}</span>
             </label>
-            <button type="button" data-extra-remove="${ex.id}" class="p-1 text-[#9A8E85] hover:text-[#C83E2B] shrink-0" aria-label="Xóa mục">
+            <button type="button" data-extra-remove="${escapeHtml(ex.id)}" class="p-1 text-[#9A8E85] hover:text-[#C83E2B] shrink-0" aria-label="Xóa mục">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1719,9 +1825,10 @@
 
     listSec.classList.remove('hidden');
     recList.innerHTML = cartIds.map(rid => {
-      const r = getAllRecipes().find(x => x.id === rid);
+      const r = validRecMap.get(rid);
       if (!r) return '';
       const srv = state.shoppingCart[rid] || 1;
+      const safeRid = escapeHtml(rid);
       return `
         <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1]">
           <div class="flex items-center gap-3 min-w-0">
@@ -1732,10 +1839,10 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" data-cart-dec="${rid}" class="w-8 h-8 rounded-lg bg-white border border-[#E8DFD1] font-extrabold text-sm hover:bg-[#EFE8DC]">−</button>
+            <button type="button" data-cart-dec="${safeRid}" class="w-8 h-8 rounded-lg bg-white border border-[#E8DFD1] font-extrabold text-sm hover:bg-[#EFE8DC]">−</button>
             <span class="text-xs font-extrabold w-12 text-center text-[#C83E2B]">${srv} phần</span>
-            <button type="button" data-cart-inc="${rid}" class="w-8 h-8 rounded-lg bg-white border border-[#E8DFD1] font-extrabold text-sm hover:bg-[#EFE8DC]">+</button>
-            <button type="button" data-cart-remove="${rid}" class="w-8 h-8 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center" aria-label="Xóa món">
+            <button type="button" data-cart-inc="${safeRid}" class="w-8 h-8 rounded-lg bg-white border border-[#E8DFD1] font-extrabold text-sm hover:bg-[#EFE8DC]">+</button>
+            <button type="button" data-cart-remove="${safeRid}" class="w-8 h-8 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center" aria-label="Xóa món">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1819,16 +1926,16 @@
               const checked = !!state.shoppingBought[it.key];
               return `
                 <label class="check-row flex items-center gap-3.5 p-4 bg-white hover:bg-[#FAF7F2] cursor-pointer ${checked ? 'opacity-60' : ''}">
-                  <input type="checkbox" data-bought-key="${it.key}" ${checked ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded-md accent-[#16A34A] shrink-0 cursor-pointer" />
+                  <input type="checkbox" data-bought-key="${escapeHtml(it.key)}" ${checked ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded-md accent-[#16A34A] shrink-0 cursor-pointer" />
                   <div class="ing-content flex-1 min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <strong class="ing-title text-sm font-bold text-[#231914]">${it.name}</strong>
+                        <strong class="ing-title text-sm font-bold text-[#231914]">${escapeHtml(scaleEmbeddedQuantitiesInName(it.name, it.totalServings || 1))}</strong>
                         ${it.inPantry ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D]">Có trong tủ</span>' : ''}
                       </div>
-                      <span class="ing-qty text-sm font-extrabold text-[#C83E2B] shrink-0">${formatQty(it.totalQty)} ${it.unit}</span>
+                      <span class="ing-qty text-sm font-extrabold text-[#C83E2B] shrink-0">${escapeHtml(formatQty(it.totalQty))} ${escapeHtml(it.unit)}</span>
                     </div>
-                    <p class="ing-note text-[11px] text-[#6E6158] mt-0.5">Dùng cho: ${it.dishes.join(', ')}</p>
+                    <p class="ing-note text-[11px] text-[#6E6158] mt-0.5">Dùng cho: ${it.dishes.map(escapeHtml).join(', ')}</p>
                   </div>
                 </label>
               `;
@@ -2537,6 +2644,8 @@
   document.getElementById('recipe-delete-custom-btn').addEventListener('click', () => {
     const cur = getCurrentRecipe();
     if (!cur || !cur.isCustom) return;
+    if (!state._deletedIds || typeof state._deletedIds !== 'object') state._deletedIds = {};
+    state._deletedIds[String(cur.id)] = Date.now();
     state.customRecipes = (state.customRecipes || []).filter(r => r.id !== cur.id);
     if (state.shoppingCart) delete state.shoppingCart[cur.id];
     if (state.favorites) delete state.favorites[cur.id];
@@ -2648,6 +2757,7 @@
         shoppingHidePantry: !!state.shoppingHidePantry,
         shoppingHideBought: !!state.shoppingHideBought,
         extraShoppingItems: state.extraShoppingItems || [],
+        _deletedIds: state._deletedIds || {},
         plannerDays: state.plannerDays,
         weeklyBudgetVnd: state.weeklyBudgetVnd || 250000,
         mealPlan: state.mealPlan,
@@ -2747,7 +2857,11 @@
       if (d.shoppingBought && typeof d.shoppingBought === 'object') state.shoppingBought = d.shoppingBought;
       if (typeof d.shoppingHidePantry === 'boolean') state.shoppingHidePantry = d.shoppingHidePantry;
       if (typeof d.shoppingHideBought === 'boolean') state.shoppingHideBought = d.shoppingHideBought;
-      if (Array.isArray(d.extraShoppingItems)) state.extraShoppingItems = d.extraShoppingItems;
+      if (Array.isArray(d.extraShoppingItems)) {
+        state.extraShoppingItems = d.extraShoppingItems
+          .filter(x => x && typeof x === 'object' && typeof x.text === 'string')
+          .map(x => ({ id: String(x.id || ('ex_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).replace(/[^a-zA-Z0-9_-]/g, ''), text: String(x.text).slice(0, 140), bought: !!x.bought, updatedAt: Number(x.updatedAt) || Date.now() }));
+      }
       if (d.weeklyBudgetVnd) state.weeklyBudgetVnd = Number(d.weeklyBudgetVnd) || 250000;
       if (typeof d.kitchenSetupDone === 'boolean') state.kitchenSetupDone = d.kitchenSetupDone;
       if (Array.isArray(d.cookHistory)) state.cookHistory = d.cookHistory;
@@ -2756,7 +2870,11 @@
       } else if (d.notesByRecipe && typeof d.notesByRecipe === 'object') {
         state.recipeNotes = d.notesByRecipe;
       }
-      if (Array.isArray(d.customRecipes)) state.customRecipes = d.customRecipes;
+      if (Array.isArray(d.customRecipes)) {
+        state.customRecipes = d.customRecipes
+          .filter(x => x && typeof x === 'object' && typeof x.title === 'string')
+          .map(x => ({ ...x, id: String(x.id || ('custom_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '') }));
+      }
       saveState();
       document.getElementById('modal-backup').classList.add('hidden');
       document.getElementById('backup-import-text').value = '';
@@ -3121,6 +3239,8 @@
   }
 
   function renderPlanner() {
+    const dietSelSync = document.getElementById('planner-diet-select');
+    if (dietSelSync) dietSelSync.value = state.plannerDiet || 'all';
     const days = state.plannerDays || 5;
     if (!state.mealPlan || typeof state.mealPlan !== 'object') state.mealPlan = {};
     const recipes = getAllRecipes();
@@ -3384,14 +3504,46 @@
     }
   });
 
+  const plannerDietSelect = document.getElementById('planner-diet-select');
+  if (plannerDietSelect) {
+    plannerDietSelect.value = state.plannerDiet || 'all';
+    plannerDietSelect.addEventListener('change', (e) => {
+      state.plannerDiet = e.target.value || 'all';
+      saveState();
+    });
+  }
+
+  const PLANNER_DIET_LABELS = {
+    all: '',
+    vegan: 'Thuần chay',
+    kidFriendly: 'Không cay / Có bé',
+    dairyFree: 'Không sữa & bơ',
+    healthy: 'Thanh nhẹ ≤ 420 kcal',
+    express: 'Nấu nhanh ≤ 15p'
+  };
+
   document.getElementById('planner-autofill-btn').addEventListener('click', () => {
     const days = state.plannerDays || 5;
     const srv = state.servings || 1;
     const budget = Math.max(50000, Number(state.weeklyBudgetVnd) || 250000);
-    const allPool = getAllRecipes().filter(r => r.category !== 'dessert');
+    const dietMode = (plannerDietSelect && plannerDietSelect.value) || state.plannerDiet || 'all';
+    state.plannerDiet = dietMode;
+    const SWEET_BREAKFAST_IDS = new Set(['chao-yen-mach-sua-chuoi', 'banh-kech-yen-mach-chuoi', 'banh-mi-nuong-bo-sua-trung-kieu-phap']);
+    const basePool = getAllRecipes().filter(r => r.category !== 'dessert' && !SWEET_BREAKFAST_IDS.has(r.id));
+    const filteredPool = basePool.filter(r => {
+      if (dietMode === 'all') return true;
+      const dt = getRecipeDietaryTags(r);
+      if (dietMode === 'vegan') return !!dt.vegan;
+      if (dietMode === 'kidFriendly') return !!dt.kidFriendly;
+      if (dietMode === 'dairyFree') return !!dt.dairyFree;
+      if (dietMode === 'healthy') return (r.kcal || 500) <= 420;
+      if (dietMode === 'express') return (r.timeMin || 20) <= 15;
+      return true;
+    });
+    const allPool = filteredPool.length > 0 ? filteredPool : basePool;
     if (allPool.length === 0) return;
 
-    // Budget-aware randomized selection
+    // Budget-aware randomized selection with category diversity across consecutive days
     const shuffled = [...allPool].sort(() => Math.random() - 0.5);
     const cheapSorted = [...allPool].sort((a, b) => (a.costVnd || 32000) - (b.costVnd || 32000));
     const chosen = [];
@@ -3399,12 +3551,15 @@
 
     for (let i = 0; i < days; i++) {
       const remainingDays = days - i;
+      const prevCat = chosen.length > 0 ? chosen[chosen.length - 1].category : null;
       const minFutureCost = cheapSorted
         .filter(r => !chosen.some(c => c.id === r.id))
         .slice(0, Math.max(0, remainingDays - 1))
         .reduce((s, r) => s + (r.costVnd || 32000) * srv, 0);
       const maxForToday = budget - spent - minFutureCost;
-      const candidate = shuffled.find(r => !chosen.some(c => c.id === r.id) && (r.costVnd || 32000) * srv <= maxForToday)
+      const candidate = shuffled.find(r => !chosen.some(c => c.id === r.id) && r.category !== prevCat && (r.costVnd || 32000) * srv <= maxForToday)
+        || shuffled.find(r => !chosen.some(c => c.id === r.id) && (r.costVnd || 32000) * srv <= maxForToday)
+        || cheapSorted.find(r => !chosen.some(c => c.id === r.id) && r.category !== prevCat)
         || cheapSorted.find(r => !chosen.some(c => c.id === r.id))
         || shuffled[i % shuffled.length];
       chosen.push(candidate);
@@ -3419,10 +3574,11 @@
     renderHeader();
     renderPlanner();
     if (window.lucide) window.lucide.createIcons();
+    const dietTag = PLANNER_DIET_LABELS[dietMode] ? ` (${PLANNER_DIET_LABELS[dietMode]})` : '';
     if (spent <= budget) {
-      showToast(`Đã gợi ý thực đơn ${days} ngày (~${formatVnd(spent)}) gọn trong hạn mức ${formatVnd(budget)}!`);
+      showToast(`Đã gợi ý thực đơn ${days} ngày${dietTag} (~${formatVnd(spent)}) gọn trong hạn mức ${formatVnd(budget)}!`);
     } else {
-      showToast(`Đã chọn ${days} món tiết kiệm nhất (~${formatVnd(spent)}) gần sát hạn mức nhất!`);
+      showToast(`Đã chọn ${days} món${dietTag} tiết kiệm nhất (~${formatVnd(spent)}) gần sát hạn mức nhất!`);
     }
   });
 
@@ -3493,10 +3649,10 @@
       name: 'Sốt Rim Mắm Tỏi Ớt',
       useFor: 'Gà rim, tôm rim, cánh gà, thịt ba chỉ',
       items: [
-        { qty: 1.5, unit: 'thìa canh', name: 'nước mắm ngon' },
-        { qty: 1.5, unit: 'thìa canh', name: 'đường' },
-        { qty: 2, unit: 'thìa canh', name: 'nước lọc' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'tương ớt + tỏi ớt băm' }
+        { qty: 1.5, unit: 'muỗng canh', name: 'nước mắm ngon' },
+        { qty: 1.5, unit: 'muỗng canh', name: 'đường' },
+        { qty: 2, unit: 'muỗng canh', name: 'nước lọc' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'tương ớt (kèm tỏi ớt băm)' }
       ],
       tip: 'Phi thơm tỏi rồi đổ chén sốt vào rim lửa nhỏ mức 3 đến khi keo bóng.'
     },
@@ -3505,10 +3661,11 @@
       name: 'Sốt Chua Ngọt Cánh Gián',
       useFor: 'Sườn xào chua ngọt, cá rán, đậu hũ sốt',
       items: [
-        { qty: 2, unit: 'thìa canh', name: 'tương cà (ketchup)' },
-        { qty: 1.5, unit: 'thìa canh', name: 'đường' },
-        { qty: 1.5, unit: 'thìa canh', name: 'giấm gạo hoặc nước cốt chanh' },
-        { qty: 1, unit: 'thìa canh', name: 'nước mắm + 2 thìa nước lọc' }
+        { qty: 2, unit: 'muỗng canh', name: 'tương cà (ketchup)' },
+        { qty: 1.5, unit: 'muỗng canh', name: 'đường' },
+        { qty: 1.5, unit: 'muỗng canh', name: 'giấm gạo (nếu dùng nước cốt chanh chỉ lấy 1 muỗng canh)' },
+        { qty: 1, unit: 'muỗng canh', name: 'nước mắm ngon' },
+        { qty: 2, unit: 'muỗng canh', name: 'nước lọc' }
       ],
       tip: 'Khuấy tan trước khi đổ vào chảo để sốt lên màu đỏ cam bóng đẹp.'
     },
@@ -3517,10 +3674,10 @@
       name: 'Nước Mắm Chua Ngọt Quốc Dân',
       useFor: 'Chấm gỏi cuốn, bún thịt nướng, cá chiên',
       items: [
-        { qty: 1, unit: 'thìa canh', name: 'nước mắm ngon' },
-        { qty: 1, unit: 'thìa canh', name: 'đường' },
-        { qty: 1, unit: 'thìa canh', name: 'nước cốt chanh (hoặc tắc)' },
-        { qty: 3, unit: 'thìa canh', name: 'nước ấm + tỏi ớt băm nổi mặt' }
+        { qty: 1, unit: 'muỗng canh', name: 'nước mắm ngon' },
+        { qty: 1, unit: 'muỗng canh', name: 'đường' },
+        { qty: 0.75, unit: 'muỗng canh', name: 'nước cốt chanh/tắc (chỉnh 0,5–1 mc tùy độ chua)' },
+        { qty: 3, unit: 'muỗng canh', name: 'nước ấm (thêm tỏi ớt băm sau cùng)' }
       ],
       tip: 'Khuấy tan đường với nước ấm và mắm trước, cho tỏi ớt sau cùng để nổi đẹp.'
     },
@@ -3529,10 +3686,12 @@
       name: 'Sốt Tiêu Đen Đậm Đà',
       useFor: 'Bò áp chảo, cơm bò tiêu đen, gà chiên',
       items: [
-        { qty: 1.5, unit: 'thìa canh', name: 'nước tương' },
-        { qty: 1, unit: 'thìa canh', name: 'dầu hào' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'tiêu đen đập dập + 1 thìa nhỏ đường' },
-        { qty: 3, unit: 'thìa canh', name: 'nước lọc + 1/2 thìa nhỏ bột bắp' }
+        { qty: 1.5, unit: 'muỗng canh', name: 'nước tương' },
+        { qty: 1, unit: 'muỗng canh', name: 'dầu hào' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'tiêu đen đập dập' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'đường' },
+        { qty: 3, unit: 'muỗng canh', name: 'nước lọc' },
+        { qty: 0.5, unit: 'muỗng cà phê', name: 'bột bắp (hòa tan)' }
       ],
       tip: 'Đun lửa nhỏ mức 3 khuấy đều 1 phút là sốt sánh mượt, thơm nồng vị tiêu.'
     },
@@ -3541,10 +3700,10 @@
       name: 'Sốt Teriyaki Mè Rang',
       useFor: 'Ức gà áp chảo, cá hồi, thịt bằm, đậu hũ',
       items: [
-        { qty: 2, unit: 'thìa canh', name: 'nước tương Nhật / nước tương ngon' },
-        { qty: 1, unit: 'thìa canh', name: 'mật ong (hoặc đường nâu)' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'gừng băm + tỏi băm' },
-        { qty: 2, unit: 'thìa canh', name: 'nước lọc + mè trắng rang' }
+        { qty: 2, unit: 'muỗng canh', name: 'nước tương Nhật / nước tương ngon' },
+        { qty: 1, unit: 'muỗng canh', name: 'mật ong (hoặc đường nâu)' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'gừng tỏi băm' },
+        { qty: 2, unit: 'muỗng canh', name: 'nước lọc (rắc thêm mè trắng rang)' }
       ],
       tip: 'Rưới vào 2 phút cuối ở lửa nhỏ để sốt áo bóng mà mật ong không bị cháy.'
     },
@@ -3553,10 +3712,11 @@
       name: 'Sốt Trộn Gỏi / Salad Thanh Đạm',
       useFor: 'Salad ức gà, rau trộn dầu giấm, gỏi cuốn',
       items: [
-        { qty: 1.5, unit: 'thìa canh', name: 'nước cốt chanh hoặc giấm táo' },
-        { qty: 1, unit: 'thìa canh', name: 'dầu ô liu (hoặc dầu mè)' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'mật ong + 1/2 thìa nhỏ muối' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'mè rang giã nhẹ + tiêu xay' }
+        { qty: 1.5, unit: 'muỗng canh', name: 'nước cốt chanh hoặc giấm táo' },
+        { qty: 1, unit: 'muỗng canh', name: 'dầu ô liu (hoặc dầu mè)' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'mật ong' },
+        { qty: 0.5, unit: 'muỗng cà phê', name: 'muối tinh' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'mè rang giã nhẹ (kèm chút tiêu xay)' }
       ],
       tip: 'Lắc đều trong chén/hũ nhỏ rồi rưới ngay trước khi ăn để rau giữ độ giòn.'
     },
@@ -3565,10 +3725,10 @@
       name: 'Sốt Xào Sa Tế Cay Thơm',
       useFor: 'Mực xào, bò xào hành tây, mì trộn cay',
       items: [
-        { qty: 1, unit: 'thìa canh', name: 'sa tế tôm / sa tế chay' },
-        { qty: 1, unit: 'thìa canh', name: 'dầu hào (hoặc nước tương)' },
-        { qty: 1, unit: 'thìa nhỏ', name: 'đường' },
-        { qty: 1, unit: 'thìa canh', name: 'nước lọc + sả băm' }
+        { qty: 1, unit: 'muỗng canh', name: 'sa tế tôm / sa tế chay' },
+        { qty: 1, unit: 'muỗng canh', name: 'dầu hào (hoặc nước tương)' },
+        { qty: 1, unit: 'muỗng cà phê', name: 'đường' },
+        { qty: 1, unit: 'muỗng canh', name: 'nước lọc (thêm sả băm)' }
       ],
       tip: 'Xào lửa lớn mức 6–7 nhanh tay trong 2 phút để nguyên liệu giòn, không ra nước.'
     },
@@ -3577,10 +3737,12 @@
       name: 'Muối Ớt Xanh Chấm Hải Sản & Gà',
       useFor: 'Tôm hấp, mực hấp, gà luộc, cá nướng',
       items: [
-        { qty: 1, unit: 'thìa nhỏ', name: 'muối hạt + 1.5 thìa canh đường' },
-        { qty: 2, unit: 'thìa canh', name: 'nước cốt chanh / tắc' },
-        { qty: 1, unit: 'thìa canh', name: 'sữa đặc (tạo độ sánh dịu)' },
-        { qty: 2, unit: 'trái', name: 'ớt xiêm xanh + 3 lá chanh thái nhỏ' }
+        { qty: 1, unit: 'muỗng cà phê', name: 'muối hạt' },
+        { qty: 1.5, unit: 'muỗng canh', name: 'đường' },
+        { qty: 2, unit: 'muỗng canh', name: 'nước cốt chanh / tắc' },
+        { qty: 1, unit: 'muỗng canh', name: 'sữa đặc (tạo độ sánh dịu)' },
+        { qty: 2, unit: 'trái', name: 'ớt xiêm xanh' },
+        { qty: 3, unit: 'lá', name: 'lá chanh thái nhỏ' }
       ],
       tip: 'Giã nhuyễn hoặc xay mịn, cất hũ kín ngăn mát dùng dần được cả tuần.'
     }
@@ -3874,6 +4036,8 @@
       const rmBtn = e.target.closest('[data-extra-remove]');
       if (rmBtn) {
         const id = rmBtn.dataset.extraRemove;
+        if (!state._deletedIds || typeof state._deletedIds !== 'object') state._deletedIds = {};
+        state._deletedIds[String(id)] = Date.now();
         state.extraShoppingItems = (state.extraShoppingItems || []).filter(x => x.id !== id);
         saveState();
         renderShopping();
@@ -4044,9 +4208,13 @@
     document.getElementById('modal-cheat-drawer').classList.add('hidden');
   });
 
-  // V3.3 Print Recipe
+  // V3.3 Print Recipe (uses print-mode-recipe to print full ingredients + steps cleanly)
   document.getElementById('recipe-print-btn').addEventListener('click', () => {
-    window.print();
+    if (window.BepPrint && typeof window.BepPrint.triggerPrint === 'function') {
+      window.BepPrint.triggerPrint('print-mode-recipe');
+    } else {
+      window.print();
+    }
   });
 
   // V3.3 Shareable PNG Card Preview Modal helpers
@@ -4195,7 +4363,17 @@
       ctx.fillText('MẠCH NẤU 1 NỒI KHÔNG RỬA GIỮA CHỪNG', 92, y + 36);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '500 21px Inter, sans-serif';
-      wrapCanvasText(ctx, recipe.onePotLogic || recipe.goldenTip || '', 92, y + 70, 896, 30, 2);
+      const cleanOnePotText = String(recipe.onePotLogic || recipe.goldenTip || '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      wrapCanvasText(ctx, cleanOnePotText, 92, y + 70, 896, 30, 2);
 
       try {
         const url = canvas.toDataURL('image/png');
@@ -4853,8 +5031,15 @@
       return;
     }
     if (/(hẹn giờ|đếm giờ|bật giờ|timer)/.test(t)) {
-      const mMin = t.match(/(\d+)\s*phút/);
-      const mSec = t.match(/(\d+)\s*giây/);
+      const viNumNorm = t
+        .replace(/\bmười lăm\b/g, '15').replace(/\bmười hai\b/g, '12').replace(/\bmười một\b/g, '11')
+        .replace(/\bhai mươi\b/g, '20').replace(/\bba mươi\b/g, '30').replace(/\bbốn mươi lăm\b/g, '45')
+        .replace(/\bmười\b/g, '10').replace(/\bchín\b/g, '9').replace(/\btám\b/g, '8')
+        .replace(/\bbảy\b/g, '7').replace(/\bsáu\b/g, '6').replace(/\bnăm\b/g, '5')
+        .replace(/\bbốn\b/g, '4').replace(/\btư\b/g, '4').replace(/\bba\b/g, '3')
+        .replace(/\bhai\b/g, '2').replace(/\bmột\b/g, '1');
+      const mMin = viNumNorm.match(/(\d+)\s*phút/);
+      const mSec = viNumNorm.match(/(\d+)\s*giây/);
       if (mMin || mSec) {
         const totalSec = (mMin ? Number(mMin[1]) * 60 : 0) + (mSec ? Number(mSec[1]) : 0);
         if (totalSec > 0) {
@@ -4891,7 +5076,9 @@
       voiceRec.lang = 'vi-VN';
       voiceRec.continuous = true;
       voiceRec.interimResults = false;
+      let voiceErrCount = 0;
       voiceRec.onresult = (event) => {
+        voiceErrCount = 0;
         const last = event.results[event.results.length - 1];
         if (last && last.isFinal && last[0]) {
           handleVoiceCommandTranscript(last[0].transcript);
@@ -4901,11 +5088,21 @@
         if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
           stopVoiceCommands();
           showToast('Vui lòng cấp quyền Micro để dùng điều khiển giọng nói');
+        } else if (ev.error === 'network' || ev.error === 'audio-capture' || ev.error === 'aborted') {
+          voiceErrCount++;
+          if (voiceErrCount >= 3) {
+            stopVoiceCommands();
+            showToast('Tạm tắt Lệnh nói do lỗi Micro/mạng liên tiếp — bấm lại để thử');
+          }
         }
       };
       voiceRec.onend = () => {
-        if (voiceCmdActive && cookModeOpen) {
-          try { voiceRec.start(); } catch (e) {}
+        if (voiceCmdActive && cookModeOpen && voiceErrCount < 3) {
+          setTimeout(() => {
+            if (voiceCmdActive && cookModeOpen && voiceRec) {
+              try { voiceRec.start(); } catch (e) {}
+            }
+          }, 350);
         }
       };
       voiceRec.start();
@@ -4984,6 +5181,11 @@
       const rawCode = decodeURIComponent(hash.slice('#sync='.length));
       const norm = normalizeSyncCode(rawCode);
       if (norm) {
+        const sameRoom = state.cloudMode === 'code' && state.cloudSyncCode === norm;
+        if (!sameRoom && typeof window.confirm === 'function' && !window.confirm(`Bạn có muốn kết nối đồng bộ dữ liệu bếp với Mã gia đình "${norm}" không? Dữ liệu trên máy sẽ được hợp nhất với phòng này.`)) {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+          return false;
+        }
         state.cloudMode = 'code';
         state.cloudSyncCode = norm;
         saveState(true);
@@ -5017,6 +5219,11 @@
       });
       const cnt = Object.keys(nextCart).length;
       if (cnt > 0) {
+        const curCartCnt = Object.keys(state.shoppingCart || {}).filter(k => Number(state.shoppingCart[k]) > 0).length;
+        if (curCartCnt > 0 && typeof window.confirm === 'function' && !window.confirm(`Giỏ đi chợ hiện có ${curCartCnt} món. Bạn có muốn thay thế bằng giỏ chia sẻ (${cnt} món) không?`)) {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+          return false;
+        }
         state.shoppingCart = nextCart;
         state.shoppingBought = {};
         state.view = 'shopping';
@@ -5036,6 +5243,11 @@
       });
       const cnt = Object.keys(nextPlan).length;
       if (cnt > 0) {
+        const curPlanCnt = Object.keys(state.mealPlan || {}).length;
+        if (curPlanCnt > 0 && typeof window.confirm === 'function' && !window.confirm(`Thực đơn tuần hiện có ${curPlanCnt} bữa. Bạn có muốn thay thế bằng thực đơn chia sẻ (${cnt} bữa) không?`)) {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+          return false;
+        }
         state.plannerDays = [3, 5, 7].includes(Number(data.d)) ? Number(data.d) : 5;
         state.mealPlan = nextPlan;
         state.view = 'planner';
@@ -5111,17 +5323,41 @@
     const remoteTs = Number(remoteUpdatedAt) || 0;
     const remoteIsNewer = remoteTs >= localTs;
 
-    // Union-merge additive collections so neither device loses data
-    state.favorites = { ...(state.favorites || {}), ...(remoteData.favorites || {}) };
-    state.recipeNotes = { ...(state.recipeNotes || {}), ...(remoteData.recipeNotes || remoteData.notesByRecipe || {}) };
+    // Merge deletion tombstones (retain up to 90 days) so deleted items don't resurrect across devices
+    const nowCutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+    const mergedDeleted = {};
+    const localDel = (state._deletedIds && typeof state._deletedIds === 'object') ? state._deletedIds : {};
+    const remoteDel = (remoteData._deletedIds && typeof remoteData._deletedIds === 'object') ? remoteData._deletedIds : {};
+    for (const [k, ts] of Object.entries({ ...localDel, ...remoteDel })) {
+      const best = Math.max(Number(localDel[k]) || 0, Number(remoteDel[k]) || 0);
+      if (best > nowCutoff) mergedDeleted[k] = best;
+    }
+    state._deletedIds = mergedDeleted;
+    const isNotDeleted = (item) => {
+      if (!item || !item.id) return false;
+      const delTs = mergedDeleted[String(item.id)] || 0;
+      if (!delTs) return true;
+      const raw = item.updatedAt || item.cookedAt || item.createdAt || 0;
+      const itemTs = typeof raw === 'number' ? raw : (Date.parse(raw || '') || 0);
+      return itemTs > delTs;
+    };
+
+    // Respect remoteIsNewer for mutable maps so un-favoriting & note edits/deletions sync accurately
+    const remoteNotes = remoteData.recipeNotes || remoteData.notesByRecipe || {};
+    state.favorites = remoteIsNewer
+      ? { ...(remoteData.favorites || {}) }
+      : { ...(remoteData.favorites || {}), ...(state.favorites || {}) };
+    state.recipeNotes = remoteIsNewer
+      ? { ...remoteNotes }
+      : { ...remoteNotes, ...(state.recipeNotes || {}) };
     state.shoppingBought = remoteIsNewer
       ? { ...(remoteData.shoppingBought || {}) }
       : { ...(remoteData.shoppingBought || {}), ...(state.shoppingBought || {}) };
-    state.customRecipes = mergeById(state.customRecipes, remoteData.customRecipes);
+    state.customRecipes = mergeById(state.customRecipes, remoteData.customRecipes).filter(isNotDeleted);
     state.cookHistory = mergeById(state.cookHistory, remoteData.cookHistory)
       .sort((a, b) => new Date(b.cookedAt || 0) - new Date(a.cookedAt || 0))
       .slice(0, 200);
-    state.extraShoppingItems = mergeById(state.extraShoppingItems, remoteData.extraShoppingItems);
+    state.extraShoppingItems = mergeById(state.extraShoppingItems, remoteData.extraShoppingItems).filter(isNotDeleted);
 
     // Adopt newer snapshot for replaceable plan/cart/settings fields
     if (remoteIsNewer) {
@@ -5154,7 +5390,7 @@
       s.src = url;
       s.async = true;
       s.onload = () => resolve();
-      s.onerror = () => reject(new Error('Không thể tải Firebase SDK (kiểm tra kết nối mạng)'));
+      s.onerror = () => { s.remove(); reject(new Error('Không thể tải Firebase SDK (kiểm tra kết nối mạng)')); };
       document.head.appendChild(s);
     });
   }
@@ -5216,7 +5452,7 @@
         mode: state.cloudMode || 'code',
         updatedAt: nowTs,
         data: cloudData
-      }, { merge: true });
+      });
       state.cloudLastSyncAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
       saveState(true);
       syncCloudUI();
@@ -5328,10 +5564,6 @@
       showToast(isNew
         ? ('Đã tạo mã ' + norm + ' — dán cấu hình Firebase để đồng bộ trực tuyến!')
         : ('Đã lưu mã ' + norm + ' — dán cấu hình Firebase để kết nối trực tuyến!'));
-      return;
-    }
-    if (!(window.crypto && window.crypto.subtle)) {
-      showToast('Cần mở ứng dụng qua HTTPS (hoặc localhost) để đồng bộ Mã gia đình chuẩn SHA-256 giữa các máy.');
       return;
     }
     try {
@@ -5544,7 +5776,7 @@
   window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode };
 
   // --- V8.4: AUTO-UPDATE & PWA ENGINE ---
-  const APP_VERSION = '15.1.0';
+  const APP_VERSION = '15.3.6';
   let waitingServiceWorker = null;
   let deferredInstallPrompt = null;
 
@@ -5679,7 +5911,7 @@
 
 
     // V13.2.0: Offline 200 Images Prefetcher
-    const IMG_CACHE_NAME_CLIENT = 'bep-1-noi-images-v1';
+    const IMG_CACHE_NAME_CLIENT = 'bep-1-noi-images-v2';
     let prefetchAbort = false;
     let prefetchRunning = false;
 

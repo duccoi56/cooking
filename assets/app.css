@@ -1,4 +1,4 @@
-/* Bếp 1 Nồi v15.1.0 — Custom Editorial Styles (Zero-Build Static CSS) */
+/* Bếp 1 Nồi v15.3.6 — Custom Editorial Styles (Zero-Build Static CSS) */
 :root {
   --bg-cream: #FBF9F5;
   --surface: #FFFFFF;
@@ -11,6 +11,12 @@
 }
 html { scroll-behavior: smooth; }
 .hidden { display: none !important; }
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(35, 25, 20, 0.05); }
+.shadow-\[0_-4px_16px_rgba\(35\,25\,20\,0\.05\)\] { box-shadow: 0 -4px 16px rgba(35, 25, 20, 0.05); }
+.shadow-\[0_1px_2px_rgba\(35\,25\,20\,0\.03\)\] { box-shadow: 0 1px 2px rgba(35, 25, 20, 0.03); }
+.shadow-\[0_1px_3px_rgba\(35\,25\,20\,0\.03\)\] { box-shadow: 0 1px 3px rgba(35, 25, 20, 0.03); }
+.shadow-\[0_1px_4px_rgba\(35\,25\,20\,0\.03\)\] { box-shadow: 0 1px 4px rgba(35, 25, 20, 0.03); }
+.shadow-\[0_2px_12px_rgba\(35\,25\,20\,0\.04\)\] { box-shadow: 0 2px 12px rgba(35, 25, 20, 0.04); }
 body {
   font-family: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-cream);
@@ -102,24 +108,11 @@ html.dark .hover\:bg-\[\#FAF7F2\]:hover { background-color: #2A211B !important; 
 html.dark .hover\:bg-\[\#EFE8DC\]:hover { background-color: #362B23 !important; }
 html.dark .divide-\[\#F3EDE3\] > :not([hidden]) ~ :not([hidden]) { border-color: #2E241E !important; }
 html.dark input, html.dark select, html.dark textarea { color: #F5EFE8 !important; }
+html.dark select option { background-color: #211A15; color: #F5EFE8; }
 html.dark .unit-btn.active { background-color: #C83E2B !important; color: #FFFFFF !important; }
 html.dark .tab-btn.active { background-color: #C83E2B !important; color: #FFFFFF !important; border-color: #C83E2B !important; }
 html.dark #mobile-bottom-nav { background-color: rgba(28, 22, 18, 0.96) !important; border-color: #362B24 !important; }
 
-/* V3.3 Clean Print View */
-@media print {
-  header, #mobile-bottom-nav, #active-timer-bar, #toast, #toast-container, #app-update-banner,
-  #back-to-hub-btn, #recipe-remix-btn, #recipe-export-png-btn, #recipe-print-btn,
-  #recipe-edit-custom-btn, #recipe-delete-custom-btn, #recipe-cart-btn, #recipe-fav-btn,
-  #open-cook-mode-hero, #modal-custom-recipe, #modal-backup, #modal-cook-mode,
-  #modal-stats, #modal-settings, #modal-card-preview, #modal-share-qr,
-  #modal-cheat-drawer, #modal-kitchen-wizard, .no-print {
-    display: none !important;
-  }
-  body { background: #FFFFFF !important; color: #111111 !important; padding-bottom: 0 !important; }
-  main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-  section, article { box-shadow: none !important; border-color: #D6D3D1 !important; break-inside: avoid; }
-}
 html.dark .sensory-cue-box { background-color: #211D32 !important; border-color: #433878 !important; }
 html.dark .sensory-cue-box p, html.dark .sensory-cue-box strong { color: #DDD6FE !important; }
 html.dark .pot-tip-box { background-color: #1B2733 !important; border-color: #334E68 !important; }
@@ -173,7 +166,7 @@ html.dark #sp-cart-btn {
   color: #F5EFE6 !important;
 }
 
-/* V15.0.1 Print-Friendly Kitchen Sheet (Recipe & Shopping List) */
+/* V15.3.3 Print-Friendly Kitchen Sheet (Recipe & Shopping List) */
 @media print {
   header,
   nav,
@@ -181,6 +174,17 @@ html.dark #sp-cart-btn {
   #active-timer-bar,
   #pantry-drawer,
   #toast,
+  #toast-container,
+  #app-update-banner,
+  #back-to-hub-btn,
+  #recipe-remix-btn,
+  #recipe-export-png-btn,
+  #recipe-print-btn,
+  #recipe-edit-custom-btn,
+  #recipe-delete-custom-btn,
+  #recipe-cart-btn,
+  #recipe-fav-btn,
+  #open-cook-mode-hero,
   #modal-cook-mode,
   #modal-smart-picker,
   #modal-settings,
@@ -195,12 +199,27 @@ html.dark #sp-cart-btn {
   .no-print {
     display: none !important;
   }
+  body.print-mode-shopping #view-hub,
+  body.print-mode-shopping #view-recipe,
+  body.print-mode-shopping #view-planner {
+    display: none !important;
+  }
+  body.print-mode-recipe #view-hub,
+  body.print-mode-recipe #view-shopping,
+  body.print-mode-recipe #view-planner {
+    display: none !important;
+  }
+  body.print-mode-recipe #panel-ingredients,
+  body.print-mode-recipe #panel-steps {
+    display: block !important;
+  }
   body,
   html,
   html.dark,
   html.dark body {
     background: #FFFFFF !important;
     color: #111111 !important;
+    padding-bottom: 0 !important;
   }
   main {
     max-width: 100% !important;

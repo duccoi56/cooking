@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.0.1 — Global Keyboard Shortcuts & Accessibility Navigation
+// Bếp 1 Nồi v15.3.6 — Global Keyboard Shortcuts & Accessibility Navigation
 (function () {
   'use strict';
 
@@ -49,7 +49,9 @@
 
     // Cook Mode hands-free keyboard controls
     if (isVisible('modal-cook-mode')) {
-      if (key === 'ArrowRight' || key === ' ') {
+      const targetTag = (e.target && e.target.tagName || '').toUpperCase();
+      const isInteractiveFocus = targetTag === 'BUTTON' || targetTag === 'A' || (e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button');
+      if (key === 'ArrowRight' || (key === ' ' && !isInteractiveFocus)) {
         const nextBtn = document.getElementById('cm-next-btn');
         if (nextBtn && !nextBtn.disabled) { e.preventDefault(); nextBtn.click(); }
         return;
@@ -66,7 +68,7 @@
         } else {
           const cmBody = document.getElementById('cm-body');
           const startBtn = cmBody && typeof cmBody.querySelector === 'function'
-            ? cmBody.querySelector('[data-start-timer], [data-timer-sec], button[data-timer]')
+            ? cmBody.querySelector('[data-cm-start-timer], [data-start-timer], [data-timer-sec], button[data-timer]')
             : null;
           if (startBtn) { e.preventDefault(); startBtn.click(); }
         }
@@ -84,6 +86,9 @@
       }
       return;
     }
+
+    const hasOpenModal = MODAL_CLOSE_MAP.some(([modalId]) => isVisible(modalId));
+    if (hasOpenModal) return;
 
     // '/' focuses Hub search bar
     if (key === '/') {
