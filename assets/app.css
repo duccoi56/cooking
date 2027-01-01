@@ -255,3 +255,48 @@ html.dark .bg-\[\#E8DFD1\] { background-color: #382D25 !important; }
 @media (min-width: 1024px) {
   .lg\:inline { display: inline; }
 }
+
+/* === Bếp 1 Nồi v16.0.0 — Fix responsive display, VU meter, Dark Mode TTS & Cook Mode === */
+.w-1 { width: 0.25rem; }
+.whitespace-nowrap { white-space: nowrap; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+html.dark .tts-rate-btn.tts-rate-active {
+  background-color: #C83E2B !important;
+  border-color: #C83E2B !important;
+  color: #FFFFFF !important;
+}
+#recipe-voice-note-btn.is-recording {
+  background-color: #C83E2B !important;
+  border-color: #C83E2B !important;
+  color: #FFFFFF !important;
+}
+#recipe-voice-note-btn.is-recording svg,
+#recipe-voice-note-btn.is-recording i {
+  color: #FFFFFF !important;
+}
+@media (min-width: 640px) {
+  .sm\:inline { display: inline !important; }
+  .sm\:inline-block { display: inline-block !important; }
+  .sm\:inline-flex { display: inline-flex !important; }
+  .sm\:flex { display: flex !important; }
+  .sm\:block { display: block !important; }
+  .sm\:hidden { display: none !important; }
+  .sm\:max-w-\[260px\] { max-width: 260px; }
+}
+@media (min-width: 768px) {
+  .md\:inline { display: inline !important; }
+  .md\:inline-block { display: inline-block !important; }
+  .md\:inline-flex { display: inline-flex !important; }
+  .md\:flex { display: flex !important; }
+  .md\:block { display: block !important; }
+  .md\:hidden { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .lg\:inline { display: inline !important; }
+  .lg\:inline-block { display: inline-block !important; }
+  .lg\:inline-flex { display: inline-flex !important; }
+  .lg\:flex { display: flex !important; }
+  .lg\:block { display: block !important; }
+  .lg\:hidden { display: none !important; }
+}

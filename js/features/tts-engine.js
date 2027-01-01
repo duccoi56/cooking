@@ -315,13 +315,15 @@
 
   function pause() {
     if (paused) return false;
-    if (usingPiperPlayback && ttsAudioCtx && ttsAudioCtx.state === 'running') {
+    if (usingPiperPlayback) {
       paused = true;
-      ttsAudioCtx.suspend().catch(() => {});
+      if (ttsAudioCtx && ttsAudioCtx.state === 'running') {
+        ttsAudioCtx.suspend().catch(() => {});
+      }
       return true;
     }
     try {
-      if ('speechSynthesis' in root && root.speechSynthesis.speaking) {
+      if ('speechSynthesis' in root && (root.speechSynthesis.speaking || root.speechSynthesis.pending)) {
         paused = true;
         root.speechSynthesis.pause();
         return true;

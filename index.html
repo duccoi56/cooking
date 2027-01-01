@@ -584,7 +584,7 @@
               <i data-lucide="mic" class="w-3.5 h-3.5 text-[#C83E2B]"></i>
               <span>Ghi chú giọng nói (lưu offline trên máy)</span>
             </span>
-            <button type="button" id="recipe-voice-note-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] hover:border-[#C83E2B] text-[11px] font-extrabold text-[#231914] transition">
+            <button type="button" id="recipe-voice-note-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] hover:border-[#C83E2B] text-[11px] font-extrabold text-[#231914] whitespace-nowrap shrink-0 transition">
               <i data-lucide="disc" class="w-3.5 h-3.5 text-[#C83E2B]"></i>
               <span id="recipe-voice-note-label">Ghi âm nhanh</span>
             </button>
@@ -1254,48 +1254,55 @@
   <!-- MODAL 3: FULL-SCREEN HANDS-FREE COOKING MODE -->
   <div id="modal-cook-mode" role="dialog" aria-modal="true" aria-labelledby="cm-recipe-title" class="hidden fixed inset-0 z-50 bg-[#18110D] text-white flex flex-col">
     <!-- Top Bar -->
-    <div class="px-4 sm:px-6 py-3 border-b border-white/10 bg-[#231914]/90 backdrop-blur-md flex items-center justify-between gap-2">
-      <div class="min-w-0 flex items-center gap-2.5">
-        <span id="cm-step-counter" class="px-2.5 py-1 rounded-xl bg-[#C83E2B] text-white text-xs font-extrabold shrink-0">Bước 1/6</span>
-        <h3 id="cm-recipe-title" class="text-sm sm:text-base font-extrabold truncate text-white"></h3>
-      </div>
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="Đơn vị bếp từ">
-          <button type="button" data-cm-unit="watt" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">W</button>
-          <button type="button" data-cm-unit="level" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">1–9</button>
-          <button type="button" data-cm-unit="temp" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">°C</button>
+    <div class="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-white/10 bg-[#231914]/90 backdrop-blur-md flex flex-col gap-2">
+      <!-- Row 1: Step, Title, Unit & Close (always fits 320px+) -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="min-w-0 flex items-center gap-2 flex-1">
+          <span id="cm-step-counter" class="px-2.5 py-1 rounded-xl bg-[#C83E2B] text-white text-xs font-extrabold shrink-0">Bước 1/6</span>
+          <h3 id="cm-recipe-title" class="text-sm sm:text-base font-extrabold truncate text-white"></h3>
         </div>
-        <button type="button" id="cm-speak-btn" class="h-9 px-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-[#4ADE80] text-xs font-extrabold inline-flex items-center gap-1.5 transition" title="Đọc to bước hiện tại">
-          <i data-lucide="volume-2" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Đọc bước</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="Đơn vị bếp từ">
+            <button type="button" data-cm-unit="watt" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">W</button>
+            <button type="button" data-cm-unit="level" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">1–9</button>
+            <button type="button" data-cm-unit="temp" class="cm-unit-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-white/75">°C</button>
+          </div>
+          <button type="button" id="cm-rescue-btn" class="h-8 sm:h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBBF24] text-xs font-extrabold inline-flex items-center gap-1.5 transition shrink-0" title="Mở tab Chữa cháy">
+            <i data-lucide="life-buoy" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Chữa cháy</span>
+          </button>
+          <button type="button" id="close-cook-mode" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold inline-flex items-center gap-1 transition shrink-0" aria-label="Đóng chế độ nấu toàn màn hình">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Đóng</span>
+          </button>
+        </div>
+      </div>
+      <!-- Row 2: Audio TTS & Hands-Free Voice Toolbar (clean scrollable row on mobile, full labels) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" id="cm-speak-btn" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-[#4ADE80] text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0" title="Đọc to bước hiện tại">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>Đọc bước</span>
         </button>
-        <button type="button" id="cm-speech-pause-btn" class="hidden h-9 px-2.5 rounded-xl bg-[#E8961E] hover:bg-[#D48312] text-white text-xs font-extrabold inline-flex items-center gap-1 transition" title="Tạm dừng hoặc tiếp tục giọng đọc">
-          <i id="cm-speech-pause-icon" data-lucide="pause" class="w-3.5 h-3.5"></i>
-          <span class="hidden md:inline" id="cm-speech-pause-label">Tạm dừng</span>
+        <button type="button" id="cm-speech-pause-btn" class="hidden h-8 sm:h-9 px-2.5 rounded-xl bg-[#E8961E] hover:bg-[#D48312] text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0" title="Tạm dừng hoặc tiếp tục giọng đọc">
+          <span id="cm-speech-pause-icon" class="inline-flex items-center"><i data-lucide="pause" class="w-3.5 h-3.5"></i></span>
+          <span id="cm-speech-resume-icon" class="hidden inline-flex items-center"><i data-lucide="play" class="w-3.5 h-3.5"></i></span>
+          <span id="cm-speech-pause-label">Tạm dừng</span>
         </button>
-        <button type="button" id="cm-autospeak-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/75 text-xs font-extrabold inline-flex items-center gap-1 transition" title="Tự động đọc khi chuyển bước">
+        <button type="button" id="cm-autospeak-btn" class="h-8 sm:h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/75 text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0" title="Tự động đọc khi chuyển bước">
           <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-          <span class="hidden md:inline">Tự đọc</span>
+          <span>Tự đọc</span>
         </button>
-        <button type="button" id="cm-voice-cmd-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1.5 transition" title="Điều khiển rảnh tay bằng giọng nói">
+        <button type="button" id="cm-voice-cmd-btn" class="h-8 sm:h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0" title="Điều khiển rảnh tay bằng giọng nói">
           <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline" id="cm-voice-cmd-label">Lệnh nói</span>
+          <span id="cm-voice-cmd-label">Lệnh nói</span>
         </button>
-        <button type="button" id="cm-ptt-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1 transition select-none" title="Nhấn giữ để nói lệnh (không kêu bíp lặp trên Android)">
+        <button type="button" id="cm-ptt-btn" class="h-8 sm:h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1.5 transition select-none whitespace-nowrap shrink-0" title="Nhấn giữ để nói lệnh (không kêu bíp lặp trên Android)">
           <i data-lucide="hand" class="w-3.5 h-3.5"></i>
-          <span class="hidden lg:inline" id="cm-ptt-label">Giữ nói</span>
+          <span id="cm-ptt-label">Giữ nói</span>
         </button>
-        <button type="button" id="cm-voice-note-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1 transition" title="Ghi chú giọng nói nhanh cho món này (tối đa 30s)">
+        <button type="button" id="cm-voice-note-btn" class="h-8 sm:h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0" title="Ghi chú giọng nói nhanh cho món này (tối đa 30s)">
           <i data-lucide="disc" class="w-3.5 h-3.5"></i>
-          <span class="hidden lg:inline" id="cm-voice-note-label">Ghi chú</span>
-        </button>
-        <button type="button" id="cm-rescue-btn" class="h-9 px-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBBF24] text-xs font-extrabold inline-flex items-center gap-1.5 transition" title="Mở tab Chữa cháy">
-          <i data-lucide="life-buoy" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Chữa cháy</span>
-        </button>
-        <button type="button" id="close-cook-mode" class="h-9 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold inline-flex items-center gap-1 transition" aria-label="Đóng chế độ nấu toàn màn hình">
-          <i data-lucide="x" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Đóng</span>
+          <span id="cm-voice-note-label">Ghi chú</span>
         </button>
       </div>
     </div>
@@ -1763,7 +1770,7 @@
               </div>
               <div class="grid grid-cols-5 gap-1.5" id="tts-rate-group">
                 <button type="button" data-tts-rate="0.85" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">0.85x</button>
-                <button type="button" data-tts-rate="0.96" class="tts-rate-btn py-1.5 rounded-xl bg-[#231914] border border-[#231914] text-[11px] font-bold text-white transition">0.96x</button>
+                <button type="button" data-tts-rate="0.96" class="tts-rate-btn tts-rate-active py-1.5 rounded-xl bg-[#231914] border border-[#231914] text-[11px] font-bold text-white transition">0.96x</button>
                 <button type="button" data-tts-rate="1.05" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.05x</button>
                 <button type="button" data-tts-rate="1.15" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.15x</button>
                 <button type="button" data-tts-rate="1.25" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.25x</button>

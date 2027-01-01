@@ -48,10 +48,10 @@
 
     // 6. Đơn vị khối lượng, thể tích & thời gian đi sau số (ranh giới Unicode-safe tránh dính từ có dấu như "phẩy", "giờ", "lát")
     text = text
-      .replace(/(\d+)\s*kg(?=$|[\s.,;:!?)/])/gi, '$1 ki-lô-gam')
-      .replace(/(\d+)\s*(?:gr|g)(?=$|[\s.,;:!?)/])/gi, '$1 gam')
-      .replace(/(\d+)\s*ml(?=$|[\s.,;:!?)/])/gi, '$1 mi-li-lít')
-      .replace(/(\d+)\s*l(?=$|[\s.,;:!?)/])/gi, '$1 lít')
+      .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*kg(?=$|[\s.,;:!?)/])/gi, '$1 ki-lô-gam')
+      .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*(?:gr|g)(?=$|[\s.,;:!?)/])/gi, '$1 gam')
+      .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*ml(?=$|[\s.,;:!?)/])/gi, '$1 mi-li-lít')
+      .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*l(?=$|[\s.,;:!?)/])/gi, '$1 lít')
       .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*(?:tbsp|mc)(?=$|[\s.,;:!?)/])/gi, '$1 muỗng canh')
       .replace(/(\d+|rưỡi|hai|ba|tư|năm)\s*(?:tsp|mcf)(?=$|[\s.,;:!?)/])/gi, '$1 muỗng cà phê')
       .replace(/(\d+)\s*(?:ph|p)(?=$|[\s.,;:!?)/])/gi, '$1 phút')

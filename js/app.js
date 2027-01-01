@@ -4935,14 +4935,15 @@
 
   function updateSpeechPauseBtnUI() {
     const btn = document.getElementById('cm-speech-pause-btn');
-    const icon = document.getElementById('cm-speech-pause-icon');
+    const pauseIcon = document.getElementById('cm-speech-pause-icon');
+    const resumeIcon = document.getElementById('cm-speech-resume-icon');
     const lbl = document.getElementById('cm-speech-pause-label');
     if (!btn) return;
     btn.classList.toggle('hidden', !isAppSpeaking);
     const isP = !!(window.BepTTS && window.BepTTS.isPaused());
-    if (icon) icon.setAttribute('data-lucide', isP ? 'play' : 'pause');
+    if (pauseIcon) pauseIcon.classList.toggle('hidden', isP);
+    if (resumeIcon) resumeIcon.classList.toggle('hidden', !isP);
     if (lbl) lbl.textContent = isP ? 'Tiếp tục' : 'Tạm dừng';
-    if (window.lucide) window.lucide.createIcons();
   }
 
   function stopVoice() {
@@ -5164,6 +5165,7 @@
     if (rateLbl) rateLbl.textContent = curRate.toFixed(2).replace(/\.00$/, '') + 'x';
     document.querySelectorAll('.tts-rate-btn').forEach((b) => {
       const active = Math.abs(Number(b.dataset.ttsRate) - curRate) < 0.02;
+      b.classList.toggle('tts-rate-active', active);
       b.classList.toggle('bg-[#231914]', active);
       b.classList.toggle('border-[#231914]', active);
       b.classList.toggle('text-white', active);
@@ -5186,7 +5188,7 @@
       }
       if (info) info.textContent = `Đã lưu cục bộ (${mb} MB · ${audioStats.count} câu cache) — đọc không cần mạng.`;
       if (dlLbl) dlLbl.textContent = 'Đã tải gói AI';
-      if (dlBtn) dlBtn.classList.add('opacity-75');
+      if (dlBtn) { dlBtn.classList.add('opacity-75'); dlBtn.disabled = true; }
       if (delBtn) delBtn.classList.remove('hidden');
     } else {
       if (badge) {
@@ -5195,7 +5197,7 @@
       }
       if (info) info.textContent = 'Chưa tải gói AI — hiện dùng giọng mặc định của thiết bị (tải 1 lần ~63 MB).';
       if (dlLbl) dlLbl.textContent = 'Tải gói giọng AI';
-      if (dlBtn) dlBtn.classList.remove('opacity-75');
+      if (dlBtn) { dlBtn.classList.remove('opacity-75'); dlBtn.disabled = false; }
       if (delBtn) delBtn.classList.add('hidden');
     }
   }
@@ -5986,7 +5988,7 @@
       pttEndTimer = setTimeout(() => {
         pttEndTimer = null;
         if (voicePttActive) stopVoiceCommands();
-      }, 350);
+      }, 850);
     };
     cmPttBtn.addEventListener('contextmenu', (e) => e.preventDefault());
     cmPttBtn.addEventListener('pointerdown', startPtt);
@@ -6012,9 +6014,14 @@
     }
     if (cmLbl) cmLbl.textContent = txt;
     if (recBtn) {
+      recBtn.classList.toggle('is-recording', recording);
+      recBtn.classList.toggle('animate-pulse', recording);
       recBtn.classList.toggle('bg-[#C83E2B]', recording);
       recBtn.classList.toggle('text-white', recording);
       recBtn.classList.toggle('border-[#C83E2B]', recording);
+      recBtn.classList.toggle('bg-[#FAF7F2]', !recording);
+      recBtn.classList.toggle('text-[#231914]', !recording);
+      recBtn.classList.toggle('border-[#E8DFD1]', !recording);
     }
     if (recLbl) recLbl.textContent = recording ? `Đang ghi (${elapsedSec || 0}s) · Bấm dừng` : 'Ghi âm nhanh';
   }
@@ -6037,10 +6044,10 @@
       const d = new Date(n.createdAt || Date.now());
       const timeStr = `${d.getDate()}/${d.getMonth() + 1} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
       return `
-        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1]">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <audio controls preload="none" src="${escapeHtml(url)}" class="h-8 max-w-[200px] sm:max-w-[250px]"></audio>
-            <span class="text-[11px] font-semibold text-[#6E6158] truncate">${escapeHtml(timeStr)} (${Number(n.durationSec) || 1}s)</span>
+        <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1]">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+            <audio controls preload="none" src="${escapeHtml(url)}" class="h-8 w-full max-w-[240px] sm:max-w-[260px]"></audio>
+            <span class="text-[11px] font-semibold text-[#6E6158] whitespace-nowrap pl-1 sm:pl-0">${escapeHtml(timeStr)} · ${Number(n.durationSec) || 1}s</span>
           </div>
           <button type="button" data-del-voice-note="${escapeHtml(n.id)}" class="w-7 h-7 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center shrink-0" aria-label="Xóa ghi chú giọng nói">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>

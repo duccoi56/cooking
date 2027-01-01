@@ -276,6 +276,9 @@
         if (typeof callbacks.onHeard === 'function') {
           callbacks.onHeard(primaryText, isFinal);
         }
+        if (typeof callbacks.onLevel === 'function' && !vuAnalyser) {
+          callbacks.onLevel(isFinal ? 0.45 : 0.78);
+        }
 
         const cmd = parseCommandFromAlternatives(alts, {
           wakeWordMode: pttMode ? false : wakeWordEnabled,
@@ -324,7 +327,12 @@
       rec.start();
       active = true;
       if (typeof callbacks.onLevel === 'function') {
-        startVuMeter(callbacks.onLevel);
+        const isMobileUa = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (!isMobileUa) {
+          startVuMeter(callbacks.onLevel);
+        } else {
+          callbacks.onLevel(0.35);
+        }
       }
       if (typeof callbacks.onStateChange === 'function') callbacks.onStateChange(true, pttMode);
       return true;
