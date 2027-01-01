@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v16.0.0 — Main Application Runtime (Zero-Build Static PWA)
+// Bếp 1 Nồi v16.1.0 — Main Application Runtime (Zero-Build Static PWA)
 (function () {
   'use strict';
   function __bootBepApp() {
@@ -6829,7 +6829,7 @@
   window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode, parseVietnameseTimerSeconds, calibrateHeat, calibrateInductionRow, getSafeCostVnd };
 
   // --- V8.4: AUTO-UPDATE & PWA ENGINE ---
-  const APP_VERSION = '16.0.0';
+  const APP_VERSION = '16.1.0';
   let waitingServiceWorker = null;
   let deferredInstallPrompt = null;
 

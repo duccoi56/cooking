@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 15 Cửa (QA Gate v16.0.0)
+ * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 15 Cửa (QA Gate v16.1.0)
  * Hỗ trợ kiến trúc mô-đun Web tĩnh Zero-Build (index.html + assets/app.css + js/*.js + data/*.js).
  * Không cần cài thư viện ngoài (chỉ dùng Node.js chuẩn >= 16).
  */
@@ -1184,8 +1184,17 @@ const g15Err = [];
     g15Err.push('js/app.js thiếu lọc timer quá hạn cũ hoặc chống race condition renderRecipeVoiceNotes');
   }
 
-  if (!docTxt16.includes('v16.0.0')) {
-    g15Err.push('HUONG-DAN-DONG-GOI-VA-CAP-NHAT.md chưa cập nhật phiên bản v16.0.0');
+  // Khóa hồi quy v16.1.0 (kiểm thử giao diện thực tế Đọc & Ghi âm)
+  const appCss161 = fs.existsSync(path.join(targetDir, 'assets', 'app.css')) ? fs.readFileSync(path.join(targetDir, 'assets', 'app.css'), 'utf8') : '';
+  if (!appCss161.includes('.w-1 { width: 0.25rem; }')) g15Err.push('app.css thiếu .w-1 cho cột sóng âm VU meter');
+  if (!appCss161.includes('.sm\\:inline { display: inline !important; }')) g15Err.push('app.css thiếu .sm:inline !important để không bị .hidden !important ẩn nhãn');
+  if (!appCss161.includes('#recipe-voice-note-btn.is-recording')) g15Err.push('app.css thiếu style .is-recording tương phản cao cho nút ghi âm');
+  if (!html.includes('id="cm-speech-resume-icon"')) g15Err.push('index.html thiếu #cm-speech-resume-icon để đổi biểu tượng Pause/Play');
+  const appJs161 = fs.readFileSync(path.join(targetDir, 'js', 'app.js'), 'utf8');
+  if (!appJs161.includes('dlBtn.disabled = true')) g15Err.push('app.js chưa khóa nút tải gói AI khi đã tải xong');
+
+  if (!docTxt16.includes('v16.1.0')) {
+    g15Err.push('HUONG-DAN-DONG-GOI-VA-CAP-NHAT.md chưa cập nhật phiên bản v16.1.0');
   }
 }
 
@@ -1201,7 +1210,7 @@ printReportAndExit();
 
 function printReportAndExit() {
   console.log(`\n=============================================================`);
-  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 15 CỬA (QA GATE v16.0.0)`);
+  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 15 CỬA (QA GATE v16.1.0)`);
   console.log(`  Thư mục: ${targetDir}`);
   console.log(`=============================================================`);
   let totalErrors = 0;

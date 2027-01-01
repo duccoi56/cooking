@@ -1,4 +1,4 @@
-# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v16.0.0)
+# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v16.1.0)
 
 Gói này đã hoàn thiện trọn bộ **3 giai đoạn nâng cấp**: kiến trúc tách mô-đun dữ liệu nhẹ gọn, **True Offline PWA**, lưu trữ **IndexedDB**, điều khiển **Lệnh nói rảnh tay**, **Giải cứu tủ lạnh**, **Chia sẻ Link & Mã QR ngoại tuyến (v1–v10 chuẩn ISO/IEC 18004)** và **Đồng bộ Đám mây Thời gian thực (Đăng nhập Google 1 chạm hoặc Mã đồng bộ gia đình)**.
 
@@ -69,7 +69,7 @@ Khi màn hình báo **`KẾT QUẢ: ĐẠT 15/15 CỬA (0 LỖI) — SẴN SÀNG
 - `js/features/print-export.js`: In phiếu công thức / giỏ đi chợ tiết kiệm mực (`@media print`) và điều hướng sâu từ PWA Shortcuts (`#open=picker|planner|shopping|pantry`).
 
 
-## 5. Tính năng mới trong v16.0.0 (Audio AI, Hẹn giờ đa mốc & Ghi âm rảnh tay)
+## 5. Tính năng & bản vá v16.1.0 (từ nền tảng v16.0.0) (Audio AI, Hẹn giờ đa mốc & Ghi âm rảnh tay)
 - **Chuẩn hóa văn bản đọc (`js/core/speech-normalizer.js`)**: Tự chuyển `°C`, `W`, `g`, `ml`, `1/2`, `1–2 phút` sang tiếng Việt tự nhiên, tách câu ngắn không dùng RegExp lookbehind (tương thích Safari < 16.4).
 - **Giọng đọc AI ngoại tuyến Piper WASM (`js/features/tts-engine.js` + `js/workers/tts-worker.js`)**:
   - Chạy trong Web Worker ở chế độ **single-thread WASM (`numThreads = 1`)**, không cần header `COOP/COEP` nên giữ nguyên khả năng Đăng nhập Google Firebase Auth trên GitHub Pages/Netlify.

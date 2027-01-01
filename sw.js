@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-1-noi-v16.0.0';
+const CACHE_NAME = 'bep-1-noi-v16.1.0';
 const IMG_CACHE_NAME = 'bep-1-noi-images-v2';
 const MAX_IMG_CACHE_ENTRIES = 300;
 

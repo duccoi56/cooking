@@ -1,4 +1,4 @@
-/* Bếp 1 Nồi v16.0.0 — Custom Editorial Styles (Zero-Build Static CSS) */
+/* Bếp 1 Nồi v16.1.0 — Custom Editorial Styles (Zero-Build Static CSS) */
 :root {
   --bg-cream: #FBF9F5;
   --surface: #FFFFFF;
@@ -276,6 +276,11 @@ html.dark .tts-rate-btn.tts-rate-active {
   color: #FFFFFF !important;
 }
 @media (min-width: 640px) {
+  .sm\:w-4 { width: 1rem; }
+  .sm\:h-4 { height: 1rem; }
+  .sm\:h-9 { height: 2.25rem; }
+  .sm\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .sm\:pl-0 { padding-left: 0px; }
   .sm\:inline { display: inline !important; }
   .sm\:inline-block { display: inline-block !important; }
   .sm\:inline-flex { display: inline-flex !important; }
