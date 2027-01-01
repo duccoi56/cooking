@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-1-noi-v15.3.9';
+const CACHE_NAME = 'bep-1-noi-v16.0.0';
 const IMG_CACHE_NAME = 'bep-1-noi-images-v2';
 const MAX_IMG_CACHE_ENTRIES = 300;
 
@@ -13,6 +13,7 @@ async function trimImageCache(cacheName, maxEntries) {
   } catch (_) {}
 }
 const CDN_CACHE_NAME = 'bep-1-noi-cdn-v1';
+const MODEL_CACHE_NAME = 'bep-1-noi-models-v1';
 
 const CORE_ASSETS = [
   './',
@@ -30,6 +31,10 @@ const CORE_ASSETS = [
   './js/core/search.js',
   './js/core/culinary-engine.js',
   './js/core/share-crypto.js',
+  './js/core/speech-normalizer.js',
+  './js/features/tts-engine.js',
+  './js/features/voice-controller.js',
+  './js/workers/tts-worker.js',
   './js/app.js',
   './js/features/smart-picker.js',
   './js/features/shortcuts.js',
@@ -50,7 +55,10 @@ const ALLOWED_CDN_HOSTS = new Set([
   'cdn.jsdelivr.net',
   'fonts.googleapis.com',
   'fonts.gstatic.com',
-  'www.gstatic.com'
+  'www.gstatic.com',
+  'huggingface.co',
+  'cdn-lfs.huggingface.co',
+  'cdn-lfs-us-1.huggingface.co'
 ]);
 
 self.addEventListener('install', (event) => {
@@ -69,7 +77,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_NAME, IMG_CACHE_NAME, CDN_CACHE_NAME]);
+  const keep = new Set([CACHE_NAME, IMG_CACHE_NAME, CDN_CACHE_NAME, MODEL_CACHE_NAME]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -91,6 +99,24 @@ self.addEventListener('fetch', (event) => {
   // Always bypass cache for version.json so updates are detected immediately
   if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
     event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json' } })));
+    return;
+  }
+
+  // Cache-first for Piper AI voice models & ONNX WASM runtimes (same-origin or allowed CDN, persisted across updates)
+  if (/\.(?:onnx|onnx\.json|wasm)(?:\?|$)/i.test(url.pathname) && (url.origin === self.location.origin || ALLOWED_CDN_HOSTS.has(url.hostname))) {
+    event.respondWith(
+      caches.open(MODEL_CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.ok) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          }).catch(() => cached || new Response('', { status: 504 }));
+        })
+      )
+    );
     return;
   }
 

@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.9 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
+// Bếp 1 Nồi v16.0.0 — Smart "Hôm nay ăn gì?" Picker (Zero-Build Feature Module)
 (function () {
   'use strict';
 
@@ -135,7 +135,7 @@
     }
 
     const r = result.recipe;
-    const esc = (window.BEP_DATA && window.BEP_DATA.escapeHtml) || ((s) => String(s || ''));
+    const esc = (window.BEP_DATA && window.BEP_DATA.escapeHtml) || ((s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
     const safeUrl = (window.BepCore && window.BepCore.safeImageUrl) || ((u) => u);
     const match = typeof api.computeMatch === 'function' ? api.computeMatch(r) : null;
     const state = api.getState() || {};

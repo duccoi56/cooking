@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.9 — Global Keyboard Shortcuts & Accessibility Navigation
+// Bếp 1 Nồi v16.0.0 — Global Keyboard Shortcuts & Accessibility Navigation
 (function () {
   'use strict';
 

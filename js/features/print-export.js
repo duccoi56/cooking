@@ -1,15 +1,18 @@
-// Bếp 1 Nồi v15.3.9 — Print-Friendly Kitchen Sheets & PWA Shortcut Deep-Links
+// Bếp 1 Nồi v16.0.0 — Print-Friendly Kitchen Sheets & PWA Shortcut Deep-Links
 (function () {
   'use strict';
 
   function triggerPrint(modeClass) {
     document.body.classList.remove('print-mode-shopping', 'print-mode-recipe');
     if (modeClass) document.body.classList.add(modeClass);
+    let fallbackTimer = null;
     const cleanup = () => {
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
       document.body.classList.remove('print-mode-shopping', 'print-mode-recipe');
       window.removeEventListener('afterprint', cleanup);
     };
     window.addEventListener('afterprint', cleanup);
+    fallbackTimer = setTimeout(cleanup, 60000);
     window.print();
   }
 

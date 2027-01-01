@@ -1,4 +1,4 @@
-/* Bếp 1 Nồi v15.3.9 — Custom Editorial Styles (Zero-Build Static CSS) */
+/* Bếp 1 Nồi v16.0.0 — Custom Editorial Styles (Zero-Build Static CSS) */
 :root {
   --bg-cream: #FBF9F5;
   --surface: #FFFFFF;
@@ -233,4 +233,25 @@ html.dark #sp-cart-btn {
     border-color: #D1D5DB !important;
     break-inside: avoid;
   }
+}
+
+/* === Bếp 1 Nồi v16.0.0 — Bổ sung lớp tiện ích tĩnh cho Audio AI, Hẹn giờ & Ghi âm === */
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bg-\[\#D48312\] { background-color: #D48312; }
+.hover\:bg-\[\#D48312\]:hover { background-color: #D48312; }
+.bg-\[\#EF4444\] { background-color: #EF4444; }
+.bg-\[\#E8DFD1\] { background-color: #E8DFD1; }
+html.dark .bg-\[\#E8DFD1\] { background-color: #382D25 !important; }
+.text-\[\#FCA5A5\] { color: #FCA5A5; }
+.max-w-\[160px\] { max-width: 160px; }
+.max-w-\[200px\] { max-width: 200px; }
+.min-w-\[130px\] { min-width: 130px; }
+.duration-75 { transition-duration: 75ms; }
+#cm-ptt-btn { touch-action: none; -webkit-user-select: none; user-select: none; }
+@media (min-width: 640px) {
+  .sm\:max-w-\[220px\] { max-width: 220px; }
+  .sm\:max-w-\[250px\] { max-width: 250px; }
+}
+@media (min-width: 1024px) {
+  .lg\:inline { display: inline; }
 }

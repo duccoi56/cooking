@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 14 Cửa (QA Gate v15.3.9)
+ * Bếp 1 Nồi — Bộ Kiểm Định Tự Động 15 Cửa (QA Gate v16.0.0)
  * Hỗ trợ kiến trúc mô-đun Web tĩnh Zero-Build (index.html + assets/app.css + js/*.js + data/*.js).
  * Không cần cài thư viện ngoài (chỉ dùng Node.js chuẩn >= 16).
  */
@@ -53,6 +53,10 @@ const jsModuleFiles = [
   "js/core/search.js",
   "js/core/culinary-engine.js",
   "js/core/share-crypto.js",
+  "js/core/speech-normalizer.js",
+  "js/features/tts-engine.js",
+  "js/features/voice-controller.js",
+  "js/workers/tts-worker.js",
   "js/app.js",
   "js/features/smart-picker.js",
   "js/features/shortcuts.js",
@@ -132,6 +136,7 @@ recordGate(1, "Cú pháp JS (App + Data + QR) & Đồng bộ phiên bản", g1Er
 
 if (!fullScript || !dataSrc || g1Err.some(e => e.startsWith("Lỗi cú pháp"))) {
   
+
 printReportAndExit();
 }
 
@@ -312,7 +317,7 @@ const requiredFiles = [
   "vendor/lucide.min.js", "vendor/confetti.browser.min.js",
   "data/recipes-index.js", "data/recipes-data.js", "data/qr-mini.js", "data/cloud-config.js",
   "js/boot-shell.js", "js/core/storage.js", "js/core/search.js",
-  "js/core/culinary-engine.js", "js/core/share-crypto.js", "js/app.js",
+  "js/core/culinary-engine.js", "js/core/share-crypto.js", "js/core/speech-normalizer.js", "js/features/tts-engine.js", "js/features/voice-controller.js", "js/workers/tts-worker.js", "js/app.js",
   "js/features/smart-picker.js", "js/features/shortcuts.js", "js/features/print-export.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon-180.png", "icons/favicon-32.png", "icons/brand-logo.webp"
 ];
@@ -973,7 +978,7 @@ if (!appJsText1535.includes('escapeHtml(prepSuffix)')) {
   }
 }
 
-// v15.3.9 Regression Locks: Safari lookbehind-free timer, calibrateInductionRow bare levels, bibimbap parens, 5 aisle fixes, getSafeCostVnd, offline prefetch failure tracking, screen-only Dark Mode & 10/10 modal A11y
+// v16.0.0 Regression Locks: Safari lookbehind-free timer, calibrateInductionRow bare levels, bibimbap parens, 5 aisle fixes, getSafeCostVnd, offline prefetch failure tracking, screen-only Dark Mode & 10/10 modal A11y
 if (/\(\?<[=!]/.test(appJsText1535)) {
   g14Err.push('js/app.js chứa RegExp lookbehind gây crash Safari < 16.4');
 }
@@ -1023,18 +1028,180 @@ if (!appJsText1535.includes('let failed = 0;')) {
   }
 }
 
+
+// v16.0.0 Stage 1 Regression Locks: BepSpeechNormalizer, Unified AudioQueue, Cook Intro/Outro & Multi-stage Timer
+{
+  const normSrc = fs.readFileSync(path.join(targetDir, 'js/core/speech-normalizer.js'), 'utf8');
+  if (/\(\?<!|\(\?<=/.test(normSrc)) {
+    g14Err.push('js/core/speech-normalizer.js chứa RegExp lookbehind không tương thích Safari < 16.4');
+  }
+  const normCtx = {};
+  vm.createContext(normCtx);
+  vm.runInContext(normSrc, normCtx);
+  const norm = normCtx.BepSpeechNormalizer;
+  if (!norm || typeof norm.normalizeForSpeech !== 'function' || typeof norm.splitIntoChunks !== 'function') {
+    g14Err.push('BepSpeechNormalizer thiếu API normalizeForSpeech/splitIntoChunks');
+  } else {
+    const sample = norm.normalizeForSpeech('Đun <b>180–200°C</b> hoặc 1200W trong 1/2 phút với 1,5g muối và 200ml nước');
+    if (!sample.includes('180 đến 200 độ C') || !sample.includes('1200 oát') || !sample.includes('một phần hai phút') || !sample.includes('1 phẩy 5 gam') || !sample.includes('200 mi-li-lít')) {
+      g14Err.push('BepSpeechNormalizer.normalizeForSpeech chuẩn hóa sai: ' + sample);
+    }
+    const chunks = norm.splitIntoChunks('Câu một rất ngắn. Câu hai cũng rất ngắn. ' + 'Từ '.repeat(60) + 'kết thúc.', 100);
+    if (chunks.length < 2 || chunks.some(c => c.length > 105)) {
+      g14Err.push('BepSpeechNormalizer.splitIntoChunks tách đoạn chưa đạt ngưỡng: ' + chunks.length);
+    }
+  }
+  const requiredStage1Symbols = ['enqueueSpeech', 'buildCookIntroScript', 'speakCookIntroAndStep', 'playCountdownTick', 'playSuccessChime', 'saveTimersToStorage', 'loadTimersFromStorage', 'bep:speech-start', 'bep:speech-end'];
+  for (const sym of requiredStage1Symbols) {
+    if (!appJsText1535.includes(sym)) {
+      g14Err.push('js/app.js thiếu thành phần Giai đoạn 1: ' + sym);
+    }
+  }
+}
+
+
+// v16.0.0 Stage 2 Regression Locks: Piper ONNX WASM Worker (single-thread), BepTTS, IndexedDB v2 audio_cache & MODEL_CACHE_NAME
+{
+  const workerSrc = fs.readFileSync(path.join(targetDir, 'js/workers/tts-worker.js'), 'utf8');
+  if (!workerSrc.includes('numThreads = 1')) {
+    g14Err.push('js/workers/tts-worker.js chưa ép WASM single-thread (numThreads = 1)');
+  }
+  if (/\(\?<!|\(\?<=/.test(workerSrc)) {
+    g14Err.push('js/workers/tts-worker.js chứa RegExp lookbehind không tương thích Safari < 16.4');
+  }
+  const ttsSrc = fs.readFileSync(path.join(targetDir, 'js/features/tts-engine.js'), 'utf8');
+  const ttsCtx = { window: {}, globalThis: {} };
+  ttsCtx.window = ttsCtx;
+  vm.createContext(ttsCtx);
+  vm.runInContext(ttsSrc, ttsCtx);
+  if (!ttsCtx.BepTTS || typeof ttsCtx.BepTTS.speakChunks !== 'function' || typeof ttsCtx.BepTTS.downloadModel !== 'function' || typeof ttsCtx.BepTTS.prefetchChunks !== 'function') {
+    g14Err.push('js/features/tts-engine.js thiếu API BepTTS chuẩn');
+  }
+  const st2Txt = fs.readFileSync(path.join(targetDir, 'js/core/storage.js'), 'utf8');
+  if (!st2Txt.includes("'audio_cache'") || !st2Txt.includes("'voice_notes'") || !st2Txt.includes("indexedDB.open('bep_1_noi_db', 2)")) {
+    g14Err.push('js/core/storage.js chưa nâng cấp IndexedDB v2 (audio_cache + voice_notes)');
+  }
+  const sw2Txt = fs.readFileSync(path.join(targetDir, 'sw.js'), 'utf8');
+  if (!sw2Txt.includes("MODEL_CACHE_NAME = 'bep-1-noi-models-v1'") || !sw2Txt.includes('CDN_CACHE_NAME, MODEL_CACHE_NAME')) {
+    g14Err.push('sw.js chưa cấu hình kho MODEL_CACHE_NAME bền vững qua các bản cập nhật');
+  }
+}
+
+
+// v16.0.0 Stage 3 Regression Locks: BepVoice phonetic aliases, Wake Word, 15 commands, Half-Duplex & voice_notes DB
+{
+  const vcSrc = fs.readFileSync(path.join(targetDir, 'js/features/voice-controller.js'), 'utf8');
+  if (/\(\?<!|\(\?<=/.test(vcSrc)) {
+    g14Err.push('js/features/voice-controller.js chứa RegExp lookbehind không tương thích Safari < 16.4');
+  }
+  const vcCtx = { window: {}, globalThis: {} };
+  vcCtx.window = vcCtx;
+  vm.createContext(vcCtx);
+  vm.runInContext(vcSrc, vcCtx);
+  const bv = vcCtx.BepVoice;
+  if (!bv || typeof bv.parseCommandFromAlternatives !== 'function') {
+    g14Err.push('js/features/voice-controller.js thiếu API BepVoice');
+  } else {
+    const c1 = bv.parseCommandFromAlternatives([{ transcript: 'nước tiếp', confidence: 0.9 }], { wakeWordMode: false });
+    if (!c1 || c1.action !== 'step_next') g14Err.push('BepVoice chưa chuẩn hóa từ đồng âm "nước tiếp" -> step_next');
+    const c2 = bv.parseCommandFromAlternatives([{ transcript: 'sang bước ba', confidence: 0.9 }], { wakeWordMode: false });
+    if (!c2 || c2.action !== 'jump_step' || c2.step !== 3) g14Err.push('BepVoice chưa nhận lệnh "sang bước ba" -> jump_step 3');
+    const c3 = bv.parseCommandFromAlternatives([{ transcript: 'bước tiếp', confidence: 0.9 }], { wakeWordMode: true });
+    if (c3 !== null) g14Err.push('BepVoice không lọc bỏ lệnh thiếu từ khóa "Bếp ơi" khi bật wakeWordMode');
+    const c4 = bv.parseCommandFromAlternatives([{ transcript: 'bếp ơi, còn bao lâu', confidence: 0.9 }], { wakeWordMode: true });
+    if (!c4 || c4.action !== 'timer_remaining') g14Err.push('BepVoice chưa khớp "bếp ơi, còn bao lâu" khi bật wakeWordMode');
+    const c5 = bv.parseCommandFromAlternatives([{ transcript: 'tắt chuồng', confidence: 0.9 }], { wakeWordMode: true, isInterim: true });
+    if (!c5 || c5.action !== 'alarm_stop') g14Err.push('BepVoice chưa khớp khẩn cấp interim "tắt chuồng" -> alarm_stop');
+  }
+  const st3Txt = fs.readFileSync(path.join(targetDir, 'js/core/storage.js'), 'utf8');
+  if (!st3Txt.includes('getVoiceNotes') || !st3Txt.includes('addVoiceNote') || !st3Txt.includes('deleteVoiceNote')) {
+    g14Err.push('js/core/storage.js thiếu API getVoiceNotes/addVoiceNote/deleteVoiceNote');
+  }
+}
+
 recordGate(
   14,
-  "Định lượng, Đơn vị, Pantry ID, Quầy chợ, Mẹo sâu & Hồi quy (v15.3.9)",
+  "Định lượng, Đơn vị, Pantry ID, Quầy chợ, Mẹo sâu & Hồi quy (v16.0.0)",
   g14Err,
   `Pantry khớp 100% | 0 lỗi định lượng/rau thơm | 12/12 quầy chợ | Chay/Cứu món/Cảm quan/SmartPicker chuẩn`
 );
+
+// --- CỬA 15: HỆ THỐNG GIỌNG ĐỌC AI (PIPER WASM), HẸN GIỜ ĐA MỐC & GHI ÂM/LỆNH NÓI (v16.0.0) ---
+const g15Err = [];
+{
+  const swText16 = fs.readFileSync(path.join(targetDir, 'sw.js'), 'utf8');
+  const idxModelRoute = swText16.indexOf('MODEL_CACHE_NAME).then');
+  const idxCdnRoute = swText16.indexOf('CDN_CACHE_NAME).then');
+  if (idxModelRoute === -1 || idxCdnRoute === -1 || idxModelRoute > idxCdnRoute) {
+    g15Err.push('sw.js phải định tuyến MODEL_CACHE_NAME (.onnx/.wasm) TRƯỚC CDN_CACHE_NAME để bắt đúng model cross-origin');
+  }
+  const coreModules = [
+    './js/core/speech-normalizer.js',
+    './js/features/tts-engine.js',
+    './js/features/voice-controller.js',
+    './js/workers/tts-worker.js'
+  ];
+  for (const cm of coreModules) {
+    if (!swText16.includes(cm)) g15Err.push(`sw.js CORE_ASSETS thiếu ${cm}`);
+  }
+  const workerTxt16 = fs.readFileSync(path.join(targetDir, 'js/workers/tts-worker.js'), 'utf8');
+  if (!workerTxt16.includes('numThreads = 1')) g15Err.push('tts-worker.js chưa ép single-thread WASM (numThreads = 1)');
+  if (!workerTxt16.includes("MODEL_CACHE_NAME = 'bep-1-noi-models-v1'")) g15Err.push('tts-worker.js lệch tên kho MODEL_CACHE_NAME');
+
+  const vcTxt16 = fs.readFileSync(path.join(targetDir, 'js/features/voice-controller.js'), 'utf8');
+  if (!vcTxt16.includes('bep:speech-start') || !vcTxt16.includes('bep:speech-end')) {
+    g15Err.push('voice-controller.js thiếu cơ chế Half-Duplex chống echo TTS');
+  }
+  if (!vcTxt16.includes('MediaRecorder') || !vcTxt16.includes('audio/mp4')) {
+    g15Err.push('voice-controller.js thiếu MediaRecorder hoặc fallback audio/mp4 cho iOS Safari');
+  }
+
+  const docTxt16 = fs.readFileSync(path.join(targetDir, 'HUONG-DAN-DONG-GOI-VA-CAP-NHAT.md'), 'utf8');
+
+  // Kiểm tra vá 9 lỗi sâu (v16.0.0 audit)
+  const css16 = fs.readFileSync(path.join(targetDir, 'assets/app.css'), 'utf8');
+  for (const mustCss of ['.grid-cols-5', '#cm-ptt-btn', 'touch-action: none', '.bg-\\[\\#EF4444\\]']) {
+    if (!css16.includes(mustCss)) g15Err.push(`assets/app.css thiếu lớp tiện ích tĩnh: ${mustCss}`);
+  }
+  const norm16Ctx = {};
+  vm.createContext(norm16Ctx);
+  vm.runInContext(fs.readFileSync(path.join(targetDir, 'js/core/speech-normalizer.js'), 'utf8'), norm16Ctx);
+  const sThousands = norm16Ctx.BepSpeechNormalizer.normalizeForSpeech('Giá 35.000đ, bếp 1.200W, đun 1 1/2 phút hoặc 2p');
+  if (sThousands.includes('phẩy 000') || sThousands.includes('phẩy 200') || !sThousands.includes('1 rưỡi phút') || !sThousands.includes('2 phút')) {
+    g15Err.push('speech-normalizer.js lỗi xử lý hàng nghìn/hỗn số/đơn vị p: ' + sThousands);
+  }
+  const vc16Ctx = { window: {}, globalThis: {} };
+  vc16Ctx.window = vc16Ctx;
+  vm.createContext(vc16Ctx);
+  vm.runInContext(vcTxt16, vc16Ctx);
+  const st2 = vc16Ctx.BepVoice.parseCommandFromAlternatives([{ transcript: 'bước thứ hai', confidence: 0.9 }], {});
+  if (!st2 || st2.action !== 'jump_step' || st2.step !== 2) g15Err.push('BepVoice chưa hiểu lệnh "bước thứ hai"');
+  const ttsTxt16 = fs.readFileSync(path.join(targetDir, 'js/features/tts-engine.js'), 'utf8');
+  if (!ttsTxt16.includes('for (let i = spokenCount; i < list.length; i++)')) {
+    g15Err.push('tts-engine.js chưa tiếp tục fallback từ spokenCount (có nguy cơ đọc lặp câu)');
+  }
+  if (!appJsText1535.includes('STALE_EXPIRED_MS') || !appJsText1535.includes('voiceNotesRenderSeq')) {
+    g15Err.push('js/app.js thiếu lọc timer quá hạn cũ hoặc chống race condition renderRecipeVoiceNotes');
+  }
+
+  if (!docTxt16.includes('v16.0.0')) {
+    g15Err.push('HUONG-DAN-DONG-GOI-VA-CAP-NHAT.md chưa cập nhật phiên bản v16.0.0');
+  }
+}
+
+recordGate(
+  15,
+  "Giọng đọc AI Piper WASM, Hẹn giờ đa mốc & Ghi âm chống nhiễu (v16.0.0)",
+  g15Err,
+  "SpeechNormalizer + Piper WASM single-thread + MODEL_CACHE_NAME cross-origin + BepVoice 15 lệnh + MediaRecorder iOS/Android"
+);
+
 
 printReportAndExit();
 
 function printReportAndExit() {
   console.log(`\n=============================================================`);
-  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 14 CỬA (QA GATE v15.3.9)`);
+  console.log(`  BẾP 1 NỒI — KIỂM ĐỊNH TỰ ĐỘNG 15 CỬA (QA GATE v16.0.0)`);
   console.log(`  Thư mục: ${targetDir}`);
   console.log(`=============================================================`);
   let totalErrors = 0;

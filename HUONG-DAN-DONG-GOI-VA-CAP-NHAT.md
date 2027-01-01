@@ -1,4 +1,4 @@
-# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v15.3.9)
+# Hướng dẫn Đóng gói & Thiết lập Đồng bộ — Bếp 1 Nồi (v16.0.0)
 
 Gói này đã hoàn thiện trọn bộ **3 giai đoạn nâng cấp**: kiến trúc tách mô-đun dữ liệu nhẹ gọn, **True Offline PWA**, lưu trữ **IndexedDB**, điều khiển **Lệnh nói rảnh tay**, **Giải cứu tủ lạnh**, **Chia sẻ Link & Mã QR ngoại tuyến (v1–v10 chuẩn ISO/IEC 18004)** và **Đồng bộ Đám mây Thời gian thực (Đăng nhập Google 1 chạm hoặc Mã đồng bộ gia đình)**.
 
@@ -10,7 +10,7 @@ Gói này đã hoàn thiện trọn bộ **3 giai đoạn nâng cấp**: kiến 
 - `images/`: 200 ảnh món ăn định dạng `.webp` tải lười (`lazy loading`) và cache riêng biệt.
 - `icons/`: Bộ 5 icon chuẩn PWA (`512px`, `192px`, `180px`, `32px`, `brand-logo.webp`).
 - `sw.js`, `manifest.webmanifest`, `version.json`: Cấu hình PWA & tự động cập nhật.
-- `qa-check.js`: Bộ kiểm định tự động **14 cửa** không cần cài thư viện ngoài.
+- `qa-check.js`: Bộ kiểm định tự động **15 cửa** không cần cài thư viện ngoài.
 
 ## 2. Kích hoạt Đồng bộ Google 1 chạm & Mã đồng bộ gia đình (Miễn phí với Firebase Spark)
 1. Vào [Firebase Console](https://console.firebase.google.com/) → **Create project** (gói Spark miễn phí).
@@ -44,11 +44,11 @@ Kéo thả **nguyên thư mục `bep-1-noi-pwa`** lên:
 2. **GitHub Pages**: Tải lên nhánh `main` → **Settings → Pages**.
 3. **Vercel / Cloudflare Pages**: Kéo thả trực tiếp hoặc kết nối Git.
 
-## 4. Kiểm định tự động 14 cửa trước khi phát hành
+## 4. Kiểm định tự động 15 cửa trước khi phát hành
 ```bash
 node qa-check.js
 ```
-Khi màn hình báo **`KẾT QUẢ: ĐẠT 14/14 CỬA (0 LỖI) — SẴN SÀNG PHÁT HÀNH!`**, bản đóng gói đã sẵn sàng phát hành.
+Khi màn hình báo **`KẾT QUẢ: ĐẠT 15/15 CỬA (0 LỖI) — SẴN SÀNG PHÁT HÀNH!`**, bản đóng gói đã sẵn sàng phát hành.
 
 
 ## Kiến trúc mô-đun Web tĩnh Zero-Build (từ v15.1.0)
@@ -67,3 +67,21 @@ Khi màn hình báo **`KẾT QUẢ: ĐẠT 14/14 CỬA (0 LỖI) — SẴN SÀNG
 - `js/features/smart-picker.js`: Hộp thoại "Hôm nay ăn gì?" lọc theo thời gian, gu vị, tủ lạnh và tránh lặp món nấu trong 3 ngày gần đây.
 - `js/features/shortcuts.js`: Phím tắt bàn phím cho Hub (`/`, `S`, `Esc`) và Cook Mode (`ArrowLeft`/`ArrowRight`/`Space`, `T`, `R`, `D`).
 - `js/features/print-export.js`: In phiếu công thức / giỏ đi chợ tiết kiệm mực (`@media print`) và điều hướng sâu từ PWA Shortcuts (`#open=picker|planner|shopping|pantry`).
+
+
+## 5. Tính năng mới trong v16.0.0 (Audio AI, Hẹn giờ đa mốc & Ghi âm rảnh tay)
+- **Chuẩn hóa văn bản đọc (`js/core/speech-normalizer.js`)**: Tự chuyển `°C`, `W`, `g`, `ml`, `1/2`, `1–2 phút` sang tiếng Việt tự nhiên, tách câu ngắn không dùng RegExp lookbehind (tương thích Safari < 16.4).
+- **Giọng đọc AI ngoại tuyến Piper WASM (`js/features/tts-engine.js` + `js/workers/tts-worker.js`)**:
+  - Chạy trong Web Worker ở chế độ **single-thread WASM (`numThreads = 1`)**, không cần header `COOP/COEP` nên giữ nguyên khả năng Đăng nhập Google Firebase Auth trên GitHub Pages/Netlify.
+  - Tải theo yêu cầu trong **Bếp nhà mình → Giọng đọc AI ngoại tuyến (Piper)** (`vi_VN-vais1000-medium` hoặc `vi_VN-25hours_single-low`, ~63 MB), lưu bền trong kho cache `bep-1-noi-models-v1` (không bị xóa khi cập nhật ứng dụng).
+  - Hỗ trợ phát nối tiếp từng câu (streaming), tổng hợp trước bước tiếp theo (Lookahead), chỉnh tốc độ `0.85x–1.25x`, tạm dừng/tiếp tục đọc và tự động fallback về `speechSynthesis` khi chưa tải model.
+- **Hẹn giờ đa mốc & Báo thức bền vững**: Nhắc mốc 50% (timer ≥ 5 phút), 1 phút (≥ 3 phút), 30 giây, đếm ngược 5 giây cuối; lặp chuông báo khi hết giờ kèm nút **Tắt chuông / +1 phút**, lưu bền vào `localStorage` và hỗ trợ Thông báo nền (`Notification API`).
+- **Hệ thống Ghi âm & 15 lệnh nói chống nhiễu (`js/features/voice-controller.js`)**:
+  - Half-Duplex tự chống nghe lại giọng đọc của app, `interimResults` tức thì, duyệt `maxAlternatives = 3` + từ điển đồng âm tiếng Việt.
+  - Thanh sóng âm VU meter, chế độ gọi **"Bếp ơi"** chống nhiễu bếp, nút **Giữ nói (Push-to-Talk)** loại bỏ tiếng bíp lặp trên Android.
+  - 15 nhóm lệnh: *"Bước tiếp"*, *"Quay lại"*, *"Sang bước [số]"*, *"Đánh dấu xong"*, *"Đọc lại"*, *"Đọc nguyên liệu"*, *"Lửa bao nhiêu"*, *"Đọc chậm lại / nhanh hơn"*, *"Hẹn giờ [X] phút"*, *"Thêm [X] phút"*, *"Còn bao lâu"*, *"Tạm dừng"*, *"Tắt chuông"*, *"Im lặng"*, *"Cứu món"*.
+  - **Ghi chú giọng nói** (tối đa 30 giây/đoạn, `audio/webm;codecs=opus` trên Chrome/Android và tự động fallback `audio/mp4` trên Safari/iOS) lưu offline trong IndexedDB (`bep_1_noi_db` v2, store `voice_notes`).
+
+## 6. Danh mục kiểm thử đa thiết bị trước khi phát hành
+- **Chrome Android**: Kiểm tra tải gói giọng AI Piper (~63 MB), phát bước liên tục khi khóa màn hình/WakeLock, thử nút **Giữ nói (Push-to-Talk)** không kêu bíp lặp và thử báo thức hẹn giờ lặp.
+- **Safari iOS**: Kiểm tra chạm đầu tiên mở khóa `AudioContext`, fallback mượt về giọng `Linh` nếu thiết bị ít RAM, kiểm tra ghi chú giọng nói phát lại chuẩn `audio/mp4`.

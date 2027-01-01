@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.9 — Serverless Link/QR Encoding & Household Sync Crypto Helpers
+// Bếp 1 Nồi v16.0.0 — Serverless Link/QR Encoding & Household Sync Crypto Helpers
 (function () {
   'use strict';
   function encodeSharePayload(obj) {

@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.9 — Main Application Runtime (Zero-Build Static PWA)
+// Bếp 1 Nồi v16.0.0 — Main Application Runtime (Zero-Build Static PWA)
 (function () {
   'use strict';
   function __bootBepApp() {
@@ -61,6 +61,12 @@
     mealPlan: {}, // { dayIndex: { recipeId, servings } }
     darkMode: false,
     autoSpeak: false,
+    introSpeak: true,
+    timerPreAlerts: true,
+    ttsEngine: 'auto',
+    ttsVoiceId: 'vi_VN-vais1000-medium',
+    speechRate: 0.96,
+    voiceWakeWord: false,
     cookHistory: [], // [{ id, recipeId, title, servings, costVnd, kcal, cookedAt }]
     shoppingBought: {}, // { aggKey: true }
     shoppingHidePantry: false,
@@ -378,37 +384,132 @@
     }
   });
 
-  // --- WEB AUDIO CHIME & GLOBAL TIMER ---
+  // --- WEB AUDIO CHIME, MULTI-STAGE ALERTS & GLOBAL TIMER (v16.0.0) ---
   let audioCtx = null;
-  function playChime() {
+  function getAudioCtx() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return null;
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playToneSequence(notes, volume) {
     if (!state.soundEnabled) return;
     try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      [587.33, 880, 1174.66].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const vol = volume || 0.2;
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = n.type || 'sine';
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+        gain.gain.setValueAtTime(0.001, now + n.start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + n.start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.14);
-        osc.stop(now + idx * 0.14 + 0.5);
+        gain.connect(ctx.destination);
+        osc.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.04);
       });
     } catch (e) {}
   }
 
-  // V3.1: Multi-Timer Stack (supports up to 3 concurrent timers)
+  function playChime() {
+    playToneSequence([
+      { freq: 587.33, start: 0, dur: 0.42 },
+      { freq: 880, start: 0.14, dur: 0.42 },
+      { freq: 1174.66, start: 0.28, dur: 0.48 }
+    ], 0.24);
+  }
+
+  function playSoftCue() {
+    playToneSequence([
+      { freq: 659.25, start: 0, dur: 0.22 },
+      { freq: 880, start: 0.13, dur: 0.28 }
+    ], 0.14);
+  }
+
+  function playCountdownTick(secLeft) {
+    const freq = secLeft === 1 ? 1046.5 : 783.99;
+    playToneSequence([{ freq, start: 0, dur: 0.11, type: 'triangle' }], 0.12);
+  }
+
+  function playSuccessChime() {
+    playToneSequence([
+      { freq: 523.25, start: 0, dur: 0.24 },
+      { freq: 659.25, start: 0.11, dur: 0.24 },
+      { freq: 783.99, start: 0.22, dur: 0.28 },
+      { freq: 1046.5, start: 0.34, dur: 0.48 }
+    ], 0.2);
+  }
+
+  function sendBackgroundNotification(title, body) {
+    try {
+      if (!document.hidden) return;
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      new Notification(title, {
+        body: body || '',
+        icon: './icons/icon-192.png',
+        badge: './icons/icon-192.png',
+        tag: 'bep-1-noi-timer',
+        renotify: true
+      });
+    } catch (e) {}
+  }
+
+  // V3.1 + V16.0.0: Multi-Timer Stack (up to 3 concurrent timers, persistent & multi-stage alerts)
+  const TIMER_STORAGE_KEY = 'bep_1_noi_v1_timers';
   let activeTimers = [];
   let masterTimerInterval = null;
   const timerState = {
     get activeId() { return activeTimers.length > 0 ? activeTimers[0].id : null; }
   };
+
+  function saveTimersToStorage() {
+    try {
+      if (activeTimers.length === 0) {
+        localStorage.removeItem(TIMER_STORAGE_KEY);
+      } else {
+        localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(activeTimers));
+      }
+    } catch (e) {}
+  }
+
+  function loadTimersFromStorage() {
+    try {
+      const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length === 0) return;
+      const now = Date.now();
+      const STALE_EXPIRED_MS = 15 * 60 * 1000;
+      activeTimers = arr
+        .filter(t => t && typeof t.id === 'string' && typeof t.label === 'string')
+        .filter(t => t.paused || !t.endTime || (now - Number(t.endTime) < STALE_EXPIRED_MS))
+        .slice(0, 3)
+        .map(t => ({
+          id: t.id,
+          label: t.label,
+          total: Math.max(1, Number(t.total) || 60),
+          remaining: Math.max(0, Number(t.remaining) || 0),
+          endTime: Number(t.endTime) || now,
+          paused: !!t.paused,
+          done: !!t.done,
+          alarming: !!t.alarming,
+          lastAlarmAt: Number(t.lastAlarmAt) || 0,
+          warnedHalf: !!t.warnedHalf,
+          warned60: !!t.warned60,
+          warned30: !!t.warned30,
+          lastTickSec: Number(t.lastTickSec) || 0
+        }));
+      if (activeTimers.length > 0) {
+        ensureMasterTick();
+      }
+    } catch (e) {}
+  }
 
   function formatClock(sec) {
     const safe = Math.max(0, sec);
@@ -419,26 +520,90 @@
 
   function syncTimersFromClock() {
     const now = Date.now();
-    let finishedLabels = [];
+    const newlyFinished = [];
+    let shouldRepeatAlarm = false;
+    const preAlertsOn = state.timerPreAlerts !== false;
+    let dirty = false;
+
     activeTimers.forEach(t => {
-      if (t.paused || t.done) return;
+      if (t.paused) return;
+      if (t.done) {
+        if (t.alarming && (now - (t.lastAlarmAt || 0) >= 7000)) {
+          t.lastAlarmAt = now;
+          shouldRepeatAlarm = true;
+        }
+        return;
+      }
+
       const left = Math.ceil(((t.endTime || now) - now) / 1000);
       t.remaining = Math.max(0, left);
+
+      // Cảnh báo nhiều mốc trước khi hết giờ
+      if (preAlertsOn && t.remaining > 0) {
+        const halfMark = Math.floor(t.total / 2);
+        if (t.total >= 300 && !t.warnedHalf && t.remaining <= halfMark && t.remaining > 70) {
+          t.warnedHalf = true;
+          dirty = true;
+          playSoftCue();
+          showToast(`Đã qua nửa giờ: ${t.label} — nhớ đảo đều hoặc kiểm tra nồi`);
+          if (typeof enqueueSpeech === 'function' && (state.autoSpeak || state.soundEnabled)) {
+            enqueueSpeech(`Đã qua nửa thời gian ${t.label}, bạn nhớ kiểm tra hoặc đảo đều nhé.`, { priority: 2, source: 'timer-half' });
+          }
+        } else if (t.total >= 180 && !t.warned60 && t.remaining <= 60 && t.remaining > 35) {
+          t.warned60 = true;
+          dirty = true;
+          playSoftCue();
+          showToast(`Còn 1 phút: ${t.label}`);
+          if (typeof enqueueSpeech === 'function' && (state.autoSpeak || state.soundEnabled)) {
+            enqueueSpeech(`Còn 1 phút nữa là xong ${t.label}.`, { priority: 2, source: 'timer-60s' });
+          }
+        } else if (t.total >= 75 && !t.warned30 && t.remaining <= 30 && t.remaining > 10) {
+          t.warned30 = true;
+          dirty = true;
+          playSoftCue();
+          showToast(`Còn 30 giây: ${t.label} — chuẩn bị tắt bếp hoặc lật mặt`);
+          if (typeof enqueueSpeech === 'function' && (state.autoSpeak || state.soundEnabled)) {
+            enqueueSpeech(`Còn 30 giây nữa, chuẩn bị cho ${t.label}.`, { priority: 2, source: 'timer-30s' });
+          }
+        } else if (t.remaining <= 5 && t.remaining >= 1 && t.lastTickSec !== t.remaining) {
+          t.lastTickSec = t.remaining;
+          playCountdownTick(t.remaining);
+        }
+      }
+
       if (t.remaining <= 0) {
         t.remaining = 0;
         t.done = true;
-        finishedLabels.push(t.label);
+        t.alarming = true;
+        t.lastAlarmAt = now;
+        dirty = true;
+        newlyFinished.push(t.label);
       }
     });
-    if (finishedLabels.length > 0) {
+
+    // Đưa bộ hẹn giờ đang báo thức lên vị trí chính (index 0) để luôn thấy nút Tắt chuông / +1 phút
+    const alarmingIdx = activeTimers.findIndex(t => t.done && t.alarming);
+    if (alarmingIdx > 0) {
+      const [alarmItem] = activeTimers.splice(alarmingIdx, 1);
+      activeTimers.unshift(alarmItem);
+      dirty = true;
+    }
+
+    if (newlyFinished.length > 0) {
+      const msg = 'Hết giờ: ' + newlyFinished.join(', ') + '!';
       playChime();
       if (navigator.vibrate) { try { navigator.vibrate([250, 120, 250, 120, 400]); } catch (e) {} }
-      showToast('Hết giờ: ' + finishedLabels.join(', ') + '!');
-      setTimeout(() => {
-        activeTimers = activeTimers.filter(t => !t.done);
-        updateTimerUI();
-      }, 3000);
+      showToast(msg + ' Bấm Tắt chuông hoặc +1 phút');
+      sendBackgroundNotification('Hết giờ hẹn — Bếp 1 Nồi', msg);
+      if (typeof enqueueSpeech === 'function' && (state.autoSpeak || state.soundEnabled)) {
+        enqueueSpeech(`Hết giờ ${newlyFinished.join(' và ')}! Hãy kiểm tra nồi ngay nhé.`, { priority: 3, source: 'timer-done' });
+      }
+    } else if (shouldRepeatAlarm) {
+      playChime();
+      if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
     }
+
+    if (dirty) saveTimersToStorage();
     updateTimerUI();
   }
 
@@ -471,12 +636,30 @@
       return;
     }
     const primary = activeTimers[0];
+    const isAlarming = !!(primary.done && primary.alarming);
     bar.classList.remove('hidden');
     document.getElementById('active-timer-label').textContent = primary.label + (activeTimers.length > 1 ? ` (+${activeTimers.length - 1} bộ đếm khác)` : '');
     document.getElementById('active-timer-clock').textContent = formatClock(primary.remaining);
-    document.getElementById('active-timer-status').textContent = primary.done ? 'Hết giờ!' : primary.paused ? 'Tạm dừng' : 'Đang chạy';
-    document.getElementById('timer-pause-resume').textContent = primary.paused ? 'Tiếp tục' : 'Tạm dừng';
-    document.getElementById('timer-pulse-dot').classList.toggle('animate-pulse', !primary.paused && !primary.done);
+    document.getElementById('active-timer-status').textContent = isAlarming ? 'Hết giờ! Bấm tắt chuông' : primary.done ? 'Hết giờ!' : primary.paused ? 'Tạm dừng' : 'Đang chạy';
+
+    const addBtn = document.getElementById('timer-add-15');
+    const pauseBtn = document.getElementById('timer-pause-resume');
+    const stopBtn = document.getElementById('timer-stop');
+    const pulseDot = document.getElementById('timer-pulse-dot');
+    if (addBtn) addBtn.textContent = isAlarming ? '+1 phút' : '+15s';
+    if (pauseBtn) {
+      pauseBtn.classList.toggle('hidden', isAlarming);
+      pauseBtn.textContent = primary.paused ? 'Tiếp tục' : 'Tạm dừng';
+    }
+    if (stopBtn) {
+      stopBtn.textContent = isAlarming ? 'Tắt chuông' : 'Dừng';
+      stopBtn.classList.toggle('animate-pulse', isAlarming);
+    }
+    if (pulseDot) {
+      pulseDot.classList.toggle('animate-pulse', !primary.paused);
+      pulseDot.classList.toggle('bg-[#C83E2B]', isAlarming);
+      pulseDot.classList.toggle('bg-[#E8961E]', !isAlarming);
+    }
     const pct = primary.total > 0 ? Math.max(0, Math.min(100, (primary.remaining / primary.total) * 100)) : 0;
     document.getElementById('active-timer-progress').style.width = pct + '%';
 
@@ -486,14 +669,14 @@
       secList.innerHTML = extras.map(t => `
         <div class="flex items-center justify-between gap-2 text-xs py-1">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full ${t.paused ? 'bg-white/40' : 'bg-[#4ADE80] animate-pulse'} shrink-0"></span>
+            <span class="w-2 h-2 rounded-full ${t.done ? 'bg-[#EF4444] animate-pulse' : t.paused ? 'bg-white/40' : 'bg-[#4ADE80] animate-pulse'} shrink-0"></span>
             <span class="truncate text-white/80 font-semibold">${escapeHtml(t.label)}</span>
-            <span class="font-mono font-extrabold text-[#FBBF24] tabular-nums">${formatClock(t.remaining)}</span>
+            <span class="font-mono font-extrabold ${t.done ? 'text-[#FCA5A5]' : 'text-[#FBBF24]'} tabular-nums">${t.done ? 'Hết giờ!' : formatClock(t.remaining)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-mt-add="${t.id}" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">+15s</button>
-            <button type="button" data-mt-toggle="${t.id}" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">${t.paused ? 'Chạy' : 'Dừng'}</button>
-            <button type="button" data-mt-stop="${t.id}" class="px-2 py-1 rounded-lg bg-[#C83E2B] hover:bg-[#A52F1E] text-[11px] font-bold">✕</button>
+            <button type="button" data-mt-add="${escapeHtml(t.id)}" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">${t.done ? '+1p' : '+15s'}</button>
+            ${t.done ? '' : `<button type="button" data-mt-toggle="${escapeHtml(t.id)}" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">${t.paused ? 'Chạy' : 'Dừng'}</button>`}
+            <button type="button" data-mt-stop="${escapeHtml(t.id)}" class="px-2 py-1 rounded-lg bg-[#C83E2B] hover:bg-[#A52F1E] text-[11px] font-bold">${t.done ? 'Tắt' : '✕'}</button>
           </div>
         </div>
       `).join('');
@@ -502,24 +685,57 @@
     if (cmTimer) {
       cmTimer.classList.remove('hidden');
       document.getElementById('cm-timer-label').textContent = primary.label + (activeTimers.length > 1 ? ` (+${activeTimers.length - 1} hẹn giờ)` : '');
-      document.getElementById('cm-timer-clock').textContent = formatClock(primary.remaining);
-      document.getElementById('cm-timer-toggle').textContent = primary.paused ? 'Tiếp tục' : 'Tạm dừng';
+      document.getElementById('cm-timer-clock').textContent = isAlarming ? 'HẾT GIỜ!' : formatClock(primary.remaining);
+      const cmAdd = document.getElementById('cm-timer-add15');
+      const cmToggle = document.getElementById('cm-timer-toggle');
+      const cmStop = document.getElementById('cm-timer-stop');
+      if (cmAdd) cmAdd.textContent = isAlarming ? '+1 phút' : '+15s';
+      if (cmToggle) {
+        cmToggle.classList.toggle('hidden', isAlarming);
+        cmToggle.textContent = primary.paused ? 'Tiếp tục' : 'Tạm dừng';
+      }
+      if (cmStop) {
+        cmStop.textContent = isAlarming ? 'Tắt chuông' : 'Dừng';
+        cmStop.classList.toggle('animate-pulse', isAlarming);
+      }
     }
   }
 
   function startTimer(id, label, seconds) {
     const now = Date.now();
+    const sec = Math.max(1, Math.round(Number(seconds) || 60));
     const existing = activeTimers.find(t => t.id === id);
     if (existing) {
-      existing.total = seconds;
-      existing.remaining = seconds;
-      existing.endTime = now + seconds * 1000;
+      existing.total = sec;
+      existing.remaining = sec;
+      existing.endTime = now + sec * 1000;
       existing.paused = false;
       existing.done = false;
+      existing.alarming = false;
+      existing.lastAlarmAt = 0;
+      existing.warnedHalf = false;
+      existing.warned60 = false;
+      existing.warned30 = false;
+      existing.lastTickSec = 0;
     } else {
       if (activeTimers.length >= 3) activeTimers.pop();
-      activeTimers.unshift({ id, label, total: seconds, remaining: seconds, endTime: now + seconds * 1000, paused: false, done: false });
+      activeTimers.unshift({
+        id,
+        label,
+        total: sec,
+        remaining: sec,
+        endTime: now + sec * 1000,
+        paused: false,
+        done: false,
+        alarming: false,
+        lastAlarmAt: 0,
+        warnedHalf: false,
+        warned60: false,
+        warned30: false,
+        lastTickSec: 0
+      });
     }
+    saveTimersToStorage();
     ensureMasterTick();
     updateTimerUI();
     showToast(activeTimers.length > 1 ? `Đang chạy song song ${activeTimers.length} bộ đếm giờ` : ('Bắt đầu đếm giờ: ' + label));
@@ -527,42 +743,55 @@
 
   function togglePauseTimer(targetId) {
     const t = targetId ? activeTimers.find(x => x.id === targetId) : activeTimers[0];
-    if (!t) return;
+    if (!t || t.done) return;
     if (!t.paused) {
       t.remaining = Math.max(0, Math.ceil(((t.endTime || Date.now()) - Date.now()) / 1000));
       t.paused = true;
     } else {
       t.paused = false;
       t.done = false;
+      t.alarming = false;
       t.endTime = Date.now() + t.remaining * 1000;
       ensureMasterTick();
     }
+    saveTimersToStorage();
     updateTimerUI();
   }
 
   function addTimerSeconds(extra, targetId) {
     const t = targetId ? activeTimers.find(x => x.id === targetId) : activeTimers[0];
     if (!t) return;
+    const addSec = (t.done && extra === 15) ? 60 : extra;
     if (!t.paused && !t.done) {
       t.remaining = Math.max(0, Math.ceil(((t.endTime || Date.now()) - Date.now()) / 1000));
     }
-    t.remaining += extra;
+    t.remaining += addSec;
     t.total = Math.max(t.total, t.remaining);
     t.done = false;
+    t.alarming = false;
+    t.lastAlarmAt = 0;
+    if (t.remaining > 35) t.warned30 = false;
+    if (t.remaining > 65) t.warned60 = false;
+    t.lastTickSec = 0;
     if (!t.paused) {
       t.endTime = Date.now() + t.remaining * 1000;
       ensureMasterTick();
     }
+    saveTimersToStorage();
     updateTimerUI();
-    showToast('Đã cộng thêm ' + extra + ' giây');
+    showToast(addSec === 60 ? 'Đã cộng thêm 1 phút (tạm hoãn chuông)' : ('Đã cộng thêm ' + addSec + ' giây'));
   }
 
   function stopTimer(targetId) {
+    const target = targetId ? activeTimers.find(x => x.id === targetId) : activeTimers[0];
+    const wasAlarming = !!(target && target.alarming);
     if (targetId) {
       activeTimers = activeTimers.filter(x => x.id !== targetId);
     } else {
       activeTimers.shift();
     }
+    if (wasAlarming && typeof stopVoice === 'function') stopVoice();
+    saveTimersToStorage();
     updateTimerUI();
   }
 
@@ -588,15 +817,6 @@
     const unitGroupEl = document.getElementById('header-unit-group');
     if (unitGroupEl) unitGroupEl.classList.toggle('hidden', !isRecipe);
 
-    document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-      const target = btn.dataset.mobNav;
-      const active = (target === 'hub' && (state.view === 'hub' || state.view === 'recipe'))
-        || (target === 'planner' && state.view === 'planner')
-        || (target === 'shopping' && state.view === 'shopping');
-      btn.classList.toggle('text-[#C83E2B]', active);
-      btn.classList.toggle('text-[#6E6158]', !active);
-    });
-
     const planDays = state.plannerDays || 5;
     const allIds = new Set(getAllRecipes().map(r => r.id));
     let plannedCount = 0;
@@ -613,14 +833,9 @@
       planBtn.classList.toggle('bg-[#FFF2EE]', isPlanner);
     }
 
-    const cartCount = Object.keys(state.shoppingCart || {}).length;
+    const cartCount = Object.keys(state.shoppingCart || {}).filter(rid => allIds.has(rid)).length;
     const badge = document.getElementById('shopping-count-badge');
     if (badge) badge.textContent = String(cartCount);
-    const mobCartBadge = document.getElementById('mob-cart-badge');
-    if (mobCartBadge) {
-      mobCartBadge.textContent = cartCount;
-      mobCartBadge.classList.toggle('hidden', cartCount === 0);
-    }
     const shopBtn = document.getElementById('open-shopping-btn');
     if (shopBtn) {
       shopBtn.classList.toggle('border-[#C83E2B]', isShopping);
@@ -638,6 +853,23 @@
     if (soundIcon) soundIcon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
     const soundStatus = document.getElementById('sound-status-text');
     if (soundStatus) soundStatus.textContent = state.soundEnabled ? 'Đang bật chuông báo' : 'Đang tắt âm báo';
+
+    const introStatus = document.getElementById('intro-speak-status-text');
+    if (introStatus) introStatus.textContent = state.introSpeak !== false ? 'Đang bật lời chào & tóm tắt món' : 'Đang tắt — đọc thẳng bước 1';
+    const prealertStatus = document.getElementById('prealert-status-text');
+    if (prealertStatus) prealertStatus.textContent = state.timerPreAlerts !== false ? 'Nhắc mốc 50%, 1 phút, 30 giây & đếm 5s' : 'Đang tắt — chỉ báo khi hết giờ';
+    const notifStatus = document.getElementById('notif-status-text');
+    if (notifStatus) {
+      if (typeof Notification === 'undefined') {
+        notifStatus.textContent = 'Trình duyệt không hỗ trợ thông báo nền';
+      } else if (Notification.permission === 'granted') {
+        notifStatus.textContent = 'Đã bật thông báo nền khi ẩn màn hình';
+      } else if (Notification.permission === 'denied') {
+        notifStatus.textContent = 'Đã bị chặn trong cài đặt trình duyệt';
+      } else {
+        notifStatus.textContent = 'Bấm để cấp quyền thông báo hẹn giờ';
+      }
+    }
 
     document.documentElement.classList.toggle('dark', !!state.darkMode);
     const themeIcon = document.getElementById('theme-icon');
@@ -676,6 +908,7 @@
         || (target === 'planner' && state.view === 'planner')
         || (target === 'cook' && state.view === 'recipe')
         || (target === 'shopping' && state.view === 'shopping');
+      btn.classList.remove('text-[#6E6158]');
       btn.classList.toggle('text-[#C83E2B]', active);
       btn.classList.toggle('text-[#5A4E45]', !active);
     });
@@ -1160,7 +1393,7 @@
 
 
     const img = document.getElementById('recipe-hero-img');
-    img.src = recipe.image;
+    img.src = safeImageUrl(recipe.image);
     img.alt = recipe.title;
 
     const metaText = recipe.hasSpiceControl
@@ -1347,6 +1580,7 @@
     const savedNote = (state.recipeNotes && state.recipeNotes[recipe.id]) || (state.notesByRecipe && state.notesByRecipe[recipe.id]) || '';
     if (noteInput) noteInput.value = savedNote;
     if (noteSavedBadge) noteSavedBadge.classList.toggle('hidden', !savedNote);
+    if (typeof renderRecipeVoiceNotes === 'function') renderRecipeVoiceNotes(recipe.id);
   }
 
   function renderLedBar(ledCount, color, isOffHighlight) {
@@ -1395,7 +1629,8 @@
     document.getElementById('stepper-heading').textContent = 'Thứ tự ' + steps.length + ' bước (1 nồi • 1 bếp)';
     const noteBanner = document.getElementById('steps-personal-note-banner');
     const noteBannerText = document.getElementById('steps-personal-note-text');
-    const savedStepNote = (state.recipeNotes && state.recipeNotes[recipe.id]) ? state.recipeNotes[recipe.id].trim() : '';
+    const rawStepNote = (state.recipeNotes && state.recipeNotes[recipe.id]) || (state.notesByRecipe && state.notesByRecipe[recipe.id]) || '';
+    const savedStepNote = String(rawStepNote).trim();
     if (noteBanner && noteBannerText) {
       noteBannerText.textContent = savedStepNote;
       noteBanner.classList.toggle('hidden', !savedStepNote);
@@ -1843,7 +2078,7 @@
       return `
         <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1]">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.shortTitle)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <img src="${escapeHtml(safeImageUrl(r.image))}" alt="${escapeHtml(r.shortTitle)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
             <div class="min-w-0">
               <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(r.shortTitle)}</p>
               <p class="text-[11px] text-[#6E6158]">${r.timeMin} phút • ${escapeHtml(r.flavor)}</p>
@@ -2029,11 +2264,46 @@
     showToast(state.soundEnabled ? 'Đã bật âm báo hẹn giờ' : 'Đã tắt âm báo hẹn giờ');
   });
 
+  document.getElementById('intro-speak-toggle-btn')?.addEventListener('click', () => {
+    state.introSpeak = state.introSpeak === false;
+    saveState();
+    renderHeader();
+    showToast(state.introSpeak ? 'Đã bật lời mở đầu khi vào Chế độ nấu' : 'Đã tắt lời mở đầu Chế độ nấu');
+  });
+  document.getElementById('prealert-toggle-btn')?.addEventListener('click', () => {
+    state.timerPreAlerts = state.timerPreAlerts === false;
+    saveState();
+    renderHeader();
+    showToast(state.timerPreAlerts ? 'Đã bật nhắc chuẩn bị hết hẹn giờ' : 'Đã tắt nhắc trước khi hết giờ');
+  });
+  document.getElementById('notif-toggle-btn')?.addEventListener('click', async () => {
+    if (typeof Notification === 'undefined') {
+      showToast('Trình duyệt hiện tại không hỗ trợ thông báo nền');
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      showToast('Thông báo nền hẹn giờ đã được bật sẵn');
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      showToast('Thông báo đang bị chặn — hãy bật lại trong cài đặt trình duyệt');
+      return;
+    }
+    try {
+      const perm = await Notification.requestPermission();
+      renderHeader();
+      showToast(perm === 'granted' ? 'Đã bật thông báo nền cho hẹn giờ!' : 'Chưa cấp quyền thông báo nền');
+    } catch (e) {
+      showToast('Không thể yêu cầu quyền thông báo lúc này');
+    }
+  });
+
   document.getElementById('timer-add-15').addEventListener('click', () => addTimerSeconds(15));
   document.getElementById('timer-pause-resume').addEventListener('click', () => togglePauseTimer());
   document.getElementById('timer-stop').addEventListener('click', () => {
+    const wasAlarm = activeTimers[0] && activeTimers[0].alarming;
     stopTimer();
-    showToast('Đã dừng hẹn giờ');
+    showToast(wasAlarm ? 'Đã tắt chuông hẹn giờ' : 'Đã dừng hẹn giờ');
   });
 
   // Hub Controls
@@ -2369,8 +2639,8 @@
       } else {
         recordCookSession(recipe, state.servings);
         showToast('Hoàn thành món ' + recipe.shortTitle + ' — đã lưu vào lịch sử nấu!');
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 75, spread: 70, origin: { y: 0.7 } });
+        if (typeof window.confetti === 'function') {
+          window.confetti({ particleCount: 75, spread: 70, origin: { y: 0.7 } });
         }
       }
       saveState();
@@ -2423,8 +2693,16 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-    if (!cookModeOpen && state.view === 'recipe' && state.tab === 'steps') {
+    if (e.ctrlKey || e.metaKey || e.altKey || cookModeOpen) return;
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    const hasModalOpen = Array.isArray(window.BepShortcuts && window.BepShortcuts.MODAL_CLOSE_MAP)
+      && window.BepShortcuts.MODAL_CLOSE_MAP.some(([mid]) => {
+        const mEl = document.getElementById(mid);
+        return !!(mEl && !mEl.classList.contains('hidden'));
+      });
+    if (hasModalOpen) return;
+    if (state.view === 'recipe' && state.tab === 'steps') {
       const recipe = getCurrentRecipe();
       const total = recipe.buildSteps(state.servings, state.spice).length;
       const cur = getActiveStep(recipe.id);
@@ -2440,7 +2718,8 @@
         if (window.lucide) window.lucide.createIcons();
       }
     }
-    if (e.code === 'Space' && timerState.activeId) {
+    const isInteractive = tag === 'BUTTON' || tag === 'A' || (e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button');
+    if (e.code === 'Space' && !isInteractive && timerState.activeId) {
       e.preventDefault();
       togglePauseTimer();
     }
@@ -2559,22 +2838,33 @@
   document.getElementById('shopping-copy-btn').addEventListener('click', () => {
     let items = buildAggregatedShopping();
     if (state.shoppingHidePantry) items = items.filter(it => !it.inPantry);
-    if (items.length === 0) {
+    if (state.shoppingHideBought) items = items.filter(it => !state.shoppingBought[it.key]);
+    let extras = Array.isArray(state.extraShoppingItems) ? state.extraShoppingItems : [];
+    if (state.shoppingHideBought) extras = extras.filter(ex => !ex.bought);
+    if (items.length === 0 && extras.length === 0) {
       showToast('Chưa có nguyên liệu nào để sao chép');
       return;
     }
-    const dishes = Object.keys(state.shoppingCart).map(rid => {
+    const dishes = Object.keys(state.shoppingCart || {}).map(rid => {
       const r = getAllRecipes().find(x => x.id === rid);
       return r ? `- ${r.shortTitle} (${state.shoppingCart[rid]} phần)` : '';
     }).filter(Boolean).join('\n');
     const byAisle = { protein: [], produce: [], pantry: [], spices: [] };
-    items.forEach(it => { byAisle[classifyAisle(it)].push(it); });
-    const listText = AISLE_META.map(a => {
+    items.forEach(it => {
+      const aid = classifyAisle(it);
+      (byAisle[aid] || byAisle.pantry).push(it);
+    });
+    const sections = AISLE_META.map(a => {
       const arr = byAisle[a.id];
       if (!arr || arr.length === 0) return '';
-      return `• ${a.title.toUpperCase()}\n` + arr.map(it => `  [ ] ${it.name}: ${formatQty(it.totalQty)} ${it.unit}`).join('\n');
-    }).filter(Boolean).join('\n\n');
-    const fullText = 'DANH SÁCH ĐI CHỢ (BẾP 1 NỒI)\n' + dishes + '\n\nNGUYÊN LIỆU CẦN MUA:\n' + listText;
+      return `• ${a.title.toUpperCase()}\n` + arr.map(it => `  [${state.shoppingBought[it.key] ? 'x' : ' '}] ${it.name}: ${formatQty(it.totalQty)} ${it.unit}`).join('\n');
+    }).filter(Boolean);
+    if (extras.length > 0) {
+      sections.push('• MUA THÊM NGOÀI CHỢ\n' + extras.map(ex => `  [${ex.bought ? 'x' : ' '}] ${ex.text}`).join('\n'));
+    }
+    const listText = sections.join('\n\n');
+    const headerPart = dishes ? ('DANH SÁCH ĐI CHỢ (BẾP 1 NỒI)\n' + dishes + '\n\n') : 'DANH SÁCH ĐI CHỢ (BẾP 1 NỒI)\n\n';
+    const fullText = headerPart + 'NGUYÊN LIỆU CẦN MUA:\n' + listText;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(fullText).then(() => {
@@ -2629,7 +2919,7 @@
     const photoInput = document.getElementById('cf-photo-input');
     if (photoInput) photoInput.value = '';
     if (editRaw && editRaw.customImage) {
-      if (prevImg) prevImg.src = editRaw.customImage;
+      if (prevImg) prevImg.src = safeImageUrl(editRaw.customImage);
       if (prevWrap) prevWrap.classList.remove('hidden');
     } else {
       if (prevImg) prevImg.src = '';
@@ -2779,6 +3069,11 @@
         darkMode: !!state.darkMode,
         soundEnabled: state.soundEnabled !== false,
         autoSpeak: !!state.autoSpeak,
+        introSpeak: state.introSpeak !== false,
+        timerPreAlerts: state.timerPreAlerts !== false,
+        ttsVoiceId: state.ttsVoiceId || 'vi_VN-vais1000-medium',
+        speechRate: Number(state.speechRate) || 0.96,
+        voiceWakeWord: !!state.voiceWakeWord,
         kitchenSetupDone: !!state.kitchenSetupDone,
         cookHistory: state.cookHistory || [],
         recipeNotes: state.recipeNotes || {},
@@ -2872,6 +3167,11 @@
       if (typeof d.darkMode === 'boolean') state.darkMode = d.darkMode;
       if (typeof d.soundEnabled === 'boolean') state.soundEnabled = d.soundEnabled;
       if (typeof d.autoSpeak === 'boolean') state.autoSpeak = d.autoSpeak;
+      if (typeof d.introSpeak === 'boolean') state.introSpeak = d.introSpeak;
+      if (typeof d.timerPreAlerts === 'boolean') state.timerPreAlerts = d.timerPreAlerts;
+      if (typeof d.ttsVoiceId === 'string' && d.ttsVoiceId) state.ttsVoiceId = d.ttsVoiceId;
+      if (typeof d.speechRate === 'number' && Number.isFinite(d.speechRate)) state.speechRate = Math.max(0.85, Math.min(1.25, d.speechRate));
+      if (typeof d.voiceWakeWord === 'boolean') state.voiceWakeWord = d.voiceWakeWord;
       if (d.servings) state.servings = Math.max(1, Math.min(20, Number(d.servings) || 1));
       if (['mild', 'medium', 'hot'].includes(d.spice)) state.spice = d.spice;
       if (d._deletedIds && typeof d._deletedIds === 'object' && !Array.isArray(d._deletedIds)) {
@@ -3099,17 +3399,31 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
+  let cookSessionIntroSpokenFor = null;
   function openCookMode() {
     cookModeOpen = true;
     document.getElementById('modal-cook-mode').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     ensureWakeLock(true);
     renderCookMode();
+    const recipe = getCurrentRecipe();
+    if (state.autoSpeak && recipe) {
+      const curId = getActiveStep(recipe.id) || 1;
+      if (state.introSpeak !== false && curId === 1 && cookSessionIntroSpokenFor !== recipe.id) {
+        cookSessionIntroSpokenFor = recipe.id;
+        speakCookIntroAndStep();
+      } else {
+        speakCurrentStep();
+      }
+    }
   }
 
   function closeCookMode() {
     stopVoice();
     stopVoiceCommands();
+    if (window.BepVoice && typeof window.BepVoice.isRecordingNote === 'function' && window.BepVoice.isRecordingNote()) {
+      window.BepVoice.stopVoiceNote();
+    }
     cookModeOpen = false;
     if (!wakeLockUserPinned) releaseWakeLock(true);
     document.getElementById('modal-cook-mode').classList.add('hidden');
@@ -3125,6 +3439,9 @@
   document.getElementById('cm-rescue-btn').addEventListener('click', () => {
     stopVoice();
     stopVoiceCommands();
+    if (window.BepVoice && typeof window.BepVoice.isRecordingNote === 'function' && window.BepVoice.isRecordingNote()) {
+      window.BepVoice.stopVoiceNote();
+    }
     cookModeOpen = false;
     if (!wakeLockUserPinned) releaseWakeLock(true);
     document.getElementById('modal-cook-mode').classList.add('hidden');
@@ -3165,6 +3482,7 @@
       state.activeStepByRecipe[recipe.id] = cur - 1;
       saveState();
       renderCookMode();
+      if (state.autoSpeak) speakCurrentStep();
     }
   });
 
@@ -3191,8 +3509,13 @@
     } else {
       recordCookSession(recipe, state.servings);
       saveState();
+      cookSessionIntroSpokenFor = null;
       closeCookMode();
+      playSuccessChime();
       showToast('Chúc mừng! Đã hoàn thành & lưu lịch sử món ' + recipe.shortTitle + '!');
+      if (state.autoSpeak) {
+        enqueueSpeech(`Chúc mừng! Bạn đã hoàn thành món ${recipe.shortTitle}. Chúc bạn ngon miệng!`, { priority: 2, source: 'cook-outro' });
+      }
     }
   });
 
@@ -3227,20 +3550,7 @@
     });
   });
 
-  // Cook Mode Keyboard Shortcuts
-  document.addEventListener('keydown', (e) => {
-    if (!cookModeOpen) return;
-    if (e.key === 'Escape') {
-      closeCookMode();
-    } else if (e.key === 'ArrowRight') {
-      document.getElementById('cm-next-btn').click();
-    } else if (e.key === 'ArrowLeft') {
-      document.getElementById('cm-prev-btn').click();
-    } else if (e.key === ' ' && timerState.activeId) {
-      e.preventDefault();
-      togglePauseTimer();
-    }
-  });
+  // Cook Mode keyboard shortcuts (Esc, ArrowLeft/Right, Space, T, R, D) are managed centrally by js/features/shortcuts.js
 
   // --- CHẶNG 3: WEEKLY MEAL PLANNER (3–7 DAYS) ---
   const DAY_LABELS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
@@ -3333,7 +3643,7 @@
       const detailHtml = recipe
         ? `<div class="mt-3 pt-3 border-t border-[#F3EDE3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
              <div class="flex items-center gap-3 min-w-0">
-               <img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.shortTitle)}" class="w-14 h-14 rounded-2xl object-cover shrink-0 bg-[#231914]" />
+               <img src="${escapeHtml(safeImageUrl(recipe.image))}" alt="${escapeHtml(recipe.shortTitle)}" class="w-14 h-14 rounded-2xl object-cover shrink-0 bg-[#231914]" />
                <div class="min-w-0">
                  <p class="text-sm font-extrabold text-[#231914] truncate">${escapeHtml(recipe.title)}</p>
                  <p class="text-[11px] text-[#6E6158] mt-0.5">${recipe.timeMin} phút • ~${recipe.kcal || 520} kcal/phần • <span class="text-[#15803D] font-bold">~${formatVnd(getSafeCostVnd(recipe) * srv)}</span></p>
@@ -4399,8 +4709,8 @@
       });
 
       // One-Pot Logic Footer Box
-      y = Math.max(y + 18, 1140);
-      drawRoundedRect(ctx, 64, y, 952, 130, 22);
+      y = Math.min(Math.max(y + 14, 1140), 1196);
+      drawRoundedRect(ctx, 64, y, 952, 124, 22);
       ctx.fillStyle = '#231914';
       ctx.fill();
       ctx.fillStyle = '#FCD34D';
@@ -4447,7 +4757,7 @@
       ctx.fill();
       drawRest();
     };
-    img.src = recipe.image;
+    img.src = safeImageUrl(recipe.image);
   });
 
   // Export Weekly Meal Plan as Editorial PNG Card
@@ -4610,49 +4920,353 @@
     showToast(state.darkMode ? 'Đã bật Chế độ tối (Dark Mode)' : 'Đã chuyển sang Chế độ sáng');
   });
 
-  function stopVoice() {
+  // --- V16.0.0 GIAI ĐOẠN 2: UNIFIED AUDIO QUEUE + LOCAL NEURAL TTS (PIPER WASM) ---
+  let speechQueue = [];
+  let activeSpeechItem = null;
+  let speechPlaybackToken = 0;
+  let isAppSpeaking = false;
+  let lastSpeechEndedAt = 0;
+
+  function emitSpeechEvent(name, detail) {
     try {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      window.dispatchEvent(new CustomEvent(name, { detail: detail || {} }));
     } catch (e) {}
   }
 
+  function updateSpeechPauseBtnUI() {
+    const btn = document.getElementById('cm-speech-pause-btn');
+    const icon = document.getElementById('cm-speech-pause-icon');
+    const lbl = document.getElementById('cm-speech-pause-label');
+    if (!btn) return;
+    btn.classList.toggle('hidden', !isAppSpeaking);
+    const isP = !!(window.BepTTS && window.BepTTS.isPaused());
+    if (icon) icon.setAttribute('data-lucide', isP ? 'play' : 'pause');
+    if (lbl) lbl.textContent = isP ? 'Tiếp tục' : 'Tạm dừng';
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function stopVoice() {
+    speechPlaybackToken++;
+    speechQueue = [];
+    activeSpeechItem = null;
+    if (window.BepTTS && typeof window.BepTTS.stop === 'function') {
+      window.BepTTS.stop();
+    } else {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (isAppSpeaking) {
+      isAppSpeaking = false;
+      lastSpeechEndedAt = Date.now();
+      emitSpeechEvent('bep:speech-end', { aborted: true });
+    }
+    updateSpeechPauseBtnUI();
+  }
+
   function stripHtml(htmlStr) {
+    if (window.BepSpeechNormalizer && typeof window.BepSpeechNormalizer.stripHtmlSafe === 'function') {
+      return window.BepSpeechNormalizer.stripHtmlSafe(htmlStr);
+    }
     const tmp = document.createElement('div');
     tmp.innerHTML = htmlStr || '';
     return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
   }
 
-  function speakCurrentStep() {
-    if (!('speechSynthesis' in window)) {
-      showToast('Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói');
+  function normalizeSpeechText(rawText) {
+    if (window.BepSpeechNormalizer && typeof window.BepSpeechNormalizer.normalizeForSpeech === 'function') {
+      return window.BepSpeechNormalizer.normalizeForSpeech(rawText);
+    }
+    return stripHtml(rawText);
+  }
+
+  function chunkSpeechText(text) {
+    if (window.BepSpeechNormalizer && typeof window.BepSpeechNormalizer.splitIntoChunks === 'function') {
+      return window.BepSpeechNormalizer.splitIntoChunks(text, 140);
+    }
+    return text ? [text] : [];
+  }
+
+  function processSpeechQueue() {
+    if (activeSpeechItem || speechQueue.length === 0) return;
+
+    speechQueue.sort((a, b) => (b.priority - a.priority) || (a.enqueuedAt - b.enqueuedAt));
+    const item = speechQueue.shift();
+    if (!item || !item.chunks || item.chunks.length === 0) {
+      processSpeechQueue();
       return;
     }
-    const recipe = getCurrentRecipe();
-    const steps = recipe.buildSteps(state.servings, state.spice);
-    const curId = Math.max(1, Math.min(steps.length, getActiveStep(recipe.id) || 1));
-    const step = steps[curId - 1];
-    if (!step) return;
 
+    activeSpeechItem = item;
+    const myToken = ++speechPlaybackToken;
+
+    if (!isAppSpeaking) {
+      isAppSpeaking = true;
+      emitSpeechEvent('bep:speech-start', { priority: item.priority, source: item.source });
+      updateSpeechPauseBtnUI();
+    }
+
+    const persistInDb = item.source === 'cook-intro' || item.source === 'cook-outro' || String(item.source || '').startsWith('timer-');
+    const opts = {
+      engine: state.ttsEngine || 'auto',
+      voiceId: state.ttsVoiceId || 'vi_VN-vais1000-medium',
+      rate: item.rate || Number(state.speechRate) || 0.96,
+      persistInDb
+    };
+
+    const finishItem = () => {
+      if (myToken !== speechPlaybackToken) return;
+      activeSpeechItem = null;
+      if (speechQueue.length > 0) {
+        processSpeechQueue();
+      } else {
+        isAppSpeaking = false;
+        lastSpeechEndedAt = Date.now();
+        emitSpeechEvent('bep:speech-end', { source: item.source });
+        updateSpeechPauseBtnUI();
+      }
+    };
+
+    if (window.BepTTS && typeof window.BepTTS.speakChunks === 'function') {
+      window.BepTTS.speakChunks(item.chunks, opts).then(finishItem).catch(finishItem);
+    } else if ('speechSynthesis' in window) {
+      try {
+        const utter = new SpeechSynthesisUtterance(item.chunks.join(' '));
+        utter.lang = 'vi-VN';
+        utter.rate = opts.rate;
+        utter.onend = finishItem;
+        utter.onerror = finishItem;
+        window.speechSynthesis.speak(utter);
+      } catch (e) { finishItem(); }
+    } else {
+      finishItem();
+    }
+  }
+
+  function enqueueSpeech(rawText, opts) {
+    const options = opts || {};
+    const priority = Number(options.priority) || 1;
+    const normalized = normalizeSpeechText(rawText);
+    const chunks = chunkSpeechText(normalized);
+    if (chunks.length === 0) return false;
+
+    if (options.replace || (activeSpeechItem && priority > activeSpeechItem.priority)) {
+      speechPlaybackToken++;
+      if (options.replace) {
+        speechQueue = speechQueue.filter(q => q.priority > priority);
+      }
+      activeSpeechItem = null;
+      if (window.BepTTS && typeof window.BepTTS.stop === 'function') {
+        window.BepTTS.stop();
+      } else {
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      updateSpeechPauseBtnUI();
+    }
+
+    speechQueue.push({
+      chunks,
+      priority,
+      rate: options.rate || Number(state.speechRate) || 0.96,
+      source: options.source || 'general',
+      enqueuedAt: Date.now()
+    });
+    processSpeechQueue();
+    return true;
+  }
+
+  function buildCookIntroScript(recipe, steps) {
+    const srv = Math.max(1, Number(state.servings) || 1);
+    const title = stripHtml(recipe.shortTitle || recipe.title);
+    const totalSteps = Array.isArray(steps) ? steps.length : 0;
+    const mins = recipe.timeMin || recipe.totalMinutes || recipe.time || 0;
+    const timePart = mins > 0 ? `, dự kiến khoảng ${mins} phút` : '';
+    return `Bắt đầu nấu món ${title} cho ${srv} phần ăn, gồm ${totalSteps} bước${timePart}. Sẵn sàng nhé!`;
+  }
+
+  function buildStepSpeechScript(recipe, steps, curId) {
+    const step = steps[curId - 1];
+    if (!step) return '';
     const calH = calibrateHeat(step.heat);
     const friendlyHeat = getFriendlyHeatLabel(calH);
     const heatSpoken = state.unit === 'watt' ? calH.watt : state.unit === 'level' ? calH.level : calH.temp;
     const bodyText = step.instructions.map(stripHtml).join('. ');
     const sensoryText = stripHtml(getStepSensoryCue(step, recipe));
-    const fullScript = `Bước ${curId}: ${stripHtml(step.title)}. Chỉnh bếp ${friendlyHeat}, ${heatSpoken}. ${bodyText}. Đạt chuẩn khi: ${sensoryText}`;
+    return `Bước ${curId}: ${stripHtml(step.title)}. Chỉnh bếp ${friendlyHeat}, ${heatSpoken}. ${bodyText}. Đạt chuẩn khi: ${sensoryText}`;
+  }
 
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(fullScript);
-      utter.lang = 'vi-VN';
-      utter.rate = 0.94;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
-      if (viVoice) utter.voice = viVoice;
-      window.speechSynthesis.speak(utter);
-      showToast(`Đang đọc Bước ${curId}...`);
-    } catch (e) {
-      showToast('Không thể phát giọng nói trên trình duyệt này');
+  function prefetchNextStepAudio(recipe, steps, curId) {
+    if (!window.BepTTS || typeof window.BepTTS.prefetchChunks !== 'function') return;
+    if (!window.BepTTS.isPiperReady(state.ttsVoiceId)) return;
+    if (!recipe || !Array.isArray(steps) || curId >= steps.length) return;
+    const nextScript = buildStepSpeechScript(recipe, steps, curId + 1);
+    if (!nextScript) return;
+    const chunks = chunkSpeechText(normalizeSpeechText(nextScript));
+    window.BepTTS.prefetchChunks(chunks, {
+      engine: state.ttsEngine || 'auto',
+      voiceId: state.ttsVoiceId || 'vi_VN-vais1000-medium'
+    }).catch(() => {});
+  }
+
+  function speakCookIntroAndStep() {
+    const recipe = getCurrentRecipe();
+    if (!recipe) return;
+    const steps = recipe.buildSteps(state.servings, state.spice);
+    const curId = Math.max(1, Math.min(steps.length, getActiveStep(recipe.id) || 1));
+    const introScript = buildCookIntroScript(recipe, steps);
+    const stepScript = buildStepSpeechScript(recipe, steps, curId);
+    if (!stepScript) return;
+
+    enqueueSpeech(introScript, { priority: 1, replace: true, source: 'cook-intro' });
+    enqueueSpeech(stepScript, { priority: 1, replace: false, source: 'cook-step' });
+    prefetchNextStepAudio(recipe, steps, curId);
+    const usingAi = window.BepTTS && window.BepTTS.isPiperReady(state.ttsVoiceId);
+    showToast(usingAi ? `Giọng AI đang giới thiệu & đọc Bước ${curId}...` : `Đang giới thiệu & đọc Bước ${curId}...`);
+  }
+
+  function speakCurrentStep() {
+    const recipe = getCurrentRecipe();
+    if (!recipe) return;
+    const steps = recipe.buildSteps(state.servings, state.spice);
+    const curId = Math.max(1, Math.min(steps.length, getActiveStep(recipe.id) || 1));
+    const fullScript = buildStepSpeechScript(recipe, steps, curId);
+    if (!fullScript) return;
+
+    enqueueSpeech(fullScript, { priority: 1, replace: true, source: 'cook-step' });
+    prefetchNextStepAudio(recipe, steps, curId);
+    const usingAi = window.BepTTS && window.BepTTS.isPiperReady(state.ttsVoiceId);
+    showToast(usingAi ? `Giọng AI đang đọc Bước ${curId}...` : `Đang đọc Bước ${curId}...`);
+  }
+
+  // Cook Mode Pause/Resume Speech button
+  document.getElementById('cm-speech-pause-btn')?.addEventListener('click', () => {
+    if (!window.BepTTS) return;
+    if (window.BepTTS.isPaused()) {
+      window.BepTTS.resume();
+    } else {
+      window.BepTTS.pause();
     }
+    updateSpeechPauseBtnUI();
+  });
+
+  // --- LOCAL NEURAL TTS (PIPER WASM) SETTINGS CONTROLLER ---
+  let ttsDownloading = false;
+  async function refreshTtsSettingsUI() {
+    const voiceSel = document.getElementById('tts-voice-select');
+    const badge = document.getElementById('tts-model-badge');
+    const info = document.getElementById('tts-cache-info');
+    const dlBtn = document.getElementById('tts-download-btn');
+    const dlLbl = document.getElementById('tts-download-btn-label');
+    const delBtn = document.getElementById('tts-delete-btn');
+    const rateLbl = document.getElementById('tts-rate-label');
+
+    const curVoice = state.ttsVoiceId || 'vi_VN-vais1000-medium';
+    const curRate = Number(state.speechRate) || 0.96;
+    if (voiceSel) voiceSel.value = curVoice;
+    if (rateLbl) rateLbl.textContent = curRate.toFixed(2).replace(/\.00$/, '') + 'x';
+    document.querySelectorAll('.tts-rate-btn').forEach((b) => {
+      const active = Math.abs(Number(b.dataset.ttsRate) - curRate) < 0.02;
+      b.classList.toggle('bg-[#231914]', active);
+      b.classList.toggle('border-[#231914]', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('bg-white', !active);
+      b.classList.toggle('border-[#E8DFD1]', !active);
+      b.classList.toggle('text-[#5A4E45]', !active);
+    });
+
+    if (!window.BepTTS || ttsDownloading) return;
+    const st = await window.BepTTS.getModelStatus(curVoice);
+    const audioStats = (window.Bep1NoiDB && typeof window.Bep1NoiDB.getAudioCacheStats === 'function')
+      ? await window.Bep1NoiDB.getAudioCacheStats()
+      : { count: 0, totalBytes: 0 };
+
+    if (st.cached) {
+      const mb = ((st.totalBytes + audioStats.totalBytes) / (1024 * 1024)).toFixed(1);
+      if (badge) {
+        badge.textContent = 'Sẵn sàng Offline';
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#DCFCE7] border border-[#86EFAC] text-[#15803D]';
+      }
+      if (info) info.textContent = `Đã lưu cục bộ (${mb} MB · ${audioStats.count} câu cache) — đọc không cần mạng.`;
+      if (dlLbl) dlLbl.textContent = 'Đã tải gói AI';
+      if (dlBtn) dlBtn.classList.add('opacity-75');
+      if (delBtn) delBtn.classList.remove('hidden');
+    } else {
+      if (badge) {
+        badge.textContent = 'Chưa tải';
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FAF7F2] border border-[#E8DFD1] text-[#6E6158]';
+      }
+      if (info) info.textContent = 'Chưa tải gói AI — hiện dùng giọng mặc định của thiết bị (tải 1 lần ~63 MB).';
+      if (dlLbl) dlLbl.textContent = 'Tải gói giọng AI';
+      if (dlBtn) dlBtn.classList.remove('opacity-75');
+      if (delBtn) delBtn.classList.add('hidden');
+    }
+  }
+
+  document.getElementById('tts-voice-select')?.addEventListener('change', (e) => {
+    state.ttsVoiceId = e.target.value || 'vi_VN-vais1000-medium';
+    saveState();
+    refreshTtsSettingsUI();
+  });
+
+  document.getElementById('tts-rate-group')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tts-rate-btn');
+    if (!btn) return;
+    const rate = Math.max(0.85, Math.min(1.25, Number(btn.dataset.ttsRate) || 0.96));
+    state.speechRate = rate;
+    saveState();
+    refreshTtsSettingsUI();
+    showToast(`Đã chỉnh tốc độ đọc ${rate}x`);
+  });
+
+  document.getElementById('tts-download-btn')?.addEventListener('click', async () => {
+    if (ttsDownloading || !window.BepTTS) return;
+    const curVoice = state.ttsVoiceId || 'vi_VN-vais1000-medium';
+    const progWrap = document.getElementById('tts-download-progress-wrap');
+    const progBar = document.getElementById('tts-download-progress-bar');
+    const progPct = document.getElementById('tts-download-pct');
+    const progStage = document.getElementById('tts-download-stage');
+    const dlLbl = document.getElementById('tts-download-btn-label');
+
+    ttsDownloading = true;
+    if (progWrap) progWrap.classList.remove('hidden');
+    if (dlLbl) dlLbl.textContent = 'Đang tải...';
+    try {
+      const st = await window.BepTTS.downloadModel(curVoice, (p) => {
+        const pct = Math.max(0, Math.min(100, Number(p.percent) || 0));
+        if (progBar) progBar.style.width = pct + '%';
+        if (progPct) progPct.textContent = pct + '%';
+        if (progStage) {
+          const map = { config: 'Đang tải cấu hình giọng...', model: 'Đang tải mô hình AI ONNX...', runtime: 'Đang khởi tạo Piper WASM...', ready: 'Hoàn tất!' };
+          progStage.textContent = map[p.stage] || 'Đang tải gói giọng đọc...';
+        }
+      });
+      showToast(st.cached ? 'Đã tải xong gói giọng đọc AI ngoại tuyến!' : 'Đã hoàn tất thiết lập giọng đọc');
+    } catch (err) {
+      showToast('Chưa tải được gói AI (kiểm tra mạng/CORS) — tiếp tục dùng giọng thiết bị');
+    } finally {
+      ttsDownloading = false;
+      if (progWrap) setTimeout(() => progWrap.classList.add('hidden'), 1200);
+      refreshTtsSettingsUI();
+    }
+  });
+
+  document.getElementById('tts-test-btn')?.addEventListener('click', () => {
+    enqueueSpeech('Xin chào! Giọng đọc Bếp 1 Nồi đã sẵn sàng đồng hành cùng bạn trong gian bếp.', {
+      priority: 2,
+      replace: true,
+      source: 'tts-test'
+    });
+  });
+
+  document.getElementById('tts-delete-btn')?.addEventListener('click', async () => {
+    if (!window.BepTTS) return;
+    stopVoice();
+    await window.BepTTS.deleteModel(state.ttsVoiceId || 'vi_VN-vais1000-medium');
+    refreshTtsSettingsUI();
+    showToast('Đã xóa gói giọng AI và giải phóng bộ nhớ');
+  });
+
+  // Khởi kiểm tra trạng thái model đã tải sẵn ngay khi mở app
+  if (window.BepTTS && typeof window.BepTTS.getModelStatus === 'function') {
+    window.BepTTS.getModelStatus(state.ttsVoiceId || 'vi_VN-vais1000-medium').catch(() => {});
   }
 
   document.getElementById('steps-speak-btn').addEventListener('click', speakCurrentStep);
@@ -4785,6 +5399,7 @@
   const settingsModal = document.getElementById('modal-settings');
   document.getElementById('open-settings-btn').addEventListener('click', () => {
     settingsModal.classList.remove('hidden');
+    refreshTtsSettingsUI();
     if (window.lucide) window.lucide.createIcons();
   });
   document.getElementById('close-settings-modal').addEventListener('click', () => {
@@ -4868,7 +5483,7 @@
       const firstSec = (st.timers && st.timers[0] && st.timers[0].seconds) ? st.timers[0].seconds : 0;
       const timerMin = firstSec > 0 ? Math.round((firstSec / 60) * 10) / 10 : 0;
       return {
-        title: st.title,
+        title: stripHtml(st.title),
         level: st.heat && !st.heat.isOffHighlight ? (st.heat.ledCount || 5) : 0,
         detail: (st.instructions || []).map(stripHtml).join(' '),
         timerMin
@@ -5024,30 +5639,72 @@
     });
   }
 
-  // Hands-Free Voice Command Controller inside Cook Mode
+  // --- V16.0.0 GIAI ĐOẠN 3: HANDS-FREE VOICE CONTROLLER (BEPVOICE) + VOICE COOKING NOTES ---
   let voiceCmdActive = false;
-  let voiceRec = null;
+  let voicePttActive = false;
 
-  function updateVoiceCmdUI(heardText) {
+  function updateVoiceVuBars(level) {
+    const bars = document.querySelectorAll('#cm-vu-meter .cm-vu-bar');
+    if (!bars || bars.length === 0) return;
+    const multipliers = [0.65, 1.0, 0.85, 1.1, 0.7];
+    bars.forEach((b, idx) => {
+      const h = Math.max(4, Math.min(16, Math.round(4 + level * 14 * (multipliers[idx] || 1))));
+      b.style.height = h + 'px';
+      b.style.backgroundColor = level > 0.75 ? '#FBBF24' : '#4ADE80';
+    });
+  }
+
+  function updateVoiceCmdUI(heardText, isFinal) {
     const btn = document.getElementById('cm-voice-cmd-btn');
     const lbl = document.getElementById('cm-voice-cmd-label');
+    const pttBtn = document.getElementById('cm-ptt-btn');
+    const pttLbl = document.getElementById('cm-ptt-label');
     const bar = document.getElementById('cm-voice-bar');
+    const statusEl = document.getElementById('cm-voice-status');
     const heardEl = document.getElementById('cm-voice-heard');
+    const wakeBtn = document.getElementById('cm-wakeword-btn');
+
+    const listening = voiceCmdActive || voicePttActive;
     if (btn) {
       btn.classList.toggle('bg-[#16A34A]', voiceCmdActive);
       btn.classList.toggle('text-white', voiceCmdActive);
       btn.classList.toggle('bg-white/10', !voiceCmdActive);
     }
     if (lbl) lbl.textContent = voiceCmdActive ? 'Đang nghe' : 'Lệnh nói';
-    if (bar) bar.classList.toggle('hidden', !voiceCmdActive);
-    if (heardEl && heardText) heardEl.textContent = 'Vừa nghe: "' + heardText + '"';
+    if (pttBtn) {
+      pttBtn.classList.toggle('bg-[#E8961E]', voicePttActive);
+      pttBtn.classList.toggle('text-white', voicePttActive);
+      pttBtn.classList.toggle('bg-white/10', !voicePttActive);
+    }
+    if (pttLbl) pttLbl.textContent = voicePttActive ? 'Đang thu...' : 'Giữ nói';
+    if (bar) bar.classList.toggle('hidden', !listening);
+    if (wakeBtn) {
+      const ww = !!state.voiceWakeWord;
+      wakeBtn.textContent = ww ? 'Gọi "Bếp ơi": Bật' : 'Gọi "Bếp ơi": Tắt';
+      wakeBtn.classList.toggle('bg-[#16A34A]', ww);
+      wakeBtn.classList.toggle('text-white', ww);
+      wakeBtn.classList.toggle('bg-white/10', !ww);
+    }
+    if (statusEl) {
+      if (voicePttActive) {
+        statusEl.textContent = 'Đang thu lệnh nhấn giữ — thả tay sau khi nói xong...';
+      } else if (state.voiceWakeWord) {
+        statusEl.textContent = 'Chế độ chống ồn: nói "Bếp ơi, bước tiếp" · "Bếp ơi, hẹn giờ 3 phút"...';
+      } else {
+        statusEl.textContent = 'Đang nghe: "Bước tiếp" · "Sang bước 3" · "Đọc nguyên liệu" · "Còn bao lâu" · "Tắt chuông"';
+      }
+    }
+    if (heardEl && heardText) {
+      heardEl.textContent = (isFinal === false ? '... ' : 'Vừa nghe: ') + '"' + heardText + '"';
+    }
+    if (!listening) updateVoiceVuBars(0);
   }
 
   function stopVoiceCommands() {
     voiceCmdActive = false;
-    if (voiceRec) {
-      try { voiceRec.onend = null; voiceRec.stop(); } catch (e) {}
-      voiceRec = null;
+    voicePttActive = false;
+    if (window.BepVoice && typeof window.BepVoice.stop === 'function') {
+      window.BepVoice.stop();
     }
     updateVoiceCmdUI('');
   }
@@ -5057,7 +5714,6 @@
     if (!t) return 0;
     const UNITS = { 'không': 0, 'một': 1, 'mốt': 1, 'hai': 2, 'ba': 3, 'bốn': 4, 'tư': 4, 'năm': 5, 'lăm': 5, 'sáu': 6, 'bảy': 7, 'bẩy': 7, 'tám': 8, 'chín': 9 };
     const TENS = { 'hai': 20, 'ba': 30, 'bốn': 40, 'năm': 50, 'sáu': 60, 'bảy': 70, 'bẩy': 70, 'tám': 80, 'chín': 90 };
-    // Preserve decimal numbers like "1,5" or "1.5" without RegExp lookbehind (Safari < 16.4 safe)
     const normalized = t.replace(/(\d)[,.](\d)/g, '$1__DEC__$2');
     const words = normalized.replace(/[^a-zA-ZÀ-ỹ0-9_\s]/g, ' ').replace(/__DEC__/g, '.').split(/\s+/).filter(Boolean);
     function extractNumberBefore(unitIdx) {
@@ -5100,14 +5756,12 @@
         if (words[minIdx + 1] === 'rưỡi') {
           totalSec += 30;
         } else if (secIdx === -1) {
-          // Support natural shorthand like "1 phút 30" or "hai phút ba mươi" without saying "giây"
           const trailingSec = extractNumberAt(minIdx + 1);
           if (trailingSec !== null && trailingSec > 0 && trailingSec < 60) {
             totalSec += Math.round(trailingSec);
           }
         }
       } else if (words[minIdx + 1] === 'rưỡi') {
-        // Support natural shorthand "phút rưỡi" (meaning 1 phút 30 giây)
         totalSec += 90;
       }
     }
@@ -5118,54 +5772,179 @@
     return totalSec;
   }
 
-  function handleVoiceCommandTranscript(rawText) {
-    const t = String(rawText || '').toLowerCase().trim();
-    if (!t || !cookModeOpen) return;
-    updateVoiceCmdUI(t);
+  function executeVoiceCommand(cmd) {
+    if (!cmd || !cookModeOpen) return;
+    const recipe = getCurrentRecipe();
+    const steps = recipe ? (recipe.buildSteps(state.servings, state.spice) || []) : [];
+    const curId = recipe ? Math.max(1, Math.min(steps.length, getActiveStep(recipe.id) || 1)) : 1;
+    const curStep = steps[curId - 1];
 
-    if (/(tạm dừng|dừng đồng hồ|dừng hẹn giờ|tiếp tục đồng hồ|tiếp tục hẹn giờ|chạy lại đồng hồ|pause)/.test(t)) {
-      togglePauseTimer();
-      showToast('Đã chuyển trạng thái bộ đếm giờ');
-      return;
-    }
-    if (/(bước tiếp|tiếp theo|tiếp tục|xong bước|qua bước|next)/.test(t)) {
-      document.getElementById('cm-next-btn')?.click();
-      return;
-    }
-    if (/(quay lại|bước trước|lùi lại|trở lại|back)/.test(t)) {
-      document.getElementById('cm-prev-btn')?.click();
-      return;
-    }
-    if (/(đọc lại|lặp lại|đọc bước|nói lại)/.test(t)) {
-      speakCurrentStep();
-      return;
-    }
-    if (/(tắt giọng|im lặng|ngừng đọc|tắt đọc)/.test(t)) {
-      stopVoice();
-      showToast('Đã tắt giọng đọc');
-      return;
-    }
-    if (/(cứu món|mẹo cứu|bị mặn|bị cháy|bị khét|khắc phục)/.test(t)) {
-      document.getElementById('cm-rescue-btn')?.click();
-      showToast('Đã mở Mẹo cứu món khẩn cấp');
-      return;
-    }
-    if (/(hẹn giờ|đếm giờ|bật giờ|timer)/.test(t)) {
-      const totalSec = parseVietnameseTimerSeconds(t);
-      if (totalSec > 0) {
-        startTimer('voice_custom_' + Date.now(), 'Hẹn giờ giọng nói', totalSec);
+    switch (cmd.action) {
+      case 'alarm_stop': {
+        const alarming = activeTimers.find(x => x.alarming);
+        if (alarming) {
+          stopTimer(alarming.id);
+          showToast('Đã tắt chuông hẹn giờ');
+        } else {
+          stopVoice();
+        }
         return;
       }
-      const recipe = getCurrentRecipe();
-      if (!recipe) return;
-      const steps = recipe.buildSteps(state.servings, state.spice) || [];
-      const step = steps[(getActiveStep(recipe.id) || 1) - 1];
-      if (step && step.timers && step.timers[0]) {
-        const tm = step.timers[0];
-        startTimer(recipe.id + '_cm_' + step.id + '_0', tm.label, tm.seconds);
-      } else {
-        showToast('Bước này không có hẹn giờ sẵn — hãy nói "Hẹn giờ 3 phút"');
+      case 'voice_stop':
+        stopVoice();
+        showToast('Đã tắt giọng đọc');
+        return;
+      case 'timer_remaining': {
+        const primary = activeTimers[0];
+        if (!primary) {
+          showToast('Hiện không có bộ hẹn giờ nào đang chạy');
+          enqueueSpeech('Hiện không có bộ hẹn giờ nào đang chạy.', { priority: 2, replace: true, source: 'voice-reply' });
+          return;
+        }
+        const m = Math.floor(primary.remaining / 60);
+        const s = primary.remaining % 60;
+        const spoken = m > 0 ? (s > 0 ? `${m} phút ${s} giây` : `${m} phút`) : `${s} giây`;
+        showToast(`${primary.label}: còn ${spoken}`);
+        enqueueSpeech(`${primary.label} còn ${spoken}.`, { priority: 2, replace: true, source: 'voice-reply' });
+        return;
       }
+      case 'timer_add': {
+        const sec = parseVietnameseTimerSeconds(cmd.text);
+        if (sec > 0 && activeTimers.length > 0) {
+          addTimerSeconds(sec);
+          const am = Math.floor(sec / 60);
+          const as = sec % 60;
+          const addSpoken = am > 0 ? (as > 0 ? `${am} phút ${as} giây` : `${am} phút`) : `${as} giây`;
+          enqueueSpeech(`Đã cộng thêm ${addSpoken}.`, { priority: 2, replace: true, source: 'voice-reply' });
+        } else if (sec > 0) {
+          startTimer('voice_custom_' + Date.now(), 'Hẹn giờ giọng nói', sec);
+        }
+        return;
+      }
+      case 'timer_toggle':
+        togglePauseTimer();
+        showToast('Đã chuyển trạng thái bộ đếm giờ');
+        return;
+      case 'timer_start': {
+        const totalSec = parseVietnameseTimerSeconds(cmd.text);
+        if (totalSec > 0) {
+          startTimer('voice_custom_' + Date.now(), 'Hẹn giờ giọng nói', totalSec);
+          return;
+        }
+        if (curStep && curStep.timers && curStep.timers[0]) {
+          const tm = curStep.timers[0];
+          startTimer(recipe.id + '_cm_' + curStep.id + '_0', tm.label, tm.seconds);
+        } else {
+          showToast('Bước này không có hẹn giờ sẵn — hãy nói "Hẹn giờ 3 phút"');
+        }
+        return;
+      }
+      case 'jump_step': {
+        if (!recipe || steps.length === 0) return;
+        const target = Math.max(1, Math.min(steps.length, Number(cmd.step) || 1));
+        state.activeStepByRecipe[recipe.id] = target;
+        saveState();
+        renderCookMode();
+        showToast(`Đã chuyển sang Bước ${target}`);
+        if (state.autoSpeak) speakCurrentStep();
+        return;
+      }
+      case 'step_done':
+        document.getElementById('cm-done-btn')?.click();
+        return;
+      case 'step_next':
+        document.getElementById('cm-next-btn')?.click();
+        return;
+      case 'step_prev':
+        document.getElementById('cm-prev-btn')?.click();
+        return;
+      case 'read_ingredients': {
+        if (!recipe) return;
+        const rawItems = (recipe.ingredientGroups || []).flatMap(g => g.items || []);
+        const topList = rawItems.slice(0, 10).map((item) => {
+          let rawVal;
+          if (item.isWaterMatched) rawVal = getBoilingWaterLiters(state.servings);
+          else if (item.isSpice) rawVal = item.baseQty * state.servings * getSpiceMultiplier(state.spice);
+          else rawVal = item.baseQty * state.servings;
+          const qtyText = formatIngredientAmount(rawVal, item.unit, item.name);
+          const nameText = stripHtml(scaleEmbeddedQuantitiesInName(item.name || '', state.servings));
+          return `${qtyText} ${nameText}`.trim();
+        }).filter(Boolean).join(', ');
+        if (topList) {
+          showToast('Đang đọc nhanh danh sách nguyên liệu...');
+          enqueueSpeech(`Nguyên liệu cho ${state.servings} phần gồm: ${topList}.`, { priority: 2, replace: true, source: 'voice-reply' });
+        }
+        return;
+      }
+      case 'read_heat': {
+        if (!curStep) return;
+        const calH = calibrateHeat(curStep.heat);
+        const friendly = getFriendlyHeatLabel(calH);
+        const val = state.unit === 'watt' ? calH.watt : state.unit === 'level' ? calH.level : calH.temp;
+        showToast(`Mức nhiệt Bước ${curId}: ${friendly} (${val})`);
+        enqueueSpeech(`Bước ${curId} chỉnh bếp ${friendly}, mức ${val}.`, { priority: 2, replace: true, source: 'voice-reply' });
+        return;
+      }
+      case 'rate_change': {
+        const nextRate = Math.round(Math.max(0.85, Math.min(1.25, (Number(state.speechRate) || 0.96) + (Number(cmd.delta) || 0))) * 100) / 100;
+        state.speechRate = nextRate;
+        saveState();
+        refreshTtsSettingsUI();
+        showToast(`Đã chỉnh tốc độ đọc ${nextRate}x`);
+        enqueueSpeech(`Đã chỉnh tốc độ đọc ${nextRate} lần.`, { priority: 2, replace: true, source: 'voice-reply' });
+        return;
+      }
+      case 'read_again':
+        speakCurrentStep();
+        return;
+      case 'rescue':
+        document.getElementById('cm-rescue-btn')?.click();
+        showToast('Đã mở Mẹo cứu món khẩn cấp');
+        return;
+    }
+  }
+
+  function handleVoiceCommandTranscript(rawText) {
+    if (!window.BepVoice || !cookModeOpen) return;
+    const cmd = window.BepVoice.parseCommandFromAlternatives([{ transcript: rawText, confidence: 1 }], {
+      wakeWordMode: !!state.voiceWakeWord,
+      isInterim: false
+    });
+    if (cmd) executeVoiceCommand(cmd);
+  }
+
+  function startBepVoiceSession(isPtt) {
+    if (!window.BepVoice) {
+      showToast('Mô-đun giọng nói chưa sẵn sàng');
+      return;
+    }
+    const ok = window.BepVoice.start({
+      pushToTalk: !!isPtt,
+      wakeWordMode: !!state.voiceWakeWord,
+      onHeard: (text, isFinal) => updateVoiceCmdUI(text, isFinal),
+      onLevel: (lvl) => updateVoiceVuBars(lvl),
+      onCommand: (cmd) => executeVoiceCommand(cmd),
+      onStateChange: (isListening, ptt) => {
+        voiceCmdActive = isListening && !ptt;
+        voicePttActive = isListening && !!ptt;
+        updateVoiceCmdUI('');
+      },
+      onError: (code) => {
+        if (code === 'unsupported') {
+          showToast('Trình duyệt chưa hỗ trợ nhận lệnh giọng nói — hãy dùng Chrome/Edge/Safari mới nhất');
+        } else if (code === 'permission') {
+          showToast('Vui lòng cấp quyền Micro để dùng điều khiển giọng nói');
+        } else if (code === 'repeated') {
+          showToast('Tạm tắt Lệnh nói do lỗi Micro/mạng liên tiếp — bấm lại hoặc dùng nút Giữ nói');
+        } else {
+          showToast('Không thể khởi động Micro lúc này');
+        }
+      }
+    });
+    if (ok && !isPtt) {
+      showToast(state.voiceWakeWord
+        ? 'Đã bật Lệnh nói (chế độ "Bếp ơi") — chống ồn nhà bếp'
+        : 'Đã bật Lệnh nói rảnh tay: thử "Bước tiếp", "Sang bước 2", "Còn bao lâu"');
     }
   }
 
@@ -5175,57 +5954,165 @@
       showToast('Đã tắt điều khiển giọng nói');
       return;
     }
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      showToast('Trình duyệt chưa hỗ trợ nhận lệnh giọng nói — hãy dùng Chrome/Edge/Safari mới nhất');
+    startBepVoiceSession(false);
+  }
+
+  document.getElementById('cm-voice-cmd-btn')?.addEventListener('click', toggleVoiceCommands);
+
+  document.getElementById('cm-wakeword-btn')?.addEventListener('click', () => {
+    state.voiceWakeWord = !state.voiceWakeWord;
+    saveState();
+    if (window.BepVoice) window.BepVoice.setWakeWordMode(state.voiceWakeWord);
+    updateVoiceCmdUI('');
+    showToast(state.voiceWakeWord ? 'Đã bật chế độ gọi "Bếp ơi" chống nhiễu bếp' : 'Đã chuyển sang chế độ nói lệnh trực tiếp');
+  });
+
+  // Push-to-Talk (Nhấn giữ để nói — không kêu bíp lặp trên Android)
+  const cmPttBtn = document.getElementById('cm-ptt-btn');
+  if (cmPttBtn) {
+    let pttEndTimer = null;
+    const startPtt = (e) => {
+      e.preventDefault();
+      if (pttEndTimer) { clearTimeout(pttEndTimer); pttEndTimer = null; }
+      if (cmPttBtn.setPointerCapture && e.pointerId !== undefined) {
+        try { cmPttBtn.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (voicePttActive) return;
+      startBepVoiceSession(true);
+    };
+    const endPtt = () => {
+      if (!voicePttActive) return;
+      if (pttEndTimer) clearTimeout(pttEndTimer);
+      pttEndTimer = setTimeout(() => {
+        pttEndTimer = null;
+        if (voicePttActive) stopVoiceCommands();
+      }, 350);
+    };
+    cmPttBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+    cmPttBtn.addEventListener('pointerdown', startPtt);
+    cmPttBtn.addEventListener('pointerup', endPtt);
+    cmPttBtn.addEventListener('pointercancel', endPtt);
+    cmPttBtn.addEventListener('lostpointercapture', endPtt);
+  }
+
+  // --- GHI CHÚ GIỌNG NÓI KHI NẤU (MEDIARECORDER + INDEXEDDB) ---
+  let voiceNoteObjectUrls = [];
+  let voiceNotesRenderSeq = 0;
+  function updateVoiceNoteButtonsUI(recording, elapsedSec) {
+    const cmBtn = document.getElementById('cm-voice-note-btn');
+    const cmLbl = document.getElementById('cm-voice-note-label');
+    const recBtn = document.getElementById('recipe-voice-note-btn');
+    const recLbl = document.getElementById('recipe-voice-note-label');
+    const txt = recording ? `Dừng (${elapsedSec || 0}s)` : 'Ghi chú';
+    if (cmBtn) {
+      cmBtn.classList.toggle('bg-[#C83E2B]', recording);
+      cmBtn.classList.toggle('text-white', recording);
+      cmBtn.classList.toggle('animate-pulse', recording);
+      cmBtn.classList.toggle('bg-white/10', !recording);
+    }
+    if (cmLbl) cmLbl.textContent = txt;
+    if (recBtn) {
+      recBtn.classList.toggle('bg-[#C83E2B]', recording);
+      recBtn.classList.toggle('text-white', recording);
+      recBtn.classList.toggle('border-[#C83E2B]', recording);
+    }
+    if (recLbl) recLbl.textContent = recording ? `Đang ghi (${elapsedSec || 0}s) · Bấm dừng` : 'Ghi âm nhanh';
+  }
+
+  async function renderRecipeVoiceNotes(recipeId) {
+    const listEl = document.getElementById('recipe-voice-notes-list');
+    if (!listEl || !window.Bep1NoiDB || typeof window.Bep1NoiDB.getVoiceNotes !== 'function') return;
+    const mySeq = ++voiceNotesRenderSeq;
+    const notes = await window.Bep1NoiDB.getVoiceNotes(recipeId);
+    if (mySeq !== voiceNotesRenderSeq) return;
+    voiceNoteObjectUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} });
+    voiceNoteObjectUrls = [];
+    if (!notes || notes.length === 0) {
+      listEl.innerHTML = '';
       return;
     }
-    try {
-      voiceRec = new SR();
-      voiceRec.lang = 'vi-VN';
-      voiceRec.continuous = true;
-      voiceRec.interimResults = false;
-      let voiceErrCount = 0;
-      voiceRec.onresult = (event) => {
-        voiceErrCount = 0;
-        const last = event.results[event.results.length - 1];
-        if (last && last.isFinal && last[0]) {
-          handleVoiceCommandTranscript(last[0].transcript);
+    listEl.innerHTML = notes.map((n) => {
+      const url = n.blob ? URL.createObjectURL(n.blob) : '';
+      if (url) voiceNoteObjectUrls.push(url);
+      const d = new Date(n.createdAt || Date.now());
+      const timeStr = `${d.getDate()}/${d.getMonth() + 1} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      return `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1]">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <audio controls preload="none" src="${escapeHtml(url)}" class="h-8 max-w-[200px] sm:max-w-[250px]"></audio>
+            <span class="text-[11px] font-semibold text-[#6E6158] truncate">${escapeHtml(timeStr)} (${Number(n.durationSec) || 1}s)</span>
+          </div>
+          <button type="button" data-del-voice-note="${escapeHtml(n.id)}" class="w-7 h-7 rounded-lg text-[#9A8E85] hover:text-[#C83E2B] hover:bg-[#FFF2EE] flex items-center justify-center shrink-0" aria-label="Xóa ghi chú giọng nói">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+    }).join('');
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  async function toggleQuickVoiceNote() {
+    if (!window.BepVoice) return;
+    if (window.BepVoice.isRecordingNote()) {
+      window.BepVoice.stopVoiceNote();
+      return;
+    }
+    const recipe = getCurrentRecipe();
+    if (!recipe) return;
+    if (voiceCmdActive || voicePttActive) stopVoiceCommands();
+    stopVoice();
+
+    const started = await window.BepVoice.startVoiceNote({
+      maxSeconds: 30,
+      onTick: (elapsed) => updateVoiceNoteButtonsUI(true, elapsed),
+      onComplete: async ({ blob, mimeType, durationSec }) => {
+        updateVoiceNoteButtonsUI(false, 0);
+        if (!blob || blob.size < 200) {
+          showToast('Đoạn ghi âm quá ngắn, chưa lưu');
+          return;
         }
-      };
-      voiceRec.onerror = (ev) => {
-        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-          stopVoiceCommands();
-          showToast('Vui lòng cấp quyền Micro để dùng điều khiển giọng nói');
-        } else if (ev.error === 'network' || ev.error === 'audio-capture' || ev.error === 'aborted') {
-          voiceErrCount++;
-          if (voiceErrCount >= 3) {
-            stopVoiceCommands();
-            showToast('Tạm tắt Lệnh nói do lỗi Micro/mạng liên tiếp — bấm lại để thử');
+        const noteObj = {
+          id: 'vn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          recipeId: recipe.id,
+          blob,
+          mimeType,
+          durationSec,
+          createdAt: Date.now()
+        };
+        if (window.Bep1NoiDB && typeof window.Bep1NoiDB.addVoiceNote === 'function') {
+          const saved = await window.Bep1NoiDB.addVoiceNote(noteObj);
+          if (!saved) {
+            showToast('Không thể lưu ghi chú giọng nói (kiểm tra dung lượng trình duyệt)');
+            return;
           }
+          const curRec = getCurrentRecipe();
+          if (curRec && curRec.id === recipe.id) await renderRecipeVoiceNotes(recipe.id);
+          showToast(`Đã lưu ghi chú giọng nói (${durationSec}s) cho món ${recipe.shortTitle || recipe.title}`);
         }
-      };
-      voiceRec.onend = () => {
-        if (voiceCmdActive && cookModeOpen && voiceErrCount < 3) {
-          setTimeout(() => {
-            if (voiceCmdActive && cookModeOpen && voiceRec) {
-              try { voiceRec.start(); } catch (e) {}
-            }
-          }, 350);
-        }
-      };
-      voiceRec.start();
-      voiceCmdActive = true;
-      updateVoiceCmdUI('');
-      showToast('Đã bật Lệnh nói rảnh tay: thử nói "Bước tiếp", "Đọc lại", "Hẹn giờ"');
-    } catch (e) {
-      stopVoiceCommands();
-      showToast('Không thể khởi động Micro lúc này');
+      },
+      onError: (code) => {
+        updateVoiceNoteButtonsUI(false, 0);
+        showToast(code === 'permission' ? 'Vui lòng cấp quyền Micro để ghi chú giọng nói' : 'Trình duyệt chưa hỗ trợ ghi âm MediaRecorder');
+      }
+    });
+    if (started) {
+      showToast('Đang ghi chú giọng nói (tối đa 30s) — bấm lại để lưu');
     }
   }
 
-  const cmVoiceCmdBtn = document.getElementById('cm-voice-cmd-btn');
-  if (cmVoiceCmdBtn) cmVoiceCmdBtn.addEventListener('click', toggleVoiceCommands);
+  document.getElementById('cm-voice-note-btn')?.addEventListener('click', toggleQuickVoiceNote);
+  document.getElementById('recipe-voice-note-btn')?.addEventListener('click', toggleQuickVoiceNote);
+  document.getElementById('recipe-voice-notes-list')?.addEventListener('click', async (e) => {
+    const delBtn = e.target.closest('[data-del-voice-note]');
+    if (!delBtn) return;
+    const noteId = delBtn.dataset.delVoiceNote;
+    if (window.Bep1NoiDB && typeof window.Bep1NoiDB.deleteVoiceNote === 'function') {
+      await window.Bep1NoiDB.deleteVoiceNote(noteId);
+      const recipe = getCurrentRecipe();
+      if (recipe) await renderRecipeVoiceNotes(recipe.id);
+      showToast('Đã xóa ghi chú giọng nói');
+    }
+  });
 
 
   // --- V12.0 STAGE 3: SERVERLESS LINK/QR SHARING, INDEXEDDB HYDRATION & GOOGLE DRIVE SYNC ---
@@ -5523,6 +6410,11 @@
       if (typeof remoteData.darkMode === 'boolean') state.darkMode = remoteData.darkMode;
       if (typeof remoteData.soundEnabled === 'boolean') state.soundEnabled = remoteData.soundEnabled;
       if (typeof remoteData.autoSpeak === 'boolean') state.autoSpeak = remoteData.autoSpeak;
+      if (typeof remoteData.introSpeak === 'boolean') state.introSpeak = remoteData.introSpeak;
+      if (typeof remoteData.timerPreAlerts === 'boolean') state.timerPreAlerts = remoteData.timerPreAlerts;
+      if (typeof remoteData.ttsVoiceId === 'string' && remoteData.ttsVoiceId) state.ttsVoiceId = remoteData.ttsVoiceId;
+      if (typeof remoteData.speechRate === 'number' && Number.isFinite(remoteData.speechRate)) state.speechRate = Math.max(0.85, Math.min(1.25, remoteData.speechRate));
+      if (typeof remoteData.voiceWakeWord === 'boolean') state.voiceWakeWord = remoteData.voiceWakeWord;
       if (typeof remoteData.kitchenSetupDone === 'boolean') state.kitchenSetupDone = remoteData.kitchenSetupDone;
       state._updatedAt = Math.max(localTs, remoteTs);
     }
@@ -5930,7 +6822,7 @@
   window.__bepCloudHelpers = { generateSyncCode, normalizeSyncCode, mergeCloudPayload, hashSyncCode, parseVietnameseTimerSeconds, calibrateHeat, calibrateInductionRow, getSafeCostVnd };
 
   // --- V8.4: AUTO-UPDATE & PWA ENGINE ---
-  const APP_VERSION = '15.3.9';
+  const APP_VERSION = '16.0.0';
   let waitingServiceWorker = null;
   let deferredInstallPrompt = null;
 
@@ -5952,7 +6844,7 @@
     if (titleEl) titleEl.textContent = newVersion ? ('Có bản mới v' + newVersion + '!') : 'Đã tải xong bản cập nhật mới!';
     if (descEl) descEl.textContent = note || 'Bấm Cập nhật để làm mới — dữ liệu cá nhân được giữ nguyên.';
     banner.classList.remove('hidden');
-    if (window.lucide) lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
   }
 
   async function checkForAppUpdate(isManual) {
@@ -6182,6 +7074,7 @@
   }
 
   // --- INIT ---
+  loadTimersFromStorage();
   renderApp();
   const importedShareOnBoot = handleIncomingShareHash();
   window.addEventListener('hashchange', handleIncomingShareHash);

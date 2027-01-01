@@ -578,6 +578,19 @@
           <span id="recipe-note-saved-badge" class="hidden text-[11px] font-bold text-[#15803D]">✓ Đã lưu</span>
         </div>
         <textarea id="family-note-input" rows="2" placeholder="Ví dụ: Lần trước bớt nửa muỗng đường vừa miệng hơn, bé thích ăn thêm trứng..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD1] text-xs sm:text-sm text-[#231914] placeholder:text-[#9A8E85] focus:outline-none focus:border-[#C83E2B] transition resize-none"></textarea>
+        <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#6E6158] flex items-center gap-1.5">
+              <i data-lucide="mic" class="w-3.5 h-3.5 text-[#C83E2B]"></i>
+              <span>Ghi chú giọng nói (lưu offline trên máy)</span>
+            </span>
+            <button type="button" id="recipe-voice-note-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E8DFD1] hover:border-[#C83E2B] text-[11px] font-extrabold text-[#231914] transition">
+              <i data-lucide="disc" class="w-3.5 h-3.5 text-[#C83E2B]"></i>
+              <span id="recipe-voice-note-label">Ghi âm nhanh</span>
+            </button>
+          </div>
+          <div id="recipe-voice-notes-list" class="space-y-1.5"></div>
+        </div>
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap" id="recipe-note-presets">
             <button type="button" data-note-preset="Bớt cay cho bé ăn chung" class="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E8DFD1] hover:border-[#C83E2B] text-[11px] font-semibold text-[#5A4E45] transition">+ Bớt cay cho bé</button>
@@ -1256,6 +1269,10 @@
           <i data-lucide="volume-2" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Đọc bước</span>
         </button>
+        <button type="button" id="cm-speech-pause-btn" class="hidden h-9 px-2.5 rounded-xl bg-[#E8961E] hover:bg-[#D48312] text-white text-xs font-extrabold inline-flex items-center gap-1 transition" title="Tạm dừng hoặc tiếp tục giọng đọc">
+          <i id="cm-speech-pause-icon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline" id="cm-speech-pause-label">Tạm dừng</span>
+        </button>
         <button type="button" id="cm-autospeak-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/75 text-xs font-extrabold inline-flex items-center gap-1 transition" title="Tự động đọc khi chuyển bước">
           <i data-lucide="radio" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">Tự đọc</span>
@@ -1263,6 +1280,14 @@
         <button type="button" id="cm-voice-cmd-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1.5 transition" title="Điều khiển rảnh tay bằng giọng nói">
           <i data-lucide="mic" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" id="cm-voice-cmd-label">Lệnh nói</span>
+        </button>
+        <button type="button" id="cm-ptt-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1 transition select-none" title="Nhấn giữ để nói lệnh (không kêu bíp lặp trên Android)">
+          <i data-lucide="hand" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline" id="cm-ptt-label">Giữ nói</span>
+        </button>
+        <button type="button" id="cm-voice-note-btn" class="h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white/85 text-xs font-extrabold inline-flex items-center gap-1 transition" title="Ghi chú giọng nói nhanh cho món này (tối đa 30s)">
+          <i data-lucide="disc" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline" id="cm-voice-note-label">Ghi chú</span>
         </button>
         <button type="button" id="cm-rescue-btn" class="h-9 px-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBBF24] text-xs font-extrabold inline-flex items-center gap-1.5 transition" title="Mở tab Chữa cháy">
           <i data-lucide="life-buoy" class="w-4 h-4"></i>
@@ -1281,12 +1306,21 @@
     </div>
 
     <!-- V11.0 Hands-Free Voice Command Status Strip -->
-    <div id="cm-voice-bar" class="hidden px-4 sm:px-6 py-2 bg-[#1F2937] border-b border-white/10 flex items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#4ADE80] animate-pulse shrink-0"></span>
-        <span id="cm-voice-status" class="font-bold text-[#4ADE80] truncate">Đang nghe lệnh: "Bước tiếp" · "Quay lại" · "Đọc lại" · "Hẹn giờ" · "Tạm dừng"</span>
+    <div id="cm-voice-bar" class="hidden px-4 sm:px-6 py-2 bg-[#1F2937] border-b border-white/10 flex items-center justify-between gap-2 text-xs flex-wrap">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <div id="cm-vu-meter" class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+          <span class="cm-vu-bar w-1 h-1.5 rounded-full bg-[#4ADE80] transition-all duration-75"></span>
+          <span class="cm-vu-bar w-1 h-2 rounded-full bg-[#4ADE80] transition-all duration-75"></span>
+          <span class="cm-vu-bar w-1 h-1.5 rounded-full bg-[#4ADE80] transition-all duration-75"></span>
+          <span class="cm-vu-bar w-1 h-2.5 rounded-full bg-[#4ADE80] transition-all duration-75"></span>
+          <span class="cm-vu-bar w-1 h-1.5 rounded-full bg-[#4ADE80] transition-all duration-75"></span>
+        </div>
+        <span id="cm-voice-status" class="font-bold text-[#4ADE80] truncate">Đang nghe: "Bước tiếp" · "Sang bước 3" · "Đọc nguyên liệu" · "Còn bao lâu" · "Tắt chuông"</span>
       </div>
-      <span id="cm-voice-heard" class="text-[11px] text-white/60 truncate max-w-[35%]"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="cm-wakeword-btn" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white/80 transition" title="Bật để chỉ nhận lệnh bắt đầu bằng 'Bếp ơi' khi bếp ồn">Gọi "Bếp ơi": Tắt</button>
+        <span id="cm-voice-heard" class="text-[11px] text-white/70 truncate max-w-[160px] sm:max-w-[220px]"></span>
+      </div>
     </div>
 
     <!-- Embedded Live Timer Banner inside Cook Mode -->
@@ -1671,6 +1705,96 @@
               </div>
               <span class="text-[11px] font-bold text-[#5A4E45]">Bật/Tắt</span>
             </button>
+
+            <button type="button" id="intro-speak-toggle-btn" class="w-full px-4 py-3 bg-white hover:bg-[#FAF7F2] flex items-center justify-between gap-3 transition text-left">
+              <div class="flex items-center gap-3">
+                <i id="intro-speak-icon" data-lucide="sparkles" class="w-4 h-4 text-[#C83E2B]"></i>
+                <div>
+                  <p class="text-xs font-bold text-[#231914]">Lời mở đầu Chế độ nấu</p>
+                  <p id="intro-speak-status-text" class="text-[11px] text-[#6E6158]">Đang bật lời chào &amp; tóm tắt món</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#5A4E45]">Bật/Tắt</span>
+            </button>
+
+            <button type="button" id="prealert-toggle-btn" class="w-full px-4 py-3 bg-white hover:bg-[#FAF7F2] flex items-center justify-between gap-3 transition text-left">
+              <div class="flex items-center gap-3">
+                <i id="prealert-icon" data-lucide="bell-ring" class="w-4 h-4 text-[#E8961E]"></i>
+                <div>
+                  <p class="text-xs font-bold text-[#231914]">Nhắc chuẩn bị hết hẹn giờ</p>
+                  <p id="prealert-status-text" class="text-[11px] text-[#6E6158]">Nhắc mốc 50%, 1 phút, 30 giây &amp; đếm 5s</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#5A4E45]">Bật/Tắt</span>
+            </button>
+
+            <button type="button" id="notif-toggle-btn" class="w-full px-4 py-3 bg-white hover:bg-[#FAF7F2] flex items-center justify-between gap-3 transition text-left">
+              <div class="flex items-center gap-3">
+                <i id="notif-icon" data-lucide="bell" class="w-4 h-4 text-[#5A4E45]"></i>
+                <div>
+                  <p class="text-xs font-bold text-[#231914]">Thông báo nền khi ẩn màn hình</p>
+                  <p id="notif-status-text" class="text-[11px] text-[#6E6158]">Bấm để cấp quyền thông báo hẹn giờ</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#5A4E45]">Cấp quyền</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Local Neural TTS (Piper WASM Offline Voice) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#6E6158]">Giọng đọc AI ngoại tuyến (Piper)</p>
+            <span id="tts-model-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FAF7F2] border border-[#E8DFD1] text-[#6E6158]">Chưa tải</span>
+          </div>
+          <div class="rounded-2xl border border-[#E8DFD1] bg-[#FAF7F2] p-3.5 space-y-3">
+            <div class="space-y-1.5">
+              <label for="tts-voice-select" class="block text-[11px] font-bold text-[#5A4E45]">Chọn gói giọng tiếng Việt (tải 1 lần, đọc offline 100%)</label>
+              <select id="tts-voice-select" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E8DFD1] text-xs font-bold text-[#231914] focus:outline-none focus:border-[#C83E2B]">
+                <option value="vi_VN-vais1000-medium">Nữ tự nhiên (vais1000 · 22kHz · ~63 MB)</option>
+                <option value="vi_VN-25hours_single-low">Nhẹ &amp; Nhanh (25hours · 16kHz · ~63 MB)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#5A4E45]">Tốc độ đọc</span>
+                <span id="tts-rate-label" class="text-[11px] font-extrabold text-[#C83E2B]">0.96x</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" id="tts-rate-group">
+                <button type="button" data-tts-rate="0.85" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">0.85x</button>
+                <button type="button" data-tts-rate="0.96" class="tts-rate-btn py-1.5 rounded-xl bg-[#231914] border border-[#231914] text-[11px] font-bold text-white transition">0.96x</button>
+                <button type="button" data-tts-rate="1.05" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.05x</button>
+                <button type="button" data-tts-rate="1.15" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.15x</button>
+                <button type="button" data-tts-rate="1.25" class="tts-rate-btn py-1.5 rounded-xl bg-white border border-[#E8DFD1] text-[11px] font-bold text-[#5A4E45] transition">1.25x</button>
+              </div>
+            </div>
+
+            <div id="tts-download-progress-wrap" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#5A4E45]">
+                <span id="tts-download-stage">Đang tải mô hình giọng đọc...</span>
+                <span id="tts-download-pct" class="font-mono text-[#C83E2B]">0%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#E8DFD1] overflow-hidden">
+                <div id="tts-download-progress-bar" class="h-full bg-[#C83E2B] transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <p id="tts-cache-info" class="text-[11px] text-[#6E6158]">Chưa tải gói AI — hiện dùng giọng mặc định của thiết bị.</p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="tts-download-btn" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A52F1E] text-white text-xs font-extrabold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span id="tts-download-btn-label">Tải gói giọng AI</span>
+              </button>
+              <button type="button" id="tts-test-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-[#E8DFD1] hover:border-[#231914] text-[#231914] text-xs font-bold transition">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Nghe thử</span>
+              </button>
+              <button type="button" id="tts-delete-btn" class="hidden inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-white border border-[#E8DFD1] hover:border-[#C83E2B] text-[#C83E2B] text-xs font-bold transition" title="Xóa mô hình &amp; giải phóng bộ nhớ">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1694,7 +1818,7 @@
               <div class="flex items-center gap-2">
                 <img src="./icons/brand-logo.webp" alt="Bếp 1 Nồi" class="w-7 h-7 rounded-lg object-cover shadow-sm" />
                 <div>
-                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v15.3.9</span></div>
+                  <div class="text-xs font-bold text-[#231914]">Bếp 1 Nồi <span id="app-version-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-[#C83E2B]/10 text-[#C83E2B] text-[10px] font-extrabold">v16.0.0</span></div>
                   <div id="app-update-status" class="text-[11px] text-[#6E6158]">Tự động kiểm tra khi có bản mới</div>
                 </div>
               </div>
@@ -1848,7 +1972,7 @@
     </div>
   </div>
 
-  <!-- Zero-Build Static Modules (v15.3.9) -->
+  <!-- Zero-Build Static Modules (v16.0.0) -->
   <script src="./data/recipes-index.js"></script>
   <script src="./js/boot-shell.js"></script>
   <script defer src="./data/recipes-data.js"></script>
@@ -1858,6 +1982,9 @@
   <script defer src="./js/core/search.js"></script>
   <script defer src="./js/core/culinary-engine.js"></script>
   <script defer src="./js/core/share-crypto.js"></script>
+  <script defer src="./js/core/speech-normalizer.js"></script>
+  <script defer src="./js/features/tts-engine.js"></script>
+  <script defer src="./js/features/voice-controller.js"></script>
   <script defer src="./js/app.js"></script>
   <script defer src="./js/features/smart-picker.js"></script>
   <script defer src="./js/features/shortcuts.js"></script>

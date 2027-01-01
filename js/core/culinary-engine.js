@@ -1,4 +1,4 @@
-// Bếp 1 Nồi v15.3.9 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
+// Bếp 1 Nồi v16.0.0 — Culinary Knowledge Engine (Tips, Substitutions, Dietary, Combos, Rescue, Sensory, Aisle)
 (function () {
   'use strict';
   // --- V7.1: DEEP CULINARY KNOWLEDGE ENGINE (PREP, PAIRING & REHEATING) ---
